@@ -1,0 +1,52 @@
+{
+  "id": "EX30",
+  "category": "连接器件",
+  "sub": "功率连接",
+  "name": "贴片导电螺母",
+  "en": "SMT Power Nut",
+  "intro": "可焊基座、内螺纹与镀层",
+  "principle": "焊缝和紧固接触面串接形成载流通路",
+  "equivalent": "焊缝、基座、接触电阻和局部寄生电感",
+  "params": [
+    {
+      "name": "扭矩",
+      "note": ""
+    },
+    {
+      "name": "镀层",
+      "note": ""
+    },
+    {
+      "name": "焊盘",
+      "note": ""
+    },
+    {
+      "name": "温升",
+      "note": ""
+    },
+    {
+      "name": "接触电阻",
+      "note": ""
+    },
+    {
+      "name": "循环寿命",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "高频须按实际回路估算交流电阻并实测温升",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX28",
+    "EX29",
+    "EX31"
+  ]
+}

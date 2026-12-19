@@ -1,0 +1,65 @@
+{
+  "id": "D03",
+  "category": "二极管",
+  "sub": "功率二极管",
+  "name": "超快恢复二极管",
+  "en": "UFRD",
+  "intro": "超快恢复型，含软恢复系列",
+  "principle": "通过寿命控制等办法进一步压缩恢复时间；恢复软硬影响换流过冲与 EMI。",
+  "equivalent": "PIN 结＋储存电荷支路",
+  "params": [
+    {
+      "name": "trr",
+      "note": "反向恢复的电荷、持续时间或峰值；受正向电流、换流斜率、反压和温度影响。"
+    },
+    {
+      "name": "Qrr",
+      "note": "反向恢复的电荷、持续时间或峰值；受正向电流、换流斜率、反压和温度影响。"
+    },
+    {
+      "name": "恢复软度",
+      "note": "反向恢复的电荷、持续时间或峰值；受正向电流、换流斜率、反压和温度影响。"
+    },
+    {
+      "name": "VF",
+      "note": "导通时的端压；按目标电流和温度读曲线，用来估算导通损耗。"
+    },
+    {
+      "name": "Tj",
+      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "高频硬换流同时比较 Qrr、恢复软度和 VF；过硬的恢复即使更快，也可能增大主开关过压和 EMI。",
+  "exampleModels": [],
+  "calc": [
+    "diode"
+  ],
+  "references": [
+    "boost"
+  ],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/diode.gif",
+        "title": "二极管正反向切换",
+        "author": "Stefan Riepl（Quark48）",
+        "source": "https://commons.wikimedia.org/wiki/File:Diode_animation.gif",
+        "license": "公有领域",
+        "scope": "通用端口正反向导通示意，不包含反向恢复、肖特基势垒或场效应整流结构。",
+        "sha256": "8df3b50a12b590a200cb49c3dc8f15a86c8538a53e9d4d97c16580ac786ec4fa"
+      }
+    ]
+  },
+  "related": [
+    "D02",
+    "D01",
+    "D04",
+    "D05",
+    "D06"
+  ]
+}

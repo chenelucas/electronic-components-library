@@ -1,0 +1,65 @@
+{
+  "id": "LM02",
+  "category": "磁件",
+  "sub": "电感、磁珠与变压器",
+  "name": "叠层贴片电感",
+  "en": "Multilayer L",
+  "intro": "多层印刷线圈与通孔",
+  "principle": "片内导体顺次叠层连接成线圈，层间寄生电容影响高频。",
+  "equivalent": "L＋DCR＋层间 C",
+  "params": [
+    {
+      "name": "L",
+      "note": "用于评估磁路、偏置或损耗。以实际频率、电流和热边界复核。"
+    },
+    {
+      "name": "Q",
+      "note": "反映频率相关的响应或损耗，按实际信号幅度、偏置与负载查曲线。"
+    },
+    {
+      "name": "SRF",
+      "note": "反映频率相关的响应或损耗，按实际信号幅度、偏置与负载查曲线。"
+    },
+    {
+      "name": "DCR",
+      "note": "反映损耗或小信号变化率；按工作频率、温度、偏置和安装条件取值。"
+    },
+    {
+      "name": "额定电流",
+      "note": "区分均值、RMS、峰值与重复脉冲，并检查温升和测试条件。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "多层电感用于射频关注Q和自谐振频率；直流偏置下仍要核查有效电感及温升。",
+  "exampleModels": [],
+  "calc": [
+    "magnet"
+  ],
+  "references": [
+    "buck"
+  ],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/lc.gif",
+        "title": "LC 回路的磁场与电场储能交换",
+        "author": "Chetvorno",
+        "source": "https://commons.wikimedia.org/wiki/File:Tuned_circuit_animation_3_300ms.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用线圈储能示例，电流和磁场随振荡变化；不表示某种封装的磁路、偏置与饱和。",
+        "sha256": "d1c217ab9768afac5451d76fd83e20f4ce7414ef636ba5a602163f54f9c6b401"
+      }
+    ]
+  },
+  "related": [
+    "LM01",
+    "LM03",
+    "LM04",
+    "LM05",
+    "LM09"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "EX24",
+  "category": "集成芯片",
+  "sub": "数据转换",
+  "name": "电压输出数模转换器",
+  "en": "Voltage Output DAC",
+  "intro": "分段电阻或电流阵列和缓冲器",
+  "principle": "数字代码映射成模拟电压",
+  "equivalent": "量化保持器加输出阻抗及建立过程",
+  "params": [
+    {
+      "name": "位数",
+      "note": ""
+    },
+    {
+      "name": "INL/DNL",
+      "note": ""
+    },
+    {
+      "name": "参考范围",
+      "note": ""
+    },
+    {
+      "name": "建立时间",
+      "note": ""
+    },
+    {
+      "name": "毛刺能量",
+      "note": ""
+    },
+    {
+      "name": "负载",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "满量程精度依赖参考及输出摆幅",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX22",
+    "EX23",
+    "AD10",
+    "AD11",
+    "CP01"
+  ]
+}

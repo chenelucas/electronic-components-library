@@ -1,0 +1,48 @@
+{
+  "id": "EX28",
+  "category": "连接器件",
+  "sub": "功率连接",
+  "name": "板间大电流连接器",
+  "en": "High-current Board-to-board Connector",
+  "intro": "多触点或刀片端子与壳体",
+  "principle": "触点压合形成可拆卸导电界面",
+  "equivalent": "接触电阻、引脚寄生电感与热网络",
+  "params": [
+    {
+      "name": "针位电流",
+      "note": ""
+    },
+    {
+      "name": "接触电阻",
+      "note": ""
+    },
+    {
+      "name": "温升",
+      "note": ""
+    },
+    {
+      "name": "接插寿命",
+      "note": ""
+    },
+    {
+      "name": "耐压",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "多针并联不一定均流，按厂家相邻加载降额",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX29",
+    "EX30",
+    "EX31"
+  ]
+}

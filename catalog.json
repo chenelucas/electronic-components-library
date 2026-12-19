@@ -1,0 +1,4474 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    "电阻",
+    "电容",
+    "磁件",
+    "二极管",
+    "晶体管",
+    "继电器",
+    "保护器件",
+    "集成芯片",
+    "光电器件",
+    "传感器",
+    "连接器件",
+    "频率器件",
+    "散热与基板"
+  ],
+  "items": [
+    {
+      "id": "D01",
+      "category": "二极管",
+      "sub": "功率二极管",
+      "name": "普通整流二极管",
+      "en": "Si Rectifier",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VRRM",
+        "IF(AV)",
+        "VF",
+        "trr",
+        "IFSM"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": true,
+        "internal": false,
+        "animations": true,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "D02",
+      "category": "二极管",
+      "sub": "功率二极管",
+      "name": "快恢复二极管",
+      "en": "FRD",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VF",
+        "Qrr",
+        "trr",
+        "IRRM",
+        "di/dt 测试条件"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "D03",
+      "category": "二极管",
+      "sub": "功率二极管",
+      "name": "超快恢复二极管",
+      "en": "UFRD",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "trr",
+        "Qrr",
+        "恢复软度",
+        "VF",
+        "Tj"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "D04",
+      "category": "二极管",
+      "sub": "功率二极管",
+      "name": "硅肖特基二极管",
+      "en": "Si SBD",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VF",
+        "IR(Tj)",
+        "VRRM",
+        "Cj",
+        "IFSM"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "D05",
+      "category": "二极管",
+      "sub": "功率二极管",
+      "name": "碳化硅肖特基二极管",
+      "en": "SiC SBD",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "Qc",
+        "VF",
+        "VRRM",
+        "IR",
+        "IFSM"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "D06",
+      "category": "二极管",
+      "sub": "功率二极管",
+      "name": "场效应整流二极管",
+      "en": "FERD",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VF",
+        "IR",
+        "VRRM",
+        "Qc 或 Qrr（以手册为准）"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "M01",
+      "category": "晶体管",
+      "sub": "硅功率 MOSFET",
+      "name": "平面栅功率 MOSFET",
+      "en": "VDMOS",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VDS",
+        "RDS(on)",
+        "Qg",
+        "Qoss",
+        "SOA"
+      ],
+      "coverage": {
+        "photos": true,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "M02",
+      "category": "晶体管",
+      "sub": "硅功率 MOSFET",
+      "name": "沟槽栅功率 MOSFET",
+      "en": "Trench MOS",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "RDS(on)",
+        "Qg",
+        "Qgd",
+        "Qoss",
+        "VGS 额定值"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "M03",
+      "category": "晶体管",
+      "sub": "硅功率 MOSFET",
+      "name": "屏蔽栅 MOSFET",
+      "en": "SGT",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "RDS(on)",
+        "Qgd",
+        "Qoss",
+        "雪崩额定",
+        "VDS"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "M04",
+      "category": "晶体管",
+      "sub": "硅功率 MOSFET",
+      "name": "超结 MOSFET",
+      "en": "SJ MOS",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "RDS(on)",
+        "Qoss",
+        "Eoss",
+        "Qrr",
+        "VDS"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "M05",
+      "category": "晶体管",
+      "sub": "硅功率 MOSFET",
+      "name": "P 沟道功率 MOSFET",
+      "en": "P-MOS",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VDS",
+        "VGS 负向限值",
+        "RDS(on)",
+        "Qg",
+        "SOA"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "M06",
+      "category": "晶体管",
+      "sub": "硅功率 MOSFET",
+      "name": "耗尽型功率 MOSFET",
+      "en": "D-MOSFET",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VGS(off)",
+        "IDSS",
+        "RDS(on)",
+        "VDS",
+        "SOA"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "M07",
+      "category": "晶体管",
+      "sub": "硅功率 MOSFET",
+      "name": "横向双扩散 MOSFET",
+      "en": "LDMOS",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VDS",
+        "RDS(on)",
+        "gm",
+        "Qg",
+        "SOA"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "I01",
+      "category": "晶体管",
+      "sub": "IGBT 与 IEGT",
+      "name": "穿通型绝缘栅双极晶体管",
+      "en": "PT-IGBT",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VCES",
+        "VCE(sat)",
+        "Eon/Eoff",
+        "尾电流",
+        "SOA"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "I02",
+      "category": "晶体管",
+      "sub": "IGBT 与 IEGT",
+      "name": "非穿通型 IGBT",
+      "en": "NPT-IGBT",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VCES",
+        "VCE(sat)",
+        "Eoff",
+        "SC 时间",
+        "SOA"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "I03",
+      "category": "晶体管",
+      "sub": "IGBT 与 IEGT",
+      "name": "场截止型 IGBT",
+      "en": "FS-IGBT",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VCES",
+        "VCE(sat)",
+        "Eoff",
+        "短路耐量",
+        "RG 测试条件"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "I04",
+      "category": "晶体管",
+      "sub": "IGBT 与 IEGT",
+      "name": "逆导型 IGBT",
+      "en": "RC-IGBT",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VCE(sat)",
+        "VF",
+        "Qrr",
+        "Eoff",
+        "反向导通条件"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "I05",
+      "category": "晶体管",
+      "sub": "IGBT 与 IEGT",
+      "name": "逆阻型 IGBT",
+      "en": "RB-IGBT",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "正/反向阻断额定",
+        "VCE(sat)",
+        "Eoff",
+        "SOA"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "S01",
+      "category": "晶体管",
+      "sub": "碳化硅开关器件",
+      "name": "平面栅 SiC MOSFET",
+      "en": "Planar SiC",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VDS",
+        "RDS(on)(Tj)",
+        "Qg",
+        "Eoss",
+        "第三象限 VF"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "S02",
+      "category": "晶体管",
+      "sub": "碳化硅开关器件",
+      "name": "沟槽栅 SiC MOSFET",
+      "en": "Trench SiC",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VDS",
+        "RDS(on)",
+        "VGS 额定",
+        "Eoss",
+        "短路耐量"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "S03",
+      "category": "晶体管",
+      "sub": "碳化硅开关器件",
+      "name": "碳化硅结型场效应管",
+      "en": "SiC JFET",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VGS(off)",
+        "IDSS",
+        "RDS(on)",
+        "栅 PN 结允许电流",
+        "VDS"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "S04",
+      "category": "晶体管",
+      "sub": "碳化硅开关器件",
+      "name": "级联型碳化硅开关",
+      "en": "SiC Cascode",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VDS",
+        "RDS(on)",
+        "Qoss",
+        "Qg",
+        "第三象限",
+        "dv/dt"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "N01",
+      "category": "晶体管",
+      "sub": "氮化镓开关器件",
+      "name": "增强型氮化镓晶体管",
+      "en": "E-mode GaN",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VDS",
+        "VGS 工作窗口",
+        "动态 RDS(on)",
+        "Qoss",
+        "反向压降"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "N02",
+      "category": "晶体管",
+      "sub": "氮化镓开关器件",
+      "name": "耗尽型氮化镓晶体管",
+      "en": "D-mode GaN",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VGS(off)",
+        "IDSS",
+        "动态 RDS(on)",
+        "VDS",
+        "Qg"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "N03",
+      "category": "晶体管",
+      "sub": "氮化镓开关器件",
+      "name": "级联型氮化镓开关",
+      "en": "GaN Cascode",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VDS",
+        "动态 RDS(on)",
+        "Qoss",
+        "Qg",
+        "第三象限"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "N04",
+      "category": "晶体管",
+      "sub": "氮化镓开关器件",
+      "name": "单片双向氮化镓开关",
+      "en": "GaN BDS",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "双向阻断电压",
+        "双向 RDS(on)",
+        "独立栅限值",
+        "Coss"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "R01",
+      "category": "二极管",
+      "sub": "整流与晶闸管模块",
+      "name": "单相整流桥",
+      "en": "1φ Bridge",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VRRM",
+        "IO",
+        "IFSM",
+        "VF",
+        "热阻"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "R02",
+      "category": "二极管",
+      "sub": "整流与晶闸管模块",
+      "name": "三相整流桥",
+      "en": "3φ Bridge",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VRRM",
+        "IO",
+        "IFSM",
+        "VF",
+        "热阻"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "R03",
+      "category": "二极管",
+      "sub": "整流与晶闸管模块",
+      "name": "双二极管模块",
+      "en": "D / D",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "引脚接法",
+        "VRRM",
+        "IF",
+        "VF",
+        "Qrr"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "R04",
+      "category": "晶体管",
+      "sub": "整流与晶闸管模块",
+      "name": "双晶闸管模块",
+      "en": "T / T",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "接法",
+        "VDRM",
+        "IT",
+        "IGT",
+        "IH",
+        "tq"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "R05",
+      "category": "晶体管",
+      "sub": "整流与晶闸管模块",
+      "name": "晶闸管与二极管混合模块",
+      "en": "T / D",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "接法",
+        "VDRM",
+        "IT",
+        "IGT",
+        "VRRM",
+        "VF"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "R06",
+      "category": "晶体管",
+      "sub": "整流与晶闸管模块",
+      "name": "可控整流桥模块",
+      "en": "SCR Bridge",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "触发角",
+        "VDRM",
+        "IT",
+        "IGT",
+        "tq",
+        "换流电感"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "P01",
+      "category": "晶体管",
+      "sub": "功率开关模块",
+      "name": "单开关 IGBT 模块",
+      "en": "Single",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VCES",
+        "IC",
+        "VCE(sat)",
+        "Eon/Eoff",
+        "热阻"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "P02",
+      "category": "晶体管",
+      "sub": "功率开关模块",
+      "name": "半桥 IGBT 模块",
+      "en": "Dual",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VCES",
+        "IC",
+        "VCE(sat)",
+        "Eon/Eoff",
+        "杂散 L"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "P03",
+      "category": "晶体管",
+      "sub": "功率开关模块",
+      "name": "全桥 IGBT 模块",
+      "en": "Four-pack",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VCES",
+        "IC",
+        "损耗",
+        "热阻",
+        "短路耐量"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "P04",
+      "category": "晶体管",
+      "sub": "功率开关模块",
+      "name": "三相桥 IGBT 模块",
+      "en": "Six-pack",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VCES",
+        "IC",
+        "开关损耗",
+        "绝缘耐压",
+        "热阻"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "P05",
+      "category": "晶体管",
+      "sub": "功率开关模块",
+      "name": "压接式 IGBT 模块",
+      "en": "Press-pack",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "夹紧力",
+        "耐压",
+        "电流",
+        "热阻",
+        "平整度"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "P06",
+      "category": "晶体管",
+      "sub": "功率开关模块",
+      "name": "硅 MOSFET 模块",
+      "en": "Si MOS",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VDS",
+        "RDS(on)",
+        "寄生 L",
+        "并联均流",
+        "热阻"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "P07",
+      "category": "晶体管",
+      "sub": "功率开关模块",
+      "name": "全碳化硅功率模块",
+      "en": "Full SiC",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VDS",
+        "RDS(on)",
+        "Qg",
+        "Eoss",
+        "热阻"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "P08",
+      "category": "晶体管",
+      "sub": "功率开关模块",
+      "name": "混合碳化硅功率模块",
+      "en": "Hybrid SiC",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VCES",
+        "VCE(sat)",
+        "VF",
+        "Eon/Eoff",
+        "热阻"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "P09",
+      "category": "晶体管",
+      "sub": "功率开关模块",
+      "name": "氮化镓半桥模块",
+      "en": "GaN Half-bridge",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VDS",
+        "动态 RDS(on)",
+        "Qoss",
+        "栅压窗口",
+        "热阻"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "RE01",
+      "category": "电阻",
+      "sub": "固定电阻",
+      "name": "碳膜电阻",
+      "en": "Carbon Film",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "阻值",
+        "容差",
+        "TCR",
+        "工作电压",
+        "噪声"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "RE02",
+      "category": "电阻",
+      "sub": "固定电阻",
+      "name": "金属膜电阻",
+      "en": "Metal Film",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "阻值",
+        "容差",
+        "TCR",
+        "噪声",
+        "功率"
+      ],
+      "coverage": {
+        "photos": true,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "RE03",
+      "category": "电阻",
+      "sub": "固定电阻",
+      "name": "金属氧化膜电阻",
+      "en": "MOF",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "TCR",
+        "温度等级",
+        "脉冲耐量",
+        "工作电压"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "RE04",
+      "category": "电阻",
+      "sub": "固定电阻",
+      "name": "厚膜贴片电阻",
+      "en": "Thick Film",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "阻值",
+        "TCR",
+        "脉冲曲线",
+        "工作电压"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": true,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "RE05",
+      "category": "电阻",
+      "sub": "固定电阻",
+      "name": "薄膜贴片电阻",
+      "en": "Thin Film",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "容差",
+        "TCR",
+        "长期漂移",
+        "功率系数"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "RE06",
+      "category": "电阻",
+      "sub": "固定电阻",
+      "name": "金属箔电阻",
+      "en": "Foil",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "TCR",
+        "功率系数",
+        "长期稳定性",
+        "热电势"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "RE07",
+      "category": "电阻",
+      "sub": "固定电阻",
+      "name": "线绕电阻",
+      "en": "Wirewound",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "功率",
+        "脉冲能量",
+        "电感",
+        "绝缘"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "RE08",
+      "category": "电阻",
+      "sub": "固定电阻",
+      "name": "水泥电阻",
+      "en": "Cement",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "芯体结构",
+        "功率",
+        "表温",
+        "脉冲"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "RE09",
+      "category": "电阻",
+      "sub": "固定电阻",
+      "name": "铝壳功率电阻",
+      "en": "Al Housing",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "安装条件",
+        "壳温",
+        "热阻",
+        "耐压",
+        "脉冲"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "RE10",
+      "category": "电阻",
+      "sub": "固定电阻",
+      "name": "高压电阻",
+      "en": "HV Resistor",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "工作电压",
+        "VCR",
+        "耐压",
+        "爬电距离"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "RE11",
+      "category": "电阻",
+      "sub": "固定电阻",
+      "name": "熔断电阻",
+      "en": "Fusible R",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "功率",
+        "熔断曲线",
+        "阻燃",
+        "抗浪涌"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "RE13",
+      "category": "电阻",
+      "sub": "固定电阻",
+      "name": "排阻与电阻网络",
+      "en": "Array",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "拓扑",
+        "阻值比",
+        "TCR 跟踪",
+        "总功率"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "C01",
+      "category": "电容",
+      "sub": "功率电容与电阻",
+      "name": "直流母线薄膜电容器",
+      "en": "DC-Link",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "母线电压",
+        "纹波",
+        "ESR",
+        "ESL",
+        "热点",
+        "寿命"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "C02",
+      "category": "电容",
+      "sub": "功率电容与电阻",
+      "name": "铝电解电容器",
+      "en": "Al Electrolytic",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "电容量",
+        "耐压",
+        "纹波",
+        "阻抗",
+        "漏电",
+        "寿命"
+      ],
+      "coverage": {
+        "photos": true,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "CC02",
+      "category": "电容",
+      "sub": "陶瓷、电解与储能电容",
+      "name": "Ⅰ 类多层陶瓷电容",
+      "en": "C0G / NP0",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "容差",
+        "温度系数",
+        "Q",
+        "SRF",
+        "耐压"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": true,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "CC03",
+      "category": "电容",
+      "sub": "陶瓷、电解与储能电容",
+      "name": "Ⅱ 类多层陶瓷电容",
+      "en": "X7R / X5R",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "偏压后容量",
+        "温度特性",
+        "老化",
+        "耐压",
+        "板弯"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": true,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "CC04",
+      "category": "电容",
+      "sub": "陶瓷、电解与储能电容",
+      "name": "固态铝电解电容",
+      "en": "Polymer Al",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "ESR",
+        "纹波",
+        "耐压",
+        "温度",
+        "寿命"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "CC05",
+      "category": "电容",
+      "sub": "陶瓷、电解与储能电容",
+      "name": "混合铝电解电容",
+      "en": "Hybrid Al",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "纹波",
+        "ESR",
+        "漏电",
+        "耐压",
+        "寿命"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "CC06",
+      "category": "电容",
+      "sub": "陶瓷、电解与储能电容",
+      "name": "无极性铝电解电容",
+      "en": "Bipolar Al",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "交流幅值",
+        "频率",
+        "纹波",
+        "电容量",
+        "ESR"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "CC07",
+      "category": "电容",
+      "sub": "陶瓷、电解与储能电容",
+      "name": "二氧化锰钽电容",
+      "en": "MnO₂ Ta",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "电压降额",
+        "浪涌",
+        "容值",
+        "ESR",
+        "漏电"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "CC08",
+      "category": "电容",
+      "sub": "陶瓷、电解与储能电容",
+      "name": "聚合物钽电容",
+      "en": "Polymer Ta",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "降额",
+        "纹波",
+        "浪涌",
+        "ESR",
+        "漏电"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "CC09",
+      "category": "电容",
+      "sub": "陶瓷、电解与储能电容",
+      "name": "双电层超级电容",
+      "en": "EDLC",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "单体耐压",
+        "容量",
+        "ESR",
+        "漏电",
+        "温度",
+        "均衡"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "CF01",
+      "category": "电容",
+      "sub": "薄膜与专用电容",
+      "name": "聚酯薄膜电容",
+      "en": "PET / MKT",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "电容量",
+        "损耗角",
+        "温度系数",
+        "耐压"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "CF02",
+      "category": "电容",
+      "sub": "薄膜与专用电容",
+      "name": "聚丙烯薄膜电容",
+      "en": "PP / MKP",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "dv/dt",
+        "RMS 电流",
+        "峰值电流",
+        "热点",
+        "耐压"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "CF03",
+      "category": "电容",
+      "sub": "薄膜与专用电容",
+      "name": "聚苯硫醚薄膜电容",
+      "en": "PPS",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "温度",
+        "回流条件",
+        "容差",
+        "损耗角",
+        "耐压"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "CF05",
+      "category": "电容",
+      "sub": "薄膜与专用电容",
+      "name": "安规 X 电容",
+      "en": "X1 / X2",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "X 等级",
+        "额定 AC",
+        "脉冲",
+        "湿热",
+        "寿命"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "CF06",
+      "category": "电容",
+      "sub": "薄膜与专用电容",
+      "name": "安规 Y 电容",
+      "en": "Y1 / Y2",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "Y 等级",
+        "额定 AC",
+        "脉冲",
+        "触电电流",
+        "绝缘"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "LM01",
+      "category": "磁件",
+      "sub": "电感、磁珠与变压器",
+      "name": "绕线贴片电感",
+      "en": "Wirewound L",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "电感值",
+        "DCR",
+        "SRF",
+        "Isat",
+        "温升电流"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "LM02",
+      "category": "磁件",
+      "sub": "电感、磁珠与变压器",
+      "name": "叠层贴片电感",
+      "en": "Multilayer L",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "L",
+        "Q",
+        "SRF",
+        "DCR",
+        "额定电流"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "LM03",
+      "category": "磁件",
+      "sub": "电感、磁珠与变压器",
+      "name": "一体成型电感",
+      "en": "Molded L",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "Isat 定义",
+        "温升电流",
+        "L-I 曲线",
+        "损耗"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "LM04",
+      "category": "磁件",
+      "sub": "电感、磁珠与变压器",
+      "name": "工字电感",
+      "en": "Drum Core",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "L",
+        "Isat",
+        "温升电流",
+        "DCR",
+        "屏蔽"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "LM05",
+      "category": "磁件",
+      "sub": "电感、磁珠与变压器",
+      "name": "磁环电感",
+      "en": "Toroid",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "磁材",
+        "AL",
+        "DCR",
+        "偏置电感",
+        "饱和",
+        "损耗"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "LM09",
+      "category": "磁件",
+      "sub": "电感、磁珠与变压器",
+      "name": "贴片磁珠",
+      "en": "Ferrite Bead",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "Z(f)",
+        "R/X",
+        "偏置降额",
+        "DCR",
+        "额定电流"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "DS03",
+      "category": "二极管",
+      "sub": "信号与专用二极管",
+      "name": "稳压二极管",
+      "en": "Zener",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VZ",
+        "IZT",
+        "动态阻抗",
+        "漏电",
+        "功耗",
+        "温漂"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "QB01",
+      "category": "晶体管",
+      "sub": "三极管与小信号场效应管",
+      "name": "NPN 型三极管",
+      "en": "NPN BJT",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VCEO",
+        "IC",
+        "hFE",
+        "VCE(sat)",
+        "fT",
+        "SOA"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": true,
+        "internal": false,
+        "animations": true,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "QB02",
+      "category": "晶体管",
+      "sub": "三极管与小信号场效应管",
+      "name": "PNP 型三极管",
+      "en": "PNP BJT",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VCEO",
+        "IC",
+        "hFE",
+        "VCE(sat)",
+        "fT",
+        "SOA"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "OP01",
+      "category": "光电器件",
+      "sub": "发光与光电检测",
+      "name": "发光二极管",
+      "en": "LED",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VF",
+        "IF",
+        "波长",
+        "光强",
+        "热降额"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "OC01",
+      "category": "光电器件",
+      "sub": "光耦与数字隔离",
+      "name": "晶体管输出光耦",
+      "en": "Photocoupler",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "CTR",
+        "隔离",
+        "VCE(sat)",
+        "暗电流",
+        "响应"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "OC02",
+      "category": "光电器件",
+      "sub": "光耦与数字隔离",
+      "name": "达林顿输出光耦",
+      "en": "Darlington",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "CTR",
+        "隔离",
+        "VCE(sat)",
+        "暗电流",
+        "关断延迟"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "OC03",
+      "category": "光电器件",
+      "sub": "光耦与数字隔离",
+      "name": "高速逻辑光耦",
+      "en": "Logic Opto",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "隔离",
+        "IF 阈值",
+        "供电",
+        "延时",
+        "CMTI",
+        "输出类型"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "OC04",
+      "category": "光电器件",
+      "sub": "光耦与数字隔离",
+      "name": "线性光耦",
+      "en": "Linear Opto",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "传输比",
+        "线性误差",
+        "温漂",
+        "带宽",
+        "隔离"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "OC08",
+      "category": "集成芯片",
+      "sub": "光耦与数字隔离",
+      "name": "数字隔离器",
+      "en": "Digital Isolator",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "隔离额定",
+        "CMTI",
+        "速率",
+        "延时",
+        "失电默认输出"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "F01",
+      "category": "保护器件",
+      "sub": "保护与吸收",
+      "name": "瞬态抑制二极管",
+      "en": "TVS",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VRWM",
+        "VBR",
+        "VC",
+        "IPP",
+        "脉冲波形",
+        "Cj"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "F02",
+      "category": "保护器件",
+      "sub": "保护与吸收",
+      "name": "圆片金属氧化物压敏电阻",
+      "en": "MOV",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "MCOV",
+        "压敏电压",
+        "钳位电压",
+        "浪涌电流",
+        "能量"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "F03",
+      "category": "保护器件",
+      "sub": "保护与吸收",
+      "name": "二极气体放电管",
+      "en": "GDT",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "直流/冲击击穿",
+        "浪涌",
+        "续流熄灭",
+        "C"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "SP08",
+      "category": "保护器件",
+      "sub": "压敏、气放与浪涌抑制",
+      "name": "半导体放电管",
+      "en": "TSS",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "VDRM",
+        "VBO",
+        "IH",
+        "通态压降",
+        "浪涌"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "FU01",
+      "category": "保护器件",
+      "sub": "保险丝与过流保护",
+      "name": "玻璃管保险丝",
+      "en": "Glass Fuse",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "额定电流",
+        "电压",
+        "分断",
+        "时间-电流",
+        "I²t"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "FU02",
+      "category": "保护器件",
+      "sub": "保险丝与过流保护",
+      "name": "陶瓷管保险丝",
+      "en": "Ceramic Fuse",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "额定电流",
+        "电压",
+        "分断",
+        "I²t",
+        "熔断曲线"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "FU03",
+      "category": "保护器件",
+      "sub": "保险丝与过流保护",
+      "name": "贴片保险丝",
+      "en": "SMD Fuse",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "额定电流",
+        "电压",
+        "分断",
+        "I²t",
+        "焊盘条件"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "FU06",
+      "category": "保护器件",
+      "sub": "保险丝与过流保护",
+      "name": "螺栓式直流熔断器",
+      "en": "Bolt-down",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "AC/DC 额定电压",
+        "分断",
+        "I²t",
+        "扭矩",
+        "额定电流"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "FU08",
+      "category": "保护器件",
+      "sub": "保险丝与过流保护",
+      "name": "温度保险丝",
+      "en": "Thermal Fuse",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "动作/保持/极限温度",
+        "额定电流",
+        "电压"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "FU09",
+      "category": "保护器件",
+      "sub": "保险丝与过流保护",
+      "name": "自恢复保险丝",
+      "en": "PPTC",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "保持/动作电流",
+        "最大电压",
+        "初始阻值",
+        "温度降额"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "RY02",
+      "category": "继电器",
+      "sub": "继电器与接触器",
+      "name": "功率电磁继电器",
+      "en": "Power Relay",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "线圈电压",
+        "吸合释放",
+        "触点负载",
+        "寿命",
+        "绝缘"
+      ],
+      "coverage": {
+        "photos": true,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "RY03",
+      "category": "继电器",
+      "sub": "继电器与接触器",
+      "name": "磁保持继电器",
+      "en": "Latching Relay",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "脉冲电压",
+        "脉宽",
+        "触点额定",
+        "寿命",
+        "绝缘"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "OA01",
+      "category": "集成芯片",
+      "sub": "运算放大器",
+      "name": "通用运算放大器",
+      "en": "Op Amp",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "失调",
+        "共模范围",
+        "GBW",
+        "压摆率",
+        "摆幅"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "CP01",
+      "category": "集成芯片",
+      "sub": "比较器与电压监控",
+      "name": "通用电压比较器",
+      "en": "Comparator",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "失调",
+        "迟滞",
+        "延时",
+        "输入范围",
+        "输出类型"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "AD10",
+      "category": "集成芯片",
+      "sub": "数据转换与基准",
+      "name": "串联电压基准",
+      "en": "Series Vref",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "精度",
+        "温漂",
+        "噪声",
+        "负载调整率",
+        "压差"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "AD11",
+      "category": "集成芯片",
+      "sub": "数据转换与基准",
+      "name": "并联电压基准",
+      "en": "Shunt Vref",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "最小工作电流",
+        "动态阻抗",
+        "温漂",
+        "额定电流"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "H01",
+      "category": "电阻",
+      "sub": "电流、电压与温度检测",
+      "name": "分流电阻",
+      "en": "Shunt",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "阻值",
+        "容差",
+        "TCR",
+        "热电势",
+        "脉冲",
+        "寄生电感"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "H02",
+      "category": "传感器",
+      "sub": "电流、电压与温度检测",
+      "name": "霍尔电流传感器",
+      "en": "Hall",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "量程",
+        "偏置",
+        "温漂",
+        "带宽",
+        "隔离额定"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "H03",
+      "category": "传感器",
+      "sub": "电流、电压与温度检测",
+      "name": "磁通门电流传感器",
+      "en": "Fluxgate",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "零点",
+        "温漂",
+        "励磁噪声",
+        "量程",
+        "带宽"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "H04",
+      "category": "磁件",
+      "sub": "电流、电压与温度检测",
+      "name": "电流互感器",
+      "en": "CT",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "变比",
+        "负荷",
+        "频带",
+        "饱和",
+        "相差"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "H05",
+      "category": "磁件",
+      "sub": "电流、电压与温度检测",
+      "name": "罗氏线圈",
+      "en": "Rogowski",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "互感",
+        "带宽",
+        "积分漂移",
+        "外场抑制"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "H06",
+      "category": "传感器",
+      "sub": "电流、电压与温度检测",
+      "name": "隔离电压传感器",
+      "en": "Voltage Sensor",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "量程",
+        "增益误差",
+        "带宽",
+        "CMTI",
+        "隔离额定"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "H07",
+      "category": "传感器",
+      "sub": "电流、电压与温度检测",
+      "name": "温度检测热敏电阻",
+      "en": "NTC",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "R25",
+        "B 值",
+        "容差",
+        "耗散系数",
+        "热时间常数"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "V01",
+      "category": "集成芯片",
+      "sub": "驱动与隔离",
+      "name": "低边栅极驱动器",
+      "en": "Low-side",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "拉灌电流",
+        "供电",
+        "传播延时",
+        "UVLO"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "V02",
+      "category": "集成芯片",
+      "sub": "驱动与隔离",
+      "name": "高低边半桥驱动器",
+      "en": "Half-bridge",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "耐压",
+        "延时匹配",
+        "UVLO",
+        "负瞬态",
+        "自举约束"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "V03",
+      "category": "集成芯片",
+      "sub": "驱动与隔离",
+      "name": "隔离栅极驱动器",
+      "en": "Isolated Driver",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "隔离额定",
+        "CMTI",
+        "拉灌电流",
+        "延时",
+        "保护"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "V04",
+      "category": "集成芯片",
+      "sub": "驱动与隔离",
+      "name": "光耦栅极驱动器",
+      "en": "Opto Driver",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "输入阈值",
+        "延时",
+        "CMTI",
+        "隔离",
+        "输出电流"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "PM01",
+      "category": "集成芯片",
+      "sub": "电源转换与稳压",
+      "name": "线性稳压器",
+      "en": "Linear Regulator",
+      "exampleModels": [
+        "TPS7A20"
+      ],
+      "origin": "V4审核目录",
+      "terms": [
+        "压差",
+        "静态电流",
+        "PSRR",
+        "热阻",
+        "限流"
+      ],
+      "coverage": {
+        "photos": true,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "PM02",
+      "category": "集成芯片",
+      "sub": "电源转换与稳压",
+      "name": "低压差稳压器",
+      "en": "LDO",
+      "exampleModels": [
+        "TPS7A20"
+      ],
+      "origin": "V4审核目录",
+      "terms": [
+        "压差",
+        "精度",
+        "Iq",
+        "PSRR",
+        "输出电容稳定区"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "PM03",
+      "category": "集成芯片",
+      "sub": "电源转换与稳压",
+      "name": "降压转换芯片",
+      "en": "Buck",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "输入范围",
+        "fs",
+        "电感峰值",
+        "纹波",
+        "效率"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "PM04",
+      "category": "集成芯片",
+      "sub": "电源转换与稳压",
+      "name": "升压转换芯片",
+      "en": "Boost",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "输入范围",
+        "峰值电流",
+        "占空比",
+        "启动",
+        "效率"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": true,
+        "application": true,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "PM05",
+      "category": "集成芯片",
+      "sub": "电源转换与稳压",
+      "name": "升降压转换芯片",
+      "en": "Buck-Boost",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "输入输出范围",
+        "模式切换",
+        "电感峰值",
+        "效率"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "PM10",
+      "category": "集成芯片",
+      "sub": "电源转换与稳压",
+      "name": "理想二极管与电源选择芯片",
+      "en": "Ideal Diode",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "正向调节压降",
+        "反向关断延时",
+        "耐压",
+        "浪涌"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "PM13",
+      "category": "集成芯片",
+      "sub": "电源转换与稳压",
+      "name": "电池监测与保护芯片",
+      "en": "BMS AFE",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "节数",
+        "采样误差",
+        "转换周期",
+        "阈值",
+        "Iq"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "MC01",
+      "category": "集成芯片",
+      "sub": "处理器与可编程逻辑",
+      "name": "微控制器",
+      "en": "MCU",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "主频",
+        "存储",
+        "ADC/PWM",
+        "中断延时",
+        "功耗"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "MC02",
+      "category": "集成芯片",
+      "sub": "处理器与可编程逻辑",
+      "name": "数字信号处理器",
+      "en": "DSP / DSC",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "吞吐",
+        "位宽",
+        "时延",
+        "存储带宽",
+        "功耗"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "MC03",
+      "category": "集成芯片",
+      "sub": "处理器与可编程逻辑",
+      "name": "微处理器",
+      "en": "MPU",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "核数",
+        "主频",
+        "缓存",
+        "内存带宽",
+        "功耗"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "MC04",
+      "category": "集成芯片",
+      "sub": "处理器与可编程逻辑",
+      "name": "片上系统",
+      "en": "SoC",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "处理能力",
+        "接口",
+        "存储带宽",
+        "功耗",
+        "启动链"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "MC05",
+      "category": "集成芯片",
+      "sub": "处理器与可编程逻辑",
+      "name": "复杂可编程逻辑器件",
+      "en": "CPLD",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "宏单元数",
+        "I/O 电平",
+        "组合延时",
+        "上电行为"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "MC06",
+      "category": "集成芯片",
+      "sub": "处理器与可编程逻辑",
+      "name": "现场可编程门阵列",
+      "en": "FPGA",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "LUT 数",
+        "时序",
+        "块 RAM",
+        "I/O",
+        "配置方式"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "MM01",
+      "category": "集成芯片",
+      "sub": "存储器",
+      "name": "串行电可擦存储器",
+      "en": "EEPROM",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "容量",
+        "写周期",
+        "耐久",
+        "保持",
+        "接口"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "MM02",
+      "category": "集成芯片",
+      "sub": "存储器",
+      "name": "非易失闪存",
+      "en": "NOR Flash",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "容量",
+        "读取延时",
+        "扇区",
+        "耐久",
+        "接口"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "MM03",
+      "category": "集成芯片",
+      "sub": "存储器",
+      "name": "大容量闪存",
+      "en": "NAND Flash",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "页块尺寸",
+        "ECC",
+        "坏块",
+        "耐久",
+        "读写延迟"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "MM04",
+      "category": "集成芯片",
+      "sub": "存储器",
+      "name": "静态随机存储器",
+      "en": "SRAM",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "容量",
+        "访问时间",
+        "电压",
+        "待机电流",
+        "保持电压"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "IF01",
+      "category": "集成芯片",
+      "sub": "通信接口与外设扩展",
+      "name": "RS-232 收发器",
+      "en": "RS-232",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "波特率",
+        "供电",
+        "输出摆幅",
+        "ESD"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "IF02",
+      "category": "集成芯片",
+      "sub": "通信接口与外设扩展",
+      "name": "RS-485 / 422 收发器",
+      "en": "RS-485",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "速率",
+        "共模范围",
+        "节点负载",
+        "故障保护"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "IF03",
+      "category": "集成芯片",
+      "sub": "通信接口与外设扩展",
+      "name": "CAN 总线收发器",
+      "en": "CAN / CAN FD",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "速率",
+        "延时",
+        "共模范围",
+        "故障耐受",
+        "待机电流"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "IF05",
+      "category": "集成芯片",
+      "sub": "通信接口与外设扩展",
+      "name": "USB 接口芯片",
+      "en": "USB PHY",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "速率",
+        "控制器接口",
+        "抖动",
+        "眼图",
+        "ESD"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "IF06",
+      "category": "集成芯片",
+      "sub": "通信接口与外设扩展",
+      "name": "USB 转串口芯片",
+      "en": "USB-UART",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "波特率",
+        "缓冲深度",
+        "电平",
+        "流控",
+        "驱动兼容"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "IF09",
+      "category": "集成芯片",
+      "sub": "通信接口与外设扩展",
+      "name": "I²C 缓冲与切换芯片",
+      "en": "I²C",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "电容",
+        "速率",
+        "低电平偏移",
+        "电压兼容性"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "IF10",
+      "category": "集成芯片",
+      "sub": "通信接口与外设扩展",
+      "name": "串行接口扩展芯片",
+      "en": "SPI / I²C GPIO",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "引脚数",
+        "上电状态",
+        "驱动电流",
+        "阈值",
+        "速率"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": true,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "A02",
+      "category": "散热与基板",
+      "sub": "互连与散热",
+      "name": "覆铜陶瓷基板",
+      "en": "DBC / AMB",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "陶瓷材质/厚度",
+        "铜厚",
+        "导热率",
+        "绝缘",
+        "循环寿命"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "A03",
+      "category": "散热与基板",
+      "sub": "互连与散热",
+      "name": "导热界面材料",
+      "en": "TIM",
+      "exampleModels": [],
+      "origin": "V4审核目录",
+      "terms": [
+        "导热率",
+        "压合厚度",
+        "接触热阻",
+        "老化",
+        "绝缘"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX01",
+      "category": "电阻",
+      "sub": "可调电阻",
+      "name": "旋转电位器",
+      "en": "Rotary Potentiometer",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "总阻值",
+        "阻值曲线",
+        "功率",
+        "接触噪声",
+        "寿命"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX02",
+      "category": "电阻",
+      "sub": "可调电阻",
+      "name": "多圈微调电位器",
+      "en": "Multiturn Trimmer",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "总阻值",
+        "调节圈数",
+        "分辨率",
+        "温漂",
+        "功率"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX03",
+      "category": "电阻",
+      "sub": "热敏电阻",
+      "name": "陶瓷正温度系数热敏电阻",
+      "en": "Ceramic PTC Thermistor",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "冷态阻值",
+        "转变温度",
+        "最高电压",
+        "功耗",
+        "R-T曲线"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX04",
+      "category": "磁件",
+      "sub": "变压器",
+      "name": "工频叠片变压器",
+      "en": "Laminated Mains Transformer",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "频率",
+        "变比",
+        "VA",
+        "绝缘",
+        "温升",
+        "空载损耗"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX05",
+      "category": "磁件",
+      "sub": "变压器",
+      "name": "高频电源变压器",
+      "en": "High-frequency Power Transformer",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "变比",
+        "励磁电感",
+        "漏感",
+        "耐压",
+        "损耗",
+        "温升"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX06",
+      "category": "磁件",
+      "sub": "变压器",
+      "name": "反激变压器",
+      "en": "Flyback Transformer",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "Lm",
+        "变比",
+        "饱和电流",
+        "漏感",
+        "绝缘"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX07",
+      "category": "磁件",
+      "sub": "变压器",
+      "name": "平面变压器",
+      "en": "Planar Transformer",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "变比",
+        "漏感",
+        "寄生电容",
+        "铜厚",
+        "磁芯损耗",
+        "绝缘"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX08",
+      "category": "磁件",
+      "sub": "变压器",
+      "name": "脉冲变压器",
+      "en": "Pulse Transformer",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "伏微秒积",
+        "脉冲下垂",
+        "上升时间",
+        "绕组电容",
+        "绝缘"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX09",
+      "category": "磁件",
+      "sub": "耦合磁件",
+      "name": "储能耦合电感",
+      "en": "Coupled Inductor",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "自感",
+        "耦合系数",
+        "饱和电流",
+        "点位",
+        "损耗"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX10",
+      "category": "磁件",
+      "sub": "EMI磁件",
+      "name": "共模扼流圈",
+      "en": "Common-Mode Choke CMC",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "共模阻抗",
+        "差模漏感",
+        "额定电流",
+        "耐压",
+        "谐振频率"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": true,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX11",
+      "category": "磁件",
+      "sub": "磁芯材料",
+      "name": "软磁铁氧体磁芯",
+      "en": "Soft Ferrite Core",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "材料牌号",
+        "磁导率",
+        "饱和磁通",
+        "Pv",
+        "温度"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX12",
+      "category": "磁件",
+      "sub": "磁芯材料",
+      "name": "金属粉末磁芯",
+      "en": "Metal Powder Core",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "材料",
+        "有效磁导率",
+        "偏置曲线",
+        "损耗",
+        "温升"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX13",
+      "category": "磁件",
+      "sub": "磁芯材料",
+      "name": "纳米晶磁芯",
+      "en": "Nanocrystalline Core",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "带厚",
+        "磁导率",
+        "饱和磁通",
+        "损耗曲线",
+        "温度"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX14",
+      "category": "晶体管",
+      "sub": "晶闸管",
+      "name": "单向晶闸管",
+      "en": "Silicon-Controlled Rectifier SCR",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "VDRM",
+        "IT",
+        "IGT",
+        "IL",
+        "IH",
+        "tq",
+        "dv/dt"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX15",
+      "category": "晶体管",
+      "sub": "晶闸管",
+      "name": "双向晶闸管",
+      "en": "Triode for AC TRIAC",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "VDRM",
+        "IT(RMS)",
+        "IGT",
+        "IH",
+        "换向dv/dt"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX16",
+      "category": "继电器",
+      "sub": "固态继电器",
+      "name": "交流固态继电器",
+      "en": "AC Solid-State Relay AC SSR",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "工作电压",
+        "通态压降",
+        "漏电",
+        "最小负载",
+        "浪涌",
+        "热阻"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX17",
+      "category": "继电器",
+      "sub": "固态继电器",
+      "name": "MOSFET固态继电器",
+      "en": "MOSFET Output SSR",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "输出耐压",
+        "RDS(on)",
+        "漏电",
+        "响应时间",
+        "隔离耐压"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX18",
+      "category": "继电器",
+      "sub": "接触器",
+      "name": "功率接触器",
+      "en": "Power Contactor",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "使用类别",
+        "AC/DC分断",
+        "线圈电压",
+        "电寿命",
+        "辅助触点"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX19",
+      "category": "集成芯片",
+      "sub": "数字逻辑",
+      "name": "逻辑缓冲器",
+      "en": "Logic Buffer",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "阈值",
+        "电源",
+        "电平容限",
+        "驱动",
+        "tpd",
+        "上电状态"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX20",
+      "category": "集成芯片",
+      "sub": "数字逻辑",
+      "name": "CMOS基础逻辑门",
+      "en": "CMOS Logic Gate",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "VIH/VIL",
+        "VOH/VOL",
+        "tpd",
+        "驱动",
+        "输入电容"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX21",
+      "category": "集成芯片",
+      "sub": "电源控制",
+      "name": "PWM控制器",
+      "en": "Pulse-Width Modulation Controller",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "频率",
+        "占空比限制",
+        "控制方式",
+        "UVLO",
+        "电流阈值",
+        "驱动"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX22",
+      "category": "集成芯片",
+      "sub": "数据转换",
+      "name": "逐次逼近ADC",
+      "en": "Successive Approximation ADC SAR",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "位数",
+        "采样速率",
+        "采集时间",
+        "ENOB",
+        "INL",
+        "输入范围"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX23",
+      "category": "集成芯片",
+      "sub": "数据转换",
+      "name": "过采样模数转换器",
+      "en": "Delta-Sigma ADC",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "输出速率",
+        "有效位数",
+        "带宽",
+        "延迟",
+        "工频抑制"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX24",
+      "category": "集成芯片",
+      "sub": "数据转换",
+      "name": "电压输出数模转换器",
+      "en": "Voltage Output DAC",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "位数",
+        "INL/DNL",
+        "参考范围",
+        "建立时间",
+        "毛刺能量",
+        "负载"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX25",
+      "category": "光电器件",
+      "sub": "探测器",
+      "name": "PIN光电二极管",
+      "en": "PIN Photodiode PD",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "响应度",
+        "光谱",
+        "暗电流",
+        "电容",
+        "带宽",
+        "噪声"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX26",
+      "category": "光电器件",
+      "sub": "探测器",
+      "name": "雪崩光电二极管",
+      "en": "Avalanche Photodiode APD",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "响应度",
+        "增益",
+        "击穿温漂",
+        "暗电流",
+        "带宽",
+        "噪声"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX27",
+      "category": "光电器件",
+      "sub": "探测器",
+      "name": "独立光敏三极管",
+      "en": "Phototransistor",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "响应度",
+        "暗电流",
+        "VCE",
+        "饱和压降",
+        "响应时间"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX28",
+      "category": "连接器件",
+      "sub": "功率连接",
+      "name": "板间大电流连接器",
+      "en": "High-current Board-to-board Connector",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "针位电流",
+        "接触电阻",
+        "温升",
+        "接插寿命",
+        "耐压"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX29",
+      "category": "连接器件",
+      "sub": "功率连接",
+      "name": "层叠铜排",
+      "en": "Laminated Copper Busbar",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "电阻",
+        "环路电感",
+        "工作电压",
+        "局放",
+        "温升",
+        "爬电距离"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX30",
+      "category": "连接器件",
+      "sub": "功率连接",
+      "name": "贴片导电螺母",
+      "en": "SMT Power Nut",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "扭矩",
+        "镀层",
+        "焊盘",
+        "温升",
+        "接触电阻",
+        "循环寿命"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX31",
+      "category": "连接器件",
+      "sub": "功率连接",
+      "name": "压接环形端子",
+      "en": "Crimp Ring Terminal",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "线径",
+        "螺柱尺寸",
+        "压接高度",
+        "拉脱力",
+        "温升",
+        "扭矩"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX32",
+      "category": "频率器件",
+      "sub": "无源谐振器",
+      "name": "石英晶体",
+      "en": "Quartz Crystal XTAL",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "频率",
+        "负载电容",
+        "ESR",
+        "驱动功率",
+        "温漂",
+        "老化"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX33",
+      "category": "频率器件",
+      "sub": "有源时钟",
+      "name": "有源晶体振荡器",
+      "en": "Crystal Oscillator XO",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "频率",
+        "精度",
+        "抖动",
+        "启动时间",
+        "电源",
+        "逻辑电平"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX34",
+      "category": "频率器件",
+      "sub": "无源谐振器",
+      "name": "陶瓷谐振器",
+      "en": "Ceramic Resonator",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "频率",
+        "初始公差",
+        "温漂",
+        "ESR",
+        "内置电容"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    },
+    {
+      "id": "EX35",
+      "category": "频率器件",
+      "sub": "有源时钟",
+      "name": "温补晶体振荡器",
+      "en": "Temperature Compensated Crystal Oscillator TCXO",
+      "exampleModels": [],
+      "origin": "V1扩充目录",
+      "terms": [
+        "温度稳定度",
+        "老化",
+        "相噪",
+        "输出摆幅",
+        "功耗"
+      ],
+      "coverage": {
+        "photos": false,
+        "package": false,
+        "internal": false,
+        "animations": false,
+        "reference": false,
+        "application": false,
+        "calculator": false,
+        "selection": true
+      }
+    }
+  ]
+}

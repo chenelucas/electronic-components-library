@@ -1,0 +1,52 @@
+{
+  "id": "EX06",
+  "category": "磁件",
+  "sub": "变压器",
+  "name": "反激变压器",
+  "en": "Flyback Transformer",
+  "intro": "有气隙或分布气隙磁路与绕组",
+  "principle": "开通储磁能，关断经副边释放",
+  "equivalent": "带励磁储能支路和漏感的耦合电感",
+  "params": [
+    {
+      "name": "Lm",
+      "note": ""
+    },
+    {
+      "name": "变比",
+      "note": ""
+    },
+    {
+      "name": "饱和电流",
+      "note": ""
+    },
+    {
+      "name": "漏感",
+      "note": ""
+    },
+    {
+      "name": "绝缘",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "需校核峰值电流及漏感钳位，不能按普通变压器VA选",
+  "exampleModels": [],
+  "calc": [
+    "turns"
+  ],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX04",
+    "EX05",
+    "EX07",
+    "EX08",
+    "EX09"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "R01",
+  "category": "二极管",
+  "sub": "整流与晶闸管模块",
+  "name": "单相整流桥",
+  "en": "1φ Bridge",
+  "intro": "四只二极管与交直流端子",
+  "principle": "四二极管全波整流，每个半周由不同对角管为直流端供电。",
+  "equivalent": "单相二极管桥＋正向压降与反向恢复",
+  "params": [
+    {
+      "name": "VRRM",
+      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+    },
+    {
+      "name": "IO",
+      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+    },
+    {
+      "name": "IFSM",
+      "note": "查明波形、脉宽、次数、冷却和测试电压；一次承受能力不等于周期额定。"
+    },
+    {
+      "name": "VF",
+      "note": "导通时的端压；按目标电流和温度读曲线，用来估算导通损耗。"
+    },
+    {
+      "name": "热阻",
+      "note": "热边界决定能否使用额定功率；需区分持续热阻与短脉冲热阻抗。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "电容输入负载通过窄脉冲反复充电，应从实际波形算二极管 RMS 和结温；桥上标注平均输出电流不能代替重复峰值核查。",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/bridge.gif",
+        "title": "单相全波桥：两组导通路径轮换",
+        "author": "Stefan Riepl（Quark48）；现版本 Pietz",
+        "source": "https://commons.wikimedia.org/wiki/File:Brueckengleichrichter_ani.gif",
+        "license": "公有领域",
+        "scope": "观察正负半周不同对角支路如何让负载电流保持同向。",
+        "sha256": "42797c24c997032f6bbcfb0e2ab88d00070e5d6977b2f6799655c4297c149c13"
+      }
+    ]
+  },
+  "related": [
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "RY02",
+  "category": "继电器",
+  "sub": "继电器与接触器",
+  "name": "功率电磁继电器",
+  "en": "Power Relay",
+  "intro": "衔铁、弹片与转换触点",
+  "principle": "线圈励磁吸引衔铁改变触点，断电后弹簧复位。",
+  "equivalent": "线圈 R/L＋磁力驱动触点＋延时",
+  "params": [
+    {
+      "name": "线圈电压",
+      "note": "用于线圈驱动、触点切换或触点寿命判断。注意交流、直流和浪涌工况不同。"
+    },
+    {
+      "name": "吸合释放",
+      "note": "用于线圈驱动、触点切换或触点寿命判断。注意交流、直流和浪涌工况不同。"
+    },
+    {
+      "name": "触点负载",
+      "note": "用于线圈驱动、触点切换或触点寿命判断。注意交流、直流和浪涌工况不同。"
+    },
+    {
+      "name": "寿命",
+      "note": "用原厂规定的失效判据、循环次数、温度和负载搭配判断，不假设恒定。"
+    },
+    {
+      "name": "绝缘",
+      "note": "用于线圈驱动、触点切换或触点寿命判断。注意交流、直流和浪涌工况不同。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "继电器按实际负载类型选触点额定值，马达、容性浪涌与直流电弧不能套用阻性额定。",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [
+      {
+        "path": "assets/photos/mechanical-relay-omron.jpg",
+        "title": "机械继电器实物（同类外观，图为 G5V-1 信号继电器，不是 G5LE）",
+        "source": "https://commons.wikimedia.org/wiki/File:Emmerich_ISTEC_1003_-_board_-_Omron_G5V-1-5270.jpg",
+        "license": "CC BY-SA 4.0",
+        "author": "Raimond Spekking",
+        "kind": "photo",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "originalFilename": "Emmerich_ISTEC_1003_-_board_-_Omron_G5V-1-5270.jpg",
+        "changes": "Resized to fit 1100 x 1100; JPEG re-encoded."
+      }
+    ],
+    "package": [],
+    "internal": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/mag.gif",
+        "title": "电磁铁通断及磁力的变化",
+        "author": "Anynobody",
+        "source": "https://commons.wikimedia.org/wiki/File:Electromagnet.gif",
+        "license": "CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/",
+        "scope": "励磁部分原理示例；没有演示磁保持继电器的断电保持与复位。",
+        "sha256": "437eeabd4e86469701edc7bb14d6d2980c01f45c2f2130d1e600e636776ba5ea"
+      }
+    ]
+  },
+  "related": [
+    "RY03",
+    "EX16",
+    "EX17",
+    "EX18"
+  ]
+}

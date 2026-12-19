@@ -1,0 +1,201 @@
+import {CALC,calculate,defaults} from './calc.mjs';
+import {PARAM,MOSPLUS,CAPPLUS,COMP} from './notes.mjs';
+const $=id=>document.getElementById(id), main=$('main'), tree=$('tree'), nav=$('navPane'), mq=matchMedia('(max-width:680px)');
+const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const foreign=x=>typeof x==='string'&&x.startsWith('https://')?E(x):'';
+const local=x=>typeof x==='string'&&/^assets\/[a-zA-Z0-9_./%-]+$/.test(x)&&!x.includes('..')?E(x):'';
+let catalog, refs, selected='M01', mode='all', page='device', request=0, drawer=false, active=null, cleanups=[], loaded=new Map(), open=new Set(), subopen=new Set();
+const key='power-part-library/settings-v1';
+
+const DRAFT='power-part-library/local-drafts-v1';
+let localDrafts=[];
+function mergeDrafts(payload,known){
+ if(payload?.schemaVersion!==1||!Array.isArray(payload.devices)||payload.devices.length>80)throw Error('器件文件格式不符，需 schemaVersion:1 与 devices 数组（最多 80 条）');
+ const q=new Set(),str=(x,m=1800)=>typeof x==='string'&&x.trim()&&x.length<=m;
+ return payload.devices.map(x=>{
+  if(!x||typeof x!=='object'||!/^U[A-Z0-9]{2,11}$/.test(x.id)||q.has(x.id)||known.has(x.id))throw Error('自定义 ID 应以 U 开头，不得重复或覆盖正式数据');
+  if(!catalog.categories.includes(x.category)||!str(x.sub,80)||!str(x.name,100)||!str(x.en,140)||!str(x.intro)||!str(x.principle)||!str(x.equivalent))throw Error('缺少器件名称、已知分类或原理字段：'+x.id);
+  if(!Array.isArray(x.params)||x.params.length<3||x.params.length>24||!x.params.every(p=>p&&str(p.name,80)&&str(p.note,500)))throw Error('至少填写 3 个参数及解释：'+x.id);
+  q.add(x.id);
+  return {id:x.id,category:x.category,sub:x.sub.trim(),name:x.name.trim(),en:x.en.trim(),intro:x.intro.trim(),principle:x.principle.trim(),equivalent:x.equivalent.trim(),params:x.params.map(p=>({name:p.name.trim(),note:p.note.trim()})),engineering:str(x.engineering)?x.engineering.trim():'',origin:'本地导入，未审核',exampleModels:[],assets:{photos:[],package:[],internal:[],animations:[]},calc:[],references:[],related:[]};
+ });
+}
+function applyDrafts(rows){
+ catalog.items=catalog.items.filter(x=>x.origin!=='本地导入，未审核');for(const d of localDrafts)loaded.delete(d.id);
+ localDrafts=rows;
+ for(const d of rows){
+  loaded.set(d.id,Promise.resolve(d));
+  catalog.items.push({id:d.id,category:d.category,sub:d.sub,name:d.name,en:d.en,origin:d.origin,exampleModels:[],terms:d.params.map(p=>p.name),coverage:{photos:false,package:false,internal:false,animations:false,reference:false,application:false,calculator:false,selection:false}});
+ }
+}
+
+
+const safeState=x=>({theme:x?.theme==='dark'?'dark':'light',stars:Array.isArray(x?.stars)?[...new Set(x.stars.filter(s=>typeof s==='string'&&/^[A-Z0-9]{2,10}$/.test(s)))].slice(0,500):[],recent:Array.isArray(x?.recent)?[...new Set(x.recent.filter(s=>typeof s==='string'&&/^[A-Z0-9]{2,10}$/.test(s)))].slice(0,30):[],compare:Array.isArray(x?.compare)?[...new Set(x.compare.filter(s=>typeof s==='string'&&/^[A-Z0-9]{2,10}$/.test(s)))].slice(0,4):[]});
+let settings;try{settings=safeState(JSON.parse(localStorage.getItem(key)||'null'))}catch{settings=safeState(null)}
+function save(){try{localStorage.setItem(key,JSON.stringify(settings))}catch{}}
+function theme(){document.documentElement.dataset.theme=settings.theme;$('theme').textContent=settings.theme==='dark'?'浅色':'深色'}
+theme();
+async function get(path){const r=await fetch(path);if(!r.ok)throw Error('读取失败：'+path);return r.json()}
+function row(id){return catalog.items.find(x=>x.id===id)}
+function getDetail(i){if(!loaded.has(i))loaded.set(i,get('./data/'+i+'.json').catch(e=>{loaded.delete(i);throw e}));return loaded.get(i);}
+function entry(id){return '<button class="treeEntry" type="button" data-id="'+E(id)+'" '+(id===selected&&page==='device'?'aria-current="true"':'')+'>'+E(row(id)?.name||id)+'</button>';}
+function section(id,title,body){return '<section class="panel" id="'+id+'"><h2>'+title+'</h2>'+body+'</section>'}
+const hint=s=>'<p class="muted caption">'+E(s)+'</p>';
+const missing=s=>'<p class="warn">'+E(s)+'</p>';
+function showDrawer(on){drawer=!!on&&mq.matches;document.body.classList.toggle('drawer',drawer);$('menu').setAttribute('aria-expanded',String(drawer));$('shade').hidden=!drawer;main.inert=drawer;if(drawer){$('closeMenu').focus()}else if(mq.matches&&nav.contains(document.activeElement))$('menu').focus();}
+$('menu').onclick=()=>showDrawer(!drawer);$('closeMenu').onclick=$('shade').onclick=()=>showDrawer(false);
+mq.addEventListener('change',()=>showDrawer(false));
+document.addEventListener('keydown',e=>{if(drawer&&e.key==='Escape')showDrawer(false);if(drawer&&e.key==='Tab'){const f=[...nav.querySelectorAll('button,summary,a')].filter(a=>a.getClientRects().length);if(!f.length)return;if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}}});
+function ranked(){
+ const q=$('query').value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const order=mode==='history'?settings.recent:null;
+ const hit=catalog.items.filter(x=>{
+  if(mode==='stars'&&!settings.stars.includes(x.id))return false;
+  if(mode==='history'&&!settings.recent.includes(x.id))return false;
+  const txt=[x.id,x.name,x.en,x.sub,x.category,...x.terms,...x.exampleModels].join(' ').normalize('NFKC').toLowerCase();
+  return q.every(t=>txt.includes(t));
+ });
+ if(order&&!q.length)hit.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+ return {hit,query:q.length>0};
+}
+function drawTree(){
+ if(!catalog)return;const scroll=nav.scrollTop,{hit,query}=ranked();
+ $('count').textContent=hit.length+' / '+catalog.items.length+' 项';
+ for(const id of ['all','stars','history'])$(id).setAttribute('aria-pressed',String(id===mode));
+ if(!hit.length){tree.innerHTML=hint('没有匹配器件。');return}
+ if(mode==='history'&&!query){tree.innerHTML=hit.map(x=>entry(x.id)).join('');nav.scrollTop=scroll;return}
+ let html='';
+ for(const cat of catalog.categories){
+  const hits=hit.filter(x=>x.category===cat);if(!hits.length)continue;
+  html+='<details class="cat" data-cat="'+E(cat)+'" '+(query||open.has(cat)?'open':'')+'><summary>'+E(cat)+' · '+hits.length+'</summary>';
+  for(const sub of new Set(hits.map(x=>x.sub))){const z=hits.filter(x=>x.sub===sub),a=cat+'|'+sub;
+   html+='<details class="sub" data-sub="'+E(a)+'" '+(query||subopen.has(a)?'open':'')+'><summary>'+E(sub)+'</summary>'+z.map(x=>entry(x.id)).join('')+'</details>';
+  }html+='</details>';
+ }
+ tree.innerHTML=html;
+ if(!query)for(const d of tree.querySelectorAll('details'))d.querySelector('summary').addEventListener('click',()=>{const set=d.dataset.cat?open:subopen,key=d.dataset.cat||d.dataset.sub;if(d.open)set.delete(key);else set.add(key)});
+ nav.scrollTop=scroll;
+}
+function cleanup(){for(const f of cleanups.splice(0))try{f()}catch{}}
+function panel(id,heading,body){return {id,heading,body}}
+function paramsOf(d){
+ const ns=new Map(d.params.map(p=>[p.name,p.note]));
+ if(/^M\d+$/.test(d.id)||['S01','S02'].includes(d.id))for(const p of MOSPLUS)if(!ns.has(p))ns.set(p,'');
+ if(d.category==='电容')for(const p of CAPPLUS)if(!ns.has(p))ns.set(p,'');
+ return [...ns];
+}
+function paramsHtml(d){
+ return paramsOf(d).map(([n,desc])=>{
+ const p=PARAM[n]||PARAM[Object.keys(PARAM).filter(k=>k.length>2).find(k=>n.includes(k))];
+ if(!p)return '<details class="param"><summary>'+E(n)+'</summary><div class="callout">'+E(desc||'该参数须按具体型号及使用工况核对。')+'</div>'+hint('该条目的单位、测试条件、曲线与降额尚未逐项核验。')+'</details>';
+ return '<details class="param"><summary>'+E(n)+' <small>'+E(p.unit)+'</small></summary><dl><dt>定义</dt><dd>'+E(p.meaning)+'</dd><dt>测试条件</dt><dd>'+E(p.test)+'</dd><dt>公式 / 读法</dt><dd>'+E(p.formula)+'</dd><dt>设计影响</dt><dd>'+E(p.impact)+'</dd></dl>'+hint('保证值、温度曲线和实物标准以所选料号为准。')+'</details>';
+ }).join('');
+}
+function photo(a){const path=local(a.path);if(!path)return '';return '<figure class="resource photo"><img loading="lazy" src="'+path+'" alt="'+E(a.title)+'"><figcaption>'+E(a.title)+'<br>'+credit(a)+'</figcaption></figure>'}
+function credit(a){return '<small class="caption">'+E(a.author||a.attribution||'')+' · '+(foreign(a.licenseUrl)?'<a target="_blank" rel="noreferrer" href="'+foreign(a.licenseUrl)+'">'+E(a.license)+'</a>':E(a.license))+' · '+E(a.changes||'')+' '+(foreign(a.source)?'<a target="_blank" rel="noreferrer" href="'+foreign(a.source)+'">出处与许可</a>':'')+'</small>'}
+function refList(d){return d.references.map(id=>refs[id]).filter(Boolean);}
+function refLink(r){return '<a target="_blank" rel="noreferrer" href="'+foreign(r.url)+'">'+E(r.title)+'</a> <small>'+E(r.author)+' · '+E(r.type)+'</small>'}
+function deviceHtml(d){
+ const photoHTML=d.assets.photos.map(photo).join('');
+ const intro='<section class="panel" id="intro"><p class="muted">'+E(d.category+' / '+d.sub+' / '+d.id)+'</p><h1>'+E(d.name)+'</h1><p>'+E(d.en)+'</p>'+(d.origin==='本地导入，未审核'?missing('本地导入条目，未审核，不进入正式数据库。'):'')+'<div class="row actions"><button id="favorite">'+(settings.stars.includes(d.id)?'★ 已收藏':'☆ 收藏')+'</button><button id="compareAdd">'+(settings.compare.includes(d.id)?'已加入对比':'加入对比')+'</button></div><div class="quick">'+[['detail','详细'],['parameters','参数'],['models','3D'],['motion','动画'],['application','应用'],['design','选型'],['references','来源']].map(([a,b])=>'<button data-jump="'+a+'">'+b+'</button>').join('')+'</div><div class="grid"><div><h3>器件简介</h3><p>'+E(d.intro)+'</p>'+hint(d.assets.package.length?'有代表性外观模型；引脚定义以具体料号为准。':'引脚表、封装尺寸和电路符号待按原厂资料逐项核验。')+'</div><div>'+(photoHTML||missing('暂无可复用实物照片。'))+'</div></div></section>';
+ const details=section('detail','详细介绍','<p>'+E(d.principle)+'</p><div class="callout"><strong>简化等效：</strong>'+E(d.equivalent)+'</div>'+hint('内部结构、制造工艺的证据与缺失项见来源和完整度；不能把代表性封装当芯片剖面。'));
+ const ps=section('parameters','关键参数',paramsHtml(d));
+ const models=section('models','3D 外观、内部结构与爆炸图',
+  (d.assets.package.length?d.assets.package.map((a,i)=>'<div class="resource"><strong>'+E(a.title)+'</strong><p>'+credit(a)+'</p><button data-model="'+i+'">加载外观模型</button><div id="mod'+i+'"></div></div>').join(''):missing('暂无已核实的外观 3D 文件。'))+
+  missing('暂无已核实的独立内部结构模型和爆炸图。不会使用旧版教学几何体冒充。')+
+  (refList(d).some(r=>r.type==='技术资料')?hint('原厂结构图可通过本页「参考资料」查阅；无再发布许可的不搬进项目。'):''));
+ const anim=section('motion','动态工作原理',d.assets.animations.length?d.assets.animations.map((a,i)=>'<div class="resource"><strong>'+E(a.title)+'</strong><p>'+E(a.scope)+'</p><p>'+credit(a)+'</p><button data-motion="'+i+'">载入原始动画</button><div id="anim'+i+'"></div></div>').join(''):missing('暂无与此条目对应、已核实许可的原始动画。'));
+ const rr=refList(d);
+ const ap=section('application','实际应用电路',rr.filter(r=>r.type!=='技术资料').length?rr.filter(r=>r.type!=='技术资料').map(r=>'<div class="callout"><strong>'+refLink(r)+'</strong><p>'+E(r.context)+'</p>'+hint(r.limit)+'</div>').join(''):missing('暂无此条目的已核原厂应用案例。'));
+ const selection=section('design','器件选型与可靠性',
+  (d.engineering?'<p>'+E(d.engineering)+'</p>':'')+
+  '<p>把工作范围、瞬态峰值与工艺公差列成清单，再逐项核对本页关键参数。没有已确认的原厂曲线，就不能用典型值判定最坏工况通过。</p>'+
+  (d.exampleModels.length?hint('已核规格书案例：'+d.exampleModels.join('、')+'，见上方应用及下方参考资料。'):hint('独立三温曲线、定量降额、故障案例或寿命数据如无证据，保持缺失状态。'))+
+  (d.calc.length?'<h3>设计计算</h3>'+d.calc.map(key=>'<details class="calcBlock" data-calc="'+key+'"><summary>'+E(CALC[key].name)+'</summary><div class="calcHost"></div></details>').join(''):hint('无已验证的专属计算器。')));
+ const sources=section('references','参考资料',rr.length?rr.map(r=>'<p>'+refLink(r)+'<br>'+E(r.rights)+'</p>').join(''):missing('该条目尚未逐项核对原厂规格书、SPICE 和参考设计。'));
+ const related=section('related','关联器件',d.related.map(i=>entry(i)).join('')||hint('暂无关联条目。'));
+ return intro+details+ps+models+anim+ap+selection+sources+related;
+}
+function press(id,status){const b=$(id);if(b)b.setAttribute('aria-pressed',String(status));}
+async function openDevice(id,opts={}){
+ if(!row(id))return;const token=++request;cleanup();selected=id;page='device';active=null;
+ const r=row(id);open.add(r.category);subopen.add(r.category+'|'+r.sub);
+ settings.recent=[id,...settings.recent.filter(s=>s!==id)].slice(0,30);save();if(!opts.noHash)history.replaceState(null,'','#'+id);
+ drawTree();main.innerHTML=section('wait','正在载入',hint(r.name));main.scrollTop=0;
+ showDrawer(false);
+ try{const d=await getDetail(id);if(token!==request)return;active=d;main.innerHTML=deviceHtml(d);bind(d,token);}
+ catch(e){if(token===request)main.innerHTML=section('wait','器件载入失败',missing(e.message)+'<button data-id="'+E(id)+'">重试</button>');}
+}
+function bind(d,token){
+ $('favorite').onclick=()=>{const i=settings.stars.indexOf(d.id);if(i<0)settings.stars.push(d.id);else settings.stars.splice(i,1);save();$('favorite').textContent=settings.stars.includes(d.id)?'★ 已收藏':'☆ 收藏';drawTree();};
+ $('compareAdd').onclick=()=>{const i=settings.compare.indexOf(d.id);if(i<0){if(settings.compare.length>=4){$('compareAdd').textContent='已选满 4 项';return}settings.compare.push(d.id)}else settings.compare.splice(i,1);save();$('compareAdd').textContent=settings.compare.includes(d.id)?'已加入对比':'加入对比'};
+ for(const b of main.querySelectorAll('[data-jump]'))b.onclick=()=>{const x=$(b.dataset.jump);main.scrollTop+=x.getBoundingClientRect().top-main.getBoundingClientRect().top;};
+ for(const p of main.querySelectorAll('.calcBlock'))p.ontoggle=()=>{if(p.open&&!p.dataset.ready){p.dataset.ready='yes';mountCalc(p.querySelector('.calcHost'),p.dataset.calc)}};
+ for(const b of main.querySelectorAll('[data-motion]'))b.onclick=async()=>{const n=Number(b.dataset.motion),host=$('anim'+n),a=d.assets.animations[n];if(!a||!local(a.path))return;if(b.dataset.open){b.dispose?.();b.dataset.open='';host.replaceChildren();b.textContent='载入原始动画';return}sweepAssets();b.disabled=true;try{const m=await import('./gif.mjs');if(token!==request)return;b.dispose=m.mountGif(host,a);b.dataset.open='yes';b.textContent='关闭动画';}finally{b.disabled=false}};
+ for(const b of main.querySelectorAll('[data-model]'))b.onclick=async()=>{const n=Number(b.dataset.model),host=$('mod'+n),a=d.assets.package[n];if(!a||!local(a.path))return;if(b.dataset.open){b.dispose?.();b.dataset.open='';host.replaceChildren();b.textContent='加载外观模型';return;}sweepAssets();b.disabled=true;try{const m=await import('./model.mjs');if(token!==request)return;const fn=await m.mountModel(host,a);if(token!==request){if(typeof fn==='function')fn();return;}b.dispose=typeof fn==='function'?fn:null;b.dataset.open='yes';b.textContent='关闭外观模型';}catch(e){if(token===request)host.innerHTML=missing('模型载入失败：'+e.message)}finally{b.disabled=false}};
+ function sweepAssets(){for(const b of main.querySelectorAll('button[data-open=yes]'))b.click()}
+ cleanups.push(sweepAssets);
+}
+const fmt=n=>Number(n).toLocaleString('zh-CN',{maximumSignificantDigits:5});
+function mountCalc(host,key){
+ const c=CALC[key];if(!c)return;
+ host.innerHTML='<div class="callout"><p>'+E(c.formula)+'</p><p class="caption muted">'+E(c.limit)+'</p></div><div class="calcInputs">'+c.fields.map(q=>'<label>'+E(q.label+' · '+q.unit)+'<input inputmode="decimal" type="number" step="any" name="'+q.key+'" value="'+q.v+'" min="'+q.min+'"'+(Number.isFinite(q.max)?' max="'+q.max+'"':'')+'></label>').join('')+'</div><div class="calcResult" aria-live="polite"></div>';
+ const inputs=[...host.querySelectorAll('input')],out=host.querySelector('.calcResult');
+ const update=()=>{
+  const x=Object.fromEntries(inputs.map(i=>[i.name,i.value]));const ans=calculate(key,x);
+  if(!ans){out.innerHTML=missing('输入超出适用范围或参数不完整。');return;}
+  const [label,[_,unit]]=Object.entries(ans)[0],q=c.fields.find(f=>Number(x[f.key])>0&&f.key!=='ta')||c.fields[0];const center=Number(x[q.key]);
+  const seq=Array.from({length:13},(_,j)=>{const z=Math.max(q.min,Math.min(q.max,center*(.65+.7*j/12)));const a=calculate(key,{...x,[q.key]:z});return a?[z,a[label][0]]:null}).filter(Boolean);
+  let curve='';
+  if(seq.length>1&&!['ns','np','n'].includes(q.key)){const ys=seq.map(a=>a[1]),min=Math.min(...ys),max=Math.max(...ys),span=max-min||1;const pts=ys.map((yy,j)=>(38+290*j/(ys.length-1))+','+(88-60*(yy-min)/span)).join(' ');
+    curve='<svg class="spark" viewBox="0 0 360 117" role="img" aria-label="'+E(label+'随'+q.label+'变化')+'"><path d="M38 19V89H334" stroke="currentColor" fill="none" opacity=".6"/><polyline points="'+pts+'" stroke="currentColor" fill="none" stroke-width="2"/><text x="38" y="15">'+E(label+' / '+unit)+'</text><text x="38" y="106">'+fmt(seq[0][0])+'</text><text x="176" y="106" text-anchor="middle">'+E(q.label)+' / '+E(q.unit)+'</text><text x="332" y="106" text-anchor="end">'+fmt(seq.at(-1)[0])+'</text></svg>';}
+  out.innerHTML='<div class="table"><table><tbody>'+Object.entries(ans).map(([name,[n,u]])=>'<tr><td>'+E(name)+'</td><td>'+fmt(n)+' '+E(u)+'</td></tr>').join('')+'</tbody></table></div>'+curve;
+ };
+ for(const i of inputs)i.addEventListener('input',update);update();
+}
+async function comparisons(){
+ const token=++request;cleanup();page='compare';active=null;drawTree();showDrawer(false);main.scrollTop=0;main.innerHTML=section('comparison','器件对比',hint('载入中'));
+ try{
+ const active=await Promise.all(settings.compare.filter(row).map(getDetail));if(token!==request)return;
+ const buttons=COMP.filter(c=>c.ids.filter(row).length>1).map((c,i)=>'<button data-set="'+E(c.ids.join(','))+'">'+E(c.label)+'</button>').join('');
+ let details='';
+ if(active.length){details='<div class="table"><table><thead><tr><th>对比维度</th>'+active.map(r=>'<th>'+E(r.name)+' <button data-remove="'+r.id+'">移除</button></th>').join('')+'</tr></thead><tbody>'+
+  [['内部结构','intro'],['工作原理','principle'],['简化等效','equivalent'],['选型边界','engineering']].map(([label,k])=>'<tr><th>'+label+'</th>'+active.map(d=>'<td>'+E(d[k]||'暂无已核具体建议')+'</td>').join('')+'</tr>').join('')+
+  '<tr><th>关键参数</th>'+active.map(d=>'<td>'+d.params.map(p=>E(p.name)).join('、')+'</td>').join('')+'</tr>'+
+  '<tr><th>原厂资料</th>'+active.map(d=>'<td>'+refList(d).map(refLink).join('<br>')+'</td>').join('')+'</tr></tbody></table></div>';}
+ main.innerHTML=section('comparison','器件对比','<p>点器件详情的「加入对比」，最多 4 项，也可选预设。</p><div class="row">'+buttons+'</div>'+details+hint('定量对比必须使用相同温度、电压、电流、驱动及测试条件。本页不对缺失成本、曲线或可靠性数据排名。'));
+ }catch(e){if(token===request)main.innerHTML=section('comparison','对比读取失败',missing(e.message))}
+}
+function download(name,value){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function quality(){
+ ++request;cleanup();page='quality';active=null;drawTree();showDrawer(false);const fs={photos:'实物图',package:'外观 3D',internal:'可信内部 3D',animations:'原始动画',reference:'独立来源',application:'应用案例',calculator:'计算器',selection:'独立选型'};const n=catalog.items.length;
+ main.innerHTML=section('quality','内容完整度与资源缺口','<p><strong>'+n+' 项</strong>器件（含本地草稿时亦计入）具备独立简介、原理与简化等效内容；下面按证据覆盖统计。</p><div class="table"><table><thead><tr><th>内容</th><th>已覆盖</th><th>待补</th></tr></thead><tbody>'+Object.entries(fs).map(([k,v])=>{const a=catalog.items.filter(r=>r.coverage[k]).length;return '<tr><td>'+v+'</td><td>'+a+'</td><td>'+(n-a)+'</td></tr>'}).join('')+'</tbody></table></div>'+
+ '<div class="row"><button id="exportSettings">导出收藏与偏好</button><button id="importSettings">导入收藏与偏好</button><button id="exportIndex">导出器件索引</button><button id="exportDb">导出完整器件数据</button><button id="exportDrafts">导出本地器件</button><button id="importDrafts">导入本地器件</button><input id="draftFile" type="file" accept=".json,application/json" hidden><input id="prefFile" type="file" accept=".json,application/json" hidden></div><p id="prefState" role="status" class="muted"></p><details><summary>按器件查看缺失项目</summary><div class="table"><table><tbody>'+catalog.items.map(r=>'<tr><td>'+entry(r.id)+'</td><td>'+Object.keys(fs).filter(k=>!r.coverage[k]).map(k=>fs[k]).join('、')+'</td></tr>').join('')+'</tbody></table></div></details>');
+ $('exportSettings').onclick=()=>download('器件库偏好.json',{schemaVersion:1,settings});
+ $('exportIndex').onclick=()=>download('电子器件索引.json',catalog);
+ $('exportDb').onclick=async()=>{try{const devices=await Promise.all(catalog.items.map(r=>getDetail(r.id)));download('电子器件数据库.json',{schemaVersion:1,devices,references:refs});}catch(e){$('prefState').textContent='数据库导出失败：'+e.message}};
+ $('exportDrafts').onclick=()=>download('本地器件草稿.json',{schemaVersion:1,devices:localDrafts});
+ $('importDrafts').onclick=()=>$('draftFile').click();
+ $('draftFile').onchange=async()=>{const f=$('draftFile').files[0];if(!f)return;try{if(f.size>500000)throw Error('文件超过 500 KB');const rows=mergeDrafts(JSON.parse(await f.text()),new Set(catalog.items.filter(c=>c.origin!=='本地导入，未审核').map(c=>c.id)));
+ localStorage.setItem(DRAFT,JSON.stringify({schemaVersion:1,devices:rows}));applyDrafts(rows);quality();$('prefState').textContent='已导入 '+rows.length+' 条本地器件；正式库未改动。';}catch(e){$('prefState').textContent='未更改本地器件：'+e.message}};
+
+ $('importSettings').onclick=()=>$('prefFile').click();
+ $('prefFile').onchange=async()=>{const f=$('prefFile').files[0];if(!f)return;try{if(f.size>100000)throw Error('文件过大');const x=JSON.parse(await f.text());if(x.schemaVersion!==1||typeof x.settings!=='object'||!x.settings)throw Error('偏好版本或格式不符');settings=safeState(x.settings);save();theme();drawTree();$('prefState').textContent='偏好已导入。';}catch(e){$('prefState').textContent='未更改偏好：'+e.message}};
+ main.scrollTop=0;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.id)openDevice(b.dataset.id);
+ if(b.dataset.set){settings.compare=b.dataset.set.split(',').slice(0,4);save();comparisons();}
+ if(b.dataset.remove){settings.compare=settings.compare.filter(x=>x!==b.dataset.remove);save();comparisons();}});
+for(const id of ['all','stars','history'])$(id).onclick=()=>{mode=id;drawTree()};
+let seek;$('query').addEventListener('input',()=>{clearTimeout(seek);seek=setTimeout(()=>{mode='all';drawTree();},85);});
+$('query').addEventListener('keydown',e=>{if(e.key==='Enter'&&catalog){const h=ranked().hit;if(h.length)openDevice(h[0].id)}});
+$('compareNav').onclick=comparisons;$('qualityNav').onclick=quality;
+$('theme').onclick=()=>{settings.theme=settings.theme==='dark'?'light':'dark';save();theme()};
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(catalog&&row(id))openDevice(id,{noHash:true})});
+(async()=>{try{
+ [catalog,refs]=await Promise.all([get('./catalog.json'),get('./reference.json')]);
+ try{const d=localStorage.getItem(DRAFT);if(d)applyDrafts(mergeDrafts(JSON.parse(d),new Set(catalog.items.map(c=>c.id))));}catch{}
+ const v=await get('./version.json').catch(()=>({version:'1.0.0'}));$('version').textContent='v'+v.version;
+ const id=location.hash.slice(1);await openDevice(row(id)?id:row('M01')?'M01':catalog.items[0].id);
+ }catch(e){main.innerHTML=section('error','无法载入器件目录',missing(e.message)+hint('请启动本地 Web 服务，而不是从文件预览直接打开应用。'))}
+})();

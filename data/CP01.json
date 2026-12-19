@@ -1,0 +1,61 @@
+{
+  "id": "CP01",
+  "category": "集成芯片",
+  "sub": "比较器与电压监控",
+  "name": "通用电压比较器",
+  "en": "Comparator",
+  "intro": "开集电极与开漏输出",
+  "principle": "比较两输入电平并翻转逻辑输出，部分型号可通过迟滞避免反复翻转。",
+  "equivalent": "带失调的比较开关＋传播延时",
+  "params": [
+    {
+      "name": "失调",
+      "note": "这是允许偏差，需把初始值、温度、供电和负载偏差一起计入。"
+    },
+    {
+      "name": "迟滞",
+      "note": "器件动作的门槛或时刻；检查上升/下降条件、误差和去抖，不只用典型值。"
+    },
+    {
+      "name": "延时",
+      "note": "核对传播方向、阈值和负载；成对通道还应看时差或不对称。"
+    },
+    {
+      "name": "输入范围",
+      "note": "核对输入、输出和供电之间允许的关系；不要把绝对最大值当作可用范围。"
+    },
+    {
+      "name": "输出类型",
+      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "用实际过驱量核对触发延迟；设置滞回抗噪，并确认开漏上拉不会拖慢边沿。",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/open.gif",
+        "title": "开漏输出如何拉低与释放信号",
+        "author": "Em3rgent0rdr",
+        "source": "https://commons.wikimedia.org/wiki/File:Animated_open_drain_output.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用开漏动作，可对照比较器或开漏总线。未演示双向芯片内部、电平偏移或上电行为。",
+        "sha256": "7520868d04107c31236514c68e16480d905e61abbedaca3afc63f6c69385f93d"
+      }
+    ]
+  },
+  "related": [
+    "AD10",
+    "AD11",
+    "EX19",
+    "EX20",
+    "EX21"
+  ]
+}

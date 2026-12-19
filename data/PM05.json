@@ -1,0 +1,57 @@
+{
+  "id": "PM05",
+  "category": "集成芯片",
+  "sub": "电源转换与稳压",
+  "name": "升降压转换芯片",
+  "en": "Buck-Boost",
+  "intro": "反相与同相四开关",
+  "principle": "通过开关网络改变电感储能与送能时序，可升压也可降压；图示为同相四开关型。",
+  "equivalent": "双半桥＋中间电感＋输出电容",
+  "params": [
+    {
+      "name": "输入输出范围",
+      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+    },
+    {
+      "name": "模式切换",
+      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+    },
+    {
+      "name": "电感峰值",
+      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+    },
+    {
+      "name": "效率",
+      "note": "用实际母线、输出负载、频率、驱动条件与结温比较；必要时拆为各损耗来源。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "重点实测输入跨过输出电压时的模式切换、纹波与环路稳定性。",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/buckboost.gif",
+        "title": "反相 Buck-Boost 两个开关状态",
+        "author": "Luca Ghio",
+        "source": "https://commons.wikimedia.org/wiki/File:Buck-boost_switching_regulator.gif",
+        "license": "CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/",
+        "scope": "这是反相示例，不是同相四开关结构。",
+        "sha256": "c6cb792a9b1d7ceae7ac5b700998daacb6b006c3f9967096a1a1396762671716"
+      }
+    ]
+  },
+  "related": [
+    "PM01",
+    "PM02",
+    "PM03",
+    "PM04",
+    "PM10"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "RE02": {
+    "path": "assets/photos/axial-resistors.png",
+    "title": "轴向色环电阻（代表性外观，不确认膜材）",
+    "source": "https://commons.wikimedia.org/wiki/File:Electronic-Axial-Lead-Resistors-Array.png",
+    "license": "Public domain",
+    "author": "Evan-Amos",
+    "kind": "photo",
+    "licenseUrl": "",
+    "originalFilename": "Electronic-Axial-Lead-Resistors-Array.png",
+    "changes": ""
+  },
+  "C02": {
+    "path": "assets/photos/electrolytic-capacitors.jpg",
+    "title": "铝电解电容（多种规格外观）",
+    "source": "https://commons.wikimedia.org/wiki/File:Electronic_component_electrolytic_capacitors.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "FDominec",
+    "kind": "photo",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "originalFilename": "Electronic_component_electrolytic_capacitors.jpg",
+    "changes": ""
+  },
+  "M01": {
+    "path": "assets/photos/power-mosfets.jpg",
+    "title": "功率 MOSFET 封装照片（不能从外观确认栅结构）",
+    "source": "https://commons.wikimedia.org/wiki/File:Electronic_component_mosfets.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "FDominec",
+    "kind": "photo",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "originalFilename": "Electronic_component_mosfets.jpg",
+    "changes": ""
+  },
+  "PM01": {
+    "path": "assets/photos/linear-regulators-7800.jpg",
+    "title": "7800 系列 TO-220 线性稳压器实物",
+    "source": "https://commons.wikimedia.org/wiki/File:7800_IC_regulators.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Silverxxx",
+    "kind": "photo",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "originalFilename": "7800_IC_regulators.jpg",
+    "changes": ""
+  },
+  "RY02": {
+    "path": "assets/photos/mechanical-relay-omron.jpg",
+    "title": "机械继电器实物（同类外观，图为 G5V-1 信号继电器，不是 G5LE）",
+    "source": "https://commons.wikimedia.org/wiki/File:Emmerich_ISTEC_1003_-_board_-_Omron_G5V-1-5270.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Raimond Spekking",
+    "kind": "photo",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "originalFilename": "Emmerich_ISTEC_1003_-_board_-_Omron_G5V-1-5270.jpg",
+    "changes": "Resized to fit 1100 x 1100; JPEG re-encoded."
+  }
+}

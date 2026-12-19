@@ -1,0 +1,52 @@
+{
+  "id": "I04",
+  "category": "晶体管",
+  "sub": "IGBT 与 IEGT",
+  "name": "逆导型 IGBT",
+  "en": "RC-IGBT",
+  "intro": "IGBT 与续流二极管单片集成",
+  "principle": "正向经 IGBT 通路控制，反向经单片集成的续流结构；两方向动态特性分别判断。",
+  "equivalent": "IGBT＋片内反并联二极管",
+  "params": [
+    {
+      "name": "VCE(sat)",
+      "note": "IGBT 或 BJT 的导通压降，随电流、温度及栅极/基极驱动变化。"
+    },
+    {
+      "name": "VF",
+      "note": "导通时的端压；按目标电流和温度读曲线，用来估算导通损耗。"
+    },
+    {
+      "name": "Qrr",
+      "note": "反向恢复的电荷、持续时间或峰值；受正向电流、换流斜率、反压和温度影响。"
+    },
+    {
+      "name": "Eoff",
+      "note": "用实际母线、输出负载、频率、驱动条件与结温比较；必要时拆为各损耗来源。"
+    },
+    {
+      "name": "反向导通条件",
+      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "集成逆导功能不代表二极管状态可独立优化；核查逆导损耗、恢复和数据手册是否要求特定门极偏置。",
+  "exampleModels": [],
+  "calc": [],
+  "references": [
+    "igbt"
+  ],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "I01",
+    "I02",
+    "I03",
+    "I05",
+    "EX14"
+  ]
+}

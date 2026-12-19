@@ -1,0 +1,53 @@
+{
+  "id": "EX02",
+  "category": "电阻",
+  "sub": "可调电阻",
+  "name": "多圈微调电位器",
+  "en": "Multiturn Trimmer",
+  "intro": "螺杆、滑臂与电阻片",
+  "principle": "多圈调节换取较细分辨率",
+  "equivalent": "带接触电阻的三端分压器",
+  "params": [
+    {
+      "name": "总阻值",
+      "note": ""
+    },
+    {
+      "name": "调节圈数",
+      "note": ""
+    },
+    {
+      "name": "分辨率",
+      "note": ""
+    },
+    {
+      "name": "温漂",
+      "note": ""
+    },
+    {
+      "name": "功率",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "适合生产校准，不宜当高频操作旋钮",
+  "exampleModels": [],
+  "calc": [
+    "resistor",
+    "divider"
+  ],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX01",
+    "EX03",
+    "H01",
+    "RE01",
+    "RE02"
+  ]
+}

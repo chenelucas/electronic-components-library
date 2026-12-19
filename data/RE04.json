@@ -1,0 +1,63 @@
+{
+  "id": "RE04",
+  "category": "电阻",
+  "sub": "固定电阻",
+  "name": "厚膜贴片电阻",
+  "en": "Thick Film",
+  "intro": "丝印电阻层与激光调阻",
+  "principle": "丝印电阻浆料经烧结形成较厚电阻层，激光调阻。",
+  "equivalent": "R＋端间电容＋过剩噪声",
+  "params": [
+    {
+      "name": "阻值",
+      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+    },
+    {
+      "name": "TCR",
+      "note": "规定温度/电压范围的相对变化；既核对典型曲线，也核对保证上限。"
+    },
+    {
+      "name": "脉冲曲线",
+      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+    },
+    {
+      "name": "工作电压",
+      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "厚膜片阻用于高阻采样时关注电压系数；切槽结构在浪涌工况须核对单脉冲曲线。",
+  "exampleModels": [],
+  "calc": [
+    "resistor",
+    "divider"
+  ],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [
+      {
+        "path": "assets/models/R_0603_1608Metric.mesh.json",
+        "title": "片式电阻 · 0603 典型外形",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Resistor_SMD.3dshapes/R_0603_1608Metric.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "eadfec9e71c67b1dd3910c72b45d811a06f0ab5397d0609354b10e9a3a4c1fdd",
+        "attribution": "Copyright (C) 2018, kicad StepUp",
+        "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+      }
+    ],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "RE01",
+    "RE02",
+    "RE03",
+    "RE05",
+    "RE06"
+  ]
+}

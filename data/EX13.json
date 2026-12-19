@@ -1,0 +1,50 @@
+{
+  "id": "EX13",
+  "category": "磁件",
+  "sub": "磁芯材料",
+  "name": "纳米晶磁芯",
+  "en": "Nanocrystalline Core",
+  "intro": "纳米晶合金薄带卷绕及涂层",
+  "principle": "高磁导率与薄带结构降低部分频段磁损",
+  "equivalent": "频率相关复磁导率及非线性饱和支路",
+  "params": [
+    {
+      "name": "带厚",
+      "note": ""
+    },
+    {
+      "name": "磁导率",
+      "note": ""
+    },
+    {
+      "name": "饱和磁通",
+      "note": ""
+    },
+    {
+      "name": "损耗曲线",
+      "note": ""
+    },
+    {
+      "name": "温度",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "注意加工应力和夹紧，材料数据不能直接代替成品",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX11",
+    "EX12",
+    "EX04",
+    "EX05",
+    "EX06"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "OC01",
+  "category": "光电器件",
+  "sub": "光耦与数字隔离",
+  "name": "晶体管输出光耦",
+  "en": "Photocoupler",
+  "intro": "单通道与多通道光敏三极管",
+  "principle": "LED 照射光敏晶体管，输入、输出不直接电连接。",
+  "equivalent": "LED＋CTR 受控输出",
+  "params": [
+    {
+      "name": "CTR",
+      "note": "输出电流（或两接收支路电流）相对输入或反馈量的比值；重点看电流、温度与老化。"
+    },
+    {
+      "name": "隔离",
+      "note": "区分工作绝缘、短时耐压与共模瞬变抗扰；按系统绝缘等级及原厂认证核对。"
+    },
+    {
+      "name": "VCE(sat)",
+      "note": "IGBT 或 BJT 的导通压降，随电流、温度及栅极/基极驱动变化。"
+    },
+    {
+      "name": "暗电流",
+      "note": "按输入光源、输出负载和隔离等级核对，不用静态功率替代动态指标。"
+    },
+    {
+      "name": "响应",
+      "note": "按输入光源、输出负载和隔离等级核对，不用静态功率替代动态指标。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "按低温、高温和老化后的最低 CTR 计算输出电流，避免深饱和拖慢关断。",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "OC02",
+    "OC03",
+    "OC04",
+    "OC08",
+    "EX25"
+  ]
+}

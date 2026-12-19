@@ -1,0 +1,52 @@
+{
+  "id": "EX29",
+  "category": "连接器件",
+  "sub": "功率连接",
+  "name": "层叠铜排",
+  "en": "Laminated Copper Busbar",
+  "intro": "重叠铜层与绝缘介质",
+  "principle": "近距离叠放去回电流路径以减小环路电感",
+  "equivalent": "分布R/L/C及邻近效应",
+  "params": [
+    {
+      "name": "电阻",
+      "note": ""
+    },
+    {
+      "name": "环路电感",
+      "note": ""
+    },
+    {
+      "name": "工作电压",
+      "note": ""
+    },
+    {
+      "name": "局放",
+      "note": ""
+    },
+    {
+      "name": "温升",
+      "note": ""
+    },
+    {
+      "name": "爬电距离",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "核查边缘绝缘及紧固区的电流拥挤",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX28",
+    "EX30",
+    "EX31"
+  ]
+}

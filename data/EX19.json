@@ -1,0 +1,54 @@
+{
+  "id": "EX19",
+  "category": "集成芯片",
+  "sub": "数字逻辑",
+  "name": "逻辑缓冲器",
+  "en": "Logic Buffer",
+  "intro": "输入判决、输出驱动及可选使能",
+  "principle": "恢复逻辑电平和驱动能力",
+  "equivalent": "带传播延时的受控输出，三态型可高阻",
+  "params": [
+    {
+      "name": "阈值",
+      "note": ""
+    },
+    {
+      "name": "电源",
+      "note": ""
+    },
+    {
+      "name": "电平容限",
+      "note": ""
+    },
+    {
+      "name": "驱动",
+      "note": ""
+    },
+    {
+      "name": "tpd",
+      "note": ""
+    },
+    {
+      "name": "上电状态",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "注意掉电输入注入及输出争用",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX20",
+    "AD10",
+    "AD11",
+    "CP01",
+    "EX21"
+  ]
+}

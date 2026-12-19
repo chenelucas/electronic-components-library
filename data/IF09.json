@@ -1,0 +1,57 @@
+{
+  "id": "IF09",
+  "category": "集成芯片",
+  "sub": "通信接口与外设扩展",
+  "name": "I²C 缓冲与切换芯片",
+  "en": "I²C",
+  "intro": "总线隔离、复用与延长",
+  "principle": "传递开漏拉低状态，分隔总线电容；各段用各自上拉。",
+  "equivalent": "双向开漏缓冲＋独立上拉段",
+  "params": [
+    {
+      "name": "电容",
+      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+    },
+    {
+      "name": "速率",
+      "note": "区分时钟、采样、数据率与实际吞吐；查看占空比、码型和带宽限制。"
+    },
+    {
+      "name": "低电平偏移",
+      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+    },
+    {
+      "name": "电压兼容性",
+      "note": "核对输入、输出和供电之间允许的关系；不要把绝对最大值当作可用范围。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "用总线电容与上升时间约束选上拉，同时满足低电平灌电流；核对时钟拉伸和跨电压域掉电行为。",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/open.gif",
+        "title": "开漏输出如何拉低与释放信号",
+        "author": "Em3rgent0rdr",
+        "source": "https://commons.wikimedia.org/wiki/File:Animated_open_drain_output.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用开漏动作，可对照比较器或开漏总线。未演示双向芯片内部、电平偏移或上电行为。",
+        "sha256": "7520868d04107c31236514c68e16480d905e61abbedaca3afc63f6c69385f93d"
+      }
+    ]
+  },
+  "related": [
+    "IF01",
+    "IF02",
+    "IF03",
+    "IF05",
+    "IF06"
+  ]
+}

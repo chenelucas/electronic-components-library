@@ -1,0 +1,54 @@
+{
+  "id": "EX21",
+  "category": "集成芯片",
+  "sub": "电源控制",
+  "name": "PWM控制器",
+  "en": "Pulse-Width Modulation Controller",
+  "intro": "振荡器、误差通路、PWM比较器及保护逻辑",
+  "principle": "反馈调整占空比控制变换器平均能量",
+  "equivalent": "误差放大器、斜坡、比较器及锁存的框图",
+  "params": [
+    {
+      "name": "频率",
+      "note": ""
+    },
+    {
+      "name": "占空比限制",
+      "note": ""
+    },
+    {
+      "name": "控制方式",
+      "note": ""
+    },
+    {
+      "name": "UVLO",
+      "note": ""
+    },
+    {
+      "name": "电流阈值",
+      "note": ""
+    },
+    {
+      "name": "驱动",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "按拓扑确定反馈符号，电流模式核查斜坡补偿",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "AD10",
+    "AD11",
+    "CP01",
+    "EX19",
+    "EX20"
+  ]
+}

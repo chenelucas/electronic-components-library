@@ -1,0 +1,49 @@
+{
+  "id": "EX17",
+  "category": "继电器",
+  "sub": "固态继电器",
+  "name": "MOSFET固态继电器",
+  "en": "MOSFET Output SSR",
+  "intro": "隔离驱动与单管或背靠背MOSFET",
+  "principle": "栅极受光或隔离驱动控制导通",
+  "equivalent": "受控MOSFET输出加导通电阻和输出电容",
+  "params": [
+    {
+      "name": "输出耐压",
+      "note": ""
+    },
+    {
+      "name": "RDS(on)",
+      "note": ""
+    },
+    {
+      "name": "漏电",
+      "note": ""
+    },
+    {
+      "name": "响应时间",
+      "note": ""
+    },
+    {
+      "name": "隔离耐压",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "若需双向阻断，确认配对拓扑及浪涌能力",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX16",
+    "EX18",
+    "RY02",
+    "RY03"
+  ]
+}

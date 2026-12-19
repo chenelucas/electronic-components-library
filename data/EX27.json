@@ -1,0 +1,50 @@
+{
+  "id": "EX27",
+  "category": "光电器件",
+  "sub": "探测器",
+  "name": "独立光敏三极管",
+  "en": "Phototransistor",
+  "intro": "透光封装与光敏双极晶体管",
+  "principle": "基区光生电流获晶体管电流增益",
+  "equivalent": "光控基极电流源加BJT与结电容",
+  "params": [
+    {
+      "name": "响应度",
+      "note": ""
+    },
+    {
+      "name": "暗电流",
+      "note": ""
+    },
+    {
+      "name": "VCE",
+      "note": ""
+    },
+    {
+      "name": "饱和压降",
+      "note": ""
+    },
+    {
+      "name": "响应时间",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "饱和会降低关断速度，不等同于隔离光耦",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX25",
+    "EX26",
+    "OC01",
+    "OC02",
+    "OC03"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "EX26",
+  "category": "光电器件",
+  "sub": "探测器",
+  "name": "雪崩光电二极管",
+  "en": "Avalanche Photodiode APD",
+  "intro": "吸收区与高场倍增区",
+  "principle": "光生载流子经碰撞电离获得增益",
+  "equivalent": "光电流源乘以增益并叠加倍增噪声",
+  "params": [
+    {
+      "name": "响应度",
+      "note": ""
+    },
+    {
+      "name": "增益",
+      "note": ""
+    },
+    {
+      "name": "击穿温漂",
+      "note": ""
+    },
+    {
+      "name": "暗电流",
+      "note": ""
+    },
+    {
+      "name": "带宽",
+      "note": ""
+    },
+    {
+      "name": "噪声",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "需温度相关偏压控制，不能仅凭增益比较信噪比",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX25",
+    "EX27",
+    "OC01",
+    "OC02",
+    "OC03"
+  ]
+}

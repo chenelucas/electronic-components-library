@@ -1,0 +1,50 @@
+{
+  "id": "EX11",
+  "category": "磁件",
+  "sub": "磁芯材料",
+  "name": "软磁铁氧体磁芯",
+  "en": "Soft Ferrite Core",
+  "intro": "烧结氧化物磁性材料",
+  "principle": "高电阻率降低涡流损耗",
+  "equivalent": "非线性磁化支路和频率相关损耗",
+  "params": [
+    {
+      "name": "材料牌号",
+      "note": ""
+    },
+    {
+      "name": "磁导率",
+      "note": ""
+    },
+    {
+      "name": "饱和磁通",
+      "note": ""
+    },
+    {
+      "name": "Pv",
+      "note": ""
+    },
+    {
+      "name": "温度",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "MnZn/NiZn适用频段和损耗不同，按原厂家曲线选",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX12",
+    "EX13",
+    "EX04",
+    "EX05",
+    "EX06"
+  ]
+}

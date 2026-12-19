@@ -1,0 +1,58 @@
+{
+  "id": "EX14",
+  "category": "晶体管",
+  "sub": "晶闸管",
+  "name": "单向晶闸管",
+  "en": "Silicon-Controlled Rectifier SCR",
+  "intro": "PNPN四层结构及门极",
+  "principle": "正向触发后自锁，主电流低于保持值后关断",
+  "equivalent": "交叉耦合PNP/NPN或带锁存的受控整流开关",
+  "params": [
+    {
+      "name": "VDRM",
+      "note": ""
+    },
+    {
+      "name": "IT",
+      "note": ""
+    },
+    {
+      "name": "IGT",
+      "note": ""
+    },
+    {
+      "name": "IL",
+      "note": ""
+    },
+    {
+      "name": "IH",
+      "note": ""
+    },
+    {
+      "name": "tq",
+      "note": ""
+    },
+    {
+      "name": "dv/dt",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "常规SCR不能仅靠撤掉门极关断",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX15",
+    "I01",
+    "I02",
+    "I03",
+    "I04"
+  ]
+}

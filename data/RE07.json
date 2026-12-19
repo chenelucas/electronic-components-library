@@ -1,0 +1,49 @@
+{
+  "id": "RE07",
+  "category": "电阻",
+  "sub": "固定电阻",
+  "name": "线绕电阻",
+  "en": "Wirewound",
+  "intro": "普通型与无感绕法",
+  "principle": "电阻合金线绕在绝缘芯上，快速边沿还产生感性压降。",
+  "equivalent": "R＋串联 L＋匝间 C",
+  "params": [
+    {
+      "name": "功率",
+      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+    },
+    {
+      "name": "脉冲能量",
+      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+    },
+    {
+      "name": "电感",
+      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+    },
+    {
+      "name": "绝缘",
+      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "普通绕线电阻有寄生电感，高频脉冲要核对无感绕法与阻抗实测。",
+  "exampleModels": [],
+  "calc": [
+    "resistor",
+    "divider"
+  ],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "RE01",
+    "RE02",
+    "RE03",
+    "RE04",
+    "RE05"
+  ]
+}

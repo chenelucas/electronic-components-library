@@ -1,0 +1,53 @@
+{
+  "id": "EX03",
+  "category": "电阻",
+  "sub": "热敏电阻",
+  "name": "陶瓷正温度系数热敏电阻",
+  "en": "Ceramic PTC Thermistor",
+  "intro": "掺杂陶瓷与电极",
+  "principle": "温度上升至转变区时电阻显著增加",
+  "equivalent": "温度相关电阻与热容、热阻",
+  "params": [
+    {
+      "name": "冷态阻值",
+      "note": ""
+    },
+    {
+      "name": "转变温度",
+      "note": ""
+    },
+    {
+      "name": "最高电压",
+      "note": ""
+    },
+    {
+      "name": "功耗",
+      "note": ""
+    },
+    {
+      "name": "R-T曲线",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "区分测温、加热和限流用途，不等同于聚合物自恢复保险丝",
+  "exampleModels": [],
+  "calc": [
+    "resistor",
+    "divider"
+  ],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX01",
+    "EX02",
+    "H01",
+    "RE01",
+    "RE02"
+  ]
+}

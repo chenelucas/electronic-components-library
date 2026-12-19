@@ -1,0 +1,53 @@
+{
+  "id": "EX01",
+  "category": "电阻",
+  "sub": "可调电阻",
+  "name": "旋转电位器",
+  "en": "Rotary Potentiometer",
+  "intro": "电阻轨、滑臂与转轴",
+  "principle": "转轴改变分压比",
+  "equivalent": "两个总阻值近似不变的可变串联电阻",
+  "params": [
+    {
+      "name": "总阻值",
+      "note": ""
+    },
+    {
+      "name": "阻值曲线",
+      "note": ""
+    },
+    {
+      "name": "功率",
+      "note": ""
+    },
+    {
+      "name": "接触噪声",
+      "note": ""
+    },
+    {
+      "name": "寿命",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "线性和对数曲线不可混选，核查滑臂允许电流",
+  "exampleModels": [],
+  "calc": [
+    "resistor",
+    "divider"
+  ],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX02",
+    "EX03",
+    "H01",
+    "RE01",
+    "RE02"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "EX08",
+  "category": "磁件",
+  "sub": "变压器",
+  "name": "脉冲变压器",
+  "en": "Pulse Transformer",
+  "intro": "低寄生绕组与高磁导磁芯",
+  "principle": "经磁耦合传递脉冲，不能连续传DC",
+  "equivalent": "励磁电感、漏感、分布电容与理想变比",
+  "params": [
+    {
+      "name": "伏微秒积",
+      "note": ""
+    },
+    {
+      "name": "脉冲下垂",
+      "note": ""
+    },
+    {
+      "name": "上升时间",
+      "note": ""
+    },
+    {
+      "name": "绕组电容",
+      "note": ""
+    },
+    {
+      "name": "绝缘",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "有直流偏置时须设计磁芯复位",
+  "exampleModels": [],
+  "calc": [
+    "turns"
+  ],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX04",
+    "EX05",
+    "EX06",
+    "EX07",
+    "EX09"
+  ]
+}

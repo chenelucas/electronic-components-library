@@ -1,0 +1,102 @@
+{
+  "boot": {
+    "id": "boot",
+    "title": "半桥驱动与自举",
+    "url": "https://www.ti.com/lit/an/slua887a/slua887a.pdf",
+    "author": "TI SLUA887A",
+    "type": "应用手册",
+    "context": "高边自举由开关节点低电位时刷新；计算 Cboot、二极管及限流电阻后，还要用实际最短刷新窗验证。",
+    "limit": "不能只用 50% 占空比当补电时间。",
+    "rights": "原厂资料仅引文与链接；原始 PDF 未再发布"
+  },
+  "igbt": {
+    "id": "igbt",
+    "title": "22 kW 三相 IGBT 逆变器",
+    "url": "https://www.ti.com/tool/TIDA-00195",
+    "author": "TI TIDA-00195",
+    "type": "参考设计",
+    "context": "用于查看隔离驱动、去饱和检测、软关断和米勒钳位。",
+    "limit": "模块额定 1200 V 并非母线电压；不同开关器件的保护阈值不可直接复制。",
+    "rights": "原厂资料仅引文与链接；原始 PDF 未再发布"
+  },
+  "dab": {
+    "id": "dab",
+    "title": "10 kW SiC 双向 DAB",
+    "url": "https://www.ti.com/tool/TIDA-010054",
+    "author": "TI TIDA-010054",
+    "type": "参考设计",
+    "context": "双有源桥参考平台：从高频变压器、串联电感到隔离驱动，结合原厂设计资料核对。",
+    "limit": "参考平台不等同 51.2 V 低压系统，匝比、峰值和铜损要重算。",
+    "rights": "原厂资料仅引文与链接；原始 PDF 未再发布"
+  },
+  "gan": {
+    "id": "gan",
+    "title": "1 kW GaN 图腾柱 PFC + LLC",
+    "url": "https://www.ti.com/tool/TIDA-010062",
+    "author": "TI TIDA-010062",
+    "type": "参考设计",
+    "context": "对比前级硬开关和后级谐振换流下的 GaN 应用。",
+    "limit": "不得用参考板效率代表其他 GaN 设计。",
+    "rights": "原厂资料仅引文与链接；原始 PDF 未再发布"
+  },
+  "ldo": {
+    "id": "ldo",
+    "title": "TPS7A20：压差与稳定性",
+    "url": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+    "author": "TI TPS7A20 Rev.H",
+    "type": "规格书",
+    "context": "300 mA LDO。首页 3.3 V / 300 mA 的压差最大值 140 mV，DBV 封装 145 mV；两者是明确条件下的最大值，不是典型值。",
+    "limit": "不要套用于 1.1 V 或 500 mA；核对输出电容有效值和 θJA 条件。",
+    "rights": "原厂资料仅引文与链接；原始 PDF 未再发布"
+  },
+  "buck": {
+    "id": "buck",
+    "title": "Buck 功率级初估",
+    "url": "https://www.ti.com/lit/an/slva477c/slva477c.pdf",
+    "author": "TI SLVA477C",
+    "type": "应用手册",
+    "context": "按 CCM 计算电感纹波、开关峰值和输出滤波，区分输入端脉动与输出端纹波。",
+    "limit": "不替代补偿环路、输入浪涌和布局验证。",
+    "rights": "原厂资料仅引文与链接；原始 PDF 未再发布"
+  },
+  "boost": {
+    "id": "boost",
+    "title": "Boost 功率级初估",
+    "url": "https://www.ti.com/lit/an/slva372d/slva372d.pdf",
+    "author": "TI SLVA372D",
+    "type": "应用手册",
+    "context": "按 CCM 核对输入低压角点、占空比、峰值电流和整流器应力。",
+    "limit": "不直接外推 DCM、多相均流、启动和故障浪涌。",
+    "rights": "原厂资料仅引文与链接；原始 PDF 未再发布"
+  },
+  "mos": {
+    "id": "mos",
+    "title": "MOSFET 元胞结构",
+    "url": "https://toshiba.semicon-storage.com/us/semiconductor/knowledge/faq/mosfet/what-types-of-structures-are-there-in-mosfets.html",
+    "author": "Toshiba",
+    "type": "技术资料",
+    "context": "对比平面栅、沟槽栅与超结漂移区；超结描述的是漂移区，不规定栅一定是平面或沟槽。",
+    "limit": "版权未核实，原图不随包转载；通过原厂资料查看。",
+    "rights": "原厂资料仅引文与链接；原始 PDF 未再发布"
+  },
+  "bias": {
+    "id": "bias",
+    "title": "高介电常数陶瓷的直流偏压",
+    "url": "https://www.murata.com/en-us/support/faqs/capacitor/ceramiccapacitor/char/0005",
+    "author": "Murata",
+    "type": "技术资料",
+    "context": "X5R/X7R 的实际容量常随直流偏压变化；比较工程方案时对照对应实物曲线。",
+    "limit": "不可把其他料号的典型曲线当本料号最小值。",
+    "rights": "原厂资料仅引文与链接；原始 PDF 未再发布"
+  },
+  "reverse": {
+    "id": "reverse",
+    "title": "GaN 第三象限导通",
+    "url": "https://www.ti.com/lit/an/snoaa36/snoaa36.pdf",
+    "author": "TI SNOAA36",
+    "type": "应用手册",
+    "context": "没有传统硅 MOS 的本征体二极管不等于不能反向导通；死区内仍要计算损耗。",
+    "limit": "级联 GaN 与单片增强型端口行为不同。",
+    "rights": "原厂资料仅引文与链接；原始 PDF 未再发布"
+  }
+}

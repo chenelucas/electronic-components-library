@@ -1,0 +1,50 @@
+{
+  "id": "EX20",
+  "category": "集成芯片",
+  "sub": "数字逻辑",
+  "name": "CMOS基础逻辑门",
+  "en": "CMOS Logic Gate",
+  "intro": "互补MOS上拉与下拉网络",
+  "principle": "按布尔函数确定输出状态",
+  "equivalent": "逻辑真值表加输出阻抗和传播延时",
+  "params": [
+    {
+      "name": "VIH/VIL",
+      "note": ""
+    },
+    {
+      "name": "VOH/VOL",
+      "note": ""
+    },
+    {
+      "name": "tpd",
+      "note": ""
+    },
+    {
+      "name": "驱动",
+      "note": ""
+    },
+    {
+      "name": "输入电容",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "慢边沿或浮空输入可能造成贯通与误翻转",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX19",
+    "AD10",
+    "AD11",
+    "CP01",
+    "EX21"
+  ]
+}

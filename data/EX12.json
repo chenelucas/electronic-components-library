@@ -1,0 +1,50 @@
+{
+  "id": "EX12",
+  "category": "磁件",
+  "sub": "磁芯材料",
+  "name": "金属粉末磁芯",
+  "en": "Metal Powder Core",
+  "intro": "绝缘包覆磁粉压制成型",
+  "principle": "颗粒间隙形成分布气隙并支持直流储能",
+  "equivalent": "带直流偏置退化的非线性感量和损耗支路",
+  "params": [
+    {
+      "name": "材料",
+      "note": ""
+    },
+    {
+      "name": "有效磁导率",
+      "note": ""
+    },
+    {
+      "name": "偏置曲线",
+      "note": ""
+    },
+    {
+      "name": "损耗",
+      "note": ""
+    },
+    {
+      "name": "温升",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "抗直流偏磁不代表高频低损，比较实际纹波条件",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX11",
+    "EX13",
+    "EX04",
+    "EX05",
+    "EX06"
+  ]
+}

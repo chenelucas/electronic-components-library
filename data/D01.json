@@ -1,0 +1,77 @@
+{
+  "id": "D01",
+  "category": "二极管",
+  "sub": "功率二极管",
+  "name": "普通整流二极管",
+  "en": "Si Rectifier",
+  "intro": "硅 PN / PIN 结，标准恢复型",
+  "principle": "正偏缩小耗尽层，电子与空穴越过 PN 结；反偏扩展耗尽层。",
+  "equivalent": "PN 结＋Cj＋储存电荷",
+  "params": [
+    {
+      "name": "VRRM",
+      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+    },
+    {
+      "name": "IF(AV)",
+      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+    },
+    {
+      "name": "VF",
+      "note": "导通时的端压；按目标电流和温度读曲线，用来估算导通损耗。"
+    },
+    {
+      "name": "trr",
+      "note": "反向恢复的电荷、持续时间或峰值；受正向电流、换流斜率、反压和温度影响。"
+    },
+    {
+      "name": "IFSM",
+      "note": "查明波形、脉宽、次数、冷却和测试电压；一次承受能力不等于周期额定。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "工频桥按实际导通占空和壳温核算平均电流；上电给母线电容充电须按实际浪涌宽度及 I²t 复核，不能用 IF(AV) 代替。",
+  "exampleModels": [],
+  "calc": [
+    "diode"
+  ],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [
+      {
+        "path": "assets/models/D_SOD-123.mesh.json",
+        "title": "贴片二极管 · SOD-123 典型外形",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_SMD.3dshapes/D_SOD-123.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "5fd4e8488bd75b6b0fad9ad82e75257cf19dc83750caac25b29b758def07b636",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+      }
+    ],
+    "internal": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/diode.gif",
+        "title": "二极管正反向切换",
+        "author": "Stefan Riepl（Quark48）",
+        "source": "https://commons.wikimedia.org/wiki/File:Diode_animation.gif",
+        "license": "公有领域",
+        "scope": "通用端口正反向导通示意，不包含反向恢复、肖特基势垒或场效应整流结构。",
+        "sha256": "8df3b50a12b590a200cb49c3dc8f15a86c8538a53e9d4d97c16580ac786ec4fa"
+      }
+    ]
+  },
+  "related": [
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06"
+  ]
+}

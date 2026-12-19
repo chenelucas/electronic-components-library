@@ -1,0 +1,54 @@
+{
+  "id": "EX25",
+  "category": "光电器件",
+  "sub": "探测器",
+  "name": "PIN光电二极管",
+  "en": "PIN Photodiode PD",
+  "intro": "P区、本征层、N区及光窗",
+  "principle": "光生载流子产生光电流",
+  "equivalent": "光电流源并联二极管、结电容和漏电阻",
+  "params": [
+    {
+      "name": "响应度",
+      "note": ""
+    },
+    {
+      "name": "光谱",
+      "note": ""
+    },
+    {
+      "name": "暗电流",
+      "note": ""
+    },
+    {
+      "name": "电容",
+      "note": ""
+    },
+    {
+      "name": "带宽",
+      "note": ""
+    },
+    {
+      "name": "噪声",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "反偏降低电容但可能增加暗电流，跨阻需稳定补偿",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX26",
+    "EX27",
+    "OC01",
+    "OC02",
+    "OC03"
+  ]
+}

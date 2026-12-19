@@ -1,0 +1,66 @@
+{
+  "id": "S01",
+  "category": "晶体管",
+  "sub": "碳化硅开关器件",
+  "name": "平面栅 SiC MOSFET",
+  "en": "Planar SiC",
+  "intro": "平面沟道与体二极管",
+  "principle": "正栅压沿 SiC 表面形成反型沟道，电子由源经沟道与漂移区到漏；本征 PN 体二极管另可反向导通。",
+  "equivalent": "SiC MOS 沟道＋体二极管＋非线性电容",
+  "params": [
+    {
+      "name": "VDS",
+      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+    },
+    {
+      "name": "RDS(on)(Tj)",
+      "note": "用实际驱动电压和最高结温取值；MOS 通道导通损耗近似 I²R。动态导通电阻需要独立测试。"
+    },
+    {
+      "name": "Qg",
+      "note": "门极总电荷或米勒电荷；比较时核对 VDS、ID 和栅压范围，估算驱动功耗与切换时间。"
+    },
+    {
+      "name": "Eoss",
+      "note": "输出/结电容相关参数随端电压变化；换流用电荷或储能数据，不只用单点电容。"
+    },
+    {
+      "name": "第三象限 VF",
+      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "高 dv/dt 半桥核查实际门极电压上下限、共源电感和 Kelvin 源极；热态通态电阻应使用与驱动匹配的曲线。",
+  "exampleModels": [],
+  "calc": [
+    "mos"
+  ],
+  "references": [
+    "dab",
+    "mos"
+  ],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/mos.gif",
+        "title": "N 沟道增强型 MOSFET 的通断",
+        "author": "Osbert Joel / Electrical Classroom",
+        "source": "https://commons.wikimedia.org/wiki/File:N-channel_enhancement_MOSFET_-_Electrical_Classroom.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "通用 N 沟道增强型原理类比：看栅压改变时的导通状态；图中不是所选器件专属剖面，也不代表 SiC 的实际驱动电压。",
+        "sha256": "7027dfa0484431fa9d5bab8955e8ced39c1d4d572853f1661cb71a0172df516a"
+      }
+    ]
+  },
+  "related": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M07"
+  ]
+}

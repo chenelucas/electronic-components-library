@@ -1,0 +1,70 @@
+{
+  "id": "CC03",
+  "category": "电容",
+  "sub": "陶瓷、电解与储能电容",
+  "name": "Ⅱ 类多层陶瓷电容",
+  "en": "X7R / X5R",
+  "intro": "高介电常数与直流偏压效应",
+  "principle": "高介电常数铁电陶瓷多层叠片；实际有效容量可随偏压和老化下降。",
+  "equivalent": "C(V,T,age)＋ESR/ESL",
+  "params": [
+    {
+      "name": "偏压后容量",
+      "note": "对比工作电压与温度下的有效容量；高介电常数陶瓷还应核对老化。"
+    },
+    {
+      "name": "温度特性",
+      "note": "是容量、交流响应或可靠性的约束。核对工作的电压、频率和温度。"
+    },
+    {
+      "name": "老化",
+      "note": "用原厂规定的失效判据、循环次数、温度和负载搭配判断，不假设恒定。"
+    },
+    {
+      "name": "耐压",
+      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+    },
+    {
+      "name": "板弯",
+      "note": "是容量、交流响应或可靠性的约束。核对工作的电压、频率和温度。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "按直流偏压、温度、容差与老化核查有效电容；大封装还要评估板弯开裂。",
+  "exampleModels": [],
+  "calc": [
+    "cap"
+  ],
+  "references": [
+    "boot",
+    "buck",
+    "bias"
+  ],
+  "assets": {
+    "photos": [],
+    "package": [
+      {
+        "path": "assets/models/C_0603_1608Metric.mesh.json",
+        "title": "片式陶瓷电容 · 0603 典型外形",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Capacitor_SMD.3dshapes/C_0603_1608Metric.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "d8b095ab562bf44b3a6bcb4059c87775c51b7c5672480f3b2fdc796f165c8505",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+      }
+    ],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "CC02",
+    "C02",
+    "CC04",
+    "CC05",
+    "CC06"
+  ]
+}

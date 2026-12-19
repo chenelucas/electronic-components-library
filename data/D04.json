@@ -1,0 +1,65 @@
+{
+  "id": "D04",
+  "category": "二极管",
+  "sub": "功率二极管",
+  "name": "硅肖特基二极管",
+  "en": "Si SBD",
+  "intro": "平面型与沟槽型肖特基势垒",
+  "principle": "金属—硅势垒主要由多数载流子导通，换流仍有结电容充放电。",
+  "equivalent": "肖特基势垒＋Cj",
+  "params": [
+    {
+      "name": "VF",
+      "note": "导通时的端压；按目标电流和温度读曲线，用来估算导通损耗。"
+    },
+    {
+      "name": "IR(Tj)",
+      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+    },
+    {
+      "name": "VRRM",
+      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+    },
+    {
+      "name": "Cj",
+      "note": "输出/结电容相关参数随端电压变化；换流用电荷或储能数据，不只用单点电容。"
+    },
+    {
+      "name": "IFSM",
+      "note": "查明波形、脉宽、次数、冷却和测试电压；一次承受能力不等于周期额定。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "低压高频整流比较 VF 与热态反漏的合计损耗；高温反漏可显著抬升结温，反压裕量不足时不能只追求低 VF。",
+  "exampleModels": [],
+  "calc": [
+    "diode"
+  ],
+  "references": [
+    "buck"
+  ],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/diode.gif",
+        "title": "二极管正反向切换",
+        "author": "Stefan Riepl（Quark48）",
+        "source": "https://commons.wikimedia.org/wiki/File:Diode_animation.gif",
+        "license": "公有领域",
+        "scope": "通用端口正反向导通示意，不包含反向恢复、肖特基势垒或场效应整流结构。",
+        "sha256": "8df3b50a12b590a200cb49c3dc8f15a86c8538a53e9d4d97c16580ac786ec4fa"
+      }
+    ]
+  },
+  "related": [
+    "D01",
+    "D02",
+    "D03",
+    "D05",
+    "D06"
+  ]
+}

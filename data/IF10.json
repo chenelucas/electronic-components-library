@@ -1,0 +1,61 @@
+{
+  "id": "IF10",
+  "category": "集成芯片",
+  "sub": "通信接口与外设扩展",
+  "name": "串行接口扩展芯片",
+  "en": "SPI / I²C GPIO",
+  "intro": "并行输入输出与中断",
+  "principle": "通过串行寄存器扩展主机可读写的并行数字引脚。",
+  "equivalent": "I²C/SPI＋方向/数据寄存器＋GPIO",
+  "params": [
+    {
+      "name": "引脚数",
+      "note": "是配置或资源规格；与系统所需通道、分辨率、接口或时序逐项核对。"
+    },
+    {
+      "name": "上电状态",
+      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+    },
+    {
+      "name": "驱动电流",
+      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+    },
+    {
+      "name": "阈值",
+      "note": "器件动作的门槛或时刻；检查上升/下降条件、误差和去抖，不只用典型值。"
+    },
+    {
+      "name": "速率",
+      "note": "区分时钟、采样、数据率与实际吞吐；查看占空比、码型和带宽限制。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "核对端口上电默认方向及总线失败时状态；硬实时保护不依赖串行轮询。",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/open.gif",
+        "title": "开漏输出如何拉低与释放信号",
+        "author": "Em3rgent0rdr",
+        "source": "https://commons.wikimedia.org/wiki/File:Animated_open_drain_output.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用开漏动作，可对照比较器或开漏总线。未演示双向芯片内部、电平偏移或上电行为。",
+        "sha256": "7520868d04107c31236514c68e16480d905e61abbedaca3afc63f6c69385f93d"
+      }
+    ]
+  },
+  "related": [
+    "IF01",
+    "IF02",
+    "IF03",
+    "IF05",
+    "IF06"
+  ]
+}

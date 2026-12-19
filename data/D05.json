@@ -1,0 +1,65 @@
+{
+  "id": "D05",
+  "category": "二极管",
+  "sub": "功率二极管",
+  "name": "碳化硅肖特基二极管",
+  "en": "SiC SBD",
+  "intro": "含结势垒肖特基与合并型 PIN 肖特基结构",
+  "principle": "宽禁带允许较高阻断场；常见 JBS 用 P 区屏蔽反偏电场。MPS 大浪涌时可能有 PN 注入。",
+  "equivalent": "肖特基主通路＋Cj（JBS/MPS 另有 PN 区）",
+  "params": [
+    {
+      "name": "Qc",
+      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+    },
+    {
+      "name": "VF",
+      "note": "导通时的端压；按目标电流和温度读曲线，用来估算导通损耗。"
+    },
+    {
+      "name": "VRRM",
+      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+    },
+    {
+      "name": "IR",
+      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+    },
+    {
+      "name": "IFSM",
+      "note": "查明波形、脉宽、次数、冷却和测试电压；一次承受能力不等于周期额定。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "用于高压硬换流时看电容性电荷、热态 VF 和浪涌；缺少典型少子恢复不代表换流电流为零。",
+  "exampleModels": [],
+  "calc": [
+    "diode"
+  ],
+  "references": [
+    "boost"
+  ],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/diode.gif",
+        "title": "二极管正反向切换",
+        "author": "Stefan Riepl（Quark48）",
+        "source": "https://commons.wikimedia.org/wiki/File:Diode_animation.gif",
+        "license": "公有领域",
+        "scope": "通用端口正反向导通示意，不包含反向恢复、肖特基势垒或场效应整流结构。",
+        "sha256": "8df3b50a12b590a200cb49c3dc8f15a86c8538a53e9d4d97c16580ac786ec4fa"
+      }
+    ]
+  },
+  "related": [
+    "S01",
+    "P08",
+    "D02",
+    "D03",
+    "D01"
+  ]
+}

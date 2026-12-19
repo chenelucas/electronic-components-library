@@ -1,0 +1,56 @@
+{
+  "id": "EX04",
+  "category": "磁件",
+  "sub": "变压器",
+  "name": "工频叠片变压器",
+  "en": "Laminated Mains Transformer",
+  "intro": "叠片硅钢芯和绕组",
+  "principle": "交变磁通在二次绕组感应电压",
+  "equivalent": "理想变压器加励磁支路、漏感和铜阻",
+  "params": [
+    {
+      "name": "频率",
+      "note": ""
+    },
+    {
+      "name": "变比",
+      "note": ""
+    },
+    {
+      "name": "VA",
+      "note": ""
+    },
+    {
+      "name": "绝缘",
+      "note": ""
+    },
+    {
+      "name": "温升",
+      "note": ""
+    },
+    {
+      "name": "空载损耗",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "低频依照伏秒校核，避免将工频件直接用于高频",
+  "exampleModels": [],
+  "calc": [
+    "turns"
+  ],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX05",
+    "EX06",
+    "EX07",
+    "EX08",
+    "EX09"
+  ]
+}

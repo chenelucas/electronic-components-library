@@ -1,0 +1,65 @@
+{
+  "id": "M04",
+  "category": "晶体管",
+  "sub": "硅功率 MOSFET",
+  "name": "超结 MOSFET",
+  "en": "SJ MOS",
+  "intro": "交替排列的 P 柱与 N 柱",
+  "principle": "P/N 柱在关断时横向耗尽并平衡空间电荷；导通主要经 N 柱。P/N 柱不是栅结构。",
+  "equivalent": "受控沟道＋超结漂移区＋体二极管",
+  "params": [
+    {
+      "name": "RDS(on)",
+      "note": "用实际驱动电压和最高结温取值；MOS 通道导通损耗近似 I²R。动态导通电阻需要独立测试。"
+    },
+    {
+      "name": "Qoss",
+      "note": "输出/结电容相关参数随端电压变化；换流用电荷或储能数据，不只用单点电容。"
+    },
+    {
+      "name": "Eoss",
+      "note": "输出/结电容相关参数随端电压变化；换流用电荷或储能数据，不只用单点电容。"
+    },
+    {
+      "name": "Qrr",
+      "note": "反向恢复的电荷、持续时间或峰值；受正向电流、换流斜率、反压和温度影响。"
+    },
+    {
+      "name": "VDS",
+      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "高压 LLC 关注低压区非线性 Coss 对死区的影响；若体二极管硬换流，还需单独核查 Qrr 与其测试条件。",
+  "exampleModels": [],
+  "calc": [
+    "mos"
+  ],
+  "references": [
+    "mos"
+  ],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/mos.gif",
+        "title": "N 沟道增强型 MOSFET 的通断",
+        "author": "Osbert Joel / Electrical Classroom",
+        "source": "https://commons.wikimedia.org/wiki/File:N-channel_enhancement_MOSFET_-_Electrical_Classroom.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "通用 N 沟道增强型原理类比：看栅压改变时的导通状态；图中不是所选器件专属剖面，也不代表 SiC 的实际驱动电压。",
+        "sha256": "7027dfa0484431fa9d5bab8955e8ced39c1d4d572853f1661cb71a0172df516a"
+      }
+    ]
+  },
+  "related": [
+    "M01",
+    "M02",
+    "M03",
+    "M05",
+    "M06"
+  ]
+}

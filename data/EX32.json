@@ -1,0 +1,52 @@
+{
+  "id": "EX32",
+  "category": "频率器件",
+  "sub": "无源谐振器",
+  "name": "石英晶体",
+  "en": "Quartz Crystal XTAL",
+  "intro": "石英薄片、电极和保护壳",
+  "principle": "压电机电耦合产生高Q谐振",
+  "equivalent": "动态RLC串联支路与并联静电电容",
+  "params": [
+    {
+      "name": "频率",
+      "note": ""
+    },
+    {
+      "name": "负载电容",
+      "note": ""
+    },
+    {
+      "name": "ESR",
+      "note": ""
+    },
+    {
+      "name": "驱动功率",
+      "note": ""
+    },
+    {
+      "name": "温漂",
+      "note": ""
+    },
+    {
+      "name": "老化",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "需要外部振荡环路，核查起振裕量与负载电容",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX34",
+    "EX33",
+    "EX35"
+  ]
+}

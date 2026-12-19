@@ -1,0 +1,52 @@
+{
+  "id": "EX09",
+  "category": "磁件",
+  "sub": "耦合磁件",
+  "name": "储能耦合电感",
+  "en": "Coupled Inductor",
+  "intro": "多个储能绕组共用磁路",
+  "principle": "同名端与耦合系数决定纹波互抵或叠加",
+  "equivalent": "L1、L2和互感M组成的耦合矩阵",
+  "params": [
+    {
+      "name": "自感",
+      "note": ""
+    },
+    {
+      "name": "耦合系数",
+      "note": ""
+    },
+    {
+      "name": "饱和电流",
+      "note": ""
+    },
+    {
+      "name": "点位",
+      "note": ""
+    },
+    {
+      "name": "损耗",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "按各绕组直流与纹波共同验证，不能只看单绕组额定",
+  "exampleModels": [],
+  "calc": [
+    "magnet"
+  ],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX04",
+    "EX05",
+    "EX06",
+    "EX07",
+    "EX08"
+  ]
+}

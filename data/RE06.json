@@ -1,0 +1,49 @@
+{
+  "id": "RE06",
+  "category": "电阻",
+  "sub": "固定电阻",
+  "name": "金属箔电阻",
+  "en": "Foil",
+  "intro": "低温漂精密箔片",
+  "principle": "图形化金属箔构成电阻；基底与箔材共同影响热漂移。",
+  "equivalent": "R(T,P)＋寄生 L/C",
+  "params": [
+    {
+      "name": "TCR",
+      "note": "规定温度/电压范围的相对变化；既核对典型曲线，也核对保证上限。"
+    },
+    {
+      "name": "功率系数",
+      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+    },
+    {
+      "name": "长期稳定性",
+      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+    },
+    {
+      "name": "热电势",
+      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "箔电阻适合低温漂精密测量，布板注意焊接应力与热电势，低阻款优先四端取样。",
+  "exampleModels": [],
+  "calc": [
+    "resistor",
+    "divider"
+  ],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "RE01",
+    "RE02",
+    "RE03",
+    "RE04",
+    "RE05"
+  ]
+}

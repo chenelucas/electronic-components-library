@@ -1,0 +1,52 @@
+{
+  "id": "I01",
+  "category": "晶体管",
+  "sub": "IGBT 与 IEGT",
+  "name": "穿通型绝缘栅双极晶体管",
+  "en": "PT-IGBT",
+  "intro": "带缓冲层的平面栅结构",
+  "principle": "导通时 MOS 沟道注入电子，集电极注入空穴调制漂移电阻；背面缓冲层限制电场延伸。",
+  "equivalent": "MOS 控制的双极通路＋存储电荷",
+  "params": [
+    {
+      "name": "VCES",
+      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+    },
+    {
+      "name": "VCE(sat)",
+      "note": "IGBT 或 BJT 的导通压降，随电流、温度及栅极/基极驱动变化。"
+    },
+    {
+      "name": "Eon/Eoff",
+      "note": "用实际母线、输出负载、频率、驱动条件与结温比较；必要时拆为各损耗来源。"
+    },
+    {
+      "name": "尾电流",
+      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+    },
+    {
+      "name": "SOA",
+      "note": "核对电压、电流、脉宽、热边界或短路持续时间；不能仅凭峰值电流判断。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "按原驱动夹位与壳温对照 VCE(sat)、Eoff 与关断尾电流；旧式穿通型不应默认拥有可并联的正温度系数。",
+  "exampleModels": [],
+  "calc": [],
+  "references": [
+    "igbt"
+  ],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "EX14"
+  ]
+}

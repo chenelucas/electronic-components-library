@@ -1,0 +1,50 @@
+{
+  "id": "EX15",
+  "category": "晶体管",
+  "sub": "晶闸管",
+  "name": "双向晶闸管",
+  "en": "Triode for AC TRIAC",
+  "intro": "双向触发结构及公共门极",
+  "principle": "正负半周可触发并维持至电流低于保持值",
+  "equivalent": "反并联SCR功能等效加象限触发差异",
+  "params": [
+    {
+      "name": "VDRM",
+      "note": ""
+    },
+    {
+      "name": "IT(RMS)",
+      "note": ""
+    },
+    {
+      "name": "IGT",
+      "note": ""
+    },
+    {
+      "name": "IH",
+      "note": ""
+    },
+    {
+      "name": "换向dv/dt",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "感性负载须检查换向和重触发",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX14",
+    "I01",
+    "I02",
+    "I03",
+    "I04"
+  ]
+}

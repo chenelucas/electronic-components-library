@@ -1,0 +1,52 @@
+{
+  "id": "EX31",
+  "category": "连接器件",
+  "sub": "功率连接",
+  "name": "压接环形端子",
+  "en": "Crimp Ring Terminal",
+  "intro": "封闭环舌与导线压接筒",
+  "principle": "压接保持导线，环舌经螺栓夹紧导电",
+  "equivalent": "压接与螺栓接触的串联电阻",
+  "params": [
+    {
+      "name": "线径",
+      "note": ""
+    },
+    {
+      "name": "螺柱尺寸",
+      "note": ""
+    },
+    {
+      "name": "压接高度",
+      "note": ""
+    },
+    {
+      "name": "拉脱力",
+      "note": ""
+    },
+    {
+      "name": "温升",
+      "note": ""
+    },
+    {
+      "name": "扭矩",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "螺栓主要提供夹紧力，不能默认由螺纹载流",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX28",
+    "EX29",
+    "EX30"
+  ]
+}

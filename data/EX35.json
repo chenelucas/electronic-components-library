@@ -1,0 +1,48 @@
+{
+  "id": "EX35",
+  "category": "频率器件",
+  "sub": "有源时钟",
+  "name": "温补晶体振荡器",
+  "en": "Temperature Compensated Crystal Oscillator TCXO",
+  "intro": "晶体振荡器与温度补偿电路",
+  "principle": "按温度修正频率变化",
+  "equivalent": "受温度和补偿残差调制的时钟源",
+  "params": [
+    {
+      "name": "温度稳定度",
+      "note": ""
+    },
+    {
+      "name": "老化",
+      "note": ""
+    },
+    {
+      "name": "相噪",
+      "note": ""
+    },
+    {
+      "name": "输出摆幅",
+      "note": ""
+    },
+    {
+      "name": "功耗",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "补偿不等于零误差，系统需叠加老化和初始公差",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX33",
+    "EX32",
+    "EX34"
+  ]
+}

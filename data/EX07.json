@@ -1,0 +1,56 @@
+{
+  "id": "EX07",
+  "category": "磁件",
+  "sub": "变压器",
+  "name": "平面变压器",
+  "en": "Planar Transformer",
+  "intro": "平面铜箔或PCB绕组夹在磁芯中",
+  "principle": "绕组交变电流建立互感",
+  "equivalent": "变比模型加漏感、层间电容及交流电阻",
+  "params": [
+    {
+      "name": "变比",
+      "note": ""
+    },
+    {
+      "name": "漏感",
+      "note": ""
+    },
+    {
+      "name": "寄生电容",
+      "note": ""
+    },
+    {
+      "name": "铜厚",
+      "note": ""
+    },
+    {
+      "name": "磁芯损耗",
+      "note": ""
+    },
+    {
+      "name": "绝缘",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "交错绕法可减漏感但可能增层间电容",
+  "exampleModels": [],
+  "calc": [
+    "turns"
+  ],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX04",
+    "EX05",
+    "EX06",
+    "EX08",
+    "EX09"
+  ]
+}

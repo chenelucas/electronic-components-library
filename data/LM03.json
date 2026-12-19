@@ -1,0 +1,62 @@
+{
+  "id": "LM03",
+  "category": "磁件",
+  "sub": "电感、磁珠与变压器",
+  "name": "一体成型电感",
+  "en": "Molded L",
+  "intro": "金属磁粉包覆线圈",
+  "principle": "线圈压封在磁粉复合体中，常见分布气隙与软饱和。",
+  "equivalent": "L(I,T)＋DCR＋磁芯损耗",
+  "params": [
+    {
+      "name": "Isat 定义",
+      "note": "核对降感判据、直流偏置和温度；饱和电流与热限制电流是两件事。"
+    },
+    {
+      "name": "温升电流",
+      "note": "热边界决定能否使用额定功率；需区分持续热阻与短脉冲热阻抗。"
+    },
+    {
+      "name": "L-I 曲线",
+      "note": "核对降感判据、直流偏置和温度；饱和电流与热限制电流是两件事。"
+    },
+    {
+      "name": "损耗",
+      "note": "用实际母线、输出负载、频率、驱动条件与结温比较；必要时拆为各损耗来源。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "一体成型电感用实际叠加直流和交流纹波评估损耗，厂家给出的饱和指标可能采用不同下降比例。",
+  "exampleModels": [],
+  "calc": [
+    "magnet"
+  ],
+  "references": [
+    "buck",
+    "boost"
+  ],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/lc.gif",
+        "title": "LC 回路的磁场与电场储能交换",
+        "author": "Chetvorno",
+        "source": "https://commons.wikimedia.org/wiki/File:Tuned_circuit_animation_3_300ms.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用线圈储能示例，电流和磁场随振荡变化；不表示某种封装的磁路、偏置与饱和。",
+        "sha256": "d1c217ab9768afac5451d76fd83e20f4ce7414ef636ba5a602163f54f9c6b401"
+      }
+    ]
+  },
+  "related": [
+    "LM01",
+    "LM02",
+    "LM04",
+    "LM05",
+    "LM09"
+  ]
+}

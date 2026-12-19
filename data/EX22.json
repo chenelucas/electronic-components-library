@@ -1,0 +1,54 @@
+{
+  "id": "EX22",
+  "category": "集成芯片",
+  "sub": "数据转换",
+  "name": "逐次逼近ADC",
+  "en": "Successive Approximation ADC SAR",
+  "intro": "采样保持、比较器、内部DAC与逐次逼近逻辑",
+  "principle": "逐位试码逼近输入电压",
+  "equivalent": "采样开关和电容加量化、噪声与转换延时",
+  "params": [
+    {
+      "name": "位数",
+      "note": ""
+    },
+    {
+      "name": "采样速率",
+      "note": ""
+    },
+    {
+      "name": "采集时间",
+      "note": ""
+    },
+    {
+      "name": "ENOB",
+      "note": ""
+    },
+    {
+      "name": "INL",
+      "note": ""
+    },
+    {
+      "name": "输入范围",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "驱动要在采样窗口内稳定，不能只看静态分辨率",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX23",
+    "EX24",
+    "AD10",
+    "AD11",
+    "CP01"
+  ]
+}

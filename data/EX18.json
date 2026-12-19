@@ -1,0 +1,49 @@
+{
+  "id": "EX18",
+  "category": "继电器",
+  "sub": "接触器",
+  "name": "功率接触器",
+  "en": "Power Contactor",
+  "intro": "电磁机构、主触点和灭弧结构",
+  "principle": "线圈驱动触点，机械开断切离主电路",
+  "equivalent": "R/L线圈、机械延时、接触电阻和弧支路",
+  "params": [
+    {
+      "name": "使用类别",
+      "note": ""
+    },
+    {
+      "name": "AC/DC分断",
+      "note": ""
+    },
+    {
+      "name": "线圈电压",
+      "note": ""
+    },
+    {
+      "name": "电寿命",
+      "note": ""
+    },
+    {
+      "name": "辅助触点",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "直流分断不可套用交流额定，确认极性和灭弧方式",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX16",
+    "EX17",
+    "RY02",
+    "RY03"
+  ]
+}

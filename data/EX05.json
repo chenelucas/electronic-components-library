@@ -1,0 +1,56 @@
+{
+  "id": "EX05",
+  "category": "磁件",
+  "sub": "变压器",
+  "name": "高频电源变压器",
+  "en": "High-frequency Power Transformer",
+  "intro": "高频磁芯和隔离绕组",
+  "principle": "交变磁通在绕组之间传递能量",
+  "equivalent": "理想变压器加励磁电感、漏感、分布电容",
+  "params": [
+    {
+      "name": "变比",
+      "note": ""
+    },
+    {
+      "name": "励磁电感",
+      "note": ""
+    },
+    {
+      "name": "漏感",
+      "note": ""
+    },
+    {
+      "name": "耐压",
+      "note": ""
+    },
+    {
+      "name": "损耗",
+      "note": ""
+    },
+    {
+      "name": "温升",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "核查伏秒和绕组交流损耗，使用实际波形",
+  "exampleModels": [],
+  "calc": [
+    "turns"
+  ],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX04",
+    "EX06",
+    "EX07",
+    "EX08",
+    "EX09"
+  ]
+}

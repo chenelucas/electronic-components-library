@@ -1,0 +1,50 @@
+{
+  "id": "EX23",
+  "category": "集成芯片",
+  "sub": "数据转换",
+  "name": "过采样模数转换器",
+  "en": "Delta-Sigma ADC",
+  "intro": "调制器与数字抽取滤波器",
+  "principle": "将量化噪声移向高频并由数字滤波衰减",
+  "equivalent": "调制器、抽取滤波和群延迟",
+  "params": [
+    {
+      "name": "输出速率",
+      "note": ""
+    },
+    {
+      "name": "有效位数",
+      "note": ""
+    },
+    {
+      "name": "带宽",
+      "note": ""
+    },
+    {
+      "name": "延迟",
+      "note": ""
+    },
+    {
+      "name": "工频抑制",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "闭环快保护须关注滤波延迟",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX22",
+    "EX24",
+    "AD10",
+    "AD11",
+    "CP01"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "RE04": {
+    "path": "assets/models/R_0603_1608Metric.mesh.json",
+    "title": "片式电阻 · 0603 典型外形",
+    "kind": "package-3d",
+    "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Resistor_SMD.3dshapes/R_0603_1608Metric.wrl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+    "licensePath": "assets/models/LICENSE-KICAD.md",
+    "sourceSHA256": "eadfec9e71c67b1dd3910c72b45d811a06f0ab5397d0609354b10e9a3a4c1fdd",
+    "attribution": "Copyright (C) 2018, kicad StepUp",
+    "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+  },
+  "CC02": {
+    "path": "assets/models/C_0603_1608Metric.mesh.json",
+    "title": "片式陶瓷电容 · 0603 典型外形",
+    "kind": "package-3d",
+    "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Capacitor_SMD.3dshapes/C_0603_1608Metric.wrl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+    "licensePath": "assets/models/LICENSE-KICAD.md",
+    "sourceSHA256": "d8b095ab562bf44b3a6bcb4059c87775c51b7c5672480f3b2fdc796f165c8505",
+    "attribution": "Copyright (C) 2017, kicad StepUp",
+    "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+  },
+  "CC03": {
+    "path": "assets/models/C_0603_1608Metric.mesh.json",
+    "title": "片式陶瓷电容 · 0603 典型外形",
+    "kind": "package-3d",
+    "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Capacitor_SMD.3dshapes/C_0603_1608Metric.wrl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+    "licensePath": "assets/models/LICENSE-KICAD.md",
+    "sourceSHA256": "d8b095ab562bf44b3a6bcb4059c87775c51b7c5672480f3b2fdc796f165c8505",
+    "attribution": "Copyright (C) 2017, kicad StepUp",
+    "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+  },
+  "D01": {
+    "path": "assets/models/D_SOD-123.mesh.json",
+    "title": "贴片二极管 · SOD-123 典型外形",
+    "kind": "package-3d",
+    "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_SMD.3dshapes/D_SOD-123.wrl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+    "licensePath": "assets/models/LICENSE-KICAD.md",
+    "sourceSHA256": "5fd4e8488bd75b6b0fad9ad82e75257cf19dc83750caac25b29b758def07b636",
+    "attribution": "Copyright (C) 2017, kicad StepUp",
+    "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+  },
+  "QB01": {
+    "path": "assets/models/TO-220-3_Vertical.mesh.json",
+    "title": "分立器件 · 直立 TO-220-3 典型外形",
+    "kind": "package-3d",
+    "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+    "licensePath": "assets/models/LICENSE-KICAD.md",
+    "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+    "attribution": "KiCad Libraries community",
+    "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+  }
+}

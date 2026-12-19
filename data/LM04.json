@@ -1,0 +1,65 @@
+{
+  "id": "LM04",
+  "category": "磁件",
+  "sub": "电感、磁珠与变压器",
+  "name": "工字电感",
+  "en": "Drum Core",
+  "intro": "鼓形磁芯与漆包线",
+  "principle": "绕组绕在线轴形磁芯上；有无磁屏蔽影响漏磁。",
+  "equivalent": "L(I)＋DCR＋寄生 C 与漏磁",
+  "params": [
+    {
+      "name": "L",
+      "note": "用于评估磁路、偏置或损耗。以实际频率、电流和热边界复核。"
+    },
+    {
+      "name": "Isat",
+      "note": "核对降感判据、直流偏置和温度；饱和电流与热限制电流是两件事。"
+    },
+    {
+      "name": "温升电流",
+      "note": "热边界决定能否使用额定功率；需区分持续热阻与短脉冲热阻抗。"
+    },
+    {
+      "name": "DCR",
+      "note": "反映损耗或小信号变化率；按工作频率、温度、偏置和安装条件取值。"
+    },
+    {
+      "name": "屏蔽",
+      "note": "用于评估磁路、偏置或损耗。以实际频率、电流和热边界复核。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "鼓形磁芯常有较强边缘漏磁；远离高阻采样节点并结合屏蔽与摆放方向调试串扰。",
+  "exampleModels": [],
+  "calc": [
+    "magnet"
+  ],
+  "references": [
+    "buck"
+  ],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/lc.gif",
+        "title": "LC 回路的磁场与电场储能交换",
+        "author": "Chetvorno",
+        "source": "https://commons.wikimedia.org/wiki/File:Tuned_circuit_animation_3_300ms.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用线圈储能示例，电流和磁场随振荡变化；不表示某种封装的磁路、偏置与饱和。",
+        "sha256": "d1c217ab9768afac5451d76fd83e20f4ce7414ef636ba5a602163f54f9c6b401"
+      }
+    ]
+  },
+  "related": [
+    "LM01",
+    "LM02",
+    "LM03",
+    "LM05",
+    "LM09"
+  ]
+}

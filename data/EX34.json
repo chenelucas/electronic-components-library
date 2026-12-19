@@ -1,0 +1,48 @@
+{
+  "id": "EX34",
+  "category": "频率器件",
+  "sub": "无源谐振器",
+  "name": "陶瓷谐振器",
+  "en": "Ceramic Resonator",
+  "intro": "压电陶瓷谐振片，可集成负载电容",
+  "principle": "通过机电谐振选频",
+  "equivalent": "动态RLC支路、静电电容及可选内置负载电容",
+  "params": [
+    {
+      "name": "频率",
+      "note": ""
+    },
+    {
+      "name": "初始公差",
+      "note": ""
+    },
+    {
+      "name": "温漂",
+      "note": ""
+    },
+    {
+      "name": "ESR",
+      "note": ""
+    },
+    {
+      "name": "内置电容",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "先判断频率精度预算，再决定替代石英晶体",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX32",
+    "EX33",
+    "EX35"
+  ]
+}

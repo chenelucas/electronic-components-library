@@ -1,0 +1,53 @@
+{
+  "id": "EX16",
+  "category": "继电器",
+  "sub": "固态继电器",
+  "name": "交流固态继电器",
+  "en": "AC Solid-State Relay AC SSR",
+  "intro": "隔离输入、触发级和双向输出",
+  "principle": "输入控制交流负载通断，有过零或随机触发类型",
+  "equivalent": "光隔离驱动加TRIAC或反并联SCR",
+  "params": [
+    {
+      "name": "工作电压",
+      "note": ""
+    },
+    {
+      "name": "通态压降",
+      "note": ""
+    },
+    {
+      "name": "漏电",
+      "note": ""
+    },
+    {
+      "name": "最小负载",
+      "note": ""
+    },
+    {
+      "name": "浪涌",
+      "note": ""
+    },
+    {
+      "name": "热阻",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "关断仍有漏电，交流型不能替代直流型",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX17",
+    "EX18",
+    "RY02",
+    "RY03"
+  ]
+}

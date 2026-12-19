@@ -1,0 +1,52 @@
+{
+  "id": "EX33",
+  "category": "频率器件",
+  "sub": "有源时钟",
+  "name": "有源晶体振荡器",
+  "en": "Crystal Oscillator XO",
+  "intro": "石英与振荡放大、整形输出电路",
+  "principle": "自持振荡并输出可用的时钟信号",
+  "equivalent": "时钟源加相位噪声、输出阻抗及上电延时",
+  "params": [
+    {
+      "name": "频率",
+      "note": ""
+    },
+    {
+      "name": "精度",
+      "note": ""
+    },
+    {
+      "name": "抖动",
+      "note": ""
+    },
+    {
+      "name": "启动时间",
+      "note": ""
+    },
+    {
+      "name": "电源",
+      "note": ""
+    },
+    {
+      "name": "逻辑电平",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "不能替代无源晶体直插其驱动引脚",
+  "exampleModels": [],
+  "calc": [],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX35",
+    "EX32",
+    "EX34"
+  ]
+}

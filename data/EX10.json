@@ -1,0 +1,52 @@
+{
+  "id": "EX10",
+  "category": "磁件",
+  "sub": "EMI磁件",
+  "name": "共模扼流圈",
+  "en": "Common-Mode Choke CMC",
+  "intro": "对称绕组共用高磁导磁芯",
+  "principle": "共模磁通同向增强，差模磁通理想抵消",
+  "equivalent": "同相耦合电感加漏感、分布电容和铜阻",
+  "params": [
+    {
+      "name": "共模阻抗",
+      "note": ""
+    },
+    {
+      "name": "差模漏感",
+      "note": ""
+    },
+    {
+      "name": "额定电流",
+      "note": ""
+    },
+    {
+      "name": "耐压",
+      "note": ""
+    },
+    {
+      "name": "谐振频率",
+      "note": ""
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "核查阻抗频谱及电流不平衡导致的饱和",
+  "exampleModels": [],
+  "calc": [
+    "magnet"
+  ],
+  "references": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "EX04",
+    "EX05",
+    "EX06",
+    "EX07",
+    "EX08"
+  ]
+}

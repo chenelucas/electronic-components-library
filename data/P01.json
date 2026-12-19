@@ -1,0 +1,52 @@
+{
+  "id": "P01",
+  "category": "晶体管",
+  "sub": "功率开关模块",
+  "name": "单开关 IGBT 模块",
+  "en": "Single",
+  "intro": "IGBT 并联芯片与反并联续流二极管",
+  "principle": "MOS 栅建立沟道后导通 IGBT，代表模块可带并联芯片和反并联二极管。",
+  "equivalent": "IGBT＋可选反并联二极管",
+  "params": [
+    {
+      "name": "VCES",
+      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+    },
+    {
+      "name": "IC",
+      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+    },
+    {
+      "name": "VCE(sat)",
+      "note": "IGBT 或 BJT 的导通压降，随电流、温度及栅极/基极驱动变化。"
+    },
+    {
+      "name": "Eon/Eoff",
+      "note": "用实际母线、输出负载、频率、驱动条件与结温比较；必要时拆为各损耗来源。"
+    },
+    {
+      "name": "热阻",
+      "note": "热边界决定能否使用额定功率；需区分持续热阻与短脉冲热阻抗。"
+    }
+  ],
+  "origin": "V4审核目录",
+  "engineering": "确认是否带续流二极管和 Kelvin 发射极，按芯片而不是模块外形核对热阻；开关损耗依赖母排电感和门极环路。",
+  "exampleModels": [],
+  "calc": [],
+  "references": [
+    "igbt"
+  ],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "animations": []
+  },
+  "related": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05"
+  ]
+}

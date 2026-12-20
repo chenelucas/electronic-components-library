@@ -1,7 +1,8 @@
+import {applications} from './applications.mjs';
 import {caps,groups,indexCaps,withCap,capSpecs} from './cap-parts.mjs';
 import {resistorSpecs} from './res-parts.mjs';
 import {parts,withPart,indexResistors,componentPage,bindComponent} from './res-ui.mjs?v=1.0.3';
-import {profileHtml,specs,comparePlot} from './detail.mjs';
+import {profileHtml,specs,comparePlot} from './detail.mjs?v=1.0.4';
 import {labels} from './illustrate.mjs';
 import {CALC,calculate,defaults} from './calc.mjs';
 import {PARAM,MOSPLUS,CAPPLUS,COMP} from './notes.mjs';
@@ -22,7 +23,7 @@ function mergeDrafts(payload,known){
   if(!catalog.categories.includes(x.category)||!str(x.sub,80)||!str(x.name,100)||!str(x.en,140)||!str(x.intro)||!str(x.principle)||!str(x.equivalent))throw Error('缺少器件名称、已知分类或原理字段：'+x.id);
   if(!Array.isArray(x.params)||x.params.length<3||x.params.length>24||!x.params.every(p=>p&&str(p.name,80)&&str(p.note,500)))throw Error('至少填写 3 个参数及解释：'+x.id);
   q.add(x.id);
-  return {id:x.id,category:x.category,sub:x.sub.trim(),name:x.name.trim(),en:x.en.trim(),intro:x.intro.trim(),principle:x.principle.trim(),equivalent:x.equivalent.trim(),params:x.params.map(p=>({name:p.name.trim(),note:p.note.trim()})),engineering:str(x.engineering)?x.engineering.trim():'',origin:'本地导入，未审核',exampleModels:[],assets:{photos:[],package:[],internal:[],animations:[]},calc:[],references:[],related:[]};
+  return {id:x.id,category:x.category,sub:x.sub.trim(),name:x.name.trim(),en:x.en.trim(),intro:x.intro.trim(),principle:x.principle.trim(),equivalent:x.equivalent.trim(),params:x.params.map(p=>({name:p.name.trim(),note:p.note.trim()})),applications:str(x.applications,500)?x.applications.trim():'',engineering:str(x.engineering)?x.engineering.trim():'',origin:'本地导入，未审核',exampleModels:[],assets:{photos:[],package:[],internal:[],animations:[]},calc:[],references:[],related:[]};
  });
 }
 function applyDrafts(rows){
@@ -30,7 +31,7 @@ function applyDrafts(rows){
  localDrafts=rows;
  for(const d of rows){
   loaded.set(d.id,Promise.resolve(d));
-  catalog.items.push({id:d.id,category:d.category,sub:d.sub,name:d.name,en:d.en,origin:d.origin,exampleModels:[],terms:d.params.map(p=>p.name),coverage:{photos:false,package:false,internal:false,animations:false,reference:false,application:false,calculator:false,selection:false}});
+  catalog.items.push({id:d.id,category:d.category,sub:d.sub,name:d.name,en:d.en,origin:d.origin,exampleModels:[],terms:[...d.params.map(p=>p.name),d.applications],coverage:{photos:false,package:false,internal:false,animations:false,reference:false,application:false,calculator:false,selection:false}});
  }
 }
 
@@ -42,7 +43,11 @@ function theme(){document.documentElement.dataset.theme=settings.theme;$('theme'
 theme();
 async function get(path){const r=await fetch(path);if(!r.ok)throw Error('读取失败：'+path);return r.json()}
 function row(id){return catalog.items.find(x=>x.id===id)}
-function getDetail(i){if(!loaded.has(i))loaded.set(i,get('./data/'+i+'.json').then(withPart).then(withCap).catch(e=>{loaded.delete(i);throw e}));return loaded.get(i);}
+function withApplications(d){
+ const uses=applications[d.id]||d.profile?.applications||d.example?.use||'';
+ return {...d,applications:uses,profile:d.profile?{...d.profile,applications:uses}:d.profile};
+}
+function getDetail(i){if(!loaded.has(i))loaded.set(i,get('./data/'+i+'.json').then(withPart).then(withCap).then(withApplications).catch(e=>{loaded.delete(i);throw e}));return loaded.get(i);}
 function entry(id){return '<button class="treeEntry" type="button" data-id="'+E(id)+'" '+(id===selected&&page==='device'?'aria-current="true"':'')+'>'+E(row(id)?.name||id)+'</button>';}
 function section(id,title,body){return '<section class="panel" id="'+id+'"><h2>'+title+'</h2>'+body+'</section>'}
 const hint=s=>'<p class="muted caption">'+E(s)+'</p>';
@@ -59,7 +64,7 @@ function ranked(){
   if($('availability').value&&!x.coverage[$('availability').value])return false;
   if(mode==='stars'&&!settings.stars.includes(x.id))return false;
   if(mode==='history'&&!settings.recent.includes(x.id))return false;
-  let txt=searchIndex.get(x);if(!txt){txt=[x.id,x.name,x.en,x.sub,x.category,...x.terms,...x.exampleModels,...(x.labs||[]),...(x.also||[])].join(' ').normalize('NFKC').toLowerCase();searchIndex.set(x,txt)}
+  let txt=searchIndex.get(x);if(!txt){txt=[x.id,x.name,x.en,x.sub,x.category,applications[x.id]||'',...x.terms,...x.exampleModels,...(x.labs||[]),...(x.also||[])].join(' ').normalize('NFKC').toLowerCase();searchIndex.set(x,txt)}
   const compact=v=>v.replace(/[^a-z0-9一-龥]+/gi,'');
   if(q.length&&q.every(t=>compact(t)&&compact(txt).includes(compact(t))))return true;
   return q.every(t=>txt.includes(t));
@@ -114,7 +119,8 @@ function refList(d){return d.references.map(id=>refs[id]).filter(Boolean);}
 function refLink(r){return '<a target="_blank" rel="noreferrer" href="'+foreign(r.url)+'">'+E(r.title)+'</a> <small>'+E(r.author)+' · '+E(r.type)+'</small>'}
 function deviceHtml(d){
  const photoHTML=d.assets.photos.map(photo).join('');
- const intro='<section class="panel" id="intro"><p class="muted">'+E(d.category+' / '+d.sub+' / '+d.id)+'</p><h1>'+E(d.name)+'</h1><p>'+E(d.en)+'</p>'+(d.origin==='本地导入，未审核'?missing('本地导入条目，未审核，不进入正式数据库。'):'')+'<div class="row actions"><button id="favorite">'+(settings.stars.includes(d.id)?'★ 已收藏':'☆ 收藏')+'</button><button id="compareAdd">'+(settings.compare.includes(d.id)?'已加入对比':'加入对比')+'</button></div><div class="quick">'+[['detail','详细'],['parameters','参数'],['models','3D'],['motion','动画'],['application','应用'],['design','选型与计算'],['references','来源']].map(([a,b])=>'<button data-jump="'+a+'">'+b+'</button>').join('')+'</div>'+profileHtml(d,E,photoHTML)+'</section>';
+ const uses=d.applications?'<div class="uses"><strong>应用场景：</strong><span>'+d.applications.split('、').map((v,i,all)=>'<span class="useItem">'+E(v)+(i+1<all.length?'、':'')+'</span>').join('')+'</span></div>':'';
+ const intro='<section class="panel" id="intro"><p class="muted">'+E(d.category+' / '+d.sub+' / '+d.id)+'</p><h1>'+E(d.name)+'</h1><p>'+E(d.en)+'</p>'+uses+(d.origin==='本地导入，未审核'?missing('本地导入条目，未审核，不进入正式数据库。'):'')+'<div class="row actions"><button id="favorite">'+(settings.stars.includes(d.id)?'★ 已收藏':'☆ 收藏')+'</button><button id="compareAdd">'+(settings.compare.includes(d.id)?'已加入对比':'加入对比')+'</button></div><div class="quick">'+[['detail','详细'],['parameters','参数'],['models','3D'],['motion','动画'],['application','应用'],['design','选型与计算'],['references','来源']].map(([a,b])=>'<button data-jump="'+a+'">'+b+'</button>').join('')+'</div>'+profileHtml(d,E,photoHTML)+'</section>';
  const details=section('detail','详细介绍','<p>'+E(d.principle)+'</p>'+(d.example?'<p>'+E(d.example.detail)+'</p>':'')+(d.profile?'<p><b>结构与工艺　</b>'+E(d.profile.process)+'</p>':'')+'<div class="callout"><strong>简化等效　</strong>'+E(d.equivalent)+'</div>');
  const ps=section('parameters','关键参数',specs(d,E)+paramsHtml(d));
  const models=section('models','3D 外观、内部结构与爆炸图',
@@ -196,7 +202,7 @@ async function comparisons(){
  let details='';
  if(active.length){details='<div class="table"><table><thead><tr><th>对比维度</th>'+active.map(r=>'<th>'+E(r.name)+' <button data-remove="'+r.id+'">移除</button></th>').join('')+'</tr></thead><tbody>'+
   [['内部结构','intro'],['工作原理','principle'],['简化等效','equivalent'],['选型边界','engineering'],...(active.some(d=>d.resistorGuide)?[['参考系列','resSeries']]:[])].map(([label,k])=>'<tr><th>'+label+'</th>'+active.map(d=>'<td>'+E(k==='resSeries'?d.resistorGuide?.brand||'—':d[k]||'暂无已核具体建议')+'</td>').join('')+'</tr>').join('')+
-  [['常见封装','packages'],['应用','applications'],['工艺与限制','process'],['排查方法','check']].map(([label,k])=>'<tr><th>'+label+'</th>'+active.map(d=>'<td>'+E(d.profile?.[k]||'待核')+'</td>').join('')+'</tr>').join('')+'<tr><th>关键参数</th>'+active.map(d=>'<td>'+d.params.map(p=>E(p.name)).join('、')+'</td>').join('')+'</tr>'+
+  [['常见封装','packages'],['应用场景','applications'],['工艺与限制','process'],['排查方法','check']].map(([label,k])=>'<tr><th>'+label+'</th>'+active.map(d=>'<td>'+E((k==='applications'?d.applications:d.profile?.[k])||'待核')+'</td>').join('')+'</tr>').join('')+'<tr><th>关键参数</th>'+active.map(d=>'<td>'+d.params.map(p=>E(p.name)).join('、')+'</td>').join('')+'</tr>'+
   '<tr><th>原厂资料</th>'+active.map(d=>'<td>'+refList(d).map(refLink).join('<br>')+'</td>').join('')+'</tr></tbody></table></div>';}
  main.innerHTML=section('comparison','器件对比','<p>点器件详情的「加入对比」，最多 4 项，也可选预设。</p><div class="row">'+buttons+'</div>'+details+comparePlot(active)+hint('定量对比必须使用相同温度、电压、电流、驱动及测试条件。本页不对缺失成本、曲线或可靠性数据排名。'));
  }catch(e){if(token===request)main.innerHTML=section('comparison','对比读取失败',missing(e.message))}

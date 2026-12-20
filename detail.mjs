@@ -2,7 +2,7 @@ import {symbol} from './illustrate.mjs'
 export function profileHtml(d,E,photoHTML){
  const p=d.profile
  if(!p)return '<p>'+E(d.intro)+'</p>'
- return '<div class="identity"><div><p class="lead">'+E(d.intro)+'</p><dl class="facts">'+[['端口功能',p.pins],['常见封装',d.example?.package&&d.example.package!=='系列参数'?d.example.package:p.packages],['典型应用',d.example?.use||p.applications]].map(([k,v])=>'<dt>'+k+'</dt><dd>'+E(v)+'</dd>').join('')+'</dl><p class="caption muted">接线前请核对所选料号的引脚编号与视图方向。'+(photoHTML?'':'实物图待补。')+'</p></div><div class="media">'+symbol(p.symbol)+photoHTML+'</div></div>'
+ return '<div class="identity"><div><p class="lead">'+E(d.intro)+'</p><dl class="facts">'+[['端口功能',p.pins],['常见封装',d.example?.package&&d.example.package!=='系列参数'?d.example.package:p.packages],...(d.example?.use&&d.example.use!==d.applications?[['该型号用途',d.example.use]]:[])].map(([k,v])=>'<dt>'+k+'</dt><dd>'+E(v)+'</dd>').join('')+'</dl><p class="caption muted">接线前请核对所选料号的引脚编号与视图方向。'+(photoHTML?'':'实物图待补。')+'</p></div><div class="media">'+symbol(p.symbol)+photoHTML+'</div></div>'
 }
 export function specs(d,E){
  const a=d.example

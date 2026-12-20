@@ -35,7 +35,12 @@ html[data-theme=dark]{--teal:#54dec6;--amber:#ffbd78;--blue:#9acaff;--line:#364d
 .cat[open]>summary,h2::before{color:var(--teal)}.sub{padding-left:6px}#count{padding:6px 4px;font-size:13px}
 .panel{border-radius:10px;padding:19px 23px;line-height:1.72}.panel h2{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:13px}
 .panel h2:before{content:'';width:4px;height:17px;border-radius:2px;background:var(--teal)}h1{font-size:30px;letter-spacing:-.4px;margin:6px 0}
-#intro{position:relative}#intro>p:first-child{font-size:13px;color:var(--teal);font-weight:600}
+#intro{position:relative}
+#intro .uses{display:flex;align-items:baseline;gap:2px;font-size:15px;line-height:1.65;margin-top:7px;overflow-wrap:anywhere}
+#intro .uses strong{color:var(--teal);flex-shrink:0}
+#intro .uses>span{min-width:0}
+#intro .useItem{display:inline-block;max-width:100%;vertical-align:top}
+@media(max-width:680px){#intro .uses{font-size:14px;line-height:1.6;margin:6px 0 9px}}#intro>p:first-child{font-size:13px;color:var(--teal);font-weight:600}
 #intro>p:nth-of-type(2){color:var(--muted);font-size:14px;letter-spacing:.5px}
 .quick{padding:10px 0;border-block:1px solid var(--line);margin:14px 0}
 .quick button{font-size:14px;border:0;color:var(--blue);font-weight:600;background:var(--surface);padding:5px 14px}

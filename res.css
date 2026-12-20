@@ -1,0 +1,40 @@
+.rsSplit,.rsBench{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:22px;align-items:center}
+.rsVisual,#rsChart{border-radius:12px;border:1px solid var(--line);min-width:0;background:var(--surface);padding:10px}
+#rsArt{background:radial-gradient(circle,#b7d1df5c .8px,transparent 1px) center/14px 14px;border-radius:8px}
+#rsArt svg,#rsPlot svg{display:block;width:100%;margin:auto;max-height:286px}
+#rsArt text{font-size:14px;fill:var(--ink);font-weight:600}
+#rsArt [data-mark]{cursor:pointer}
+#rsArt [data-mark]:hover rect{stroke:#14b8a6;stroke-width:1.8}
+.rsCurrent{fill:none;stroke:#ffe37d;stroke-width:3.2;stroke-dasharray:7 8;stroke-linecap:round;filter:drop-shadow(0px 1px 1px #60431b)}
+.rsPlaying .rsCurrent{animation:rsMove 1s linear infinite}
+@keyframes rsMove{to{stroke-dashoffset:-60}}
+.rsCaption,.rsHead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;color:var(--muted);font-size:12px}
+.rsCaption{padding:3px 6px;background:var(--surface)}
+.rsCaption span{color:var(--teal);font-weight:650}
+.rsToolbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.rsVisual .rsToolbar{margin:7px 0 0;justify-content:center}
+.rsToolbar button,#rsReset,#rsPreset{font-size:14px;padding:6px 10px;font-weight:550}
+.rsToolbar button[aria-pressed=true]{background:#08766d;color:white;border-color:#08766d}
+.rsVisual.rsZoom{position:fixed;inset:0;z-index:99;width:100%;height:100%;border-radius:0;overflow:auto;padding:16px;display:flex;flex-direction:column;justify-content:safe center}
+.rsVisual.rsZoom #rsArt svg{max-height:calc(100dvh - 135px)}
+.rsVisual.rsZoom #rsArt{max-width:1000px;width:100%;margin-inline:auto}
+.rsKicker,#rsOrigin{font-size:14px;font-weight:650;color:var(--teal)}
+.rsExplain>p{line-height:1.8;margin:5px 0}
+#rsTip{padding:10px 12px;border-left:3px solid var(--teal);background:var(--surface);border-radius:0 8px 8px 0;min-height:70px}
+.rsExplain .rsEq{font-size:14px;margin-top:14px;color:var(--muted)}
+.rsFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.rsFields label,#rsValues>div{font-size:13px;color:var(--muted);font-weight:500}
+.rsFields input{width:100%;margin-top:3px;padding:6px 9px;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;font-variant-numeric:tabular-nums}
+.rsFields input[aria-invalid=true]{border-color:#ca6231}
+#rsPlot text{fill:var(--ink);font-size:12px}
+#rsSlider{width:95%;margin:0 2.5%;accent-color:var(--teal);height:26px;cursor:pointer}
+#rsAlert{color:var(--warn);font-size:14px;margin-top:6px}
+#rsValues{display:grid;grid-template-columns:repeat(auto-fit,minmax(127px,1fr));gap:8px;margin-top:13px}
+#rsValues>div{padding:9px 12px;background:var(--surface);border-radius:9px;overflow-wrap:anywhere}
+#rsValues strong{display:block;color:var(--teal);font-size:19px;font-variant-numeric:tabular-nums}
+#rsValues small{font-size:13px}
+.rsRule{font-size:15px;font-weight:600;margin:12px 0 5px}
+.rsFoot{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.rsFoot a{font-weight:650}
+#main:has(#rCalc){container-type:inline-size}
+@container (max-width:735px){.rsSplit,.rsBench{grid-template-columns:minmax(0,1fr);gap:12px}.rsToolbar button,#rsReset,#rsPreset{min-height:41px}.rsExplain>p{line-height:1.65}.rsVisual{padding:6px}.rsToolbar{gap:5px}.rsToolbar button{padding-inline:8px;font-size:13px}.rsCaption{font-size:11px}#rsTip{min-height:0}#rsValues strong{font-size:17px}#rsValues{grid-template-columns:repeat(2,minmax(0,1fr))}#rsArt svg{max-height:255px}}

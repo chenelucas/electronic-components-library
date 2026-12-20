@@ -1,3 +1,5 @@
+import {resistorSpecs} from './res-parts.mjs';
+import {parts,withPart,indexResistors,resistorPage,bindResistor} from './res-ui.mjs';
 import {profileHtml,specs,comparePlot} from './detail.mjs';
 import {labels} from './illustrate.mjs';
 import {CALC,calculate,defaults} from './calc.mjs';
@@ -39,7 +41,7 @@ function theme(){document.documentElement.dataset.theme=settings.theme;$('theme'
 theme();
 async function get(path){const r=await fetch(path);if(!r.ok)throw Error('读取失败：'+path);return r.json()}
 function row(id){return catalog.items.find(x=>x.id===id)}
-function getDetail(i){if(!loaded.has(i))loaded.set(i,get('./data/'+i+'.json').catch(e=>{loaded.delete(i);throw e}));return loaded.get(i);}
+function getDetail(i){if(!loaded.has(i))loaded.set(i,get('./data/'+i+'.json').then(withPart).catch(e=>{loaded.delete(i);throw e}));return loaded.get(i);}
 function entry(id){return '<button class="treeEntry" type="button" data-id="'+E(id)+'" '+(id===selected&&page==='device'?'aria-current="true"':'')+'>'+E(row(id)?.name||id)+'</button>';}
 function section(id,title,body){return '<section class="panel" id="'+id+'"><h2>'+title+'</h2>'+body+'</section>'}
 const hint=s=>'<p class="muted caption">'+E(s)+'</p>';
@@ -92,9 +94,9 @@ function paramsOf(d){
 }
 function paramsHtml(d){
  return paramsOf(d).map(([n,desc])=>{
- const p=(n==='ESR'&&d.category==='频率器件'||n==='寿命'&&d.category!=='电容'||n==='ID'&&d.profile?.symbol!=='mos'||n==='RDS(on)'&&d.id==='EX17')?null:PARAM[n];
+ const p=parts[d.id]?resistorSpecs[n]:(n==='ESR'&&d.category==='频率器件'||n==='寿命'&&d.category!=='电容'||n==='ID'&&d.profile?.symbol!=='mos'||n==='RDS(on)'&&d.id==='EX17')?null:PARAM[n];
  const unit=d.params.find(p=>p.name===n)?.unit;
- if(!p)return '<details class="param"><summary>'+E(n)+(unit?' <small>'+E(unit)+'</small>':'')+'</summary><div class="callout">'+E(desc||'该参数须按具体型号及使用工况核对。')+'</div>'+hint('尚无对应料号的完整测试曲线。')+'</details>';
+ if(!p)return '<details class="param"><summary>'+E(n)+(unit?' <small>'+E(unit)+'</small>':'')+'</summary><div class="callout">'+E(desc||'该参数须按具体型号及使用工况核对。')+'</div>'+ (parts[d.id]?'':hint('尚无对应料号的完整测试曲线。'))+'</details>';
  return '<details class="param"><summary>'+E(n)+' <small>'+E(p.unit)+'</small></summary><dl><dt>定义</dt><dd>'+E(p.meaning)+'</dd><dt>测试条件</dt><dd>'+E(p.test)+'</dd><dt>公式 / 读法</dt><dd>'+E(p.formula)+'</dd><dt>设计影响</dt><dd>'+E(p.impact)+'</dd></dl>'+hint('保证值、温度曲线和实物标准以所选料号为准。')+'</details>';
  }).join('');
 }
@@ -117,10 +119,11 @@ function deviceHtml(d){
  const selection=section('design','器件选型与可靠性',
   (d.engineering?'<p>'+E(d.engineering)+'</p>':'')+
   (d.profile?'<div class="callout"><strong>排查方法　</strong>'+E(d.profile.check)+'</div>':'')+
-  (d.exampleModels.length?hint('关联型号　'+d.exampleModels.join('、')+'，详见参考资料。'):hint('独立三温曲线、定量降额、故障案例或寿命数据如无证据，保持缺失状态。'))+
-  (d.calc.length?'<h3>设计计算</h3>'+d.calc.map(key=>'<details class="calcBlock" data-calc="'+key+'"><summary>'+E(CALC[key].name)+'</summary><div class="calcHost"></div></details>').join(''):hint('无已验证的专属计算器。')));
+  (d.exampleModels.length?hint('关联型号　'+d.exampleModels.join('、')+'，详见参考资料。'):parts[d.id]?'':hint('独立三温曲线、定量降额、故障案例或寿命数据如无证据，保持缺失状态。'))+
+  (d.calc.length?'<h3>设计计算</h3>'+d.calc.map(key=>'<details class="calcBlock" data-calc="'+key+'"><summary>'+E(CALC[key].name)+'</summary><div class="calcHost"></div></details>').join(''):parts[d.id]?'<button data-jump="rCalc">打开特性计算</button>':hint('无已验证的专属计算器。')));
  const sources=section('references','参考资料',rr.length?rr.map(r=>'<p>'+refLink(r)+'<br>'+E(r.rights)+'</p>').join(''):missing('该条目尚未逐项核对原厂规格书、SPICE 和参考设计。'));
  const related=section('related','关联器件',d.related.map(i=>entry(i)).join('')||hint('暂无关联条目。'));
+ if(parts[d.id])return resistorPage(d,{intro,ps,models,anim,ap,selection,sources,related,hasApp:rr.some(r=>['应用手册','参考设计'].includes(r.type)),profile:profileHtml(d,E,photoHTML)});
  return intro+details+ps+models+anim+ap+selection+sources+related;
 }
 function press(id,status){const b=$(id);if(b)b.setAttribute('aria-pressed',String(status));}
@@ -134,6 +137,7 @@ async function openDevice(id,opts={}){
  catch(e){if(token===request)main.innerHTML=section('wait','器件载入失败',missing(e.message)+'<button data-id="'+E(id)+'">重试</button>');}
 }
 function bind(d,token){
+ if(parts[d.id])cleanups.push(bindResistor(d));
  for(const img of main.querySelectorAll('img'))img.onerror=()=>{img.replaceWith(document.createTextNode('图片读取失败，可用下方出处核对。'))};
  if($('lab')){
   const host=$('lab'),button=$('labOpen');
@@ -183,7 +187,7 @@ async function comparisons(){
  const buttons=COMP.filter(c=>c.ids.filter(row).length>1).map((c,i)=>'<button data-set="'+E(c.ids.join(','))+'">'+E(c.label)+'</button>').join('');
  let details='';
  if(active.length){details='<div class="table"><table><thead><tr><th>对比维度</th>'+active.map(r=>'<th>'+E(r.name)+' <button data-remove="'+r.id+'">移除</button></th>').join('')+'</tr></thead><tbody>'+
-  [['内部结构','intro'],['工作原理','principle'],['简化等效','equivalent'],['选型边界','engineering']].map(([label,k])=>'<tr><th>'+label+'</th>'+active.map(d=>'<td>'+E(d[k]||'暂无已核具体建议')+'</td>').join('')+'</tr>').join('')+
+  [['内部结构','intro'],['工作原理','principle'],['简化等效','equivalent'],['选型边界','engineering'],...(active.some(d=>d.resistorGuide)?[['参考系列','resSeries']]:[])].map(([label,k])=>'<tr><th>'+label+'</th>'+active.map(d=>'<td>'+E(k==='resSeries'?d.resistorGuide?.brand||'—':d[k]||'暂无已核具体建议')+'</td>').join('')+'</tr>').join('')+
   [['常见封装','packages'],['应用','applications'],['工艺与限制','process'],['排查方法','check']].map(([label,k])=>'<tr><th>'+label+'</th>'+active.map(d=>'<td>'+E(d.profile?.[k]||'待核')+'</td>').join('')+'</tr>').join('')+'<tr><th>关键参数</th>'+active.map(d=>'<td>'+d.params.map(p=>E(p.name)).join('、')+'</td>').join('')+'</tr>'+
   '<tr><th>原厂资料</th>'+active.map(d=>'<td>'+refList(d).map(refLink).join('<br>')+'</td>').join('')+'</tr></tbody></table></div>';}
  main.innerHTML=section('comparison','器件对比','<p>点器件详情的「加入对比」，最多 4 项，也可选预设。</p><div class="row">'+buttons+'</div>'+details+comparePlot(active)+hint('定量对比必须使用相同温度、电压、电流、驱动及测试条件。本页不对缺失成本、曲线或可靠性数据排名。'));
@@ -192,7 +196,7 @@ async function comparisons(){
 function download(name,value){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function quality(){
  if(location.hash!=='#quality')history.pushState(null,'','#quality');
- ++request;cleanup();page='quality';active=null;drawTree();showDrawer(false);const fs=labels;const n=catalog.items.length;
+ ++request;cleanup();page='quality';active=null;drawTree();showDrawer(false);const fs={...labels,calculator:'含计算工具',section:'结构图（含教学图）'};const n=catalog.items.length;
  main.innerHTML=section('quality','内容完整度与资源缺口','<p><strong>'+n+' 项</strong>器件（含本地草稿时亦计入）具备独立简介、原理与简化等效内容；下面按证据覆盖统计。</p><div class="table"><table><thead><tr><th>内容</th><th>已覆盖</th><th>待补</th></tr></thead><tbody>'+Object.entries(fs).map(([k,v])=>{const a=catalog.items.filter(r=>r.coverage[k]).length;return '<tr><td>'+v+'</td><td>'+a+'</td><td>'+(n-a)+'</td></tr>'}).join('')+'</tbody></table></div>'+
  '<div class="row"><button id="exportSettings">导出收藏与偏好</button><button id="importSettings">导入收藏与偏好</button><button id="exportIndex">导出器件索引</button><button id="exportDb">导出完整器件数据</button><button id="exportDrafts">导出本地器件</button><button id="importDrafts">导入本地器件</button><input id="draftFile" type="file" accept=".json,application/json" hidden><input id="prefFile" type="file" accept=".json,application/json" hidden></div><p id="prefState" role="status" class="muted"></p><details><summary>按器件查看缺失项目</summary><div class="table"><table><tbody>'+catalog.items.map(r=>'<tr><td>'+entry(r.id)+'</td><td>'+Object.keys(fs).filter(k=>!r.coverage[k]).map(k=>fs[k]).join('、')+'</td></tr>').join('')+'</tbody></table></div></details>');
  $('exportSettings').onclick=()=>download('器件库偏好.json',{schemaVersion:1,settings});
@@ -239,6 +243,7 @@ $('theme').onclick=()=>{settings.theme=settings.theme==='dark'?'light':'dark';sa
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(!catalog)return;if(id==='labs')experiments();else if(id==='quality')quality();else if(id==='compare')comparisons();else if(row(id))openDevice(id,{noHash:true})});
 (async()=>{try{
  [catalog,refs]=await Promise.all([get('./catalog.json'),get('./reference.json')]);
+ indexResistors(catalog,refs);
  try{const d=localStorage.getItem(DRAFT);if(d)applyDrafts(mergeDrafts(JSON.parse(d),new Set(catalog.items.map(c=>c.id))));}catch{}
  const v=await get('./version.json').catch(()=>({version:'1.0.0'}));$('version').textContent='v'+v.version;
  const id=location.hash.slice(1);if(id==='labs')return experiments();if(id==='quality')return quality();if(id==='compare')return comparisons();await openDevice(row(id)?id:row('M01')?'M01':catalog.items[0].id);

@@ -1,7 +1,9 @@
-# 电子器件知识库 V1.0.1
+# 电子器件知识库 V1.0.2
 
 [打开器件库](https://chenelucas.github.io/electronic-components-library/) · [工程实验室](https://chenelucas.github.io/electronic-components-library/#labs)
 
 收录 13 类 180 项器件，提供 12 个交互实验和 14 个设计计算器。封装外观模型可旋转和分组查看，内部结构资料与缺口单独列出。仿真和计算初始值为教学假设，具体选型请核对原厂规格书。
+
+电阻类的 17 个条目增加交互结构图、取值说明与排查方法，共用 13 种特性计算模型。可从[厚膜贴片电阻](https://chenelucas.github.io/electronic-components-library/#RE04)查看原厂温度降额线，或从[采样电阻](https://chenelucas.github.io/electronic-components-library/#H01)对比两线与四线读数。图示为教学简图，模型假设与原厂资料在各工具下方列出。
 
 本仓库为静态发布目录。照片、剖面、动画、GLB 封装的署名、原始链接及许可见 [ASSETS.json](ASSETS.json) 与 [SOURCES.json](SOURCES.json)。个人收藏、浏览历史和导入草稿保存在浏览器本地。

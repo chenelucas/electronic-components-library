@@ -1,0 +1,26 @@
+.capNav,.capPeers{display:flex;gap:5px;flex-wrap:wrap}
+.capNav{padding:4px;background:var(--surface);border-radius:10px;margin-bottom:7px}
+.capNav button{flex:1;font-weight:650;padding:5px 2px;border:none;color:var(--muted);background:transparent}
+.capNav button[aria-pressed=true]{color:white;background:#08766d}
+.capPeers{margin-bottom:12px}
+.capPeers button{font-size:13px;padding:4px 8px;border-color:var(--line)}
+.capPeers button[aria-pressed=true]{background:var(--panel);color:var(--teal);border-color:var(--teal)}
+.capReverse{opacity:0}
+.rsPlaying .capCharge{animation:chargeLevel 2.8s ease-in-out infinite}
+.rsPlaying .capAC{animation:capSwitch 2.8s steps(1) infinite}
+.rsPlaying .capReverse{animation:capSwitch 2.8s steps(1) -1.4s infinite}
+.rsPlaying :is(.capAC,.capReverse) .capCharge{animation-duration:1.4s}
+@keyframes chargeLevel{0%,100%{opacity:.03}45%,55%{opacity:1}}
+@keyframes capSwitch{0%{opacity:1}50%{opacity:0}}
+#main:has(.capNav) #rsPlot text{font-variant-numeric:tabular-nums}
+@media(max-width:680px){.capNav button,.capPeers button{min-height:36px}.capNav{margin-bottom:6px}.capPeers{gap:4px}.capPeers button{padding-inline:6px}}
+#intro:has(.capNav)>p.muted{font-size:13px;color:var(--teal);font-weight:600}
+#intro:has(.capNav) .actions{position:static}
+#intro:has(.capNav) h1{max-width:unset}
+@container (min-width:700px){
+ #intro:has(.capNav){display:grid;grid-template-columns:minmax(0,1fr) auto}
+ #intro:has(.capNav)>*{grid-column:1 / -1}
+ #intro:has(.capNav)>p,#intro:has(.capNav)>h1{grid-column:1}
+ #intro:has(.capNav) .actions{grid-column:2;grid-row:3 / 6;align-items:center}
+ #intro:has(.capNav):not(:has(.capPeers)) .actions{grid-row:2 / 5}
+}

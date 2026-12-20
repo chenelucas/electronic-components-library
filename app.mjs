@@ -1,5 +1,6 @@
+import {caps,groups,indexCaps,withCap,capSpecs} from './cap-parts.mjs';
 import {resistorSpecs} from './res-parts.mjs';
-import {parts,withPart,indexResistors,resistorPage,bindResistor} from './res-ui.mjs';
+import {parts,withPart,indexResistors,componentPage,bindComponent} from './res-ui.mjs?v=1.0.3';
 import {profileHtml,specs,comparePlot} from './detail.mjs';
 import {labels} from './illustrate.mjs';
 import {CALC,calculate,defaults} from './calc.mjs';
@@ -41,7 +42,7 @@ function theme(){document.documentElement.dataset.theme=settings.theme;$('theme'
 theme();
 async function get(path){const r=await fetch(path);if(!r.ok)throw Error('读取失败：'+path);return r.json()}
 function row(id){return catalog.items.find(x=>x.id===id)}
-function getDetail(i){if(!loaded.has(i))loaded.set(i,get('./data/'+i+'.json').then(withPart).catch(e=>{loaded.delete(i);throw e}));return loaded.get(i);}
+function getDetail(i){if(!loaded.has(i))loaded.set(i,get('./data/'+i+'.json').then(withPart).then(withCap).catch(e=>{loaded.delete(i);throw e}));return loaded.get(i);}
 function entry(id){return '<button class="treeEntry" type="button" data-id="'+E(id)+'" '+(id===selected&&page==='device'?'aria-current="true"':'')+'>'+E(row(id)?.name||id)+'</button>';}
 function section(id,title,body){return '<section class="panel" id="'+id+'"><h2>'+title+'</h2>'+body+'</section>'}
 const hint=s=>'<p class="muted caption">'+E(s)+'</p>';
@@ -76,9 +77,16 @@ function drawTree(){
  for(const cat of catalog.categories){
   const hits=hit.filter(x=>x.category===cat),links=hit.filter(x=>x.also?.includes(cat));if(!hits.length&&!links.length)continue;
   html+='<details class="cat" data-cat="'+E(cat)+'" '+(query||open.has(cat)?'open':'')+'><summary>'+E(cat)+' · '+hits.length+'</summary>';
-  for(const sub of new Set(hits.map(x=>x.sub))){const z=hits.filter(x=>x.sub===sub),a=cat+'|'+sub;
+  const subs=new Set(hits.filter(x=>x.id!=='CC09').map(x=>x.sub));
+  if(cat==='电容'){
+   const order=groups.map(([name])=>name);
+   for(const v of [...subs])if(!order.includes(v))order.push(v);
+   subs.clear();for(const v of order)if(hits.some(x=>x.id!=='CC09'&&x.sub===v))subs.add(v);
+  }
+  for(const sub of subs){const z=hits.filter(x=>x.sub===sub&&x.id!=='CC09'),a=cat+'|'+sub;
    html+='<details class="sub" data-sub="'+E(a)+'" '+(query||subopen.has(a)?'open':'')+'><summary>'+E(sub)+'</summary>'+z.map(x=>entry(x.id)).join('')+'</details>';
-  }if(links.length)html+='<details class="sub" '+(query?'open':'')+'><summary>跨类索引 ↗</summary>'+links.map(x=>entry(x.id)).join('')+'</details>';html+='</details>';
+  }if(hits.some(x=>x.id==='CC09'))html+=entry('CC09');
+  if(links.length)html+='<details class="sub" '+(query?'open':'')+'><summary>跨类索引 ↗</summary>'+links.map(x=>entry(x.id)).join('')+'</details>';html+='</details>';
  }
  tree.innerHTML=html;
  if(!query)for(const d of tree.querySelectorAll('[data-cat],[data-sub]'))d.querySelector('summary').addEventListener('click',()=>{const set=d.dataset.cat?open:subopen,key=d.dataset.cat||d.dataset.sub;if(d.open)set.delete(key);else set.add(key)});
@@ -89,14 +97,14 @@ function cleanup(){for(const f of cleanups.splice(0))try{f()}catch{}}
 function paramsOf(d){
  const ns=new Map(d.params.map(p=>[p.name,p.note]));
  if(/^M\d+$/.test(d.id)||['S01','S02'].includes(d.id))for(const p of MOSPLUS)if(!ns.has(p))ns.set(p,'');
- if(d.category==='电容')for(const p of CAPPLUS)if(!ns.has(p)&&!([...ns.keys()].some(n=>({'容量':'电容量','容值':'电容量','纹波':'纹波电流'}[n]===p))))ns.set(p,'');
+ if(d.category==='电容')for(const p of CAPPLUS)if((p!=='直流偏压'||d.id==='CC03')&&!ns.has(p)&&!([...ns.keys()].some(n=>({'容量':'电容量','容值':'电容量','纹波':'纹波电流'}[n]===p))))ns.set(p,'');
  return [...ns];
 }
 function paramsHtml(d){
  return paramsOf(d).map(([n,desc])=>{
- const p=parts[d.id]?resistorSpecs[n]:(n==='ESR'&&d.category==='频率器件'||n==='寿命'&&d.category!=='电容'||n==='ID'&&d.profile?.symbol!=='mos'||n==='RDS(on)'&&d.id==='EX17')?null:PARAM[n];
+ const p=parts[d.id]?resistorSpecs[n]:caps[d.id]?(capSpecs[n]||PARAM[n]):(n==='ESR'&&d.category==='频率器件'||n==='寿命'&&d.category!=='电容'||n==='ID'&&d.profile?.symbol!=='mos'||n==='RDS(on)'&&d.id==='EX17')?null:PARAM[n];
  const unit=d.params.find(p=>p.name===n)?.unit;
- if(!p)return '<details class="param"><summary>'+E(n)+(unit?' <small>'+E(unit)+'</small>':'')+'</summary><div class="callout">'+E(desc||'该参数须按具体型号及使用工况核对。')+'</div>'+ (parts[d.id]?'':hint('尚无对应料号的完整测试曲线。'))+'</details>';
+ if(!p)return '<details class="param"><summary>'+E(n)+(unit?' <small>'+E(unit)+'</small>':'')+'</summary><div class="callout">'+E(desc||'该参数须按具体型号及使用工况核对。')+'</div>'+ (parts[d.id]||caps[d.id]?'':hint('尚无对应料号的完整测试曲线。'))+'</details>';
  return '<details class="param"><summary>'+E(n)+' <small>'+E(p.unit)+'</small></summary><dl><dt>定义</dt><dd>'+E(p.meaning)+'</dd><dt>测试条件</dt><dd>'+E(p.test)+'</dd><dt>公式 / 读法</dt><dd>'+E(p.formula)+'</dd><dt>设计影响</dt><dd>'+E(p.impact)+'</dd></dl>'+hint('保证值、温度曲线和实物标准以所选料号为准。')+'</details>';
  }).join('');
 }
@@ -119,11 +127,11 @@ function deviceHtml(d){
  const selection=section('design','器件选型与可靠性',
   (d.engineering?'<p>'+E(d.engineering)+'</p>':'')+
   (d.profile?'<div class="callout"><strong>排查方法　</strong>'+E(d.profile.check)+'</div>':'')+
-  (d.exampleModels.length?hint('关联型号　'+d.exampleModels.join('、')+'，详见参考资料。'):parts[d.id]?'':hint('独立三温曲线、定量降额、故障案例或寿命数据如无证据，保持缺失状态。'))+
+  (d.exampleModels.length?hint('关联型号　'+d.exampleModels.join('、')+'，详见参考资料。'):parts[d.id]||caps[d.id]?'':hint('独立三温曲线、定量降额、故障案例或寿命数据如无证据，保持缺失状态。'))+
   (d.calc.length?'<h3>设计计算</h3>'+d.calc.map(key=>'<details class="calcBlock" data-calc="'+key+'"><summary>'+E(CALC[key].name)+'</summary><div class="calcHost"></div></details>').join(''):parts[d.id]?'<button data-jump="rCalc">打开特性计算</button>':hint('无已验证的专属计算器。')));
  const sources=section('references','参考资料',rr.length?rr.map(r=>'<p>'+refLink(r)+'<br>'+E(r.rights)+'</p>').join(''):missing('该条目尚未逐项核对原厂规格书、SPICE 和参考设计。'));
  const related=section('related','关联器件',d.related.map(i=>entry(i)).join('')||hint('暂无关联条目。'));
- if(parts[d.id])return resistorPage(d,{intro,ps,models,anim,ap,selection,sources,related,hasApp:rr.some(r=>['应用手册','参考设计'].includes(r.type)),profile:profileHtml(d,E,photoHTML)});
+ if(parts[d.id]||caps[d.id])return componentPage(d,{intro,ps,models,anim,ap,selection,sources,related,hasApp:rr.some(r=>['应用手册','参考设计'].includes(r.type)),profile:profileHtml(d,E,photoHTML)});
  return intro+details+ps+models+anim+ap+selection+sources+related;
 }
 function press(id,status){const b=$(id);if(b)b.setAttribute('aria-pressed',String(status));}
@@ -137,7 +145,7 @@ async function openDevice(id,opts={}){
  catch(e){if(token===request)main.innerHTML=section('wait','器件载入失败',missing(e.message)+'<button data-id="'+E(id)+'">重试</button>');}
 }
 function bind(d,token){
- if(parts[d.id])cleanups.push(bindResistor(d));
+ if(parts[d.id]||caps[d.id])cleanups.push(bindComponent(d));
  for(const img of main.querySelectorAll('img'))img.onerror=()=>{img.replaceWith(document.createTextNode('图片读取失败，可用下方出处核对。'))};
  if($('lab')){
   const host=$('lab'),button=$('labOpen');
@@ -244,6 +252,8 @@ window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(!ca
 (async()=>{try{
  [catalog,refs]=await Promise.all([get('./catalog.json'),get('./reference.json')]);
  indexResistors(catalog,refs);
+ indexCaps(catalog,refs);
+ COMP.push({label:'Ⅰ 类 / Ⅱ 类陶瓷',ids:['CC02','CC03']},{label:'PET / PP / PPS 薄膜',ids:['CF01','CF02','CF03']},{label:'安规 X / Y',ids:['CF05','CF06']},{label:'二氧化锰钽 / 聚合物钽',ids:['CC07','CC08']});
  try{const d=localStorage.getItem(DRAFT);if(d)applyDrafts(mergeDrafts(JSON.parse(d),new Set(catalog.items.map(c=>c.id))));}catch{}
  const v=await get('./version.json').catch(()=>({version:'1.0.0'}));$('version').textContent='v'+v.version;
  const id=location.hash.slice(1);if(id==='labs')return experiments();if(id==='quality')return quality();if(id==='compare')return comparisons();await openDevice(row(id)?id:row('M01')?'M01':catalog.items[0].id);

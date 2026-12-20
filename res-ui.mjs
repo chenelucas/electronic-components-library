@@ -1,7 +1,11 @@
 import {parts} from './res-parts.mjs'
-import {models,solve} from './res-math.mjs'
-import {drawing} from './res-drawing.mjs'
+import {models as resistorModels,solve} from './res-math.mjs'
+import {drawing as resistorDrawing} from './res-drawing.mjs'
+import {caps,capNav} from './cap-parts.mjs'
+import {capDrawing} from './cap-drawing.mjs'
+import {capModels} from './cap-math.mjs'
 export {parts}
+const diagramData=d=>caps[d.id]||parts[d.id]
 
 const fmt=x=>x===0?'0':Number(x.toPrecision(5)).toString().replace('e+','e')
 const refsMore={
@@ -12,7 +16,7 @@ const refsMore={
 export function indexResistors(catalog,refs){
  for(const r of catalog.items){
   const a=parts[r.id];if(!a)continue
-  r.terms.push(a.brand,a.keys,...a.names,...a.tools.map(k=>models[k].label))
+  r.terms.push(a.brand,a.keys,...a.names,...a.tools.map(k=>resistorModels[k].label))
   Object.assign(r.coverage,{section:true,lab:true,reference:true,calculator:true})
   if(r.id==='RE04')r.coverage.measuredCurve=true
   const items=[[a.brand,a.url,a.brand.split(' ')[0]]]
@@ -28,11 +32,13 @@ export function withPart(d){
  const ids=(d.id==='RE02'?[]:['res'+d.id+'0']).concat(refsMore[d.id]?['res'+d.id+'1']:[])
  return {...d,principle:a.why,profile:{...d.profile,process:a.tips[0],check:a.check},references:[...ids,...d.references],resistorGuide:a}
 }
-export function resistorPage(d,{intro,ps,models:external,anim,ap,selection,sources,related,hasApp,profile}){
- const a=parts[d.id], hasMedia=d.assets.package.length||d.assets.section?.length,hasAnim=d.labs.length||d.assets.animations.length
+export function componentPage(d,{intro,ps,models:external,anim,ap,selection,sources,related,hasApp,profile}){
+ const models=caps[d.id]?capModels:resistorModels
+ const a=diagramData(d),hasMedia=d.assets.package.length||d.assets.section?.length,hasAnim=d.labs.length||d.assets.animations.length
  const nav=[['intro','结构原理'],['rCalc','特性计算'],['parameters','关键参数'],['design','选型排查'],['rInfo','封装资料'],['references','来源']]
- const header=intro.split('<div class="quick">')[0]+'<div class="quick">'+nav.map(([k,v])=>'<button data-jump="'+k+'">'+v+'</button>').join('')+'</div>'
- const diagram='<div class="rsSplit"><div class="rsVisual"><div id="rsArt"></div><div class="rsToolbar"><button id="rsPlay" aria-pressed="false">▷ 演示电流</button>'+(d.id==='EX01'?'':'<button id="rsExplode" aria-pressed="false">拆分结构</button>')+'<button id="rsZoom">放大</button></div></div>'+
+ const navTabs=caps[d.id]?capNav(d):''
+ const header=intro.split('<div class="quick">')[0].replace('<p class="muted">',navTabs+'<p class="muted">')+'<div class="quick">' +nav.map(([k,v])=>'<button data-jump="'+k+'">'+v+'</button>').join('')+'</div>'
+ const diagram='<div class="rsSplit"><div class="rsVisual"><div id="rsArt"></div><div class="rsToolbar"><button id="rsPlay" aria-pressed="false">▷ 演示电流</button>'+(['EX01','CF05','CF06'].includes(d.id)?'':'<button id="rsExplode" aria-pressed="false">拆分结构</button>')+'<button id="rsZoom">放大</button></div></div>'+
  '<div class="rsExplain"><b class="rsKicker">工作原理</b><p>'+a.why+'</p><div class="rsToolbar">'+a.names.map((n,i)=>'<button data-part="'+i+'">'+n+'</button>').join('')+'</div><p id="rsTip" aria-live="polite"></p><p class="rsEq"><b>等效模型</b>　'+d.equivalent+'</p></div></div></section>'
  const extra='<section class="panel" id="rInfo"><h2>封装与端口</h2>'+profile.replace('实物图待补。','外形与尺寸请查下方原厂资料。')+'</section>'
  const calc='<section class="panel" id="rCalc"><h2>特性计算</h2><div class="rsToolbar">'+a.tools.map(k=>'<button data-math="'+k+'">'+models[k].label+'</button>').join('')+'</div><div id="rsInputs"></div><div class="rsFoot"><a href="'+a.url+'" rel="noreferrer" target="_blank">'+a.brand+' ↗</a>　'+a.read+'</div></section>'
@@ -43,31 +49,35 @@ export function resistorPage(d,{intro,ps,models:external,anim,ap,selection,sourc
 function plot(m,s,x){
  const {points,lo,hi,out}=s
  const ys=points.map(p=>p[1]),y0=Math.min(...ys),y1=Math.max(...ys)
- const X=v=>66+(v-lo)/(hi-lo)*270,Y=v=>137-(v-y0)/(y1-y0||1)*101
+ const ratio=(v,l,h)=>m.log?Math.log(v/l)/(Math.log(h/l)||1):(v-l)/(h-l||1)
+ const X=v=>66+ratio(v,lo,hi)*270,Y=v=>137-ratio(v,y0,y1)*101
  const label=(x,y,txt,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+txt+'</text>'
  const coords=points.map(([u,v])=>X(u)+','+Y(v)).join(' ')
  const xp=X(x),yp=Y(out[0][1])
  let grid=''
  for(let j=0;j<3;j++){
-  const v=y0+(y1-y0)*j/2,y=Y(v)
+  const v=m.log?y0*Math.pow(y1/y0,j/2):y0+(y1-y0)*j/2,y=Y(v)
   if(y0===y1&&j)continue
   grid+='<path d="M66 '+y+'H336" stroke="var(--line)"/>'+label(59,y+4,Number(v.toPrecision(3)),'end')
  }
- const tick=m.knots?.[0]??(hi+lo)/2
+ const tick=m.log?Math.sqrt(hi*lo):m.knots?.[0]??(hi+lo)/2
  return '<svg viewBox="0 0 354 184" role="img" aria-label="'+out[0][0]+'随'+m.fields[0][0]+'变化">'+label(12,17,out[0][0]+' / '+out[0][2],'start')+grid+
  '<polygon points="66,137 '+coords+' 336,137" fill="var(--teal)" opacity=".09"/><polyline points="'+coords+'" fill="none" stroke="var(--teal)" stroke-width="2.6"/>'+
+ (m.log?'<path d="M'+X(out[1][1])+' 28V137" stroke="var(--blue)" stroke-dasharray="6 3 1 3"/>':'')+
  '<path d="M'+xp+' 28V137" stroke="var(--muted)" stroke-dasharray="3 4"/><circle cx="'+xp+'" cy="'+yp+'" r="5" stroke="var(--panel)" stroke-width="2" fill="#e07426"/>'+
  label(66,154,fmt(lo),'start')+label(X(tick),154,fmt(tick))+label(336,154,fmt(hi),'end')+label(201,177,m.fields[0][0]+' / '+m.fields[0][1])+'</svg>'
 }
-export function bindResistor(d){
- const el=id=>document.getElementById(id),a=parts[d.id],art=el('rsArt'),vis=art.parentNode
+export function bindComponent(d){
+ const models=caps[d.id]?capModels:resistorModels
+ const drawing=caps[d.id]?capDrawing:resistorDrawing
+ const el=id=>document.getElementById(id),a=diagramData(d),art=el('rsArt'),vis=art.parentNode
  let selected=0,open=false,ratio=.5,playing=false
  const refresh=()=>{
   art.innerHTML=drawing(d.id,a,selected,open,ratio)
   el('rsTip').textContent=a.tips[selected]
   document.querySelectorAll('[data-part]').forEach((b,i)=>b.setAttribute('aria-pressed',i===selected))
   vis.classList.toggle('rsPlaying',playing)
-  el('rsPlay').textContent=playing?'Ⅱ 暂停电流':'▷ 演示电流'
+  el('rsPlay').textContent=(playing?'Ⅱ 暂停':'▷ 演示')+(caps[d.id]?'电荷':'电流')
   el('rsPlay').setAttribute('aria-pressed',playing)
   const ex=el('rsExplode')
   if(ex){ex.setAttribute('aria-pressed',open);ex.textContent=open?'合拢结构':'拆分结构'}
@@ -103,12 +113,23 @@ export function bindResistor(d){
    if(s.error)return
    if(key==='pot'||key==='trim'){ratio=x[0]/100;refresh()}
    el('rsValues').innerHTML=s.out.map(([k,v,u])=>'<div>'+k+'<strong>'+fmt(v)+' <small>'+u+'</small></strong></div>').join('')
+   slider.setAttribute('aria-valuetext',fmt(x[0])+' '+m.fields[0][1])
+   if(m.log){
+    const f0=s.out[1][1]
+    ;[s.lo,s.hi]=lock?domain:[Math.max(m.fields[0][3],Math.min(f0/20,x[0]/2)),Math.min(m.fields[0][4],Math.max(f0*20,x[0]*2))]
+    const fs=Array.from({length:161},(_,i)=>s.lo*(s.hi/s.lo)**(i/160))
+    s.points=fs.concat(f0,x[0]).sort((a,b)=>a-b).map(f=>[f,m.calc(f,...x.slice(1))[0][1]])
+   }
    el('rsPlot').innerHTML=plot(m,s,x[0])
-   if(!lock){domain=[s.lo,s.hi];slider.min=Math.max(m.fields[0][3],s.lo);slider.max=s.hi;slider.value=x[0]}
+   if(!lock){domain=[s.lo,s.hi];slider.min=m.log?Math.log10(s.lo):Math.max(m.fields[0][3],s.lo);slider.max=m.log?Math.log10(s.hi):s.hi;slider.value=m.log?Math.log10(x[0]):x[0]}
   }
   const custom=(i,lock=false)=>{if(!preset||i!==1||!state.from.startsWith('MRS'))state.from='自定义参数';update(lock)}
   inputs.forEach((f,i)=>f.oninput=()=>custom(i))
-  slider.oninput=()=>{inputs[0].value=Math.min(+slider.max,Number(Number(slider.value).toPrecision(6)));custom(0,true)}
+  slider.oninput=()=>{
+   const val=m.log?10**Number(slider.value):Number(slider.value)
+   inputs[0].value=Math.max(domain[0],m.fields[0][3],Math.min(m.fields[0][4],domain[1],Number(val.toPrecision(6))))
+   custom(0,true)
+  }
   el('rsReset').onclick=()=>{delete cache[key];load(key)}
   if(preset)el('rsPreset').onclick=()=>{
    state.from='MRS25 · P70 / 标称值'
@@ -120,3 +141,5 @@ export function bindResistor(d){
  load(a.tools[0])
  return ()=>document.removeEventListener('keydown',esc)
 }
+// Keep the v1.0.2 entry points available to previously cached app modules.
+export {componentPage as resistorPage, bindComponent as bindResistor}

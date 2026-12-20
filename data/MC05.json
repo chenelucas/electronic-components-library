@@ -10,31 +10,73 @@
   "params": [
     {
       "name": "宏单元数",
-      "note": "是配置或资源规格；与系统所需通道、分辨率、接口或时序逐项核对。"
+      "note": "可并行使用的执行或逻辑资源，需结合互连、时钟约束及映射后利用率。",
+      "unit": "个"
     },
     {
       "name": "I/O 电平",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "核对推荐工作上下限与逻辑电平，逐一检查掉电、反向灌电及不同供电域的容限。",
+      "unit": "V"
     },
     {
       "name": "组合延时",
-      "note": "核对传播方向、阈值和负载；成对通道还应看时差或不对称。"
+      "note": "从规定触发点至输出有效的时间，按最长路径与时序角点核对，调度和等待周期另计。",
+      "unit": "ns 或 µs"
     },
     {
       "name": "上电行为",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "逐个供电域测试启动和欠压时的端口状态，避免功率开关因控制侧掉电而误动作。",
+      "unit": "逻辑状态"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "确认宏单元、全局时钟和启动 IO 状态；异步输入需同步或另行验证时序。",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "电源域、时钟、复位、下载或配置端及复用 I/O",
+    "packages": "QFP、BGA、QFN",
+    "applications": "实时控制、数字信号处理、时序接口",
+    "process": "CMOS 逻辑与存储阵列集成。处理器顺序执行指令，可编程逻辑按并行数据路径工作。",
+    "check": "验证电源时序和启动配置，再核实时钟、最坏路径时延与引脚复用冲突。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/LQFP-48_7x7mm_P0.5mm.glb",
+        "title": "LQFP-48 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_QFP.3dshapes/LQFP-48_7x7mm_P0.5mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "d9bb166b76d34470d09eb349a5bd00e7245217d1d912c9edd9b1bd6656cc2f04",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "744dbaae7e5e14dccecb6db2e52e6f2a96c35ffb66be9e7c70e0d2ebdd8335ce"
+      }
+    ],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/logic.gif",
+        "title": "移位寄存器逐拍更新",
+        "author": "MichaelFrey",
+        "source": "https://commons.wikimedia.org/wiki/File:Pseudo_Random_Generator_Shiftregister.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "作为可编程逻辑能实现的寄存器应用，不是器件内部宏单元或 LUT 版图。",
+        "sha256": "75c983844d7a5500c2f09a71bfe9cf06a9c63363781599fd4f9b3070ea260b6a"
+      }
+    ]
   },
   "related": [
     "MC01",

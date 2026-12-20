@@ -10,34 +10,51 @@
   "params": [
     {
       "name": "温度稳定度",
-      "note": ""
+      "note": "以 Δf/f₀ 表示频率相对偏差，分别按出厂、温区和规定年限统计。",
+      "unit": "ppm"
     },
     {
       "name": "老化",
-      "note": ""
+      "note": "以 Δf/f₀ 表示频率相对偏差，分别按出厂、温区和规定年限统计。",
+      "unit": "ppm"
     },
     {
       "name": "相噪",
-      "note": ""
+      "note": "离载波指定偏移频率处的单边带噪声功率密度相对载波的比值，用一致积分区间比较。",
+      "unit": "dBc/Hz"
     },
     {
       "name": "输出摆幅",
-      "note": ""
+      "note": "在规定电源、负载及共模下可线性转换的端口范围，留出温漂与瞬态余量。",
+      "unit": "V"
     },
     {
       "name": "功耗",
-      "note": ""
+      "note": "稳态耗散取周期平均 v·i，按环境温度与安装方式核对降额，短脉冲另看过载能力。",
+      "unit": "W"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "补偿不等于零误差，系统需叠加老化和初始公差",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "供电、地、时钟输出和可选 OE 或调压端",
+    "packages": "四焊盘、金属或陶瓷封装",
+    "applications": "外部时钟、精密同步",
+    "process": "谐振器与起振放大器集成，温补型使用温度检测及补偿网络修正频偏。",
+    "check": "检查冷启动时间、负载、使能极性和供电噪声，分开核算短期抖动与长期漂移。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

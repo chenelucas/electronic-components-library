@@ -10,35 +10,118 @@
   "params": [
     {
       "name": "隔离额定",
-      "note": "区分工作绝缘、短时耐压与共模瞬变抗扰；按系统绝缘等级及原厂认证核对。"
+      "note": "指定屏障在规定波形和持续时间下的耐压，长期工作电压与瞬态耐受分别核实。",
+      "unit": "V RMS"
     },
     {
       "name": "CMTI",
-      "note": "区分工作绝缘、短时耐压与共模瞬变抗扰；按系统绝缘等级及原厂认证核对。"
+      "note": "隔离屏障两端共模电压快速变化时保持正确输出的能力，正负斜率和输入状态都要验证。",
+      "unit": "kV/µs"
     },
     {
       "name": "速率",
-      "note": "区分时钟、采样、数据率与实际吞吐；查看占空比、码型和带宽限制。"
+      "note": "单位时间实际可传输的数据量，计入编码、访问等待和仲裁开销，注意字节与比特换算。",
+      "unit": "bit/s 或 B/s"
     },
     {
       "name": "延时",
-      "note": "核对传播方向、阈值和负载；成对通道还应看时差或不对称。"
+      "note": "从规定触发点至输出有效的时间，按最长路径与时序角点核对，调度和等待周期另计。",
+      "unit": "ns 或 µs"
     },
     {
       "name": "失电默认输出",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "逐个供电域测试启动和欠压时的端口状态，避免功率开关因控制侧掉电而误动作。",
+      "unit": "逻辑状态"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "按工作电压、浪涌、CMTI 及失电默认输出选型；耐压试验值不是连续工作电压。",
-  "exampleModels": [],
+  "exampleModels": [
+    "ISO7721"
+  ],
+  "profile": {
+    "pins": "输入侧电源和参考地、隔离输出侧独立电源和参考地",
+    "packages": "宽体 SOIC、隔离封装",
+    "applications": "桥臂驱动、跨隔离域传输",
+    "process": "调制信号经电容、磁或光耦合越过绝缘层，隔离供电和寄生电容会改变共模瞬态响应。",
+    "check": "在输出参考地上核对状态和电源跌落，检查传播偏差、共模误动作和爬电间距。",
+    "symbol": "-"
+  },
+  "example": {
+    "no": "ISO7721",
+    "brand": "Texas Instruments",
+    "package": "系列参数",
+    "use": "隔离 UART、PWM 跨域通信",
+    "how": "每个方向各一个独立数字通道，信号跨越绝缘屏障传输。",
+    "detail": "器件两侧分别供电，传播延迟、通道偏差和隔离试验值应按具体封装与条件核对。",
+    "formula": "位周期 = 1/码率",
+    "meaning": "假设 10 Mbit/s，位周期 100 ns。延迟影响采样时序，不能直接把单向延迟当作最高码率的倒数。",
+    "rows": [
+      [
+        "方向",
+        "1 正向 + 1 反向",
+        "两个单向通道"
+      ],
+      [
+        "最高码率",
+        "100 Mbit/s",
+        "数字通道"
+      ],
+      [
+        "传播延迟",
+        "11 ns",
+        "按原厂测试负载"
+      ],
+      [
+        "传播延迟",
+        "17 ns",
+        "核对电源与负载档"
+      ],
+      [
+        "通道间偏差",
+        "4 ns",
+        "同一器件"
+      ],
+      [
+        "器件间偏差",
+        "4.5 ns",
+        "相同测试工况"
+      ]
+    ],
+    "url": "https://www.ti.com/product/ISO7721",
+    "source": "ISO7721 原厂产品页及配套数据手册",
+    "ratings": [
+      "配置",
+      "上限",
+      "典型",
+      "上限",
+      "上限",
+      "上限"
+    ]
+  },
+  "also": [],
+  "labs": [],
+  "references": [
+    "sheetOC08"
+  ],
   "calc": [],
-  "references": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/ct.gif",
+        "title": "交变磁通耦合两个绕组",
+        "author": "ThreePhaseAC",
+        "source": "https://commons.wikimedia.org/wiki/File:Isolation_Transformer_Animation_2.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "仅展示共用磁路的原理类比，对 CT 不代表标定关系；对隔离芯片不代表其具体编码或耦合结构。",
+        "sha256": "913c297b936ad7bb8591e981444cbc2a24de69cf22939e8c8761832199427207"
+      }
+    ]
   },
   "related": [
     "OC01",

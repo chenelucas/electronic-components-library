@@ -98,5 +98,335 @@
     "context": "没有传统硅 MOS 的本征体二极管不等于不能反向导通；死区内仍要计算损耗。",
     "limit": "级联 GaN 与单片增强型端口行为不同。",
     "rights": "原厂资料仅引文与链接；原始 PDF 未再发布"
+  },
+  "spiceOA01": {
+    "id": "spiceOA01",
+    "title": "LMx58 / LM2904 PSpice 模型入口",
+    "type": "SPICE 模型索引",
+    "author": "Texas Instruments",
+    "url": "https://www.ti.com/product/LM358#design-tools-simulation",
+    "context": "按产品版本匹配仿真模型。",
+    "limit": "原厂模型不覆盖全部工况。",
+    "rights": "查看原厂设计工具区的模型与许可。本地不再分发模型文件。"
+  },
+  "spiceAD11": {
+    "id": "spiceAD11",
+    "title": "TL431x / TL432x TINA-TI 模型入口",
+    "type": "SPICE 模型索引",
+    "author": "Texas Instruments",
+    "url": "https://www.ti.com/product/TL431#design-tools-simulation",
+    "context": "按产品版本匹配仿真模型。",
+    "limit": "原厂模型不覆盖全部工况。",
+    "rights": "查看原厂设计工具区的模型与许可。本地不再分发模型文件。"
+  },
+  "spiceEX19": {
+    "id": "spiceEX19",
+    "title": "SN74LVC1G125 Behavioral SPICE 模型入口",
+    "type": "SPICE 模型索引",
+    "author": "Texas Instruments",
+    "url": "https://www.ti.com/product/SN74LVC1G125#design-tools-simulation",
+    "context": "按产品版本匹配仿真模型。",
+    "limit": "原厂模型不覆盖全部工况。",
+    "rights": "查看原厂设计工具区的模型与许可。本地不再分发模型文件。"
+  },
+  "solar": {
+    "id": "solar",
+    "author": "TI TIDA-010938",
+    "title": "光伏组串逆变与电池储能",
+    "type": "参考设计",
+    "url": "https://www.ti.com/tool/TIDA-010938",
+    "context": "沿光伏 MPPT 升压、双向电池接口与逆变桥追踪功率流，比较母线电容纹波和电感电流。",
+    "limit": "电池充电和回馈时的开关应力要分别校核。",
+    "rights": "原厂资料仅链接与技术摘要，版权归 Texas Instruments"
+  },
+  "clllc": {
+    "id": "clllc",
+    "author": "TI TIDM-02002",
+    "title": "双向 CLLLC 谐振变换",
+    "type": "参考设计",
+    "url": "https://www.ti.com/tool/TIDM-02002",
+    "context": "从双桥之间的谐振网络分析串联电感、电容、励磁支路及变压器。",
+    "limit": "资料采用 CLLLC，简化成 CLLC 或 SRC 前需重建折算网络，不能直接平移增益。",
+    "rights": "原厂资料仅链接与技术摘要，版权归 Texas Instruments"
+  },
+  "met": {
+    "id": "met",
+    "author": "TI TIDA-010244",
+    "title": "分流器与隔离采样的三相计量",
+    "type": "参考设计",
+    "url": "https://www.ti.com/tool/TIDA-010244",
+    "context": "观察分流电阻的信号如何跨隔离域进入多通道采样链。",
+    "limit": "工频计量带宽不能直接用作短路保护响应指标。",
+    "rights": "原厂资料仅链接与技术摘要，版权归 Texas Instruments"
+  },
+  "rs": {
+    "id": "rs",
+    "author": "TI SSZT656",
+    "title": "RS-485 总线终端匹配",
+    "type": "技术资料",
+    "url": "https://www.ti.com/document-viewer/lit/html/SSZT656",
+    "context": "结合传输延时和边沿时间判断反射风险，比较有无终端时的电流负担。",
+    "limit": "终端按线缆特性阻抗及拓扑设计。",
+    "rights": "原厂资料仅链接与技术摘要，版权归 Texas Instruments"
+  },
+  "relay": {
+    "id": "relay",
+    "author": "TI DRV104",
+    "title": "继电器线圈的吸合和保持",
+    "type": "规格书",
+    "url": "https://www.ti.com/lit/ds/symlink/drv104.pdf",
+    "context": "高侧开关先提供吸合激励，再用 PWM 控制线圈保持功率。",
+    "limit": "需要检查线圈允许的保持电流、释放速度及续流路径。",
+    "rights": "原厂资料仅链接与技术摘要，版权归 Texas Instruments"
+  },
+  "ntc": {
+    "id": "ntc",
+    "author": "TI SBAA338A",
+    "title": "NTC 分压与单端 ADC",
+    "type": "应用手册",
+    "url": "https://www.ti.com/lit/an/sbaa338a/sbaa338a.pdf",
+    "context": "用分压器把温度映射到 ADC 输入，调整固定电阻以提高目标温区的局部灵敏度。",
+    "limit": "B 值近似只在指定温区适用，精密测温优先按阻温表插值。",
+    "rights": "原厂资料仅链接与技术摘要，版权归 Texas Instruments"
+  },
+  "cmos": {
+    "id": "cmos",
+    "author": "TI SCBA004E",
+    "title": "CMOS 慢边沿和浮空输入",
+    "type": "应用手册",
+    "url": "https://www.ti.com/lit/an/scba004e/scba004e.pdf",
+    "context": "在输入转换区观测电源电流变化，针对悬空输入选择上拉或下拉。",
+    "limit": "不要将施密特输入与普通 CMOS 门的转换条件混用。",
+    "rights": "原厂资料仅链接与技术摘要，版权归 Texas Instruments"
+  },
+  "photo": {
+    "id": "photo",
+    "author": "TI SBOA220B",
+    "title": "光电二极管跨阻放大器",
+    "type": "应用手册",
+    "url": "https://www.ti.com/lit/an/sboa220b/sboa220b.pdf",
+    "context": "用反馈电阻把光电流转成电压，并用反馈电容补偿输入电容引起的噪声增益上升。",
+    "limit": "带宽、相位裕量和暗电流误差必须同时评估。",
+    "rights": "原厂资料仅链接与技术摘要，版权归 Texas Instruments"
+  },
+  "clock": {
+    "id": "clock",
+    "author": "TI SNAA331",
+    "title": "晶体负载和振荡器设计",
+    "type": "应用手册",
+    "url": "https://www.ti.com/lit/an/snaa331/snaa331.pdf",
+    "context": "将片上、板级和外接电容纳入负载模型，再评估起振和频偏。",
+    "limit": "具体芯片的内部电容配置不同。",
+    "rights": "原厂资料仅链接与技术摘要，版权归 Texas Instruments"
+  },
+  "pcs": {
+    "id": "pcs",
+    "author": "TI PCS",
+    "title": "储能功率变换系统",
+    "type": "技术资料",
+    "url": "https://www.ti.com/solution/power-conversion-system-pcs",
+    "context": "按系统框图检查储能侧、隔离变换、逆变并网与测量控制的边界。",
+    "limit": "这是系统索引，不能证明某个料号符合并网或安全要求。",
+    "rights": "原厂资料仅链接与技术摘要，版权归 Texas Instruments"
+  },
+  "phase": {
+    "id": "phase",
+    "author": "TI TIDUES0",
+    "title": "DAB 移相与串联电感设计",
+    "type": "应用手册",
+    "url": "https://www.ti.com/lit/ug/tidues0f/tidues0f.pdf",
+    "context": "把次级方波折算至一次侧，积分串联电感两端的压差得到电流。",
+    "limit": "单移相公式忽略死区、电阻与励磁电流，不能证明零电压开通。",
+    "rights": "原厂资料仅链接与技术摘要，版权归 Texas Instruments"
+  },
+  "resonant": {
+    "id": "resonant",
+    "author": "TI SLUP377",
+    "title": "串联与复合谐振拓扑",
+    "type": "技术资料",
+    "url": "https://www.ti.com/seclit/ml/slup377/slup377.pdf",
+    "context": "对照不同谐振支路的接法和增益响应，区分负载、励磁支路与谐振频率的影响。",
+    "limit": "本库交互模型按所绘线性电路独立推导，未复制原稿曲线。",
+    "rights": "原厂资料仅链接与技术摘要，版权归 Texas Instruments"
+  },
+  "sheetD01": {
+    "id": "sheetD01",
+    "title": "1N4001–1N4007 · 第 1–2 页",
+    "url": "https://www.vishay.com/docs/88503/1n4001.pdf",
+    "type": "规格书",
+    "author": "Vishay",
+    "context": "阳极相对阴极为正时，PN 结的势垒降低，载流子注入并形成正向电流。反向偏置时，耗尽层展宽，正常阻断范围内仅有小漏电流。",
+    "limit": "在正向 1 A、压降取上限 1.1 V 的工作点，瞬时导通损耗约为 1.1 W。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetM01": {
+    "id": "sheetM01",
+    "title": "IRF540 数据手册 · 第 1–2 页",
+    "url": "https://www.vishay.com/docs/91021/irf540.pdf",
+    "type": "规格书",
+    "author": "Vishay",
+    "context": "栅极与源极之间施加正电压，栅氧化层下的电场在 P 型体区表面形成反型沟道。沟道连接源区和漂移区，电流可在漏极与源极之间流动。",
+    "limit": "按 5 A 有效值、77 mΩ 估算约 1.93 W。实际导通电阻随结温变化。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetRE02": {
+    "id": "sheetRE02",
+    "title": "MRS16、MRS25 · 第 1–2 页",
+    "url": "https://www.vishay.com/docs/28724/mrs16m25.pdf",
+    "type": "规格书",
+    "author": "Vishay",
+    "context": "电流从端帽进入陶瓷棒表面的合金薄膜。螺旋修调槽让电流沿更长、更窄的路径流动，从而精确调节阻值。陶瓷棒负责支撑和传热。",
+    "limit": "在 1 kΩ 电阻两端加 5 V，电流为 5 mA。按 0.6 W 反推的连续电压约为 24.5 V。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetC02": {
+    "id": "sheetC02",
+    "title": "EEUFR1V101 · 原厂型号规格",
+    "url": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V101",
+    "type": "规格书",
+    "author": "Panasonic",
+    "context": "经过蚀刻的阳极铝箔表面有一层很薄的氧化铝介质。浸有电解液的隔离纸与阴极箔提供另一侧的导电通路。卷绕结构把较大的有效面积装入铝壳。",
+    "limit": "以 100 µF 充到 12 V 计算。储能随电压平方增长。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetLM04": {
+    "id": "sheetLM04",
+    "title": "RLB 系列 · RLB0914 规格表",
+    "url": "https://www.bourns.com/docs/product-datasheets/rlb.pdf#page=6",
+    "type": "规格书",
+    "author": "Bourns",
+    "context": "绕组中的电流在磁芯内建立磁通。电流变化时，磁通变化产生感应电动势，阻碍原有电流的改变。磁芯两端的凸缘将铜线约束在中柱周围。",
+    "limit": "忽略损耗与饱和，100 µH 电感两端施加 1 V，电流每微秒变化约 10 mA。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetOC01": {
+    "id": "sheetOC01",
+    "title": "4N35 系列 · 第 1–3 页",
+    "url": "https://www.vishay.com/docs/81181/4n35.pdf",
+    "type": "规格书",
+    "author": "Vishay",
+    "context": "输入电流驱动红外发光二极管，光穿过绝缘耦合介质到达硅光敏三极管。光生载流子使输出管导通，集电极电流随入射光变化。信号通过光传递，两侧没有直流导电连接。",
+    "limit": "在手册给定的 10 mA 输入和 10 V 集射电压下，100% CTR 对应 10 mA 集电极电流。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetOC08": {
+    "id": "sheetOC08",
+    "title": "ISO7721 原厂产品页及配套数据手册",
+    "url": "https://www.ti.com/product/ISO7721",
+    "type": "规格书",
+    "author": "Texas Instruments",
+    "context": "每个方向各一个独立数字通道，信号跨越绝缘屏障传输。",
+    "limit": "假设 10 Mbit/s，位周期 100 ns。延迟影响采样时序，不能直接把单向延迟当作最高码率的倒数。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetF02": {
+    "id": "sheetF02",
+    "title": "B72314S0271K101 · 第 3 页",
+    "url": "https://www.tdk-electronics.tdk.com/inf/70/ds/SIOV_Leaded_StandarD_S14_compact_series.pdf#page=3",
+    "type": "规格书",
+    "author": "TDK Electronics",
+    "context": "氧化锌陶瓷内部有大量晶粒与晶界。正常电压下，晶界势垒使器件呈高阻。浪涌到来时，电场增强，电流随电压非线性增大，压敏电阻分流并限制端电压。",
+    "limit": "脉冲能量取决于完整波形。峰值电流和单脉冲能量来自不同试验。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetFU01": {
+    "id": "sheetFU01",
+    "title": "217 系列 · 第 1–2 页",
+    "url": "https://www.littelfuse.com/assetdocs/littelfuse-fuse-217-datasheet?assetguid=af55be94-c42e-41b1-ad43-e070e09443fe",
+    "type": "规格书",
+    "author": "Littelfuse",
+    "context": "电流沿端帽、焊点与熔丝通过。正常负载下，熔丝产生的热量可以散出。过电流使发热加快，熔丝升温并熔化，断口处的电弧熄灭后回路断开。",
+    "limit": "按手册，电流达到额定值的 4 倍（8 A）时，动作时间范围为 10–300 ms。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetRY02": {
+    "id": "sheetRY02",
+    "title": "G5LE 系列规格书 · 第 2 页",
+    "url": "https://components.omron.com/us-en/datasheet_pdf/K100-E1.pdf",
+    "type": "规格书",
+    "author": "OMRON",
+    "context": "线圈通电后，铁芯与轭铁形成磁路。磁力吸引衔铁，推动公共端 COM 的动触点离开常闭端 NC，接通常开端 NO。",
+    "limit": "12 V 加在 360 Ω 线圈上，计算的是线圈功耗。触点负载另行核算。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetOA01": {
+    "id": "sheetOA01",
+    "title": "LM358P · 型号页及数据手册",
+    "url": "https://www.ti.com/product/LM358/part-details/LM358P",
+    "type": "规格书",
+    "author": "Texas Instruments",
+    "context": "每个通道的差分输入级检测同相端和反相端之间的微小电压差。增益级将差值放大，输出级驱动外部负载。负反馈把部分输出送回反相端，使差分输入趋近于零。",
+    "limit": "同相放大器取 Rf = 10 kΩ、Rg = 2 kΩ，理想增益为 6。输入 0.2 V 时输出约 1.2 V。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetV01": {
+    "id": "sheetV01",
+    "title": "UCC27511 原厂产品页及配套数据手册",
+    "url": "https://www.ti.com/product/UCC27511",
+    "type": "规格书",
+    "author": "Texas Instruments",
+    "context": "输出分成拉电流和灌电流两个端口，可分别设置开关速度。",
+    "limit": "若单次充电 80 nC、开关频率 100 kHz，则每秒充电对应平均电流 8 mA，不含驱动器静态电流。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetPM03": {
+    "id": "sheetPM03",
+    "title": "LM2596 原厂产品页及配套数据手册",
+    "url": "https://www.ti.com/product/LM2596",
+    "type": "规格书",
+    "author": "Texas Instruments",
+    "context": "内部开关控制电感励磁，外置续流二极管维持关断阶段电流。",
+    "limit": "假设 12 V 降至 5 V，理想占空比约 41.7%。开关和二极管压降会改变实际占空比。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetIF03": {
+    "id": "sheetIF03",
+    "title": "SN65HVD230 原厂产品页及配套数据手册",
+    "url": "https://www.ti.com/product/SN65HVD230",
+    "type": "规格书",
+    "author": "Texas Instruments",
+    "context": "逻辑侧收发端与差分总线之间进行电平转换。",
+    "limit": "在 1 Mbit/s 下单个位时间为 1 µs，往返传播延迟与采样点须纳入时序预算。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetEX23": {
+    "id": "sheetEX23",
+    "title": "ADS1115 原厂产品页及配套数据手册",
+    "url": "https://www.ti.com/product/ADS1115",
+    "type": "规格书",
+    "author": "Texas Instruments",
+    "context": "多个模拟输入经多路选择器共用一个 ΔΣ 转换通道。",
+    "limit": "860 样本每秒对应约 1.16 ms 的名义单次周期，未计 I²C 读写及调度开销。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetEX24": {
+    "id": "sheetEX24",
+    "title": "DAC80501 原厂产品页及配套数据手册",
+    "url": "https://www.ti.com/product/DAC80501",
+    "type": "规格书",
+    "author": "Texas Instruments",
+    "context": "数字码经电阻梯形网络转换为模拟量，再由输出级缓冲。",
+    "limit": "工程假设为 5 V 跨度，理想步长约 76.3 µV。实际误差还受基准与偏移影响。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetEX39": {
+    "id": "sheetEX39",
+    "title": "INA826 原厂产品页及配套数据手册",
+    "url": "https://www.ti.com/product/INA826",
+    "type": "规格书",
+    "author": "Texas Instruments",
+    "context": "利用外部增益电阻改变差分增益。",
+    "limit": "假设 G = 100，差分输入为 5 mV，线性工作时输出相对参考端升高 0.5 V。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
+  },
+  "sheetEX40": {
+    "id": "sheetEX40",
+    "title": "INA240 原厂产品页及配套数据手册",
+    "url": "https://www.ti.com/product/INA240",
+    "type": "规格书",
+    "author": "Texas Instruments",
+    "context": "电流经分流器产生差压，内部差分网络抑制共模跳变。",
+    "limit": "假设 G = 20、Rs = 2 mΩ、I = 10 A，相对参考端的电压变化为 0.4 V。",
+    "rights": "原厂规格数据摘录，原文版权归厂商。仅使用链接。"
   }
 }

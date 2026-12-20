@@ -10,44 +10,73 @@
   "params": [
     {
       "name": "总阻值",
-      "note": ""
+      "note": "参考温度下的端间电阻，用小电流测量，低阻件排除引线压降。工作时 R=V/I，自热使阻值偏离标称。",
+      "unit": "Ω"
     },
     {
       "name": "调节圈数",
-      "note": ""
+      "note": "从一端到另一端的有效转动量，机械空程会降低双向调整的重复性。",
+      "unit": "圈"
     },
     {
       "name": "分辨率",
-      "note": ""
+      "note": "可稳定调出的最小相对步进，绕线型受单匝阻值约束，实测还受摩擦影响。",
+      "unit": "%"
     },
     {
       "name": "温漂",
-      "note": ""
+      "note": "在给定温区计算 ΔR/(R₀·ΔT) 或相应物理量的相对温度系数，零点漂移与比例漂移需分开。",
+      "unit": "ppm/K"
     },
     {
       "name": "功率",
-      "note": ""
+      "note": "稳态耗散取周期平均 v·i，按环境温度与安装方式核对降额，短脉冲另看过载能力。",
+      "unit": "W"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "适合生产校准，不宜当高频操作旋钮",
   "exampleModels": [],
-  "calc": [
-    "resistor",
-    "divider"
-  ],
+  "profile": {
+    "pins": "A、B 为阻体两端，W 是滑动端",
+    "packages": "面板式、立式、贴片微调",
+    "applications": "阈值整定、偏置校准",
+    "process": "滑片在电阻轨道上移动，多圈型通过丝杆或齿轮提高机械分辨能力。",
+    "check": "缓慢扫过全行程记录跳变，限制作变阻器时局部轨道电流。",
+    "symbol": "pot"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/Potentiometer_Bourns_3296W_Vertical.glb",
+        "title": "Bourns 3296W · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Potentiometer_THT.3dshapes/Potentiometer_Bourns_3296W_Vertical.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "3a1dc3320f4d7abc9a763b22840b0c82a3bf43d307b6e6efdc367f4f80404c7a",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "460c4c0b1f8a58568c3920b50a66b93649ae49f3d4e389723d23f532397e03cf"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [
     "EX01",
     "EX03",
+    "EX37",
     "H01",
-    "RE01",
-    "RE02"
+    "RE01"
   ]
 }

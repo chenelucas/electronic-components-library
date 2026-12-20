@@ -1,0 +1,81 @@
+{
+  "id": "EX41",
+  "category": "继电器",
+  "sub": "小信号开关",
+  "name": "信号继电器",
+  "en": "Signal Relay",
+  "intro": "细线绕组与小型磁路驱动贵金属低电平触点",
+  "principle": "励磁后切换微小信号通路，触点表面膜层影响低电流下的接触稳定性",
+  "equivalent": "线圈 RL 网络与有接触电阻、断态耦合电容的机械开关",
+  "params": [
+    {
+      "name": "最小负载",
+      "note": "机械接点关注可靠润湿条件，半导体开关关注保持电流。按实际负载验证。",
+      "unit": "V / mA"
+    },
+    {
+      "name": "接触电阻",
+      "note": "按规定接触力四线测量电压降，P=I²R，氧化、磨损和松动会加剧局部发热。",
+      "unit": "mΩ"
+    },
+    {
+      "name": "线圈电压",
+      "note": "规定吸合、保持和释放的线圈端电压。热态绕组电阻增加会降低给定电压下的电流。",
+      "unit": "V"
+    },
+    {
+      "name": "电寿命",
+      "note": "在给定电流、环境和循环节拍下达到规定失效判据前的动作次数，机械空载寿命单列。",
+      "unit": "次"
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "选择满足最小适用负载的接点材料，在真实低电平下做重复切换试验。大电流开断后接点可能不再适合微弱信号",
+  "exampleModels": [],
+  "profile": {
+    "pins": "线圈、公共端及常开或常闭触点，磁保持型另核对置位和复位极性",
+    "packages": "PCB 继电器、导轨或螺栓安装",
+    "applications": "信号切换、负载隔离、直流预充",
+    "process": "线圈绕在磁路骨架上，衔铁带动触点簧片。触点材料及机械间隙决定适用负载。",
+    "check": "分别记录线圈电压、触点弹跳及实际负载浪涌，检查粘连与热机吸合裕量。",
+    "symbol": "relay"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rl"
+  ],
+  "references": [
+    "relay"
+  ],
+  "calc": [],
+  "assets": {
+    "photos": [],
+    "package": [
+      {
+        "path": "assets/models/Relay_SPDT_Omron_G5V-1.glb",
+        "title": "Omron G5V-1 信号继电器 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Relay_THT.3dshapes/Relay_SPDT_Omron_G5V-1.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "73f9b4b48f9ca43a6e22a4f4cc2de6305dbadfaebfa4b739d6ae6a60b7af79da",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "8f59f298aaaf25edbeea385473c65a3c22cfb4bf1c373737272d7c4707539dc2"
+      }
+    ],
+    "internal": [],
+    "section": [],
+    "animations": []
+  },
+  "related": [
+    "EX18",
+    "RY02",
+    "D01",
+    "EX16",
+    "EX17"
+  ]
+}

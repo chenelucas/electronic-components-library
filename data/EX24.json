@@ -10,38 +10,126 @@
   "params": [
     {
       "name": "位数",
-      "note": ""
+      "note": "理想 N 位转换有 2ᴺ 个码，量化步长约为满量程/2ᴺ，噪声会降低有效精度。",
+      "unit": "bit"
     },
     {
       "name": "INL/DNL",
-      "note": ""
+      "note": "INL 表示偏离基准直线的误差，DNL 衡量相邻码宽偏差。比较时保持拟合方法一致。",
+      "unit": "LSB"
     },
     {
       "name": "参考范围",
-      "note": ""
+      "note": "在规定电源、负载及共模下可线性转换的端口范围，留出温漂与瞬态余量。",
+      "unit": "V"
     },
     {
       "name": "建立时间",
-      "note": ""
+      "note": "采样电容充电或输出响应至规定误差带的时间，测量要列出源阻抗、负载和阶跃幅值。",
+      "unit": "s"
     },
     {
       "name": "毛刺能量",
-      "note": ""
+      "note": "手册常给码跳变毛刺的电压时间积分，虽称能量但量纲不同于焦耳，按指定跨码及负载比较。",
+      "unit": "nV·s"
     },
     {
       "name": "负载",
-      "note": ""
+      "note": "输出端允许的阻性和容性负载，影响摆幅、稳定性与建立时间。",
+      "unit": "Ω / pF"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "满量程精度依赖参考及输出摆幅",
-  "exampleModels": [],
+  "exampleModels": [
+    "DAC80501"
+  ],
+  "profile": {
+    "pins": "模拟端、参考端、时钟或转换控制、数字接口和电源",
+    "packages": "TSSOP、QFN",
+    "applications": "闭环采样、波形生成",
+    "process": "采样保持、电容阵列、调制和数字滤波形成不同的延迟与噪声折中。",
+    "check": "比较基准源扰动、前端建立时间与码跳变，区分量化噪声、失真及混叠。",
+    "symbol": "-"
+  },
+  "example": {
+    "no": "DAC80501",
+    "brand": "Texas Instruments",
+    "package": "系列参数",
+    "use": "精密给定和模拟校准",
+    "how": "数字码经电阻梯形网络转换为模拟量，再由输出级缓冲。",
+    "detail": "满量程误差与积分非线性是两个独立指标，建立时间还需给出对应负载和误差带。",
+    "formula": "1 LSB = FSR/65536",
+    "meaning": "工程假设为 5 V 跨度，理想步长约 76.3 µV。实际误差还受基准与偏移影响。",
+    "rows": [
+      [
+        "分辨率",
+        "16 bit",
+        "电压输出"
+      ],
+      [
+        "通道",
+        "1",
+        "单通道"
+      ],
+      [
+        "积分非线性",
+        "±1 LSB",
+        "按数据手册测量条件"
+      ],
+      [
+        "结构",
+        "R-2R",
+        "缓冲电压输出"
+      ],
+      [
+        "接口",
+        "I²C / SPI",
+        "按接口设置"
+      ],
+      [
+        "基准",
+        "内部或外部",
+        "检查外部参考范围"
+      ]
+    ],
+    "url": "https://www.ti.com/product/DAC80501",
+    "source": "DAC80501 原厂产品页及配套数据手册",
+    "ratings": [
+      "标称",
+      "配置",
+      "上限",
+      "配置",
+      "配置",
+      "配置"
+    ]
+  },
+  "also": [],
+  "labs": [],
+  "references": [
+    "sheetEX24"
+  ],
   "calc": [],
-  "references": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.glb",
+        "title": "窄体 SOIC-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "dcc7c486b85ffc4a1a8091b3b840669044ac2569e973c48ae20fdf4a4488a8a7"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

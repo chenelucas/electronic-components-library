@@ -10,35 +10,78 @@
   "params": [
     {
       "name": "LUT 数",
-      "note": "是配置或资源规格；与系统所需通道、分辨率、接口或时序逐项核对。"
+      "note": "可并行使用的执行或逻辑资源，需结合互连、时钟约束及映射后利用率。",
+      "unit": "个"
     },
     {
       "name": "时序",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "对照建立、保持和传播延时，在电压、温度及工艺角点计算最差裕量。",
+      "unit": "ns"
     },
     {
       "name": "块 RAM",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "按可用字节数和存储组织核算代码、数据或突发缓冲，保留协议和对齐开销。",
+      "unit": "B 或 bit"
     },
     {
       "name": "I/O",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "按封装复用表确认电气标准与可同时使用的通道，预留调试和启动管脚。",
+      "unit": "类型 / 个"
     },
     {
       "name": "配置方式",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "检查电源、使能、复位或配置源的先后关系，并核对异常中断后的恢复路径。",
+      "unit": "顺序 / ms"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "收敛时序时纳入跨时钟域和板级时延；检查配置过程及完成前输出的默认状态。",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "电源域、时钟、复位、下载或配置端及复用 I/O",
+    "packages": "QFP、BGA、QFN",
+    "applications": "实时控制、数字信号处理、时序接口",
+    "process": "CMOS 逻辑与存储阵列集成。处理器顺序执行指令，可编程逻辑按并行数据路径工作。",
+    "check": "验证电源时序和启动配置，再核实时钟、最坏路径时延与引脚复用冲突。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/BGA-100_9.0x9.0mm_Layout10x10_P0.8mm.glb",
+        "title": "BGA-100 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_BGA.3dshapes/BGA-100_9.0x9.0mm_Layout10x10_P0.8mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "fecd1b16844d6525621cd7e401b259eb0ab8121470dc8cfa72939c23cd78935d",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "548c45631b2254ae2fcbddc2ed120f8226dec83567188991d8dbaeb0449a96f8"
+      }
+    ],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/logic.gif",
+        "title": "移位寄存器逐拍更新",
+        "author": "MichaelFrey",
+        "source": "https://commons.wikimedia.org/wiki/File:Pseudo_Random_Generator_Shiftregister.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "作为可编程逻辑能实现的寄存器应用，不是器件内部宏单元或 LUT 版图。",
+        "sha256": "75c983844d7a5500c2f09a71bfe9cf06a9c63363781599fd4f9b3070ea260b6a"
+      }
+    ]
   },
   "related": [
     "MC01",

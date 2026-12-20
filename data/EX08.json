@@ -10,36 +10,54 @@
   "params": [
     {
       "name": "伏微秒积",
-      "note": ""
+      "note": "单极性脉冲允许的电压时间积分。磁通变化 ΔB=∫vdt/(N·Ae)，复位不足会逐周期偏磁。",
+      "unit": "V·µs"
     },
     {
       "name": "脉冲下垂",
-      "note": ""
+      "note": "输出平台从起始到脉冲末端的相对下降。规定源阻抗和负载下检查最长脉宽。",
+      "unit": "%"
     },
     {
       "name": "上升时间",
-      "note": ""
+      "note": "波形在规定下、上阈值间的时间，常取 10% 到 90%，测量需扣除探头和夹具带宽限制。",
+      "unit": "ns"
     },
     {
       "name": "绕组电容",
-      "note": ""
+      "note": "对指定节点在给定频率、偏置和夹具下测量。位移电流 i≈C·dv/dt，影响耦合干扰与边沿。",
+      "unit": "pF"
     },
     {
       "name": "绝缘",
-      "note": ""
+      "note": "按测试端子、波形与时间核实介质强度。耐压试验值与长期工作绝缘要求分开。",
+      "unit": "V"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "有直流偏置时须设计磁芯复位",
   "exampleModels": [],
-  "calc": [
-    "turns"
-  ],
+  "profile": {
+    "pins": "各绕组首尾与同名端决定感应极性，屏蔽端按结构接线",
+    "packages": "骨架绕组、环形、平面绕组",
+    "applications": "隔离变换、耦合滤波或电流检测",
+    "process": "分层、交错、绝缘和间距同时影响漏感及绕组电容。空心罗氏线圈需要积分，铁芯互感器受磁通上限约束。",
+    "check": "核对同名端和伏秒平衡，区分磁饱和与寄生振铃。电流互感器按规定接负载。",
+    "symbol": "xf"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [
+    "turns",
+    "core"
+  ],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

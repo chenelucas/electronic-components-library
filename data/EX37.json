@@ -1,0 +1,75 @@
+{
+  "id": "EX37",
+  "category": "电阻",
+  "sub": "非线性电阻",
+  "name": "浪涌限流 NTC",
+  "en": "Inrush Current Limiter NTC ICL",
+  "intro": "烧结金属氧化物陶瓷圆片、金属化电极与包封层",
+  "principle": "冷机高阻抑制电容上电冲击，通流自热后电阻降低，断电冷却才能恢复",
+  "equivalent": "随芯温变化的 R(T) 与耗散、热容耦合",
+  "params": [
+    {
+      "name": "R25",
+      "note": "在规定参考温度、近似零自热下测得。NTC 的 R25 对应 25 °C，影响启动峰值和温度反算。",
+      "unit": "Ω"
+    },
+    {
+      "name": "最大稳态电流",
+      "note": "规定环境下允许长期通过的电流，按最高温度降额并复核引脚热量。",
+      "unit": "A"
+    },
+    {
+      "name": "热时间常数",
+      "note": "一阶热系统达到最终温差约 63.2% 的时间，与包封和接触状态相关。",
+      "unit": "s"
+    },
+    {
+      "name": "允许能量",
+      "note": "限定起始温度和脉冲条件下允许吸收的能量，计算 ∫vi dt，连续冲击另校核冷却时间。",
+      "unit": "J"
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "比较最低环境启动和高温快速重启两种边界，热态电阻过小会使二次上电限流失效",
+  "exampleModels": [],
+  "profile": {
+    "pins": "两个电极，无极性",
+    "packages": "珠状、圆片、贴片",
+    "applications": "测温、浪涌抑制或过温响应",
+    "process": "陶瓷烧结组织决定电阻温度曲线。测温要抑制自热，限流器利用自热，PTC 在转变区表现相反。",
+    "check": "用小测试电流测冷阻，记录热稳定时间，排除热接触不良。",
+    "symbol": "ntc"
+  },
+  "example": null,
+  "also": [
+    "保护器件"
+  ],
+  "labs": [],
+  "references": [],
+  "calc": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/res.gif",
+        "title": "电源、电阻负载与电流方向",
+        "author": "Chetvorno",
+        "source": "https://commons.wikimedia.org/wiki/File:Electric_load_animation.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "观察串联负载电流方向，原图没有模拟热敏电阻的温度依赖。",
+        "sha256": "1f725c80eec5fbe7545b5e1dcbaac869dfa35f4fe1c19c2defc3168857717f38"
+      }
+    ]
+  },
+  "related": [
+    "EX01",
+    "EX02",
+    "EX03",
+    "H01",
+    "RE01"
+  ]
+}

@@ -10,38 +10,66 @@
   "params": [
     {
       "name": "安装条件",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "额定耗散或动作时间对应指定铜面积、引脚长度及冷却方式，布局变化需要复测。",
+      "unit": "面积 / 工艺"
     },
     {
       "name": "壳温",
-      "note": "热边界决定能否使用额定功率；需区分持续热阻与短脉冲热阻抗。"
+      "note": "区分环境、表面和内部最高温度，热平衡后在规定测点对照降额曲线。",
+      "unit": "°C"
     },
     {
       "name": "热阻",
-      "note": "热边界决定能否使用额定功率；需区分持续热阻与短脉冲热阻抗。"
+      "note": "规定散热边界下温差与稳态耗散之比，区分结到壳和结到环境，瞬态用热阻抗。",
+      "unit": "K/W"
     },
     {
       "name": "耐压",
-      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+      "note": "指定端口所允许的阻断电压或试验电压，区分直流、重复峰值与单次脉冲。",
+      "unit": "V"
     },
     {
       "name": "脉冲",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "对实际脉冲积分 ∫vi dt，同时检查峰值、脉宽和重复间隔，等能量不代表等效应力。",
+      "unit": "J / W / s"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "铝壳标称额定功率通常以指定散热条件为前提，按安装底板温度和界面热阻重新降额。",
   "exampleModels": [],
+  "profile": {
+    "pins": "两个功率端，金属外壳的绝缘另查",
+    "packages": "轴向、陶瓷壳、螺装铝壳",
+    "applications": "制动泄放、预充和假负载",
+    "process": "绕制或封装电阻体后，通过灌封材料把热量导向外表面。非感绕法也存在端部寄生电感。",
+    "check": "核对脉冲间隔与壳温，铝壳型号应复现额定散热板条件。",
+    "symbol": "r"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [],
   "calc": [
     "resistor",
     "divider"
   ],
-  "references": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/res.gif",
+        "title": "电源、电阻负载与电流方向",
+        "author": "Chetvorno",
+        "source": "https://commons.wikimedia.org/wiki/File:Electric_load_animation.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用电阻负载示意，不演示特殊阻膜、熔断、四端误差或 NTC 温度特性。",
+        "sha256": "1f725c80eec5fbe7545b5e1dcbaac869dfa35f4fe1c19c2defc3168857717f38"
+      }
+    ]
   },
   "related": [
     "RE01",

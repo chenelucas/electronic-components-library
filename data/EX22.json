@@ -10,45 +10,82 @@
   "params": [
     {
       "name": "位数",
-      "note": ""
+      "note": "理想 N 位转换有 2ᴺ 个码，量化步长约为满量程/2ᴺ，噪声会降低有效精度。",
+      "unit": "bit"
     },
     {
       "name": "采样速率",
-      "note": ""
+      "note": "单位时间采集或输出的样本数，过采样内部时钟与滤波后的输出速率不同。",
+      "unit": "S/s"
     },
     {
       "name": "采集时间",
-      "note": ""
+      "note": "采样电容充电或输出响应至规定误差带的时间，测量要列出源阻抗、负载和阶跃幅值。",
+      "unit": "s"
     },
     {
       "name": "ENOB",
-      "note": ""
+      "note": "满幅正弦测试下 ENOB≈(SINAD−1.76)/6.02，需注明输入频率、采样率和分析带宽。",
+      "unit": "bit"
     },
     {
       "name": "INL",
-      "note": ""
+      "note": "INL 表示偏离基准直线的误差，DNL 衡量相邻码宽偏差。比较时保持拟合方法一致。",
+      "unit": "LSB"
     },
     {
       "name": "输入范围",
-      "note": ""
+      "note": "在规定电源、负载及共模下可线性转换的端口范围，留出温漂与瞬态余量。",
+      "unit": "V"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "驱动要在采样窗口内稳定，不能只看静态分辨率",
   "exampleModels": [],
+  "profile": {
+    "pins": "模拟端、参考端、时钟或转换控制、数字接口和电源",
+    "packages": "TSSOP、QFN",
+    "applications": "闭环采样、波形生成",
+    "process": "采样保持、电容阵列、调制和数字滤波形成不同的延迟与噪声折中。",
+    "check": "比较基准源扰动、前端建立时间与码跳变，区分量化噪声、失真及混叠。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "ntc"
+  ],
+  "references": [
+    "ntc"
+  ],
   "calc": [],
-  "references": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.glb",
+        "title": "窄体 SOIC-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "dcc7c486b85ffc4a1a8091b3b840669044ac2569e973c48ae20fdf4a4488a8a7"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [
     "EX23",
     "EX24",
-    "AD10",
-    "AD11",
-    "CP01"
+    "H07",
+    "RE02",
+    "RE04"
   ]
 }

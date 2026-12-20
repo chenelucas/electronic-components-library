@@ -10,38 +10,71 @@
   "params": [
     {
       "name": "隔离",
-      "note": "区分工作绝缘、短时耐压与共模瞬变抗扰；按系统绝缘等级及原厂认证核对。"
+      "note": "指定屏障在规定波形和持续时间下的耐压，长期工作电压与瞬态耐受分别核实。",
+      "unit": "V RMS"
     },
     {
       "name": "IF 阈值",
-      "note": "器件动作的门槛或时刻；检查上升/下降条件、误差和去抖，不只用典型值。"
+      "note": "输入发光管使逻辑输出可靠翻转所需的电流，供电下限、温漂和老化都影响余量。",
+      "unit": "mA"
     },
     {
       "name": "供电",
-      "note": "按输入光源、输出负载和隔离等级核对，不用静态功率替代动态指标。"
+      "note": "核对推荐工作上下限与逻辑电平，逐一检查掉电、反向灌电及不同供电域的容限。",
+      "unit": "V"
     },
     {
       "name": "延时",
-      "note": "核对传播方向、阈值和负载；成对通道还应看时差或不对称。"
+      "note": "从规定触发点至输出有效的时间，按最长路径与时序角点核对，调度和等待周期另计。",
+      "unit": "ns 或 µs"
     },
     {
       "name": "CMTI",
-      "note": "区分工作绝缘、短时耐压与共模瞬变抗扰；按系统绝缘等级及原厂认证核对。"
+      "note": "隔离屏障两端共模电压快速变化时保持正确输出的能力，正负斜率和输入状态都要验证。",
+      "unit": "kV/µs"
     },
     {
       "name": "输出类型",
-      "note": "按输入光源、输出负载和隔离等级核对，不用静态功率替代动态指标。"
+      "note": "开集或开漏输出需要上拉，推挽输出禁止直接并联，三态总线需留出切换间隔。",
+      "unit": "结构"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "核对最小 LED 驱动电流、输出逻辑类型和传播延迟；断线时验证安全状态。",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "受光端可能为 C、E、基极或有源输出，光耦另有 LED 输入端",
+    "packages": "透明封装、DIP、SOIC",
+    "applications": "光电开关、隔离反馈、逻辑隔离",
+    "process": "光敏区产生的载流子进入放大或检测级。光耦将发射和接收芯片封在绝缘光路两侧。",
+    "check": "检查光强、温漂与饱和恢复，有源输出先确认供电及上拉。线性光耦按两路光电流之比校准。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.glb",
+        "title": "窄体 SOIC-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "dcc7c486b85ffc4a1a8091b3b840669044ac2569e973c48ae20fdf4a4488a8a7"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

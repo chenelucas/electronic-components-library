@@ -1,67 +1,1354 @@
 {
-  "RE04": {
-    "path": "assets/models/R_0603_1608Metric.mesh.json",
-    "title": "片式电阻 · 0603 典型外形",
-    "kind": "package-3d",
-    "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Resistor_SMD.3dshapes/R_0603_1608Metric.wrl",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
-    "licensePath": "assets/models/LICENSE-KICAD.md",
-    "sourceSHA256": "eadfec9e71c67b1dd3910c72b45d811a06f0ab5397d0609354b10e9a3a4c1fdd",
-    "attribution": "Copyright (C) 2018, kicad StepUp",
-    "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
-  },
-  "CC02": {
-    "path": "assets/models/C_0603_1608Metric.mesh.json",
-    "title": "片式陶瓷电容 · 0603 典型外形",
-    "kind": "package-3d",
-    "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Capacitor_SMD.3dshapes/C_0603_1608Metric.wrl",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
-    "licensePath": "assets/models/LICENSE-KICAD.md",
-    "sourceSHA256": "d8b095ab562bf44b3a6bcb4059c87775c51b7c5672480f3b2fdc796f165c8505",
-    "attribution": "Copyright (C) 2017, kicad StepUp",
-    "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
-  },
-  "CC03": {
-    "path": "assets/models/C_0603_1608Metric.mesh.json",
-    "title": "片式陶瓷电容 · 0603 典型外形",
-    "kind": "package-3d",
-    "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Capacitor_SMD.3dshapes/C_0603_1608Metric.wrl",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
-    "licensePath": "assets/models/LICENSE-KICAD.md",
-    "sourceSHA256": "d8b095ab562bf44b3a6bcb4059c87775c51b7c5672480f3b2fdc796f165c8505",
-    "attribution": "Copyright (C) 2017, kicad StepUp",
-    "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
-  },
-  "D01": {
-    "path": "assets/models/D_SOD-123.mesh.json",
-    "title": "贴片二极管 · SOD-123 典型外形",
-    "kind": "package-3d",
-    "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_SMD.3dshapes/D_SOD-123.wrl",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
-    "licensePath": "assets/models/LICENSE-KICAD.md",
-    "sourceSHA256": "5fd4e8488bd75b6b0fad9ad82e75257cf19dc83750caac25b29b758def07b636",
-    "attribution": "Copyright (C) 2017, kicad StepUp",
-    "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
-  },
-  "QB01": {
-    "path": "assets/models/TO-220-3_Vertical.mesh.json",
-    "title": "分立器件 · 直立 TO-220-3 典型外形",
-    "kind": "package-3d",
-    "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
-    "licensePath": "assets/models/LICENSE-KICAD.md",
-    "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
-    "attribution": "KiCad Libraries community",
-    "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
-  }
+  "RE04": [
+    {
+      "path": "assets/models/R_0603_1608Metric.mesh.json",
+      "title": "片式电阻 · 0603 典型外形",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Resistor_SMD.3dshapes/R_0603_1608Metric.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "eadfec9e71c67b1dd3910c72b45d811a06f0ab5397d0609354b10e9a3a4c1fdd",
+      "attribution": "Copyright (C) 2018, kicad StepUp",
+      "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+    }
+  ],
+  "CC02": [
+    {
+      "path": "assets/models/C_0603_1608Metric.mesh.json",
+      "title": "片式陶瓷电容 · 0603 典型外形",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Capacitor_SMD.3dshapes/C_0603_1608Metric.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d8b095ab562bf44b3a6bcb4059c87775c51b7c5672480f3b2fdc796f165c8505",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+    }
+  ],
+  "CC03": [
+    {
+      "path": "assets/models/C_0603_1608Metric.mesh.json",
+      "title": "片式陶瓷电容 · 0603 典型外形",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Capacitor_SMD.3dshapes/C_0603_1608Metric.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d8b095ab562bf44b3a6bcb4059c87775c51b7c5672480f3b2fdc796f165c8505",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+    }
+  ],
+  "D01": [
+    {
+      "path": "assets/models/D_DO-41_SOD81_P10.16mm_Horizontal.mesh.json",
+      "title": "轴向整流管 DO-41 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_THT.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "190a7b2808d55da9e9bb726cec369b220b014c2bec25979c4cb02b4572da23e4",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    },
+    {
+      "path": "assets/models/D_SOD-123.mesh.json",
+      "title": "贴片二极管 · SOD-123 典型外形",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_SMD.3dshapes/D_SOD-123.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "5fd4e8488bd75b6b0fad9ad82e75257cf19dc83750caac25b29b758def07b636",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+    }
+  ],
+  "QB01": [
+    {
+      "path": "assets/models/TO-92_Inline.mesh.json",
+      "title": "直列 TO-92 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-92_Inline.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "753eecc0b715a57c2e88740f1825b98331b91924cac7dc9adf3f0b53d585139f",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    },
+    {
+      "path": "assets/models/SOT-23.mesh.json",
+      "title": "SOT-23 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_SMD.3dshapes/SOT-23.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "4a113d4d6a5f3b22024559dc16d03361e7d8154db3dc74fcd7d6736091a0bda7",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    },
+    {
+      "path": "assets/models/TO-220-3_Vertical.mesh.json",
+      "title": "分立器件 · 直立 TO-220-3 典型外形",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+    }
+  ],
+  "RE01": [
+    {
+      "path": "assets/models/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.mesh.json",
+      "title": "轴向电阻 DIN0207 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "7c74ea6b4377c09412f74bf3e04a63c00ceffe142587436da290014b2fd36a03",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "RE02": [
+    {
+      "path": "assets/models/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.mesh.json",
+      "title": "轴向电阻 DIN0207 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "7c74ea6b4377c09412f74bf3e04a63c00ceffe142587436da290014b2fd36a03",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "RE03": [
+    {
+      "path": "assets/models/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.mesh.json",
+      "title": "轴向电阻 DIN0207 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "7c74ea6b4377c09412f74bf3e04a63c00ceffe142587436da290014b2fd36a03",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "CC07": [
+    {
+      "path": "assets/models/CP_EIA-3216-18_Kemet-A.mesh.json",
+      "title": "钽电容 A 型 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Capacitor_Tantalum_SMD.3dshapes/CP_EIA-3216-18_Kemet-A.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "48a41173cca4d8d409c4cdce66cc552795227538e7f152ce4735423c1212d3df",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "CC08": [
+    {
+      "path": "assets/models/CP_EIA-3216-18_Kemet-A.mesh.json",
+      "title": "钽电容 A 型 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Capacitor_Tantalum_SMD.3dshapes/CP_EIA-3216-18_Kemet-A.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "48a41173cca4d8d409c4cdce66cc552795227538e7f152ce4735423c1212d3df",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "C02": [
+    {
+      "path": "assets/models/CP_Radial_D8.0mm_P3.50mm.mesh.json",
+      "title": "径向铝电解 Ø8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Capacitor_THT.3dshapes/CP_Radial_D8.0mm_P3.50mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "41bd18fc2d31f92cdcaeaae49dc04b3837f60cc94ccf6774c2b70b2dffda1fcc",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "CF01": [
+    {
+      "path": "assets/models/C_Rect_L18.0mm_W6.0mm_P15.00mm_FKS3_FKP3.mesh.json",
+      "title": "盒式薄膜电容 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Capacitor_THT.3dshapes/C_Rect_L18.0mm_W6.0mm_P15.00mm_FKS3_FKP3.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "5fe51e03398a0672127433edc649e8f88a27dbcf7a196f4cbf85e8dbee3c1ca4",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "CF02": [
+    {
+      "path": "assets/models/C_Rect_L18.0mm_W6.0mm_P15.00mm_FKS3_FKP3.mesh.json",
+      "title": "盒式薄膜电容 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Capacitor_THT.3dshapes/C_Rect_L18.0mm_W6.0mm_P15.00mm_FKS3_FKP3.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "5fe51e03398a0672127433edc649e8f88a27dbcf7a196f4cbf85e8dbee3c1ca4",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "LM02": [
+    {
+      "path": "assets/models/L_0805_2012Metric.mesh.json",
+      "title": "0805 电感 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Inductor_SMD.3dshapes/L_0805_2012Metric.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "3597c1b3958738898394e779a0a2c873ad585a6484366d81ae2c279df56c1531",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "LM04": [
+    {
+      "path": "assets/models/L_Radial_D10.0mm_P5.00mm_Fastron_07M.mesh.json",
+      "title": "径向电感 Fastron 07M · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Inductor_THT.3dshapes/L_Radial_D10.0mm_P5.00mm_Fastron_07M.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "26ec9442f8a8644cb4c197afb1d09fddf1591b5e11fa2df06317deb75583a90a",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "D02": [
+    {
+      "path": "assets/models/D_SMA.mesh.json",
+      "title": "SMA · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_SMD.3dshapes/D_SMA.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "4849d3fbd602476ed88a0edada41a1eb3acf69a785ee9624d1d76873134011d2",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "D03": [
+    {
+      "path": "assets/models/D_SMA.mesh.json",
+      "title": "SMA · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_SMD.3dshapes/D_SMA.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "4849d3fbd602476ed88a0edada41a1eb3acf69a785ee9624d1d76873134011d2",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "D04": [
+    {
+      "path": "assets/models/D_SMA.mesh.json",
+      "title": "SMA · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_SMD.3dshapes/D_SMA.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "4849d3fbd602476ed88a0edada41a1eb3acf69a785ee9624d1d76873134011d2",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "F01": [
+    {
+      "path": "assets/models/D_SMA.mesh.json",
+      "title": "SMA · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_SMD.3dshapes/D_SMA.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "4849d3fbd602476ed88a0edada41a1eb3acf69a785ee9624d1d76873134011d2",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "DS03": [
+    {
+      "path": "assets/models/D_DO-35_SOD27_P10.16mm_Horizontal.mesh.json",
+      "title": "轴向二极管 DO-35 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_THT.3dshapes/D_DO-35_SOD27_P10.16mm_Horizontal.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "c3f11cbdcae2b6944d009344ddfed8d7b078475097d9f8318f4bd7261cc4d4ad",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "EX38": [
+    {
+      "path": "assets/models/D_DO-35_SOD27_P10.16mm_Horizontal.mesh.json",
+      "title": "轴向二极管 DO-35 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_THT.3dshapes/D_DO-35_SOD27_P10.16mm_Horizontal.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "c3f11cbdcae2b6944d009344ddfed8d7b078475097d9f8318f4bd7261cc4d4ad",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "QB02": [
+    {
+      "path": "assets/models/TO-92_Inline.mesh.json",
+      "title": "直列 TO-92 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-92_Inline.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "753eecc0b715a57c2e88740f1825b98331b91924cac7dc9adf3f0b53d585139f",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    },
+    {
+      "path": "assets/models/SOT-23.mesh.json",
+      "title": "SOT-23 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_SMD.3dshapes/SOT-23.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "4a113d4d6a5f3b22024559dc16d03361e7d8154db3dc74fcd7d6736091a0bda7",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "M05": [
+    {
+      "path": "assets/models/SOT-23.mesh.json",
+      "title": "SOT-23 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_SMD.3dshapes/SOT-23.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "4a113d4d6a5f3b22024559dc16d03361e7d8154db3dc74fcd7d6736091a0bda7",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "M01": [
+    {
+      "path": "assets/models/TO-220-3_Vertical.mesh.json",
+      "title": "直立 TO-220-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "M02": [
+    {
+      "path": "assets/models/TO-220-3_Vertical.mesh.json",
+      "title": "直立 TO-220-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "M04": [
+    {
+      "path": "assets/models/TO-247-3_Vertical.mesh.json",
+      "title": "直立 TO-247-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-247-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "a816ff11055fbd3c0ee44b87bd7bf8eba3d389001c01858ce23eaef3c00413aa",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    },
+    {
+      "path": "assets/models/TO-220-3_Vertical.mesh.json",
+      "title": "直立 TO-220-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "I03": [
+    {
+      "path": "assets/models/TO-247-3_Vertical.mesh.json",
+      "title": "直立 TO-247-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-247-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "a816ff11055fbd3c0ee44b87bd7bf8eba3d389001c01858ce23eaef3c00413aa",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    },
+    {
+      "path": "assets/models/TO-220-3_Vertical.mesh.json",
+      "title": "直立 TO-220-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "D05": [
+    {
+      "path": "assets/models/TO-247-3_Vertical.mesh.json",
+      "title": "直立 TO-247-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-247-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "a816ff11055fbd3c0ee44b87bd7bf8eba3d389001c01858ce23eaef3c00413aa",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    },
+    {
+      "path": "assets/models/TO-220-3_Vertical.mesh.json",
+      "title": "直立 TO-220-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "S01": [
+    {
+      "path": "assets/models/TO-247-3_Vertical.mesh.json",
+      "title": "直立 TO-247-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-247-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "a816ff11055fbd3c0ee44b87bd7bf8eba3d389001c01858ce23eaef3c00413aa",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    },
+    {
+      "path": "assets/models/TO-220-3_Vertical.mesh.json",
+      "title": "直立 TO-220-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "S02": [
+    {
+      "path": "assets/models/TO-247-3_Vertical.mesh.json",
+      "title": "直立 TO-247-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-247-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "a816ff11055fbd3c0ee44b87bd7bf8eba3d389001c01858ce23eaef3c00413aa",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    },
+    {
+      "path": "assets/models/TO-220-3_Vertical.mesh.json",
+      "title": "直立 TO-220-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "EX14": [
+    {
+      "path": "assets/models/TO-220-3_Vertical.mesh.json",
+      "title": "直立 TO-220-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "EX15": [
+    {
+      "path": "assets/models/TO-220-3_Vertical.mesh.json",
+      "title": "直立 TO-220-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "PM01": [
+    {
+      "path": "assets/models/TO-220-3_Vertical.mesh.json",
+      "title": "直立 TO-220-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "I01": [
+    {
+      "path": "assets/models/TO-247-3_Vertical.mesh.json",
+      "title": "直立 TO-247-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-247-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "a816ff11055fbd3c0ee44b87bd7bf8eba3d389001c01858ce23eaef3c00413aa",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "I02": [
+    {
+      "path": "assets/models/TO-247-3_Vertical.mesh.json",
+      "title": "直立 TO-247-3 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-247-3_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "a816ff11055fbd3c0ee44b87bd7bf8eba3d389001c01858ce23eaef3c00413aa",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "PM02": [
+    {
+      "path": "assets/models/SOT-23-5.mesh.json",
+      "title": "SOT-23-5 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_SMD.3dshapes/SOT-23-5.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "948f0fac31be6678900268969b124c7b1083633da2cd0068604780e562484a86",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "AD10": [
+    {
+      "path": "assets/models/SOT-23-5.mesh.json",
+      "title": "SOT-23-5 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_SMD.3dshapes/SOT-23-5.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "948f0fac31be6678900268969b124c7b1083633da2cd0068604780e562484a86",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "EX19": [
+    {
+      "path": "assets/models/SOIC-14_3.9x8.7mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-14 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-14_3.9x8.7mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "0183ed91bb636f846b96a6f6b33a830942bd3be5e2d4b23d0d469db513513826",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    },
+    {
+      "path": "assets/models/SOT-23-5.mesh.json",
+      "title": "SOT-23-5 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_SMD.3dshapes/SOT-23-5.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "948f0fac31be6678900268969b124c7b1083633da2cd0068604780e562484a86",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "AD11": [
+    {
+      "path": "assets/models/TO-92_Inline.mesh.json",
+      "title": "直列 TO-92 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-92_Inline.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "753eecc0b715a57c2e88740f1825b98331b91924cac7dc9adf3f0b53d585139f",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "OA01": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    },
+    {
+      "path": "assets/models/DIP-8_W7.62mm.mesh.json",
+      "title": "双列直插 DIP-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_DIP.3dshapes/DIP-8_W7.62mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "eebd3ff6052ef2db634e6a5de6812310666c08b90e0356887759648a3cc93a13",
+      "attribution": "Copyright (C) 2017, your name",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "CP01": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    },
+    {
+      "path": "assets/models/DIP-8_W7.62mm.mesh.json",
+      "title": "双列直插 DIP-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_DIP.3dshapes/DIP-8_W7.62mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "eebd3ff6052ef2db634e6a5de6812310666c08b90e0356887759648a3cc93a13",
+      "attribution": "Copyright (C) 2017, your name",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "EX21": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    },
+    {
+      "path": "assets/models/DIP-8_W7.62mm.mesh.json",
+      "title": "双列直插 DIP-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_DIP.3dshapes/DIP-8_W7.62mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "eebd3ff6052ef2db634e6a5de6812310666c08b90e0356887759648a3cc93a13",
+      "attribution": "Copyright (C) 2017, your name",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "OC01": [
+    {
+      "path": "assets/models/DIP-6_W7.62mm.mesh.json",
+      "title": "光耦常见 DIP-6 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_DIP.3dshapes/DIP-6_W7.62mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "b9f4d37f536bb91ebaa99ed5e3b313eaa55261584816030ca30e8a8dcd32a58f",
+      "attribution": "Copyright (C) 2017, your name",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "OC02": [
+    {
+      "path": "assets/models/DIP-6_W7.62mm.mesh.json",
+      "title": "光耦常见 DIP-6 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_DIP.3dshapes/DIP-6_W7.62mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "b9f4d37f536bb91ebaa99ed5e3b313eaa55261584816030ca30e8a8dcd32a58f",
+      "attribution": "Copyright (C) 2017, your name",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "OC03": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "OC04": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "V01": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "V02": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "IF02": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "IF03": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "MM01": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "MM02": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "EX22": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "EX24": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "PM03": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "PM04": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "PM05": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "EX40": [
+    {
+      "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-8 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "EX20": [
+    {
+      "path": "assets/models/SOIC-14_3.9x8.7mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-14 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-14_3.9x8.7mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "0183ed91bb636f846b96a6f6b33a830942bd3be5e2d4b23d0d469db513513826",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "IF01": [
+    {
+      "path": "assets/models/SOIC-16_3.9x9.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-16 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-16_3.9x9.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "0c5aed31467ef2b2650924689f8af00d0ae0ce595db29289c9ffd1bc8b74ca5f",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "IF10": [
+    {
+      "path": "assets/models/SOIC-16_3.9x9.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-16 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-16_3.9x9.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "0c5aed31467ef2b2650924689f8af00d0ae0ce595db29289c9ffd1bc8b74ca5f",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "IF09": [
+    {
+      "path": "assets/models/SOIC-16_3.9x9.9mm_P1.27mm.mesh.json",
+      "title": "窄体 SOIC-16 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-16_3.9x9.9mm_P1.27mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "0c5aed31467ef2b2650924689f8af00d0ae0ce595db29289c9ffd1bc8b74ca5f",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "MC01": [
+    {
+      "path": "assets/models/LQFP-48_7x7mm_P0.5mm.mesh.json",
+      "title": "LQFP-48 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_QFP.3dshapes/LQFP-48_7x7mm_P0.5mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d9bb166b76d34470d09eb349a5bd00e7245217d1d912c9edd9b1bd6656cc2f04",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "MC02": [
+    {
+      "path": "assets/models/LQFP-48_7x7mm_P0.5mm.mesh.json",
+      "title": "LQFP-48 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_QFP.3dshapes/LQFP-48_7x7mm_P0.5mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d9bb166b76d34470d09eb349a5bd00e7245217d1d912c9edd9b1bd6656cc2f04",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "MC05": [
+    {
+      "path": "assets/models/LQFP-48_7x7mm_P0.5mm.mesh.json",
+      "title": "LQFP-48 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_QFP.3dshapes/LQFP-48_7x7mm_P0.5mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d9bb166b76d34470d09eb349a5bd00e7245217d1d912c9edd9b1bd6656cc2f04",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "IF05": [
+    {
+      "path": "assets/models/LQFP-48_7x7mm_P0.5mm.mesh.json",
+      "title": "LQFP-48 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_QFP.3dshapes/LQFP-48_7x7mm_P0.5mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d9bb166b76d34470d09eb349a5bd00e7245217d1d912c9edd9b1bd6656cc2f04",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "MC06": [
+    {
+      "path": "assets/models/BGA-100_9.0x9.0mm_Layout10x10_P0.8mm.mesh.json",
+      "title": "BGA-100 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_BGA.3dshapes/BGA-100_9.0x9.0mm_Layout10x10_P0.8mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "fecd1b16844d6525621cd7e401b259eb0ab8121470dc8cfa72939c23cd78935d",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "OP01": [
+    {
+      "path": "assets/models/LED_0603_1608Metric.mesh.json",
+      "title": "贴片 LED 0603 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/LED_SMD.3dshapes/LED_0603_1608Metric.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "2ae6364ec5c5c4c39cb54e3edac681674f0bf0ce1d6c8b0b7e659ae0066c1ee8",
+      "attribution": "Copyright (C) 2018, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    },
+    {
+      "path": "assets/models/LED_D5.0mm.mesh.json",
+      "title": "直插 LED Ø5 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/LED_THT.3dshapes/LED_D5.0mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "1d7aec1ec3d417cbaef9ac7db81d4fd6949590347cbedf4cdaf09d101ae02f9e",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "EX32": [
+    {
+      "path": "assets/models/Crystal_HC18-U_Vertical.mesh.json",
+      "title": "石英晶体 HC18-U · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Crystal.3dshapes/Crystal_HC18-U_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "782e822cd1e8866313e0d9b8b473127bbd22fd1f70cc782300570d39ad3caaa4",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "EX33": [
+    {
+      "path": "assets/models/Oscillator_SMD_Fox_FT5H_5.0x3.2mm.mesh.json",
+      "title": "贴片振荡器 FT5H · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Oscillator.3dshapes/Oscillator_SMD_Fox_FT5H_5.0x3.2mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "13781a2446cf6f68c8b2cf8d05a8a713712f143dc2a35f4d5be9cd6f1ad67a53",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "EX02": [
+    {
+      "path": "assets/models/Potentiometer_Bourns_3296W_Vertical.mesh.json",
+      "title": "Bourns 3296W · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Potentiometer_THT.3dshapes/Potentiometer_Bourns_3296W_Vertical.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "3a1dc3320f4d7abc9a763b22840b0c82a3bf43d307b6e6efdc367f4f80404c7a",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "EX36": [
+    {
+      "path": "assets/models/TerminalBlock_Phoenix_MKDS-1_5-2-5.08_1x02_P5.08mm_Horizontal.mesh.json",
+      "title": "Phoenix MKDS 双位端子 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "d376fba023533faf550c28f93ddd9a6b074cb4d70cf26d8e8bdf4f946f76bd52",
+      "attribution": "Copyright (C) 2020, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "FU03": [
+    {
+      "path": "assets/models/Fuse_1206_3216Metric.mesh.json",
+      "title": "贴片熔丝 1206 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Fuse.3dshapes/Fuse_1206_3216Metric.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "778f45add1215d06ce7bf91860d47dfb35401b1875277c1346333d195a76a1b8",
+      "attribution": "Copyright (C) 2020, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "F02": [
+    {
+      "path": "assets/models/RV_Disc_D12mm_W4.2mm_P7.5mm.mesh.json",
+      "title": "圆片压敏 Ø12 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Varistor.3dshapes/RV_Disc_D12mm_W4.2mm_P7.5mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "aa1b16e52b16e35a5e33e530b00ba9af87ec6bdeeb78a1b9972eb02c5bcd1c3f",
+      "attribution": "Copyright (C) 2018, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "H02": [
+    {
+      "path": "assets/models/LEM_LA25-P.mesh.json",
+      "title": "LEM LA 25-P · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Sensor_Current.3dshapes/LEM_LA25-P.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "87b883535288e4641c749b55fa8e7cfaa76b354fdaa715e84d00040ee5b6356f",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "H06": [
+    {
+      "path": "assets/models/LEM_LV25-P.mesh.json",
+      "title": "LEM LV 25-P · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Sensor_Current.3dshapes/LEM_LV25-P.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "5e5fe6e4d0cf42460047bcd3cc4e9fed0342c9080bff301b8a2f002816f087da",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "EX41": [
+    {
+      "path": "assets/models/Relay_SPDT_Omron_G5V-1.mesh.json",
+      "title": "Omron G5V-1 信号继电器 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Relay_THT.3dshapes/Relay_SPDT_Omron_G5V-1.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "73f9b4b48f9ca43a6e22a4f4cc2de6305dbadfaebfa4b739d6ae6a60b7af79da",
+      "attribution": "KiCad Libraries community",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ],
+  "RE07": [
+    {
+      "path": "assets/models/R_Axial_Power_L20.0mm_W6.4mm_P22.40mm.mesh.json",
+      "title": "轴向功率电阻 · 代表封装",
+      "kind": "package-3d",
+      "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Resistor_THT.3dshapes/R_Axial_Power_L20.0mm_W6.4mm_P22.40mm.wrl",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+      "licensePath": "assets/models/LICENSE-KICAD.md",
+      "sourceSHA256": "4198f714ee16fac958acd9f25ef4155a29479121b9f30053f89005de069133f0",
+      "attribution": "Copyright (C) 2017, kicad StepUp",
+      "changes": "VRML 转换为三角网格，仅用于认识封装外形"
+    }
+  ]
 }

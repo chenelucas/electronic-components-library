@@ -10,41 +10,75 @@
   "params": [
     {
       "name": "主频",
-      "note": "区分时钟、采样、数据率与实际吞吐；查看占空比、码型和带宽限制。"
+      "note": "单位时间时钟或开关周期数，频率升高可缩短周期，也会增加动态功耗。",
+      "unit": "Hz"
     },
     {
       "name": "存储",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "按可用字节数和存储组织核算代码、数据或突发缓冲，保留协议和对齐开销。",
+      "unit": "B 或 bit"
     },
     {
       "name": "ADC/PWM",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "联合核对采样分辨率、触发时刻和 PWM 计数周期，确保控制计算能在更新截止前完成。",
+      "unit": "bit / Hz"
     },
     {
       "name": "中断延时",
-      "note": "核对传播方向、阈值和负载；成对通道还应看时差或不对称。"
+      "note": "从规定触发点至输出有效的时间，按最长路径与时序角点核对，调度和等待周期另计。",
+      "unit": "ns 或 µs"
     },
     {
       "name": "功耗",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "稳态耗散取周期平均 v·i，按环境温度与安装方式核对降额，短脉冲另看过载能力。",
+      "unit": "W"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "核对精确型号的引脚复用和触发路由；关键过流保护验证 ADC 或固件挂起时仍可关闭 PWM。",
   "exampleModels": [],
+  "profile": {
+    "pins": "电源域、时钟、复位、下载或配置端及复用 I/O",
+    "packages": "QFP、BGA、QFN",
+    "applications": "实时控制、数字信号处理、时序接口",
+    "process": "CMOS 逻辑与存储阵列集成。处理器顺序执行指令，可编程逻辑按并行数据路径工作。",
+    "check": "验证电源时序和启动配置，再核实时钟、最坏路径时延与引脚复用冲突。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [
+    "met"
+  ],
   "calc": [],
-  "references": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/LQFP-48_7x7mm_P0.5mm.glb",
+        "title": "LQFP-48 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_QFP.3dshapes/LQFP-48_7x7mm_P0.5mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "d9bb166b76d34470d09eb349a5bd00e7245217d1d912c9edd9b1bd6656cc2f04",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "744dbaae7e5e14dccecb6db2e52e6f2a96c35ffb66be9e7c70e0d2ebdd8335ce"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [
+    "EX23",
     "MC02",
     "MC03",
     "MC04",
-    "MC05",
-    "MC06"
+    "MC05"
   ]
 }

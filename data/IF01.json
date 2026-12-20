@@ -10,30 +10,61 @@
   "params": [
     {
       "name": "波特率",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "每秒符号数，结合编码及帧开销折算数据率，检查两端时钟偏差。",
+      "unit": "Bd"
     },
     {
       "name": "供电",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "核对推荐工作上下限与逻辑电平，逐一检查掉电、反向灌电及不同供电域的容限。",
+      "unit": "V"
     },
     {
       "name": "输出摆幅",
-      "note": "核对输入、输出和供电之间允许的关系；不要把绝对最大值当作可用范围。"
+      "note": "在规定电源、负载及共模下可线性转换的端口范围，留出温漂与瞬态余量。",
+      "unit": "V"
     },
     {
       "name": "ESD",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "按放电模型、极性、接触位置和判据比较，芯片级测试不能替代系统级抗扰试验。",
+      "unit": "kV"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "核对逻辑侧电压、端口方向和电荷泵外接电容要求；不要把 RS-232 电平直接送 MCU。",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "主机逻辑端、总线端、使能与参考电源按协议分域",
+    "packages": "SOIC、TSSOP、QFN",
+    "applications": "现场总线、调试口、板内扩展",
+    "process": "收发级进行电平及驱动能力转换。差分传输关注终端与共模，开漏总线关注上拉和总电容。",
+    "check": "从空闲电平、方向控制和时钟开始定位，结合边沿和反射检查布线及端接。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-16_3.9x9.9mm_P1.27mm.glb",
+        "title": "窄体 SOIC-16 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-16_3.9x9.9mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "0c5aed31467ef2b2650924689f8af00d0ae0ce595db29289c9ffd1bc8b74ca5f",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "287434dde7cb5c75d4e33328d174d60250f8e776f159af41ecd8614a3beb29c2"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

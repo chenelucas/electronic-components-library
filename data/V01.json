@@ -10,34 +10,119 @@
   "params": [
     {
       "name": "拉灌电流",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "区分拉与灌的峰值和连续能力，核对相应输出电压、脉宽及热限制。",
+      "unit": "A 或 mA"
     },
     {
       "name": "供电",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "核对推荐工作上下限与逻辑电平，逐一检查掉电、反向灌电及不同供电域的容限。",
+      "unit": "V"
     },
     {
       "name": "传播延时",
-      "note": "核对传播方向、阈值和负载；成对通道还应看时差或不对称。"
+      "note": "从规定触发点至输出有效的时间，按最长路径与时序角点核对，调度和等待周期另计。",
+      "unit": "ns 或 µs"
     },
     {
       "name": "UVLO",
-      "note": "供电低于锁定阈值时禁止输出；核对开启/关闭阈值及滞回。"
+      "note": "欠压锁定的上升开启和下降关断门槛，启动跌落若跨过迟滞带会反复重启。",
+      "unit": "V"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "按工作门压下的 Qg 与目标开关速度选峰值驱动电流，驱动返回尽量走 Kelvin 源极。",
-  "exampleModels": [],
-  "calc": [
-    "boot"
+  "exampleModels": [
+    "UCC27511"
+  ],
+  "profile": {
+    "pins": "控制信号、电源、参考端和驱动输出，高边浮动域另有供电与开关参考端",
+    "packages": "SOIC、DFN、直插",
+    "applications": "PWM 功率级、半桥换流",
+    "process": "逻辑与欠压保护控制推挽输出，驱动电流经栅电阻改变栅电荷。",
+    "check": "在器件端测门极波形，核实上电默认状态、死区和最低浮动供电。",
+    "symbol": "-"
+  },
+  "example": {
+    "no": "UCC27511",
+    "brand": "Texas Instruments",
+    "package": "系列参数",
+    "use": "低边 MOSFET 和 IGBT 驱动",
+    "how": "输出分成拉电流和灌电流两个端口，可分别设置开关速度。",
+    "detail": "同相与反相输入的闲置端应固定到有效逻辑状态。拉灌峰值不等于可持续电流。",
+    "formula": "Iavg ≈ Qg·fs",
+    "meaning": "若单次充电 80 nC、开关频率 100 kHz，则每秒充电对应平均电流 8 mA，不含驱动器静态电流。",
+    "rows": [
+      [
+        "通道",
+        "1",
+        "低边驱动"
+      ],
+      [
+        "电源",
+        "4.5 至 18 V",
+        "UCC27511 不含 A 后缀"
+      ],
+      [
+        "拉电流",
+        "4 A",
+        "仅脉冲能力"
+      ],
+      [
+        "灌电流",
+        "8 A",
+        "仅脉冲能力"
+      ],
+      [
+        "输出",
+        "分离式",
+        "独立开通和关断电阻"
+      ],
+      [
+        "输入",
+        "TTL / CMOS",
+        "核对高低门限"
+      ]
+    ],
+    "url": "https://www.ti.com/product/UCC27511",
+    "source": "UCC27511 原厂产品页及配套数据手册",
+    "ratings": [
+      "配置",
+      "范围",
+      "峰值",
+      "峰值",
+      "配置",
+      "接口"
+    ]
+  },
+  "also": [],
+  "labs": [
+    "gate"
   ],
   "references": [
-    "boot"
+    "boot",
+    "sheetV01"
   ],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.glb",
+        "title": "窄体 SOIC-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "dcc7c486b85ffc4a1a8091b3b840669044ac2569e973c48ae20fdf4a4488a8a7"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

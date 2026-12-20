@@ -10,38 +10,87 @@
   "params": [
     {
       "name": "Qc",
-      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+      "note": "结电容换向电荷可用 ∫Cj(V)dV 估计，手册若给恢复电荷需先核实是否包含少子恢复。",
+      "unit": "nC"
     },
     {
       "name": "VF",
-      "note": "导通时的端压；按目标电流和温度读曲线，用来估算导通损耗。"
+      "note": "给定正向电流和温度下的端压，用脉冲测量减少自热误差。",
+      "unit": "V"
     },
     {
       "name": "VRRM",
-      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+      "note": "可重复反向峰值，核对热态阻断和每周期尖峰，非重复浪涌额定值不能替代。",
+      "unit": "V"
     },
     {
       "name": "IR",
-      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+      "note": "在规定反压下测量反向漏电，热态阻断损耗约为 VR·IR，需检查自热反馈。",
+      "unit": "µA"
     },
     {
       "name": "IFSM",
-      "note": "查明波形、脉宽、次数、冷却和测试电压；一次承受能力不等于周期额定。"
+      "note": "非重复正向浪涌峰值，必须匹配半波时长、初始结温和允许次数，常用于核对首次充电。",
+      "unit": "A"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "用于高压硬换流时看电容性电荷、热态 VF 和浪涌；缺少典型少子恢复不代表换流电流为零。",
   "exampleModels": [],
-  "calc": [
-    "diode"
+  "profile": {
+    "pins": "A 阳极、K 阴极，正向常规电流由 A 至 K",
+    "packages": "轴向、SMA、功率引脚封装",
+    "applications": "整流、续流、钳位",
+    "process": "结面积、势垒和漂移区共同决定正向压降、漏电及结电容。少数载流子存储使 PN 结构产生反向恢复。",
+    "check": "对照热态反向漏电、换流尖峰和结温，分清恢复电荷与电容电流。",
+    "symbol": "d"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rect",
+    "boost"
   ],
   "references": [
     "boost"
   ],
+  "calc": [
+    "diode"
+  ],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/TO-247-3_Vertical.glb",
+        "title": "直立 TO-247-3 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-247-3_Vertical.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "a816ff11055fbd3c0ee44b87bd7bf8eba3d389001c01858ce23eaef3c00413aa",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "e0d731bfba0897e1718a35d99abe10a9cce6264902b7c942901c50c30c2e7c42"
+      },
+      {
+        "path": "assets/models/TO-220-3_Vertical.glb",
+        "title": "直立 TO-220-3 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "95d874ddf2e19792fbfb05bfec112d61db29a8e680b67d727c4627099febddfb"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": [
       {
         "kind": "animation-gif",
@@ -60,6 +109,6 @@
     "P08",
     "D02",
     "D03",
-    "D01"
+    "D06"
   ]
 }

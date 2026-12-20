@@ -1,0 +1,91 @@
+{
+  "M01": [
+    {
+      "path": "assets/section/Vdmos_cross_section_en.svg",
+      "kind": "section",
+      "source": "https://commons.wikimedia.org/wiki/File:Vdmos_cross_section_en.svg",
+      "author": "Cyril BUTTAY",
+      "title": "垂直双扩散 MOSFET 元胞剖面，观察表面沟道和垂直漂移区",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "原文件",
+      "sha256": "86cf3ba725b6bf467d1e479ff635acb6381e1a14513098559d30e68495ed5abb"
+    }
+  ],
+  "M02": [
+    {
+      "path": "assets/section/Umos_cross_section_en.svg",
+      "kind": "section",
+      "source": "https://commons.wikimedia.org/wiki/File:Umos_cross_section_en.svg",
+      "author": "Cyril BUTTAY",
+      "title": "沟槽栅 UMOS 的栅极沿纵向延伸",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "原文件",
+      "sha256": "45246f8a770dc11c606158ba9c954d04534daee323c249717681983b61615927"
+    }
+  ],
+  "CC02": [
+    {
+      "path": "assets/section/MLCC_cross_section_detail.jpg",
+      "kind": "section",
+      "source": "https://commons.wikimedia.org/wiki/File:MLCC_cross_section_detail.jpg",
+      "author": "TubeTimeUS",
+      "title": "多层陶瓷电容剖面，可见交错内电极，无法从图中确定介质类别",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "原文件",
+      "sha256": "ed72e818d219e3c369d9e4c5f5bd3e8ce5cf3e18100cf48a91bf2c951a100a03"
+    }
+  ],
+  "CC03": [
+    {
+      "path": "assets/section/MLCC_cross_section_detail.jpg",
+      "kind": "section",
+      "source": "https://commons.wikimedia.org/wiki/File:MLCC_cross_section_detail.jpg",
+      "author": "TubeTimeUS",
+      "title": "多层陶瓷电容剖面，可见交错内电极，无法从图中确定介质类别",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "原文件",
+      "sha256": "ed72e818d219e3c369d9e4c5f5bd3e8ce5cf3e18100cf48a91bf2c951a100a03"
+    }
+  ],
+  "C02": [
+    {
+      "path": "assets/section/Al-e-cap-construction.jpg",
+      "kind": "section",
+      "source": "https://commons.wikimedia.org/wiki/File:Al-e-cap-construction.jpg",
+      "author": "Elcap",
+      "title": "铝电解电容的卷芯、引出及封装结构",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Commons 页面提供的缩略版本",
+      "sha256": "b4bf54ddc9eb3ec960202b69d9823d0dc0640d3a522554cff8de1bdda9ebd03e"
+    },
+    {
+      "path": "assets/section/Al-e-cap-winding-multi-tabs.jpg",
+      "kind": "section",
+      "source": "https://commons.wikimedia.org/wiki/File:Al-e-cap-winding-multi-tabs.jpg",
+      "author": "Elcap",
+      "title": "多引出片卷芯的结构例图",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Commons 页面提供的缩略版本",
+      "sha256": "25238fd595e3622177f6dfbad1035f9c2000a244410d6be6e6a1a7f2f3dfa64e"
+    }
+  ],
+  "QB01": [
+    {
+      "path": "assets/section/Npn_bjt_cross_section.svg",
+      "kind": "section",
+      "source": "https://commons.wikimedia.org/wiki/File:Npn_bjt_cross_section.svg",
+      "author": "Matthewbeckler",
+      "title": "NPN 双极型晶体管截面示意",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Npn_bjt_cross_section.svg",
+      "changes": "原文件",
+      "sha256": "6d803068ecfdfba53d5d4f12d89551f12101f9e025e2e039ffcf37f3637f4690"
+    }
+  ]
+}

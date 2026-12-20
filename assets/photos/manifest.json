@@ -53,5 +53,70 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "originalFilename": "Emmerich_ISTEC_1003_-_board_-_Omron_G5V-1-5270.jpg",
     "changes": "Resized to fit 1100 x 1100; JPEG re-encoded."
-  }
+  },
+  "D01": [
+    {
+      "path": "assets/photos/Diode_1N4007.jpg",
+      "kind": "photos",
+      "source": "https://commons.wikimedia.org/wiki/File:Diode_1N4007.jpg",
+      "author": "Zxelt",
+      "title": "1N4007 轴向二极管，色环端为阴极",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Commons 页面提供的缩略版本",
+      "sha256": "ecb586fb285e6464267fd2d9a7889afc6a06cb9aa99ec993e907c90ddf9a06ba"
+    }
+  ],
+  "EX11": [
+    {
+      "path": "assets/photos/Ferrite_toroid.jpg",
+      "kind": "photos",
+      "source": "https://commons.wikimedia.org/wiki/File:Ferrite_toroid.jpg",
+      "author": "Karl-Martin Skontorp",
+      "title": "环形铁氧体磁芯",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Commons 页面提供的缩略版本",
+      "sha256": "4023fd347605d208006fffd19443e451da8f99953e13ff95d2d2f4fca9c0d5b2"
+    }
+  ],
+  "F02": [
+    {
+      "path": "assets/photos/Metal_Oxide_Varistor.jpg",
+      "kind": "photos",
+      "source": "https://commons.wikimedia.org/wiki/File:Metal_Oxide_Varistor.jpg",
+      "author": "Soumyapatra13",
+      "title": "金属氧化物压敏电阻外形",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Commons 页面提供的缩略版本",
+      "sha256": "1f2807f9f659b4fbea417c9d51a35e7e7021f5f471961851750444672a4b3824"
+    }
+  ],
+  "CC03": [
+    {
+      "path": "assets/photos/Ceramic_capacitors_mounted_on_a_PCB.jpg",
+      "kind": "photos",
+      "source": "https://commons.wikimedia.org/wiki/File:Ceramic_capacitors_mounted_on_a_PCB.jpg",
+      "author": "Giovanna 27",
+      "title": "板上陶瓷电容，外形不能识别介质等级",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Commons 页面提供的缩略版本",
+      "sha256": "7e3f4c472d05b6ba3dfdfdc03212479aa00da399fa3c62ae572542f43986cb6e"
+    }
+  ],
+  "CC02": [
+    {
+      "path": "assets/photos/Ceramic_capacitors_mounted_on_a_PCB.jpg",
+      "kind": "photos",
+      "source": "https://commons.wikimedia.org/wiki/File:Ceramic_capacitors_mounted_on_a_PCB.jpg",
+      "author": "Giovanna 27",
+      "title": "板上陶瓷电容，外形不能识别介质等级",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Commons 页面提供的缩略版本",
+      "sha256": "7e3f4c472d05b6ba3dfdfdc03212479aa00da399fa3c62ae572542f43986cb6e"
+    }
+  ]
 }

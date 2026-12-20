@@ -10,35 +10,56 @@
   "params": [
     {
       "name": "Isat 定义",
-      "note": "核对降感判据、直流偏置和温度；饱和电流与热限制电流是两件事。"
+      "note": "直流偏置使增量电感下降，按相同温度和降感百分比读取拐点。",
+      "unit": "A / µH"
     },
     {
       "name": "温升电流",
-      "note": "热边界决定能否使用额定功率；需区分持续热阻与短脉冲热阻抗。"
+      "note": "在原厂规定板和空气条件下达到指定温升的电流，与饱和电流分别校核。",
+      "unit": "A RMS"
     },
     {
       "name": "L-I 曲线",
-      "note": "核对降感判据、直流偏置和温度；饱和电流与热限制电流是两件事。"
+      "note": "直流偏置使增量电感下降，按相同温度和降感百分比读取拐点。",
+      "unit": "A / µH"
     },
     {
       "name": "损耗",
-      "note": "用实际母线、输出负载、频率、驱动条件与结温比较；必要时拆为各损耗来源。"
+      "note": "按额定波形求一个周期内输入和输出平均功率之差，空载及带载测试分离磁芯和绕组损耗。",
+      "unit": "W"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "一体成型电感用实际叠加直流和交流纹波评估损耗，厂家给出的饱和指标可能采用不同下降比例。",
   "exampleModels": [],
-  "calc": [
-    "magnet"
+  "profile": {
+    "pins": "两端无直流极性，绕向标记可用于控制耦合",
+    "packages": "贴片、插件、环形绕组",
+    "applications": "Buck 与 Boost 储能、输出滤波",
+    "process": "绕线、叠层共烧或磁粉热压决定磁路、气隙和散热。饱和会使增量电感下降。",
+    "check": "对照高温和偏置下的电流斜率。斜率突然变陡时核实饱和与测量带宽。",
+    "symbol": "l"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rl",
+    "buck",
+    "boost"
   ],
   "references": [
     "buck",
-    "boost"
+    "boost",
+    "solar"
+  ],
+  "calc": [
+    "magnet"
   ],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
+    "section": [],
     "animations": [
       {
         "kind": "animation-gif",

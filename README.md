@@ -1,3 +1,7 @@
-# 电子器件知识库 · 网页发布目录
+# 电子器件知识库 V1.0.1
 
-V1.0.0 静态运行文件。原始 GIF、照片、封装网格的作者、来源、许可见 ASSETS.json 及各资源子目录。本仓库不包含本地用户草稿、收藏、浏览历史或其他工程文件。
+[打开器件库](https://chenelucas.github.io/electronic-components-library/) · [工程实验室](https://chenelucas.github.io/electronic-components-library/#labs)
+
+收录 13 类 180 项器件，提供 12 个交互实验和 14 个设计计算器。封装外观模型可旋转和分组查看，内部结构资料与缺口单独列出。仿真和计算初始值为教学假设，具体选型请核对原厂规格书。
+
+本仓库为静态发布目录。照片、剖面、动画、GLB 封装的署名、原始链接及许可见 [ASSETS.json](ASSETS.json) 与 [SOURCES.json](SOURCES.json)。个人收藏、浏览历史和导入草稿保存在浏览器本地。

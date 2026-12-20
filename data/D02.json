@@ -10,38 +10,73 @@
   "params": [
     {
       "name": "VF",
-      "note": "导通时的端压；按目标电流和温度读曲线，用来估算导通损耗。"
+      "note": "给定正向电流和温度下的端压，用脉冲测量减少自热误差。",
+      "unit": "V"
     },
     {
       "name": "Qrr",
-      "note": "反向恢复的电荷、持续时间或峰值；受正向电流、换流斜率、反压和温度影响。"
+      "note": "换向时对反向恢复电流按规定积分，比较时固定正向电流、反压、结温及 di/dt。",
+      "unit": "nC"
     },
     {
       "name": "trr",
-      "note": "反向恢复的电荷、持续时间或峰值；受正向电流、换流斜率、反压和温度影响。"
+      "note": "按指定正向电流、反向斜率及终止判据计算反向恢复时间，结温会改变存储电荷。",
+      "unit": "ns"
     },
     {
       "name": "IRRM",
-      "note": "反向恢复的电荷、持续时间或峰值；受正向电流、换流斜率、反压和温度影响。"
+      "note": "按数据表定义区分重复反向电流和恢复峰值，恢复峰值用于估算换流器件开通应力。",
+      "unit": "A"
     },
     {
       "name": "di/dt 测试条件",
-      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+      "note": "正向电流换向的规定斜率，直接影响恢复峰值以及寄生电感尖峰。",
+      "unit": "A/µs"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "以实际母线、电流、温度和 di/dt 查 Qrr 与波形软度；相同 trr 的器件不一定产生相同的开关损耗和尖峰。",
   "exampleModels": [],
-  "calc": [
-    "diode"
+  "profile": {
+    "pins": "A 阳极、K 阴极，正向常规电流由 A 至 K",
+    "packages": "轴向、SMA、功率引脚封装",
+    "applications": "整流、续流、钳位",
+    "process": "结面积、势垒和漂移区共同决定正向压降、漏电及结电容。少数载流子存储使 PN 结构产生反向恢复。",
+    "check": "对照热态反向漏电、换流尖峰和结温，分清恢复电荷与电容电流。",
+    "symbol": "d"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rect",
+    "boost"
   ],
   "references": [
     "boost"
   ],
+  "calc": [
+    "diode"
+  ],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/D_SMA.glb",
+        "title": "SMA · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_SMD.3dshapes/D_SMA.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "4849d3fbd602476ed88a0edada41a1eb3acf69a785ee9624d1d76873134011d2",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "212b85acd0290f0d5c257b10eaf050a2f5f123c814f9091fc3d90052fd020222"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": [
       {
         "kind": "animation-gif",
@@ -56,10 +91,10 @@
     ]
   },
   "related": [
-    "D01",
     "D03",
-    "D04",
     "D05",
-    "D06"
+    "D06",
+    "D01",
+    "D04"
   ]
 }

@@ -1,0 +1,73 @@
+{
+  "id": "EX44",
+  "category": "晶体管",
+  "sub": "结型场效应管",
+  "name": "硅结型场效应管",
+  "en": "Silicon Junction FET JFET",
+  "intro": "掺杂沟道两侧布置反偏 PN 结栅区",
+  "principle": "耗尽区随反向栅压增大而扩展，使有效沟道变窄，常见耗尽型在零栅压可导通",
+  "equivalent": "跨导电流源并联输出电阻和栅结电容",
+  "params": [
+    {
+      "name": "IDSS",
+      "note": "耗尽型器件在控制端相对源端为零、指定漏源电压下的通态电流。核对器件类型及温度，其他系列可能用同一符号表示关断漏电。",
+      "unit": "mA"
+    },
+    {
+      "name": "截止电压",
+      "note": "在规定小漏电流下关断沟道所需的栅源电压，极性与沟道类型有关。",
+      "unit": "V"
+    },
+    {
+      "name": "跨导",
+      "note": "固定漏源电压下 gm=∂ID/∂VGS，随静态偏置和温度变化，影响增益与稳定性。",
+      "unit": "S"
+    },
+    {
+      "name": "漏电",
+      "note": "在规定偏压、温度和等待时间后测量的非理想电流。高阻负载和待机功耗对其敏感。",
+      "unit": "µA"
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "核对零栅压电流分档和源极自偏置范围，低噪声前端还需比较栅漏电与信号源阻抗",
+  "exampleModels": [],
+  "profile": {
+    "pins": "G、D、S，控制电压以源极为参考",
+    "packages": "小信号贴片、功率塑封",
+    "applications": "高边控制、恒流源或级联功率开关",
+    "process": "结栅、绝缘栅和级联控制路径不同，零栅压下的导通状态是选择驱动极性的首要条件。",
+    "check": "核实掉电、启动和负栅压丢失时的默认状态，按实际端口耐量设计驱动。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [],
+  "calc": [],
+  "assets": {
+    "photos": [],
+    "package": [],
+    "internal": [],
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/jf.gif",
+        "title": "N 沟道 JFET 结栅调制",
+        "author": "Armael",
+        "source": "https://commons.wikimedia.org/wiki/File:JFET_a_canal_N.gif",
+        "license": "CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/",
+        "scope": "N 沟道 JFET 的耗尽区随栅极反偏增大而扩大。",
+        "sha256": "1f3fa583dab07c7a307fd1560dd1fb0b70002ea40075993668af4457e614e4de"
+      }
+    ]
+  },
+  "related": [
+    "EX14",
+    "EX15",
+    "I01",
+    "I02",
+    "I03"
+  ]
+}

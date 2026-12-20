@@ -10,34 +10,66 @@
   "params": [
     {
       "name": "容量",
-      "note": "是配置或资源规格；与系统所需通道、分辨率、接口或时序逐项核对。"
+      "note": "在实际温度、偏置、幅值与频率下测得的小信号容量，滤波设计取最坏有效值。",
+      "unit": "F"
     },
     {
       "name": "写周期",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "从写入开始到内部编程结束的忙时间，掉电前预留完成时间并检查状态位。",
+      "unit": "ms"
     },
     {
       "name": "耐久",
-      "note": "用原厂规定的失效判据、循环次数、温度和负载搭配判断，不假设恒定。"
+      "note": "规定温度下的擦写寿命与断电保存期，热点地址写入频次决定寿命预算。",
+      "unit": "次 / 年"
     },
     {
       "name": "保持",
-      "note": "用原厂规定的失效判据、循环次数、温度和负载搭配判断，不假设恒定。"
+      "note": "规定温度下的擦写寿命与断电保存期，热点地址写入频次决定寿命预算。",
+      "unit": "次 / 年"
     },
     {
       "name": "接口",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "按封装复用表确认电气标准与可同时使用的通道，预留调试和启动管脚。",
+      "unit": "类型 / 个"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "按最坏写入频度算寿命，关键记录用轮转与 CRC 并验证写入时突发断电。",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "供电、片选或地址、读写控制与数据端，串行型另有时钟",
+    "packages": "SOIC、WSON、TSOP、BGA",
+    "applications": "参数保存、固件存放、数据缓存",
+    "process": "存储单元通过电荷状态或双稳态电路保持数据，擦写粒度和掉电保持特性决定介质选择。",
+    "check": "用边界地址与交替数据检查读写时序，非易失型另做掉电中断和写入寿命预算。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.glb",
+        "title": "窄体 SOIC-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "dcc7c486b85ffc4a1a8091b3b840669044ac2569e973c48ae20fdf4a4488a8a7"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

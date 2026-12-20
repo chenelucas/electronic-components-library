@@ -10,43 +10,89 @@
   "params": [
     {
       "name": "输入范围",
-      "note": "核对输入、输出和供电之间允许的关系；不要把绝对最大值当作可用范围。"
+      "note": "在规定电源、负载及共模下可线性转换的端口范围，留出温漂与瞬态余量。",
+      "unit": "V"
     },
     {
       "name": "峰值电流",
-      "note": "区分均值、RMS、峰值与重复脉冲，并检查温升和测试条件。"
+      "note": "单个周期内的最大瞬时电流，核对重复频次与限流响应，不由有效值直接决定。",
+      "unit": "A"
     },
     {
       "name": "占空比",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "单周期导通时间与周期之比，核对最小脉宽、死区及自举刷新限制。",
+      "unit": "%"
     },
     {
       "name": "启动",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "检查电源、使能、复位或配置源的先后关系，并核对异常中断后的恢复路径。",
+      "unit": "顺序 / ms"
     },
     {
       "name": "效率",
-      "note": "用实际母线、输出负载、频率、驱动条件与结温比较；必要时拆为各损耗来源。"
+      "note": "同一测量边界下 η=Pout/Pin，扫输入与负载时分别记录控制电源及辅助损耗。",
+      "unit": "%"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "低输入满载通常是电感与开关大电流工况；补偿还应核查连续导通时的右半平面零点。",
   "exampleModels": [],
-  "calc": [],
-  "references": [
+  "profile": {
+    "pins": "VIN、SW、FB、GND，部分型号引出补偿或自举端",
+    "packages": "QFN、SOIC、功率贴片",
+    "applications": "板级开关电源、电池供电",
+    "process": "开关级周期改变电感电压，控制环路调节电荷输送速率。轻载控制可能退出连续导通。",
+    "check": "观察电感峰值和开关节点过冲，反馈远离热回路，验证负载阶跃与限流恢复。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
     "boost"
   ],
+  "references": [
+    "boost",
+    "solar"
+  ],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.glb",
+        "title": "窄体 SOIC-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "dcc7c486b85ffc4a1a8091b3b840669044ac2569e973c48ae20fdf4a4488a8a7"
+      }
+    ],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/boost.gif",
+        "title": "Boost 开关换流与送能",
+        "author": "Marino108LFS；电路仿真：Falstad/CircuitJS",
+        "source": "https://commons.wikimedia.org/wiki/File:Boost_converter_anim.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "典型非同步升压回路，观察电感储能和向输出放能。",
+        "sha256": "1a8cacd938fe51b351e5c8147f4241edebe14e3704721e94e5d7745089d7d986"
+      }
+    ]
   },
   "related": [
-    "PM01",
-    "PM02",
-    "PM03",
     "PM05",
-    "PM10"
+    "MC02",
+    "V03",
+    "PM01",
+    "PM02"
   ]
 }

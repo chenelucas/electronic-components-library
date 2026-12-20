@@ -1,8 +1,8 @@
 {
   "id": "C02",
   "category": "电容",
-  "sub": "功率电容与电阻",
-  "name": "铝电解电容器",
+  "sub": "铝电解电容",
+  "name": "液态铝电解电容器",
   "en": "Al Electrolytic",
   "intro": "铝箔、隔离纸、电解液与外壳",
   "principle": "阳极铝箔上的氧化铝为介质，液体电解质作阴极接触层。",
@@ -10,37 +10,111 @@
   "params": [
     {
       "name": "电容量",
-      "note": "对比工作电压与温度下的有效容量；高介电常数陶瓷还应核对老化。"
+      "note": "在实际温度、偏置、幅值与频率下测得的小信号容量，滤波设计取最坏有效值。",
+      "unit": "F"
     },
     {
       "name": "耐压",
-      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+      "note": "指定端口所允许的阻断电压或试验电压，区分直流、重复峰值与单次脉冲。",
+      "unit": "V"
     },
     {
       "name": "纹波",
-      "note": "区分均值、RMS、峰值与重复脉冲，并检查温升和测试条件。"
+      "note": "交流分量均方根值，按实际频谱累加每个谐波的 I²·ESR 发热，核对壳温。",
+      "unit": "A RMS"
     },
     {
       "name": "阻抗",
-      "note": "是容量、交流响应或可靠性的约束。核对工作的电压、频率和温度。"
+      "note": "端电压与电流的复数比值，扫频时看幅值和相位，夹具寄生必须校准。",
+      "unit": "Ω"
     },
     {
       "name": "漏电",
-      "note": "按输入电压、工作模式和温度核对，轻载或长期待机时尤其重要。"
+      "note": "在规定偏压、温度和等待时间后测量的非理想电流。高阻负载和待机功耗对其敏感。",
+      "unit": "µA"
     },
     {
       "name": "寿命",
-      "note": "用原厂规定的失效判据、循环次数、温度和负载搭配判断，不假设恒定。"
+      "note": "规定环境和负载下达到给定失效判据的时长或次数，耐久试验不能直接等同现场寿命。",
+      "unit": "h 或次"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "铝电解按纹波引起的内部热点估算寿命，同时核查最低温ESR、浪涌电压和极性。",
-  "exampleModels": [],
-  "calc": [
-    "cap"
+  "exampleModels": [
+    "EEUFR1V101"
+  ],
+  "profile": {
+    "pins": "正极接较高电位，负极按套管上的负号条纹识别。",
+    "packages": "径向、贴片罐式",
+    "applications": "整流输出、直流电源去耦，双极型可用于交流耦合",
+    "process": "腐蚀铝箔扩大面积，阳极氧化层提供介质。液体、聚合物及混合体系的低温阻抗和老化机理不同。",
+    "check": "检查直流极性、温升和纹波谱，低温测阻抗，高温测热点。双极型仍需确认允许交流条件。",
+    "symbol": "cp"
+  },
+  "example": {
+    "no": "EEUFR1V101",
+    "brand": "Panasonic",
+    "package": "径向引线 · Ø8 × 11.5 mm",
+    "use": "电源滤波、储能",
+    "how": "经过蚀刻的阳极铝箔表面有一层很薄的氧化铝介质。浸有电解液的隔离纸与阴极箔提供另一侧的导电通路。卷绕结构把较大的有效面积装入铝壳。",
+    "detail": "外套条纹标记负极，顶盖的刻痕用于泄压。纹波电流经过等效串联电阻会发热，选型需同时核对频率、温度和纹波额定值。",
+    "formula": "E = ½ C U² = 7.2 mJ",
+    "meaning": "以 100 µF 充到 12 V 计算。储能随电压平方增长。",
+    "rows": [
+      [
+        "额定容量",
+        "100 µF",
+        "初始容差 ±20%"
+      ],
+      [
+        "额定电压",
+        "35 V DC",
+        "有极性，按标识接入"
+      ],
+      [
+        "额定纹波电流",
+        "950 mA RMS",
+        "100 kHz"
+      ],
+      [
+        "最大阻抗",
+        "56 mΩ",
+        "100 kHz，阻抗幅值"
+      ],
+      [
+        "工作温度",
+        "−40 – 105 °C",
+        "类别温度范围"
+      ],
+      [
+        "引脚间距",
+        "3.5 mm",
+        "径向引出，标称"
+      ]
+    ],
+    "url": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V101",
+    "source": "EEUFR1V101 · 原厂型号规格",
+    "ratings": [
+      "标称",
+      "额定",
+      "额定",
+      "上限",
+      "范围",
+      "标称"
+    ]
+  },
+  "also": [],
+  "labs": [
+    "rc"
   ],
   "references": [
-    "boot"
+    "boot",
+    "sheetC02"
+  ],
+  "calc": [
+    "cap",
+    "life"
   ],
   "assets": {
     "photos": [
@@ -56,15 +130,65 @@
         "changes": ""
       }
     ],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/CP_Radial_D8.0mm_P3.50mm.glb",
+        "title": "径向铝电解 Ø8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Capacitor_THT.3dshapes/CP_Radial_D8.0mm_P3.50mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "41bd18fc2d31f92cdcaeaae49dc04b3837f60cc94ccf6774c2b70b2dffda1fcc",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "8fcb46d5790296a8534ce35851853d1d2322d0a3d5bf035e698def23c1764343"
+      }
+    ],
     "internal": [],
-    "animations": []
+    "section": [
+      {
+        "path": "assets/section/Al-e-cap-construction.jpg",
+        "kind": "section",
+        "source": "https://commons.wikimedia.org/wiki/File:Al-e-cap-construction.jpg",
+        "author": "Elcap",
+        "title": "铝电解电容的卷芯、引出及封装结构",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Commons 页面提供的缩略版本",
+        "sha256": "b4bf54ddc9eb3ec960202b69d9823d0dc0640d3a522554cff8de1bdda9ebd03e"
+      },
+      {
+        "path": "assets/section/Al-e-cap-winding-multi-tabs.jpg",
+        "kind": "section",
+        "source": "https://commons.wikimedia.org/wiki/File:Al-e-cap-winding-multi-tabs.jpg",
+        "author": "Elcap",
+        "title": "多引出片卷芯的结构例图",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Commons 页面提供的缩略版本",
+        "sha256": "25238fd595e3622177f6dfbad1035f9c2000a244410d6be6e6a1a7f2f3dfa64e"
+      }
+    ],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/cap.gif",
+        "title": "电容连接电池后的充电",
+        "author": "Rameek85",
+        "source": "https://commons.wikimedia.org/wiki/File:Capacitor_charging.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "通用电容充电，不对应特定介质、偏压衰减或 X / Y 安规用途。",
+        "sha256": "c7a5b7c5090fe8690a491ddc1ca3cca48a54d895c8fa0f96a4849d818c05ec59"
+      }
+    ]
   },
   "related": [
-    "C01",
+    "CC03",
+    "F01",
     "M01",
     "M02",
-    "M03",
-    "CC02"
+    "M03"
   ]
 }

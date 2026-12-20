@@ -1,0 +1,81 @@
+{
+  "id": "EX36",
+  "category": "连接器件",
+  "sub": "接线端子",
+  "name": "PCB 螺钉接线端子",
+  "en": "Screw Terminal Block",
+  "intro": "绝缘座内装有压线框、螺钉和焊脚",
+  "principle": "拧紧螺钉使压线框夹持导线，依靠足够的接触压力控制缩流电阻",
+  "equivalent": "串联接触电阻、引脚寄生电感和相邻回路间电容",
+  "params": [
+    {
+      "name": "接触电阻",
+      "note": "按规定接触力四线测量电压降，P=I²R，氧化、磨损和松动会加剧局部发热。",
+      "unit": "mΩ"
+    },
+    {
+      "name": "线径",
+      "note": "按导体截面积或线规匹配夹线范围，多股线和冷压端头的允许范围可能不同。",
+      "unit": "mm² / AWG"
+    },
+    {
+      "name": "扭矩",
+      "note": "指定螺纹和接触面状态下的装配扭矩，过小接触不稳，过大可能损坏焊点。",
+      "unit": "N·m"
+    },
+    {
+      "name": "爬电距离",
+      "note": "沿绝缘表面的最短路径，按污染等级、材料组及适用标准核实，与空气间隙分开。",
+      "unit": "mm"
+    },
+    {
+      "name": "温升",
+      "note": "规定安装、环境和负载下的热点与环境温差，达到热平衡后读取，并核对邻近热源。",
+      "unit": "K"
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "根据导线截面积、端头处理和相邻满载极数选型，按端子规定的扭矩装配，再核对温升及拉脱力",
+  "exampleModels": [],
+  "profile": {
+    "pins": "按连接图识别导通路径，机械固定点不一定是额定载流点",
+    "packages": "压接、贴片、螺接、层叠",
+    "applications": "母线互连、线束与 PCB 转接",
+    "process": "铜及铜合金经冲压、表面处理和装配形成连接界面。接触压力、氧化与材料蠕变影响电阻。",
+    "check": "在实际配对状态下四线测压降，检查热点、压接高度及振动后的接触变化。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [],
+  "calc": [],
+  "assets": {
+    "photos": [],
+    "package": [
+      {
+        "path": "assets/models/TerminalBlock_Phoenix_MKDS-1_5-2-5.08_1x02_P5.08mm_Horizontal.glb",
+        "title": "Phoenix MKDS 双位端子 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "d376fba023533faf550c28f93ddd9a6b074cb4d70cf26d8e8bdf4f946f76bd52",
+        "attribution": "Copyright (C) 2020, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "35aaa777654bc565956a256ae3d52a92459dc2cca88c50702daf4ee7655f8856"
+      }
+    ],
+    "internal": [],
+    "section": [],
+    "animations": []
+  },
+  "related": [
+    "EX28",
+    "EX29",
+    "EX30",
+    "EX31"
+  ]
+}

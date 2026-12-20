@@ -10,41 +10,78 @@
   "params": [
     {
       "name": "VRWM",
-      "note": "正常工作上限、击穿门槛和浪涌钳位是不同参数，应分别按指定电流与波形比较。"
+      "note": "允许持续施加的工作电压，区分交流有效值和直流峰值，工作点需低于动作区。",
+      "unit": "V"
     },
     {
       "name": "VBR",
-      "note": "正常工作上限、击穿门槛和浪涌钳位是不同参数，应分别按指定电流与波形比较。"
+      "note": "规定测试电流下进入击穿或非线性区的端压，不能直接当作浪涌残压。",
+      "unit": "V"
     },
     {
       "name": "VC",
-      "note": "正常工作上限、击穿门槛和浪涌钳位是不同参数，应分别按指定电流与波形比较。"
+      "note": "指定脉冲波形和峰值电流下的端压，负载实际应力还含引线 L·di/dt。",
+      "unit": "V"
     },
     {
       "name": "IPP",
-      "note": "查明波形、脉宽、次数、冷却和测试电压；一次承受能力不等于周期额定。"
+      "note": "给定上升时间、脉宽及重复次数的峰值电流条件，不同波形之间不能直接换算。",
+      "unit": "A / µs"
     },
     {
       "name": "脉冲波形",
-      "note": "是动作或耐量的核对项。用指定的故障波形、温度和时间窗口比较。"
+      "note": "给定上升时间、脉宽及重复次数的峰值电流条件，不同波形之间不能直接换算。",
+      "unit": "A / µs"
     },
     {
       "name": "Cj",
-      "note": "输出/结电容相关参数随端电压变化；换流用电荷或储能数据，不只用单点电容。"
+      "note": "耗尽区小信号电容，注明反偏电压和测试频率，决定高频位移电流。",
+      "unit": "pF"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "TVS须用实际浪涌波形比较箝位与后级耐压，布线电感会让受保护节点峰值超过标称箝位。",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "单向型反向工作时 K 接高电位，双向 TVS 按拓扑连接",
+    "packages": "轴向、贴片",
+    "applications": "稳压或瞬态过压限制",
+    "process": "反向击穿区的动态电阻使端压随电流变化。TVS 的脉冲能力不能用作稳态稳压功率。",
+    "check": "核对高温漏电和波形对应的钳位电压，缩短瞬态电流回路。",
+    "symbol": "z"
+  },
+  "example": null,
+  "also": [
+    "二极管"
+  ],
+  "labs": [
+    "dab"
+  ],
   "references": [
     "boot",
     "dab"
   ],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/D_SMA.glb",
+        "title": "SMA · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_SMD.3dshapes/D_SMA.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "4849d3fbd602476ed88a0edada41a1eb3acf69a785ee9624d1d76873134011d2",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "212b85acd0290f0d5c257b10eaf050a2f5f123c814f9091fc3d90052fd020222"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

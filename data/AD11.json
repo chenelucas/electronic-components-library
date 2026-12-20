@@ -10,30 +10,65 @@
   "params": [
     {
       "name": "最小工作电流",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "保证调节精度所需的最小偏置或阴极电流，最低供电且最大负载时核对。",
+      "unit": "mA"
     },
     {
       "name": "动态阻抗",
-      "note": "反映损耗或小信号变化率；按工作频率、温度、偏置和安装条件取值。"
+      "note": "稳压值 VZ 对应测试电流 IZT，动态阻抗为该点附近 ΔV/ΔI，小电流区稳压能力可能下降。",
+      "unit": "V / mA / Ω"
     },
     {
       "name": "温漂",
-      "note": "规定温度/电压范围的相对变化；既核对典型曲线，也核对保证上限。"
+      "note": "在恒定负载与偏置下比较输出或传输系数随温度的变化，注意区分相对漂移与绝对斜率。",
+      "unit": "ppm/K 或 mV/K"
     },
     {
       "name": "额定电流",
-      "note": "区分均值、RMS、峰值与重复脉冲，并检查温升和测试条件。"
+      "note": "规定温升、环境及波形下的持续电流。与峰值、饱和电流和熔断时间分开使用。",
+      "unit": "A"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "用最小供电和最大负载核算维持调节的偏置电流，再以最大供电及最小负载校核耗散。",
-  "exampleModels": [],
+  "exampleModels": [
+    "TL431"
+  ],
+  "profile": {
+    "pins": "串联型 IN、OUT、GND，并联型按阴阳极及 REF 接线",
+    "packages": "SOT、SOIC、带散热焊盘封装",
+    "applications": "精密供电、ADC 参考、二次侧反馈",
+    "process": "基准单元配合误差放大及调整元件抑制输入和负载变化，串联型调压降，并联型分流。",
+    "check": "检查余量、静态电流和负载阶跃，核对输出电容及 ESR 稳定范围。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [
+    "spiceAD11"
+  ],
   "calc": [],
-  "references": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/TO-92_Inline.glb",
+        "title": "直列 TO-92 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-92_Inline.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "753eecc0b715a57c2e88740f1825b98331b91924cac7dc9adf3f0b53d585139f",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "19a707fea3e479e9ccd539abc3796fa1c11b9fe9f024d2f6b095018a845b86ba"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

@@ -10,41 +10,72 @@
   "params": [
     {
       "name": "单体耐压",
-      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+      "note": "核对稳态直流、回馈抬升与纹波峰值。串联时按最差漏电及容量差校验单体电压。",
+      "unit": "V"
     },
     {
       "name": "容量",
-      "note": "是配置或资源规格；与系统所需通道、分辨率、接口或时序逐项核对。"
+      "note": "在实际温度、偏置、幅值与频率下测得的小信号容量，滤波设计取最坏有效值。",
+      "unit": "F"
     },
     {
       "name": "ESR",
-      "note": "反映损耗或小信号变化率；按工作频率、温度、偏置和安装条件取值。"
+      "note": "电容损耗的等效串联电阻，测量频率、温度和老化都会影响数值，纹波发热约为 Irms²·ESR。",
+      "unit": "Ω"
     },
     {
       "name": "漏电",
-      "note": "按输入电压、工作模式和温度核对，轻载或长期待机时尤其重要。"
+      "note": "在规定偏压、温度和等待时间后测量的非理想电流。高阻负载和待机功耗对其敏感。",
+      "unit": "µA"
     },
     {
       "name": "温度",
-      "note": "是容量、交流响应或可靠性的约束。核对工作的电压、频率和温度。"
+      "note": "核对材料曲线对应的芯体温度，不能把环境温度直接代入热点。",
+      "unit": "°C"
     },
     {
       "name": "均衡",
-      "note": "是容量、交流响应或可靠性的约束。核对工作的电压、频率和温度。"
+      "note": "串联单体的电压分配受漏电和容量差影响，静态均压和动态均压分开检查。",
+      "unit": "V / µA"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "超级电容串联须核查均压及漏电差异；用ESR估计瞬时压降，用电容估计较慢放电。",
   "exampleModels": [],
+  "profile": {
+    "pins": "正、负极，多节模块可带均衡端",
+    "packages": "圆柱、纽扣、模组",
+    "applications": "短时备电、能量回收",
+    "process": "多孔电极与电解液界面储能，孔隙中离子迁移使有效容量随放电时标改变。",
+    "check": "测静置漏电与单体电压分配，脉冲前沿压降和慢速容量衰退分开记录。",
+    "symbol": "cp"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rc"
+  ],
+  "references": [],
   "calc": [
     "cap"
   ],
-  "references": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/edlc.gif",
+        "title": "电解质中的双电层充电",
+        "author": "Rameek85",
+        "source": "https://commons.wikimedia.org/wiki/File:Double_Layer_Capacitance_Charging.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "观察离子在两侧界面形成双电层；非实际孔隙尺寸与反应速度。",
+        "sha256": "2570a632a7117acb95cfb8b8e3613e597b02ac4341afd59d0aa8a3514e2f5b45"
+      }
+    ]
   },
   "related": [
     "CC02",

@@ -10,41 +10,73 @@
   "params": [
     {
       "name": "VDRM",
-      "note": ""
+      "note": "门极处于规定状态时可重复承受的断态峰值正压，结合热态漏电和换向过冲核对。",
+      "unit": "V"
     },
     {
       "name": "IT(RMS)",
-      "note": ""
+      "note": "通态电流按导通角积分，区分平均和有效值。额定值对应给定波形和壳温。",
+      "unit": "A"
     },
     {
       "name": "IGT",
-      "note": ""
+      "note": "规定主端电压和温度下的触发电流，双向器件分象限核对最大需求。",
+      "unit": "mA"
     },
     {
       "name": "IH",
-      "note": ""
+      "note": "已导通器件维持通态的最低主电流，负载低于该值可能提前关断。",
+      "unit": "mA"
     },
     {
       "name": "换向dv/dt",
-      "note": ""
+      "note": "端压变化率，静态耐受与刚换向后的耐受不同。寄生电容电流可能导致误触发。",
+      "unit": "V/µs"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "感性负载须检查换向和重触发",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "单向 A、K、G，双向 MT1、MT2、G，模块按拓扑图接线",
+    "packages": "功率引脚、压接、底板模块",
+    "applications": "可控整流、调功和旁路",
+    "process": "多层半导体结构构成再生正反馈，触发后需主电流达到锁定条件。",
+    "check": "核对最小负载维持电流、换向裕量与寄生触发，抑制开关节点瞬态干扰。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/TO-220-3_Vertical.glb",
+        "title": "直立 TO-220-3 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "95d874ddf2e19792fbfb05bfec112d61db29a8e680b67d727c4627099febddfb"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [
     "EX14",
+    "EX44",
     "I01",
     "I02",
-    "I03",
-    "I04"
+    "I03"
   ]
 }

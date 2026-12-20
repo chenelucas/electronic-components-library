@@ -10,33 +10,109 @@
   "params": [
     {
       "name": "阻值",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "参考温度下的端间电阻，用小电流测量，低阻件排除引线压降。工作时 R=V/I，自热使阻值偏离标称。",
+      "unit": "Ω"
     },
     {
       "name": "容差",
-      "note": "这是允许偏差，需把初始值、温度、供电和负载偏差一起计入。"
+      "note": "初始允许偏差，最坏极限为标称值乘以 1±容差，长期漂移与温漂另计。",
+      "unit": "%"
     },
     {
       "name": "TCR",
-      "note": "规定温度/电压范围的相对变化；既核对典型曲线，也核对保证上限。"
+      "note": "在给定温区计算 ΔR/(R₀·ΔT) 或相应物理量的相对温度系数，零点漂移与比例漂移需分开。",
+      "unit": "ppm/K"
     },
     {
       "name": "噪声",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "说明输入折算位置和积分带宽，白噪声近似密度乘等效噪声带宽平方根，低频另计闪烁噪声。",
+      "unit": "V RMS 或 V/√Hz"
     },
     {
       "name": "功率",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "稳态耗散取周期平均 v·i，按环境温度与安装方式核对降额，短脉冲另看过载能力。",
+      "unit": "W"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "精密偏置用途核查温漂与长期漂移，不只比较初始公差；高电压分压同时核查工作电压。",
-  "exampleModels": [],
+  "exampleModels": [
+    "MRS25 · 1 kΩ"
+  ],
+  "profile": {
+    "pins": "两端无极性",
+    "packages": "轴向引线",
+    "applications": "偏置、限流、分压",
+    "process": "在陶瓷棒上成膜，刻槽调阻后封漆。刻槽会引入寄生电感，脉冲负载需查膜层峰值能量。",
+    "check": "若阻值只在潮湿或热机时漂移，隔离板面漏电后再做冷热对照。",
+    "symbol": "r"
+  },
+  "example": {
+    "no": "MRS25 · 1 kΩ",
+    "brand": "Vishay",
+    "package": "轴向引线 · 五环",
+    "use": "分压、限流、偏置",
+    "how": "电流从端帽进入陶瓷棒表面的合金薄膜。螺旋修调槽让电流沿更长、更窄的路径流动，从而精确调节阻值。陶瓷棒负责支撑和传热。",
+    "detail": "外层涂覆保护漆。示例色环为棕、黑、黑、棕、棕，对应 100 × 10 Ω，容差 ±1%。允许工作电压同时受功耗和电压上限约束。",
+    "formula": "P = U² / R = 25 mW",
+    "meaning": "在 1 kΩ 电阻两端加 5 V，电流为 5 mA。按 0.6 W 反推的连续电压约为 24.5 V。",
+    "rows": [
+      [
+        "标称阻值",
+        "1.00 kΩ",
+        "MRS25 选定阻值"
+      ],
+      [
+        "初始容差",
+        "±1%",
+        "990 – 1,010 Ω"
+      ],
+      [
+        "额定耗散功率",
+        "0.60 W",
+        "P70，环境 70 °C"
+      ],
+      [
+        "温度系数",
+        "±50 ppm/K",
+        "系列规格"
+      ],
+      [
+        "工作电压上限",
+        "350 V",
+        "系列上限，另受功率限制"
+      ],
+      [
+        "温度范围",
+        "−55 – 155 °C",
+        "高温时按曲线降额"
+      ]
+    ],
+    "url": "https://www.vishay.com/docs/28724/mrs16m25.pdf",
+    "source": "MRS16、MRS25 · 第 1–2 页",
+    "ratings": [
+      "标称",
+      "容差",
+      "额定",
+      "界限",
+      "上限",
+      "范围"
+    ]
+  },
+  "also": [],
+  "labs": [
+    "rc",
+    "ntc",
+    "amp"
+  ],
+  "references": [
+    "ntc",
+    "sheetRE02"
+  ],
   "calc": [
     "resistor",
     "divider"
   ],
-  "references": [],
   "assets": {
     "photos": [
       {
@@ -51,15 +127,42 @@
         "changes": ""
       }
     ],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.glb",
+        "title": "轴向电阻 DIN0207 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "7c74ea6b4377c09412f74bf3e04a63c00ceffe142587436da290014b2fd36a03",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "a44c0b121be4c5f62fad390c03921d1262ca9870093116389c2276259739064a"
+      }
+    ],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/res.gif",
+        "title": "电源、电阻负载与电流方向",
+        "author": "Chetvorno",
+        "source": "https://commons.wikimedia.org/wiki/File:Electric_load_animation.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用电阻负载示意，不演示特殊阻膜、熔断、四端误差或 NTC 温度特性。",
+        "sha256": "1f725c80eec5fbe7545b5e1dcbaac869dfa35f4fe1c19c2defc3168857717f38"
+      }
+    ]
   },
   "related": [
-    "RE01",
-    "RE03",
     "RE04",
     "RE05",
+    "RE01",
+    "RE03",
     "RE06"
   ]
 }

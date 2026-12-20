@@ -10,48 +10,80 @@
   "params": [
     {
       "name": "阻值",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "参考温度下的端间电阻，用小电流测量，低阻件排除引线压降。工作时 R=V/I，自热使阻值偏离标称。",
+      "unit": "Ω"
     },
     {
       "name": "容差",
-      "note": "这是允许偏差，需把初始值、温度、供电和负载偏差一起计入。"
+      "note": "初始允许偏差，最坏极限为标称值乘以 1±容差，长期漂移与温漂另计。",
+      "unit": "%"
     },
     {
       "name": "TCR",
-      "note": "规定温度/电压范围的相对变化；既核对典型曲线，也核对保证上限。"
+      "note": "在给定温区计算 ΔR/(R₀·ΔT) 或相应物理量的相对温度系数，零点漂移与比例漂移需分开。",
+      "unit": "ppm/K"
     },
     {
       "name": "热电势",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "异种金属接点在温差下产生的电压，可反转测试电流来分离欧姆压降。",
+      "unit": "µV/K"
     },
     {
       "name": "脉冲",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "对实际脉冲积分 ∫vi dt，同时检查峰值、脉宽和重复间隔，等能量不代表等效应力。",
+      "unit": "J / W / s"
     },
     {
       "name": "寄生电感",
-      "note": "由封装、走线或连接引入；快速换流会产生振铃、压降或过冲。"
+      "note": "从实际回路提取电感，开关尖峰近似 L·di/dt。与器件本体的储能电感区分。",
+      "unit": "nH 或 µH"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "分流器使用Kelvin走线；大电流快边沿时需把寄生电感压降与真实电流信号分开。",
   "exampleModels": [],
+  "profile": {
+    "pins": "功率端通流，独立采样端取压",
+    "packages": "金属板、四端贴片",
+    "applications": "PCS 母线与相电流检测",
+    "process": "合金片焊接到低阻端子，取样点决定被测电阻中包含多少焊缝和铜箔。",
+    "check": "用四线法对照冷态阻值，在动态电流下区分 L·di/dt 与欧姆压降。",
+    "symbol": "r"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [
+    "solar",
+    "met"
+  ],
   "calc": [
     "resistor",
     "divider"
   ],
-  "references": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/res.gif",
+        "title": "电源、电阻负载与电流方向",
+        "author": "Chetvorno",
+        "source": "https://commons.wikimedia.org/wiki/File:Electric_load_animation.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用电阻负载示意，不演示特殊阻膜、熔断、四端误差或 NTC 温度特性。",
+        "sha256": "1f725c80eec5fbe7545b5e1dcbaac869dfa35f4fe1c19c2defc3168857717f38"
+      }
+    ]
   },
   "related": [
     "H02",
     "H04",
-    "H03",
-    "H05",
-    "H06"
+    "C01",
+    "EX23",
+    "LM03"
   ]
 }

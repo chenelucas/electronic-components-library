@@ -10,37 +10,67 @@
   "params": [
     {
       "name": "交流幅值",
-      "note": "是容量、交流响应或可靠性的约束。核对工作的电压、频率和温度。"
+      "note": "测试激励大小会改变部分介质的测量容量，比较时保持偏置和频率相同。",
+      "unit": "V RMS"
     },
     {
       "name": "频率",
-      "note": "区分时钟、采样、数据率与实际吞吐；查看占空比、码型和带宽限制。"
+      "note": "单位时间周期数，f=1/T。额定频率要连同激励幅度、温度、负载和允许偏差使用。",
+      "unit": "Hz"
     },
     {
       "name": "纹波",
-      "note": "区分均值、RMS、峰值与重复脉冲，并检查温升和测试条件。"
+      "note": "交流分量均方根值，按实际频谱累加每个谐波的 I²·ESR 发热，核对壳温。",
+      "unit": "A RMS"
     },
     {
       "name": "电容量",
-      "note": "对比工作电压与温度下的有效容量；高介电常数陶瓷还应核对老化。"
+      "note": "在实际温度、偏置、幅值与频率下测得的小信号容量，滤波设计取最坏有效值。",
+      "unit": "F"
     },
     {
       "name": "ESR",
-      "note": "反映损耗或小信号变化率；按工作频率、温度、偏置和安装条件取值。"
+      "note": "电容损耗的等效串联电阻，测量频率、温度和老化都会影响数值，纹波发热约为 Irms²·ESR。",
+      "unit": "Ω"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "双极性铝电解适合规定条件下交变电压，不能默认可承受高频大纹波或连续谐振电流。",
   "exampleModels": [],
+  "profile": {
+    "pins": "两端无固定直流极性，按系列核对交流幅值和频率范围。",
+    "packages": "径向、贴片罐式",
+    "applications": "整流输出、直流电源去耦，双极型可用于交流耦合",
+    "process": "腐蚀铝箔扩大面积，阳极氧化层提供介质。液体、聚合物及混合体系的低温阻抗和老化机理不同。",
+    "check": "检查直流极性、温升和纹波谱，低温测阻抗，高温测热点。双极型仍需确认允许交流条件。",
+    "symbol": "c"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rc"
+  ],
+  "references": [],
   "calc": [
     "cap"
   ],
-  "references": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/cap.gif",
+        "title": "电容连接电池后的充电",
+        "author": "Rameek85",
+        "source": "https://commons.wikimedia.org/wiki/File:Capacitor_charging.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "通用电容充电，不对应特定介质、偏压衰减或 X / Y 安规用途。",
+        "sha256": "c7a5b7c5090fe8690a491ddc1ca3cca48a54d895c8fa0f96a4849d818c05ec59"
+      }
+    ]
   },
   "related": [
     "CC02",

@@ -10,34 +10,53 @@
   "params": [
     {
       "name": "频率",
-      "note": ""
+      "note": "单位时间周期数，f=1/T。额定频率要连同激励幅度、温度、负载和允许偏差使用。",
+      "unit": "Hz"
     },
     {
       "name": "初始公差",
-      "note": ""
+      "note": "以 Δf/f₀ 表示频率相对偏差，分别按出厂、温区和规定年限统计。",
+      "unit": "ppm"
     },
     {
       "name": "温漂",
-      "note": ""
+      "note": "规定温区内的谐振频率变化，叠加初始偏差和老化后核对时基容差。",
+      "unit": "% 或 ppm"
     },
     {
       "name": "ESR",
-      "note": ""
+      "note": "测试频率下等效串联支路的耗散电阻，晶体起振时还需比较放大器负阻裕量。",
+      "unit": "Ω"
     },
     {
       "name": "内置电容",
-      "note": ""
+      "note": "对指定节点在给定频率、偏置和夹具下测量。位移电流 i≈C·dv/dt，影响耦合干扰与边沿。",
+      "unit": "pF"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "先判断频率精度预算，再决定替代石英晶体",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "谐振端两脚，额外端子可能是外壳地或内置负载电容公共端",
+    "packages": "直插、贴片谐振器",
+    "applications": "时钟选频、微控制器时基",
+    "process": "压电材料经切割、研磨和电极沉积后产生机械谐振。几何尺寸与负载共同影响频率。",
+    "check": "评估负阻裕量与晶体驱动功率，探头电容会拉偏频率或导致停振。",
+    "symbol": "xtal"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [
+    "xtal"
+  ],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

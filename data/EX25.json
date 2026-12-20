@@ -10,45 +10,65 @@
   "params": [
     {
       "name": "响应度",
-      "note": ""
+      "note": "指定波长下光生电流与入射光功率之比，测量先扣暗电流，注明偏压及倍增条件。",
+      "unit": "A/W"
     },
     {
       "name": "光谱",
-      "note": ""
+      "note": "相对灵敏度对波长的曲线，将光源光谱、滤光片与探测响应联合评估。",
+      "unit": "nm"
     },
     {
       "name": "暗电流",
-      "note": ""
+      "note": "遮光时测得的偏置电流，随温度与反向电压改变，决定弱光检测基线。",
+      "unit": "nA"
     },
     {
       "name": "电容",
-      "note": ""
+      "note": "对指定节点在给定频率、偏置和夹具下测量。位移电流 i≈C·dv/dt，影响耦合干扰与边沿。",
+      "unit": "pF"
     },
     {
       "name": "带宽",
-      "note": ""
+      "note": "规定增益误差或 −3 dB 对应的频率范围，需注明负载、幅度和闭环增益。",
+      "unit": "Hz"
     },
     {
       "name": "噪声",
-      "note": ""
+      "note": "说明输入折算位置和积分带宽，白噪声近似密度乘等效噪声带宽平方根，低频另计闪烁噪声。",
+      "unit": "V RMS 或 V/√Hz"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "反偏降低电容但可能增加暗电流，跨阻需稳定补偿",
   "exampleModels": [],
+  "profile": {
+    "pins": "A 为阳极，K 为阴极。光伏模式可零偏，反偏时 K 接高电位。",
+    "packages": "透明直插、贴片、带光窗管壳",
+    "applications": "状态指示、光电检测",
+    "process": "发光结通过辐射复合产生光子，探测结将入射光转化为光电流，雪崩型利用碰撞电离倍增。",
+    "check": "控制结温和环境杂散光，分别测暗态基线与已知照度响应。",
+    "symbol": "pd"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [
+    "photo"
+  ],
   "calc": [],
-  "references": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [
     "EX26",
     "EX27",
-    "OC01",
-    "OC02",
-    "OC03"
+    "CC02",
+    "OA01",
+    "RE05"
   ]
 }

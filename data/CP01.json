@@ -10,35 +10,91 @@
   "params": [
     {
       "name": "失调",
-      "note": "这是允许偏差，需把初始值、温度、供电和负载偏差一起计入。"
+      "note": "在输入为零或标称参考点时记录输出偏移，折算回输入并考虑温度及源阻抗。",
+      "unit": "µV 或 mA"
     },
     {
       "name": "迟滞",
-      "note": "器件动作的门槛或时刻；检查上升/下降条件、误差和去抖，不只用典型值。"
+      "note": "分别测量上升和下降翻转点，迟滞宽度应覆盖噪声又不能吞掉最小有效变化。",
+      "unit": "V"
     },
     {
       "name": "延时",
-      "note": "核对传播方向、阈值和负载；成对通道还应看时差或不对称。"
+      "note": "从规定触发点至输出有效的时间，按最长路径与时序角点核对，调度和等待周期另计。",
+      "unit": "ns 或 µs"
     },
     {
       "name": "输入范围",
-      "note": "核对输入、输出和供电之间允许的关系；不要把绝对最大值当作可用范围。"
+      "note": "在规定电源、负载及共模下可线性转换的端口范围，留出温漂与瞬态余量。",
+      "unit": "V"
     },
     {
       "name": "输出类型",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "开集或开漏输出需要上拉，推挽输出禁止直接并联，三态总线需留出切换间隔。",
+      "unit": "结构"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "用实际过驱量核对触发延迟；设置滞回抗噪，并确认开漏上拉不会拖慢边沿。",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "差分输入、输出和供电端，部分器件另有参考或增益设置端",
+    "packages": "SOIC、TSSOP、小型贴片",
+    "applications": "误差放大、过流检测、传感器调理",
+    "process": "差分输入级比较两端电位。线性放大需要稳定负反馈，比较器可使用正反馈建立迟滞。",
+    "check": "核对共模范围与输出摆幅的交集，观察过载恢复和输入保护电流，开漏输出需要上拉。",
+    "symbol": "cmp"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.glb",
+        "title": "窄体 SOIC-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "dcc7c486b85ffc4a1a8091b3b840669044ac2569e973c48ae20fdf4a4488a8a7"
+      },
+      {
+        "path": "assets/models/DIP-8_W7.62mm.glb",
+        "title": "双列直插 DIP-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_DIP.3dshapes/DIP-8_W7.62mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "eebd3ff6052ef2db634e6a5de6812310666c08b90e0356887759648a3cc93a13",
+        "attribution": "Copyright (C) 2017, your name",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "0d3c3a877b7da7105bb0b8d4ae86d60c31f0d18c142b5940161d62951b3fa292"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/osc.gif",
+        "title": "带迟滞的开关与 RC 振荡",
+        "author": "Em3rgent0rdr",
+        "source": "https://commons.wikimedia.org/wiki/File:Animated_schmitt-trigger-oscillator.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "这是带迟滞的比较开关应用；不是普通比较器的通用内部版图。",
+        "sha256": "bbc436e9c232fdd58fe120f6b594aebdf6ffd0ba92e541e0b06b44e0f9655843"
+      },
       {
         "kind": "animation-gif",
         "path": "assets/animation/open.gif",

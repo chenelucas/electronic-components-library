@@ -10,41 +10,71 @@
   "params": [
     {
       "name": "频率",
-      "note": ""
+      "note": "单位时间周期数，f=1/T。额定频率要连同激励幅度、温度、负载和允许偏差使用。",
+      "unit": "Hz"
     },
     {
       "name": "变比",
-      "note": ""
+      "note": "先定义一次对二次的方向，理想电压比等于匝比，电流比相反。实物还含绕组压降与相位误差。",
+      "unit": "1"
     },
     {
       "name": "VA",
-      "note": ""
+      "note": "额定频率和冷却条件下可承担的视在功率，单相按有效值 U·I 计算，不能等同输出有功功率。",
+      "unit": "VA"
     },
     {
       "name": "绝缘",
-      "note": ""
+      "note": "按测试端子、波形与时间核实介质强度。耐压试验值与长期工作绝缘要求分开。",
+      "unit": "V"
     },
     {
       "name": "温升",
-      "note": ""
+      "note": "规定安装、环境和负载下的热点与环境温差，达到热平衡后读取，并核对邻近热源。",
+      "unit": "K"
     },
     {
       "name": "空载损耗",
-      "note": ""
+      "note": "次级开路、额定电压频率下的输入有功功率，主要含铁损，过励磁会使其陡增。",
+      "unit": "W"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "低频依照伏秒校核，避免将工频件直接用于高频",
   "exampleModels": [],
-  "calc": [
-    "turns"
-  ],
+  "profile": {
+    "pins": "各绕组首尾与同名端决定感应极性，屏蔽端按结构接线",
+    "packages": "骨架绕组、环形、平面绕组",
+    "applications": "隔离变换、耦合滤波或电流检测",
+    "process": "分层、交错、绝缘和间距同时影响漏感及绕组电容。空心罗氏线圈需要积分，铁芯互感器受磁通上限约束。",
+    "check": "核对同名端和伏秒平衡，区分磁饱和与寄生振铃。电流互感器按规定接负载。",
+    "symbol": "xf"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [
+    "turns",
+    "core"
+  ],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/ct.gif",
+        "title": "交变磁通耦合两个绕组",
+        "author": "ThreePhaseAC",
+        "source": "https://commons.wikimedia.org/wiki/File:Isolation_Transformer_Animation_2.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "观察一次交变磁通与二次感应电压的关系。示意图不表示该条目的具体磁芯材料或工作频率。",
+        "sha256": "913c297b936ad7bb8591e981444cbc2a24de69cf22939e8c8761832199427207"
+      }
+    ]
   },
   "related": [
     "EX05",

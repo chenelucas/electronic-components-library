@@ -10,34 +10,78 @@
   "params": [
     {
       "name": "TCR",
-      "note": "规定温度/电压范围的相对变化；既核对典型曲线，也核对保证上限。"
+      "note": "在给定温区计算 ΔR/(R₀·ΔT) 或相应物理量的相对温度系数，零点漂移与比例漂移需分开。",
+      "unit": "ppm/K"
     },
     {
       "name": "温度等级",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "区分环境、表面和内部最高温度，热平衡后在规定测点对照降额曲线。",
+      "unit": "°C"
     },
     {
       "name": "脉冲耐量",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "对实际脉冲积分 ∫vi dt，同时检查峰值、脉宽和重复间隔，等能量不代表等效应力。",
+      "unit": "J / W / s"
     },
     {
       "name": "工作电压",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "在规定环境和波形下的允许端压，直流、交流有效值及峰值分别核验。",
+      "unit": "V"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "金属氧化膜适合高温或过载场合，但不同结构的脉冲能力差别较大，必须按系列脉冲曲线校核。",
   "exampleModels": [],
+  "profile": {
+    "pins": "两端无极性",
+    "packages": "轴向引线",
+    "applications": "偏置、限流、分压",
+    "process": "在陶瓷棒上成膜，刻槽调阻后封漆。刻槽会引入寄生电感，脉冲负载需查膜层峰值能量。",
+    "check": "若阻值只在潮湿或热机时漂移，隔离板面漏电后再做冷热对照。",
+    "symbol": "r"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rc"
+  ],
+  "references": [],
   "calc": [
     "resistor",
     "divider"
   ],
-  "references": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.glb",
+        "title": "轴向电阻 DIN0207 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "7c74ea6b4377c09412f74bf3e04a63c00ceffe142587436da290014b2fd36a03",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "a44c0b121be4c5f62fad390c03921d1262ca9870093116389c2276259739064a"
+      }
+    ],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/res.gif",
+        "title": "电源、电阻负载与电流方向",
+        "author": "Chetvorno",
+        "source": "https://commons.wikimedia.org/wiki/File:Electric_load_animation.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用电阻负载示意，不演示特殊阻膜、熔断、四端误差或 NTC 温度特性。",
+        "sha256": "1f725c80eec5fbe7545b5e1dcbaac869dfa35f4fe1c19c2defc3168857717f38"
+      }
+    ]
   },
   "related": [
     "RE01",

@@ -10,34 +10,76 @@
   "params": [
     {
       "name": "功率",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "稳态耗散取周期平均 v·i，按环境温度与安装方式核对降额，短脉冲另看过载能力。",
+      "unit": "W"
     },
     {
       "name": "脉冲能量",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "对实际脉冲积分 ∫vi dt，同时检查峰值、脉宽和重复间隔，等能量不代表等效应力。",
+      "unit": "J / W / s"
     },
     {
       "name": "电感",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "从实际回路提取电感，开关尖峰近似 L·di/dt。与器件本体的储能电感区分。",
+      "unit": "nH 或 µH"
     },
     {
       "name": "绝缘",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "按测试端子、波形与时间核实介质强度。耐压试验值与长期工作绝缘要求分开。",
+      "unit": "V"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "普通绕线电阻有寄生电感，高频脉冲要核对无感绕法与阻抗实测。",
   "exampleModels": [],
+  "profile": {
+    "pins": "两个功率端，金属外壳的绝缘另查",
+    "packages": "轴向、陶瓷壳、螺装铝壳",
+    "applications": "制动泄放、预充和假负载",
+    "process": "绕制或封装电阻体后，通过灌封材料把热量导向外表面。非感绕法也存在端部寄生电感。",
+    "check": "核对脉冲间隔与壳温，铝壳型号应复现额定散热板条件。",
+    "symbol": "r"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [],
   "calc": [
     "resistor",
     "divider"
   ],
-  "references": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/R_Axial_Power_L20.0mm_W6.4mm_P22.40mm.glb",
+        "title": "轴向功率电阻 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Resistor_THT.3dshapes/R_Axial_Power_L20.0mm_W6.4mm_P22.40mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "4198f714ee16fac958acd9f25ef4155a29479121b9f30053f89005de069133f0",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "ab1fbe5254c2073d2829ea5d2a6ebfc2178f74a29b884a13330c0786176e7de0"
+      }
+    ],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/res.gif",
+        "title": "电源、电阻负载与电流方向",
+        "author": "Chetvorno",
+        "source": "https://commons.wikimedia.org/wiki/File:Electric_load_animation.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用电阻负载示意，不演示特殊阻膜、熔断、四端误差或 NTC 温度特性。",
+        "sha256": "1f725c80eec5fbe7545b5e1dcbaac869dfa35f4fe1c19c2defc3168857717f38"
+      }
+    ]
   },
   "related": [
     "RE01",

@@ -10,34 +10,66 @@
   "params": [
     {
       "name": "速率",
-      "note": "区分时钟、采样、数据率与实际吞吐；查看占空比、码型和带宽限制。"
+      "note": "单位时间实际可传输的数据量，计入编码、访问等待和仲裁开销，注意字节与比特换算。",
+      "unit": "bit/s 或 B/s"
     },
     {
       "name": "控制器接口",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "按封装复用表确认电气标准与可同时使用的通道，预留调试和启动管脚。",
+      "unit": "类型 / 个"
     },
     {
       "name": "抖动",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "在协议规定测试点按采样时钟或眼图评估边沿时间变化，分别考虑确定性和随机分量。",
+      "unit": "ps 或 UI"
     },
     {
       "name": "眼图",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "在目标接收点统计幅度与时间开口，按速率和对应测试模板判断裕量。",
+      "unit": "V / UI"
     },
     {
       "name": "ESD",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "按放电模型、极性、接触位置和判据比较，芯片级测试不能替代系统级抗扰试验。",
+      "unit": "kV"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "配合 ESD 器件、连接器和走线一起做眼图；核对 PHY 与控制器接口及时钟要求。",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "主机逻辑端、总线端、使能与参考电源按协议分域",
+    "packages": "SOIC、TSSOP、QFN",
+    "applications": "现场总线、调试口、板内扩展",
+    "process": "收发级进行电平及驱动能力转换。差分传输关注终端与共模，开漏总线关注上拉和总电容。",
+    "check": "从空闲电平、方向控制和时钟开始定位，结合边沿和反射检查布线及端接。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/LQFP-48_7x7mm_P0.5mm.glb",
+        "title": "LQFP-48 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_QFP.3dshapes/LQFP-48_7x7mm_P0.5mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "d9bb166b76d34470d09eb349a5bd00e7245217d1d912c9edd9b1bd6656cc2f04",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "744dbaae7e5e14dccecb6db2e52e6f2a96c35ffb66be9e7c70e0d2ebdd8335ce"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

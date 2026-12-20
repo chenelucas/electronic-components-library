@@ -10,44 +10,58 @@
   "params": [
     {
       "name": "总阻值",
-      "note": ""
+      "note": "参考温度下的端间电阻，用小电流测量，低阻件排除引线压降。工作时 R=V/I，自热使阻值偏离标称。",
+      "unit": "Ω"
     },
     {
       "name": "阻值曲线",
-      "note": ""
+      "note": "滑片行程与分压比的对应关系，空载逐点测量。对数轨道不能按机械中点计算一半输出。",
+      "unit": "%"
     },
     {
       "name": "功率",
-      "note": ""
+      "note": "稳态耗散取周期平均 v·i，按环境温度与安装方式核对降额，短脉冲另看过载能力。",
+      "unit": "W"
     },
     {
       "name": "接触噪声",
-      "note": ""
+      "note": "按给定滑速和电流记录滑片电压突跳，变动噪声会干扰增益整定。",
+      "unit": "mV"
     },
     {
       "name": "寿命",
-      "note": ""
+      "note": "规定环境和负载下达到给定失效判据的时长或次数，耐久试验不能直接等同现场寿命。",
+      "unit": "h 或次"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "线性和对数曲线不可混选，核查滑臂允许电流",
   "exampleModels": [],
-  "calc": [
-    "resistor",
-    "divider"
-  ],
+  "profile": {
+    "pins": "A、B 为阻体两端，W 是滑动端",
+    "packages": "面板式、立式、贴片微调",
+    "applications": "阈值整定、偏置校准",
+    "process": "滑片在电阻轨道上移动，多圈型通过丝杆或齿轮提高机械分辨能力。",
+    "check": "缓慢扫过全行程记录跳变，限制作变阻器时局部轨道电流。",
+    "symbol": "pot"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [
     "EX02",
     "EX03",
+    "EX37",
     "H01",
-    "RE01",
-    "RE02"
+    "RE01"
   ]
 }

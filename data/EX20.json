@@ -10,41 +10,75 @@
   "params": [
     {
       "name": "VIH/VIL",
-      "note": ""
+      "note": "按电源、输出电流和温度比较发送端最差电平与接收端保证阈值，计算高低电平噪声裕量。",
+      "unit": "V"
     },
     {
       "name": "VOH/VOL",
-      "note": ""
+      "note": "按电源、输出电流和温度比较发送端最差电平与接收端保证阈值，计算高低电平噪声裕量。",
+      "unit": "V"
     },
     {
       "name": "tpd",
-      "note": ""
+      "note": "输入跨过规定阈值到输出达到判据的时间，分开测试两个方向、负载及温度。",
+      "unit": "s"
     },
     {
       "name": "驱动",
-      "note": ""
+      "note": "保证输入动作所需的电压或电流范围，在电源下限和温度角点核对驱动余量。",
+      "unit": "V / mA"
     },
     {
       "name": "输入电容",
-      "note": ""
+      "note": "对指定节点在给定频率、偏置和夹具下测量。位移电流 i≈C·dv/dt，影响耦合干扰与边沿。",
+      "unit": "pF"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "慢边沿或浮空输入可能造成贯通与误翻转",
   "exampleModels": [],
+  "profile": {
+    "pins": "输入 A 或 B、输出 Y、供电及可选使能端",
+    "packages": "小型逻辑封装、SOIC",
+    "applications": "电平整形、信号扇出",
+    "process": "互补晶体管进行逻辑翻转和输出驱动。输入停留在转换区会增加直通电流。",
+    "check": "浮空输入固定到定义电平，按接收阈值和负载电容核对噪声裕量与边沿。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [
+    "cmos"
+  ],
   "calc": [],
-  "references": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-14_3.9x8.7mm_P1.27mm.glb",
+        "title": "窄体 SOIC-14 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-14_3.9x8.7mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "0183ed91bb636f846b96a6f6b33a830942bd3be5e2d4b23d0d469db513513826",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "6bf2fffc24fe81ffa979e68320e99e0bcfa56d38a789a984d5e9bb8cf9e56ea9"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [
     "EX19",
+    "RE13",
     "AD10",
     "AD11",
-    "CP01",
-    "EX21"
+    "CP01"
   ]
 }

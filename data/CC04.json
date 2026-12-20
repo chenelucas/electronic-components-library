@@ -10,39 +10,70 @@
   "params": [
     {
       "name": "ESR",
-      "note": "反映损耗或小信号变化率；按工作频率、温度、偏置和安装条件取值。"
+      "note": "电容损耗的等效串联电阻，测量频率、温度和老化都会影响数值，纹波发热约为 Irms²·ESR。",
+      "unit": "Ω"
     },
     {
       "name": "纹波",
-      "note": "区分均值、RMS、峰值与重复脉冲，并检查温升和测试条件。"
+      "note": "交流分量均方根值，按实际频谱累加每个谐波的 I²·ESR 发热，核对壳温。",
+      "unit": "A RMS"
     },
     {
       "name": "耐压",
-      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+      "note": "指定端口所允许的阻断电压或试验电压，区分直流、重复峰值与单次脉冲。",
+      "unit": "V"
     },
     {
       "name": "温度",
-      "note": "是容量、交流响应或可靠性的约束。核对工作的电压、频率和温度。"
+      "note": "核对材料曲线对应的芯体温度，不能把环境温度直接代入热点。",
+      "unit": "°C"
     },
     {
       "name": "寿命",
-      "note": "用原厂规定的失效判据、循环次数、温度和负载搭配判断，不假设恒定。"
+      "note": "规定环境和负载下达到给定失效判据的时长或次数，耐久试验不能直接等同现场寿命。",
+      "unit": "h 或次"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "聚合物铝电解的低ESR不代表可忽略纹波发热与电压降额，稳压环路也可能有最低ESR要求。",
   "exampleModels": [],
-  "calc": [
-    "cap"
+  "profile": {
+    "pins": "有极性型按正负端接线，CC06 为双极性结构",
+    "packages": "径向、贴片罐式",
+    "applications": "整流输出、直流电源去耦，双极型可用于交流耦合",
+    "process": "腐蚀铝箔扩大面积，阳极氧化层提供介质。液体、聚合物及混合体系的低温阻抗和老化机理不同。",
+    "check": "检查直流极性、温升和纹波谱，低温测阻抗，高温测热点。双极型仍需确认允许交流条件。",
+    "symbol": "cp"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rc",
+    "buck"
   ],
   "references": [
     "buck"
+  ],
+  "calc": [
+    "cap"
   ],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/cap.gif",
+        "title": "电容连接电池后的充电",
+        "author": "Rameek85",
+        "source": "https://commons.wikimedia.org/wiki/File:Capacitor_charging.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "通用电容充电，不对应特定介质、偏压衰减或 X / Y 安规用途。",
+        "sha256": "c7a5b7c5090fe8690a491ddc1ca3cca48a54d895c8fa0f96a4849d818c05ec59"
+      }
+    ]
   },
   "related": [
     "CC02",

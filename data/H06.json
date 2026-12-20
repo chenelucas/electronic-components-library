@@ -10,41 +10,75 @@
   "params": [
     {
       "name": "量程",
-      "note": "核对输入、输出和供电之间允许的关系；不要把绝对最大值当作可用范围。"
+      "note": "在给定供电、温度与精度要求内可测范围，过载耐受不等于线性量程。",
+      "unit": "A 或 V"
     },
     {
       "name": "增益误差",
-      "note": "这是允许偏差，需把初始值、温度、供电和负载偏差一起计入。"
+      "note": "在指定输入范围内对照校准基准，分开计算零点偏移、比例误差和非线性残差。",
+      "unit": "%FS 或 ppm"
     },
     {
       "name": "带宽",
-      "note": "反映频率相关的响应或损耗，按实际信号幅度、偏置与负载查曲线。"
+      "note": "规定增益误差或 −3 dB 对应的频率范围，需注明负载、幅度和闭环增益。",
+      "unit": "Hz"
     },
     {
       "name": "CMTI",
-      "note": "区分工作绝缘、短时耐压与共模瞬变抗扰；按系统绝缘等级及原厂认证核对。"
+      "note": "隔离屏障两端共模电压快速变化时保持正确输出的能力，正负斜率和输入状态都要验证。",
+      "unit": "kV/µs"
     },
     {
       "name": "隔离额定",
-      "note": "区分工作绝缘、短时耐压与共模瞬变抗扰；按系统绝缘等级及原厂认证核对。"
+      "note": "指定屏障在规定波形和持续时间下的耐压，长期工作电压与瞬态耐受分别核实。",
+      "unit": "V RMS"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "隔离电压传感器需核查共模瞬态、增益漂移和满量程饱和，前端高压分压另校安规距离。",
   "exampleModels": [],
+  "profile": {
+    "pins": "被测磁场或一次侧端口、辅助电源、参考与信号输出",
+    "packages": "穿孔模块、PCB 安装件、贴片",
+    "applications": "隔离采样、位置检测、过流保护",
+    "process": "磁路、感应单元和放大级共同决定带宽与零点。隔离电压检测还可能采用分压和隔离调制。",
+    "check": "先测零输入漂移，再施加已知正负激励检查线性或开关阈值，排查邻近磁场串扰。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [
+    "pcs"
+  ],
   "calc": [],
-  "references": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/LEM_LV25-P.glb",
+        "title": "LEM LV 25-P · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Sensor_Current.3dshapes/LEM_LV25-P.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "5e5fe6e4d0cf42460047bcd3cc4e9fed0342c9080bff301b8a2f002816f087da",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "e4dd21070c0f176a39acbab651d9e0cf7a39477c4550246a8f07b086c5c173d4"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [
     "H02",
     "H03",
-    "H07",
-    "H01",
-    "H04"
+    "EX18",
+    "MC02",
+    "P02"
   ]
 }

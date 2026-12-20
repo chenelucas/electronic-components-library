@@ -10,36 +10,68 @@
   "params": [
     {
       "name": "VDS",
-      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+      "note": "漏源阻断额定值，在关断及规定漏电条件下核实，并留出寄生过冲余量。",
+      "unit": "V"
     },
     {
       "name": "VGS 负向限值",
-      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+      "note": "栅介质承受的正负峰值界限，分别检查开启与关断过冲，不能按额定极限长期驱动。",
+      "unit": "V"
     },
     {
       "name": "RDS(on)",
-      "note": "用实际驱动电压和最高结温取值；MOS 通道导通损耗近似 I²R。动态导通电阻需要独立测试。"
+      "note": "按指定栅源电压、漏极电流与结温核对的导通电阻，热态损耗用全周期有效值计算。",
+      "unit": "Ω"
     },
     {
       "name": "Qg",
-      "note": "门极总电荷或米勒电荷；比较时核对 VDS、ID 和栅压范围，估算驱动功耗与切换时间。"
+      "note": "按给定漏压和电流读取栅电荷曲线，总电荷影响供电，米勒区电荷影响电压切换时间。",
+      "unit": "nC"
     },
     {
       "name": "SOA",
-      "note": "核对电压、电流、脉宽、热边界或短路持续时间；不能仅凭峰值电流判断。"
+      "note": "电压、电流与脉宽构成允许工作区域，需匹配温度和重复条件。",
+      "unit": "V / A / s"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "高边用 P 沟道可省浮地驱动；必须以最低驱动幅值、热态 Rds(on) 和最大 Vgs 应力评估，不能用阈值电压当充分导通条件。",
   "exampleModels": [],
+  "profile": {
+    "pins": "G、D、S，控制电压以源极为参考",
+    "packages": "小信号贴片、功率塑封",
+    "applications": "高边控制、恒流源或级联功率开关",
+    "process": "结栅、绝缘栅和级联控制路径不同，零栅压下的导通状态是选择驱动极性的首要条件。",
+    "check": "核实掉电、启动和负栅压丢失时的默认状态，按实际端口耐量设计驱动。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [],
   "calc": [
     "mos"
   ],
-  "references": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOT-23.glb",
+        "title": "SOT-23 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_SMD.3dshapes/SOT-23.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "4a113d4d6a5f3b22024559dc16d03361e7d8154db3dc74fcd7d6736091a0bda7",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "5e5bbbc6777ac69c4dc33023231752bee3d120c0c570ca4b8987b5af0036a669"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

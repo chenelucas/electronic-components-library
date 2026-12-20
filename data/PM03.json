@@ -10,36 +10,124 @@
   "params": [
     {
       "name": "输入范围",
-      "note": "核对输入、输出和供电之间允许的关系；不要把绝对最大值当作可用范围。"
+      "note": "在规定电源、负载及共模下可线性转换的端口范围，留出温漂与瞬态余量。",
+      "unit": "V"
     },
     {
       "name": "fs",
-      "note": "区分时钟、采样、数据率与实际吞吐；查看占空比、码型和带宽限制。"
+      "note": "单位时间时钟或开关周期数，频率升高可缩短周期，也会增加动态功耗。",
+      "unit": "Hz"
     },
     {
       "name": "电感峰值",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "核对峰值、谷值或平均限流的检测方式，纳入纹波和延迟造成的额外电流。",
+      "unit": "A"
     },
     {
       "name": "纹波",
-      "note": "区分均值、RMS、峰值与重复脉冲，并检查温升和测试条件。"
+      "note": "交流分量均方根值，按实际频谱累加每个谐波的 I²·ESR 发热，核对壳温。",
+      "unit": "A RMS"
     },
     {
       "name": "效率",
-      "note": "用实际母线、输出负载、频率、驱动条件与结温比较；必要时拆为各损耗来源。"
+      "note": "同一测量边界下 η=Pout/Pin，扫输入与负载时分别记录控制电源及辅助损耗。",
+      "unit": "%"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "在高输入、低输出工况核查最短导通时间，在低输入、重载下核查最大占空比及电感饱和。",
-  "exampleModels": [],
-  "calc": [],
-  "references": [
+  "exampleModels": [
+    "LM2596"
+  ],
+  "profile": {
+    "pins": "VIN、SW、FB、GND，部分型号引出补偿或自举端",
+    "packages": "小功率贴片、带散热焊盘封装或 TO 系列，按型号核对",
+    "applications": "板级开关电源、电池供电",
+    "process": "开关级周期改变电感电压，控制环路调节电荷输送速率。轻载控制可能退出连续导通。",
+    "check": "观察电感峰值和开关节点过冲，反馈远离热回路，验证负载阶跃与限流恢复。",
+    "symbol": "-"
+  },
+  "example": {
+    "no": "LM2596",
+    "brand": "Texas Instruments",
+    "package": "TO-220 / TO-263",
+    "use": "非同步降压电源",
+    "how": "内部开关控制电感励磁，外置续流二极管维持关断阶段电流。",
+    "detail": "固定输出和可调输出版本的反馈接法不同，电感饱和与二极管耗散需单独核算。",
+    "formula": "D理想 ≈ Vo/Vin",
+    "meaning": "假设 12 V 降至 5 V，理想占空比约 41.7%。开关和二极管压降会改变实际占空比。",
+    "rows": [
+      [
+        "开关频率",
+        "150 kHz",
+        "内置振荡器"
+      ],
+      [
+        "频率偏差",
+        "±15%",
+        "核对规格书适用条件"
+      ],
+      [
+        "输出能力",
+        "3 A",
+        "需满足外围与热条件"
+      ],
+      [
+        "固定输出",
+        "3.3 / 5 / 12 V",
+        "按订货版本选择"
+      ],
+      [
+        "反馈版本",
+        "可调或固定",
+        "分压设计按版本区分"
+      ],
+      [
+        "封装",
+        "TO-220 / TO-263",
+        "5 脚封装"
+      ]
+    ],
+    "url": "https://www.ti.com/product/LM2596",
+    "source": "LM2596 原厂产品页及配套数据手册",
+    "ratings": [
+      "标称",
+      "界限",
+      "额定",
+      "分档",
+      "配置",
+      "配置"
+    ]
+  },
+  "also": [],
+  "labs": [
     "buck"
   ],
+  "references": [
+    "buck",
+    "sheetPM03"
+  ],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.glb",
+        "title": "窄体 SOIC-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "dcc7c486b85ffc4a1a8091b3b840669044ac2569e973c48ae20fdf4a4488a8a7"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

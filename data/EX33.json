@@ -10,38 +10,71 @@
   "params": [
     {
       "name": "频率",
-      "note": ""
+      "note": "单位时间周期数，f=1/T。额定频率要连同激励幅度、温度、负载和允许偏差使用。",
+      "unit": "Hz"
     },
     {
       "name": "精度",
-      "note": ""
+      "note": "以 Δf/f₀ 表示频率相对偏差，分别按出厂、温区和规定年限统计。",
+      "unit": "ppm"
     },
     {
       "name": "抖动",
-      "note": ""
+      "note": "相对理想时刻的边沿偏差，注明统计方式和积分带宽，不能与峰峰值混用。",
+      "unit": "ps RMS"
     },
     {
       "name": "启动时间",
-      "note": ""
+      "note": "电源或使能达到规定点至输出进入频率和幅度窗口的时间，需覆盖低温启动。",
+      "unit": "ms"
     },
     {
       "name": "电源",
-      "note": ""
+      "note": "按电源、输出电流和温度比较发送端最差电平与接收端保证阈值，计算高低电平噪声裕量。",
+      "unit": "V"
     },
     {
       "name": "逻辑电平",
-      "note": ""
+      "note": "按电源、输出电流和温度比较发送端最差电平与接收端保证阈值，计算高低电平噪声裕量。",
+      "unit": "V"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "不能替代无源晶体直插其驱动引脚",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "供电、地、时钟输出和可选 OE 或调压端",
+    "packages": "四焊盘、金属或陶瓷封装",
+    "applications": "外部时钟、精密同步",
+    "process": "谐振器与起振放大器集成，温补型使用温度检测及补偿网络修正频偏。",
+    "check": "检查冷启动时间、负载、使能极性和供电噪声，分开核算短期抖动与长期漂移。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/Oscillator_SMD_Fox_FT5H_5.0x3.2mm.glb",
+        "title": "贴片振荡器 FT5H · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Oscillator.3dshapes/Oscillator_SMD_Fox_FT5H_5.0x3.2mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "13781a2446cf6f68c8b2cf8d05a8a713712f143dc2a35f4d5be9cd6f1ad67a53",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "bc3b2e17d1912c0e53a6c3f7f3c502ffce623ebb7b6a41d3cec59f517510a7a1"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

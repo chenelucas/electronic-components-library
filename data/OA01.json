@@ -10,43 +10,148 @@
   "params": [
     {
       "name": "失调",
-      "note": "这是允许偏差，需把初始值、温度、供电和负载偏差一起计入。"
+      "note": "在输入为零或标称参考点时记录输出偏移，折算回输入并考虑温度及源阻抗。",
+      "unit": "µV 或 mA"
     },
     {
       "name": "共模范围",
-      "note": "核对输入、输出和供电之间允许的关系；不要把绝对最大值当作可用范围。"
+      "note": "允许输入共模和可用输出幅度同时受供电与负载影响，需按实际增益核对工作点。",
+      "unit": "V"
     },
     {
       "name": "GBW",
-      "note": "反映频率相关的响应或损耗，按实际信号幅度、偏置与负载查曲线。"
+      "note": "单主极点近似下，小信号闭环带宽约为增益带宽积除以噪声增益。",
+      "unit": "MHz"
     },
     {
       "name": "压摆率",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "大信号最大输出斜率，正弦峰值 Vpk 需要至少 2πfVpk 的斜率，分别核实正负边沿。",
+      "unit": "V/µs"
     },
     {
       "name": "摆幅",
-      "note": "核对输入、输出和供电之间允许的关系；不要把绝对最大值当作可用范围。"
+      "note": "允许输入共模和可用输出幅度同时受供电与负载影响，需按实际增益核对工作点。",
+      "unit": "V"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "同时核对输入共模、输出摆幅与容性负载稳定性，并验证上下电期间输入不会反灌。",
-  "exampleModels": [],
+  "exampleModels": [
+    "LM358P"
+  ],
+  "profile": {
+    "pins": "LM358P 顶视图　1 输出 A、2 反相 A、3 同相 A、4 负电源、5 同相 B、6 反相 B、7 输出 B、8 正电源",
+    "packages": "SOIC、TSSOP、小型贴片",
+    "applications": "误差放大、过流检测、传感器调理",
+    "process": "差分输入级比较两端电位。线性放大需要稳定负反馈，比较器可使用正反馈建立迟滞。",
+    "check": "核对共模范围与输出摆幅的交集，观察过载恢复和输入保护电流，开漏输出需要上拉。",
+    "symbol": "op"
+  },
+  "example": {
+    "no": "LM358P",
+    "brand": "Texas Instruments",
+    "package": "PDIP-8 · 双通道",
+    "use": "电压放大、缓冲、滤波",
+    "how": "每个通道的差分输入级检测同相端和反相端之间的微小电压差。增益级将差值放大，输出级驱动外部负载。负反馈把部分输出送回反相端，使差分输入趋近于零。",
+    "detail": "在线性工作范围内，外部电阻比决定闭环增益。输入共模范围可以覆盖负电源端，但输入和输出都要给正电源端留出余量。",
+    "formula": "Av = 1 + Rf / Rg",
+    "meaning": "同相放大器取 Rf = 10 kΩ、Rg = 2 kΩ，理想增益为 6。输入 0.2 V 时输出约 1.2 V。",
+    "rows": [
+      [
+        "放大器通道",
+        "2 路",
+        "共用正负电源引脚"
+      ],
+      [
+        "总供电电压",
+        "3 – 30 V",
+        "LM358 标准版"
+      ],
+      [
+        "增益带宽积",
+        "0.7 MHz",
+        "典型值，小信号"
+      ],
+      [
+        "压摆率",
+        "0.3 V/µs",
+        "典型值"
+      ],
+      [
+        "输入失调电压",
+        "≤7 mV",
+        "25 °C，VCM = 0 V"
+      ],
+      [
+        "工作温度",
+        "0 – 70 °C",
+        "LM358P 商业级"
+      ]
+    ],
+    "url": "https://www.ti.com/product/LM358/part-details/LM358P",
+    "source": "LM358P · 型号页及数据手册",
+    "ratings": [
+      "配置",
+      "范围",
+      "典型",
+      "典型",
+      "上限",
+      "范围"
+    ]
+  },
+  "also": [],
+  "labs": [
+    "amp"
+  ],
+  "references": [
+    "spiceOA01",
+    "photo",
+    "sheetOA01"
+  ],
   "calc": [
     "op"
   ],
-  "references": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.glb",
+        "title": "窄体 SOIC-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "dcc7c486b85ffc4a1a8091b3b840669044ac2569e973c48ae20fdf4a4488a8a7"
+      },
+      {
+        "path": "assets/models/DIP-8_W7.62mm.glb",
+        "title": "双列直插 DIP-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_DIP.3dshapes/DIP-8_W7.62mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "eebd3ff6052ef2db634e6a5de6812310666c08b90e0356887759648a3cc93a13",
+        "attribution": "Copyright (C) 2017, your name",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "0d3c3a877b7da7105bb0b8d4ae86d60c31f0d18c142b5940161d62951b3fa292"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [
+    "CC02",
+    "EX25",
+    "RE05",
     "AD10",
-    "AD11",
-    "CP01",
-    "EX19",
-    "EX20"
+    "AD11"
   ]
 }

@@ -10,37 +10,67 @@
   "params": [
     {
       "name": "温度",
-      "note": "是容量、交流响应或可靠性的约束。核对工作的电压、频率和温度。"
+      "note": "核对材料曲线对应的芯体温度，不能把环境温度直接代入热点。",
+      "unit": "°C"
     },
     {
       "name": "回流条件",
-      "note": "是容量、交流响应或可靠性的约束。核对工作的电压、频率和温度。"
+      "note": "核对回流焊峰温、升降温斜率及液相线以上时长，避免封装或介质损伤。",
+      "unit": "°C / s"
     },
     {
       "name": "容差",
-      "note": "这是允许偏差，需把初始值、温度、供电和负载偏差一起计入。"
+      "note": "初始允许偏差，最坏极限为标称值乘以 1±容差，长期漂移与温漂另计。",
+      "unit": "%"
     },
     {
       "name": "损耗角",
-      "note": "用实际母线、输出负载、频率、驱动条件与结温比较；必要时拆为各损耗来源。"
+      "note": "串联近似 tan δ≈ωC·ESR，表示介质及电极的耗散，指定温度和频率才可比较。",
+      "unit": "tan δ"
     },
     {
       "name": "耐压",
-      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+      "note": "指定端口所允许的阻断电压或试验电压，区分直流、重复峰值与单次脉冲。",
+      "unit": "V"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "PPS薄膜用于温稳应用仍需确认回流焊量产条件以及电压、频率降额。",
   "exampleModels": [],
+  "profile": {
+    "pins": "两电极通常无极性，外箔标记与极性不同",
+    "packages": "盒式、卷绕引线、母排端子",
+    "applications": "母线支撑、谐振、干扰抑制",
+    "process": "薄膜与电极卷绕或叠层，端面喷金后引出。金属化结构可局部自愈，箔式结构的脉冲通流特性不同。",
+    "check": "对照同温同频的容量与损耗角，排查端面热点。安规用途另核对 X 或 Y 认证。",
+    "symbol": "c"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rc"
+  ],
+  "references": [],
   "calc": [
     "cap"
   ],
-  "references": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/cap.gif",
+        "title": "电容连接电池后的充电",
+        "author": "Rameek85",
+        "source": "https://commons.wikimedia.org/wiki/File:Capacitor_charging.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "通用电容充电，不对应特定介质、偏压衰减或 X / Y 安规用途。",
+        "sha256": "c7a5b7c5090fe8690a491ddc1ca3cca48a54d895c8fa0f96a4849d818c05ec59"
+      }
+    ]
   },
   "related": [
     "CF01",

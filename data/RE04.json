@@ -10,34 +10,55 @@
   "params": [
     {
       "name": "阻值",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "参考温度下的端间电阻，用小电流测量，低阻件排除引线压降。工作时 R=V/I，自热使阻值偏离标称。",
+      "unit": "Ω"
     },
     {
       "name": "TCR",
-      "note": "规定温度/电压范围的相对变化；既核对典型曲线，也核对保证上限。"
+      "note": "在给定温区计算 ΔR/(R₀·ΔT) 或相应物理量的相对温度系数，零点漂移与比例漂移需分开。",
+      "unit": "ppm/K"
     },
     {
       "name": "脉冲曲线",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "对实际脉冲积分 ∫vi dt，同时检查峰值、脉宽和重复间隔，等能量不代表等效应力。",
+      "unit": "J / W / s"
     },
     {
       "name": "工作电压",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "在规定环境和波形下的允许端压，直流、交流有效值及峰值分别核验。",
+      "unit": "V"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "厚膜片阻用于高阻采样时关注电压系数；切槽结构在浪涌工况须核对单脉冲曲线。",
   "exampleModels": [],
+  "profile": {
+    "pins": "两端无极性，精密型也有四端引出",
+    "packages": "片式、精密模封",
+    "applications": "反馈网络、模拟采样",
+    "process": "厚膜浆料印刷烧结，薄膜可用溅射沉积，金属箔则通过图形化控制路径。按阻值漂移预算决定工艺。",
+    "check": "检查焊接应力、板弯与自热导致的不可逆偏移，测量前统一热平衡时间。",
+    "symbol": "r"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rc",
+    "ntc"
+  ],
+  "references": [
+    "rs",
+    "ntc"
+  ],
   "calc": [
     "resistor",
     "divider"
   ],
-  "references": [],
   "assets": {
     "photos": [],
     "package": [
       {
-        "path": "assets/models/R_0603_1608Metric.mesh.json",
+        "path": "assets/models/R_0603_1608Metric.glb",
         "title": "片式电阻 · 0603 典型外形",
         "kind": "package-3d",
         "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Resistor_SMD.3dshapes/R_0603_1608Metric.wrl",
@@ -47,17 +68,30 @@
         "licensePath": "assets/models/LICENSE-KICAD.md",
         "sourceSHA256": "eadfec9e71c67b1dd3910c72b45d811a06f0ab5397d0609354b10e9a3a4c1fdd",
         "attribution": "Copyright (C) 2018, kicad StepUp",
-        "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "f084aa16cfc9e18ccb7bb343147a167d1c721d050652784100ea665a38afc434"
       }
     ],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/res.gif",
+        "title": "电源、电阻负载与电流方向",
+        "author": "Chetvorno",
+        "source": "https://commons.wikimedia.org/wiki/File:Electric_load_animation.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用电阻负载示意，不演示特殊阻膜、熔断、四端误差或 NTC 温度特性。",
+        "sha256": "1f725c80eec5fbe7545b5e1dcbaac869dfa35f4fe1c19c2defc3168857717f38"
+      }
+    ]
   },
   "related": [
-    "RE01",
     "RE02",
-    "RE03",
     "RE05",
+    "RE01",
+    "RE03",
     "RE06"
   ]
 }

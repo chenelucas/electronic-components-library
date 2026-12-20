@@ -10,34 +10,68 @@
   "params": [
     {
       "name": "量程",
-      "note": "核对输入、输出和供电之间允许的关系；不要把绝对最大值当作可用范围。"
+      "note": "在给定供电、温度与精度要求内可测范围，过载耐受不等于线性量程。",
+      "unit": "A 或 V"
     },
     {
       "name": "偏置",
-      "note": "是传感精度、响应或工作边界的约束。按量程、偏置和温度复核。"
+      "note": "在输入为零或标称参考点时记录输出偏移，折算回输入并考虑温度及源阻抗。",
+      "unit": "µV 或 mA"
     },
     {
       "name": "温漂",
-      "note": "规定温度/电压范围的相对变化；既核对典型曲线，也核对保证上限。"
+      "note": "同时测零电流输出及单位电流灵敏度随温度的变化，偏移与增益误差分别折算。",
+      "unit": "mV/K 或 ppm/K"
     },
     {
       "name": "带宽",
-      "note": "反映频率相关的响应或损耗，按实际信号幅度、偏置与负载查曲线。"
+      "note": "规定增益误差或 −3 dB 对应的频率范围，需注明负载、幅度和闭环增益。",
+      "unit": "Hz"
     },
     {
       "name": "隔离额定",
-      "note": "区分工作绝缘、短时耐压与共模瞬变抗扰；按系统绝缘等级及原厂认证核对。"
+      "note": "指定屏障在规定波形和持续时间下的耐压，长期工作电压与瞬态耐受分别核实。",
+      "unit": "V RMS"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "霍尔电流测量要核查零点和灵敏度三温误差，并评估气隙、外磁场、安装偏心及带宽。",
   "exampleModels": [],
+  "profile": {
+    "pins": "被测磁场或一次侧端口、辅助电源、参考与信号输出",
+    "packages": "穿孔模块、PCB 安装件、贴片",
+    "applications": "隔离采样、位置检测、过流保护",
+    "process": "磁路、感应单元和放大级共同决定带宽与零点。隔离电压检测还可能采用分压和隔离调制。",
+    "check": "先测零输入漂移，再施加已知正负激励检查线性或开关阈值，排查邻近磁场串扰。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [
+    "pcs"
+  ],
   "calc": [],
-  "references": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/LEM_LA25-P.glb",
+        "title": "LEM LA 25-P · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Sensor_Current.3dshapes/LEM_LA25-P.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "87b883535288e4641c749b55fa8e7cfaa76b354fdaa715e84d00040ee5b6356f",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "bef7371dd0ff5d7959035fa4a991b04d5a73a6d87ab853ea9cb88bf13facded8"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": [
       {
         "kind": "animation-gif",
@@ -52,10 +86,10 @@
     ]
   },
   "related": [
-    "H03",
     "H06",
-    "H07",
-    "H01",
-    "H04"
+    "H03",
+    "EX18",
+    "MC02",
+    "P02"
   ]
 }

@@ -10,36 +10,68 @@
   "params": [
     {
       "name": "VCES",
-      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+      "note": "核对控制端接法、阻断方向和漏电判据。反向阻断能力必须有独立规格支持。",
+      "unit": "V"
     },
     {
       "name": "VCE(sat)",
-      "note": "IGBT 或 BJT 的导通压降，随电流、温度及栅极/基极驱动变化。"
+      "note": "给定集电极电流、栅压或基流及温度下的饱和压降，通态损耗取周期平均 vCE·iC。",
+      "unit": "V"
     },
     {
       "name": "Eoff",
-      "note": "用实际母线、输出负载、频率、驱动条件与结温比较；必要时拆为各损耗来源。"
+      "note": "对开通或关断区间的电压电流乘积积分，比较时保持母线、负载、门阻和温度相同。",
+      "unit": "mJ"
     },
     {
       "name": "SC 时间",
-      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+      "note": "指定母线和驱动条件下允许的短路时长，检测、消隐和关断总时间需留裕量。",
+      "unit": "µs"
     },
     {
       "name": "SOA",
-      "note": "核对电压、电流、脉宽、热边界或短路持续时间；不能仅凭峰值电流判断。"
+      "note": "电压、电流与脉宽构成允许工作区域，需匹配温度和重复条件。",
+      "unit": "V / A / s"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "动态替换应同时比较 Eon/Eoff、短路条件和实际器件 VCE(sat) 温度曲线；相同耐压与管脚不保证损耗或并联均流相同。",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "G 栅极、C 集电极、E 发射极，反向路径按器件结构确认",
+    "packages": "TO-247、模块",
+    "applications": "电机逆变、PCS 功率级",
+    "process": "背面注入层改善高压漂移区导电能力。关断时存储载流子复合带来拖尾，场截止层可重塑电场。",
+    "check": "检查实际门阻和结温下的开关能量，核对退饱和检测、软关断与反向通路。",
+    "symbol": "igbt"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [
     "igbt"
   ],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/TO-247-3_Vertical.glb",
+        "title": "直立 TO-247-3 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-247-3_Vertical.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "a816ff11055fbd3c0ee44b87bd7bf8eba3d389001c01858ce23eaef3c00413aa",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "e0d731bfba0897e1718a35d99abe10a9cce6264902b7c942901c50c30c2e7c42"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [
@@ -47,6 +79,6 @@
     "I03",
     "I04",
     "I05",
-    "EX14"
+    "P01"
   ]
 }

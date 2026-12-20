@@ -10,37 +10,137 @@
   "params": [
     {
       "name": "VRRM",
-      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+      "note": "可重复反向峰值，核对热态阻断和每周期尖峰，非重复浪涌额定值不能替代。",
+      "unit": "V"
     },
     {
       "name": "IF(AV)",
-      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+      "note": "按一个完整周期积分正向电流再除以周期，额定值受整流波形、壳温与安装散热限制。",
+      "unit": "A"
     },
     {
       "name": "VF",
-      "note": "导通时的端压；按目标电流和温度读曲线，用来估算导通损耗。"
+      "note": "给定正向电流和温度下的端压，用脉冲测量减少自热误差。",
+      "unit": "V"
     },
     {
       "name": "trr",
-      "note": "反向恢复的电荷、持续时间或峰值；受正向电流、换流斜率、反压和温度影响。"
+      "note": "按指定正向电流、反向斜率及终止判据计算反向恢复时间，结温会改变存储电荷。",
+      "unit": "ns"
     },
     {
       "name": "IFSM",
-      "note": "查明波形、脉宽、次数、冷却和测试电压；一次承受能力不等于周期额定。"
+      "note": "非重复正向浪涌峰值，必须匹配半波时长、初始结温和允许次数，常用于核对首次充电。",
+      "unit": "A"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "工频桥按实际导通占空和壳温核算平均电流；上电给母线电容充电须按实际浪涌宽度及 I²t 复核，不能用 IF(AV) 代替。",
-  "exampleModels": [],
+  "exampleModels": [
+    "1N4007"
+  ],
+  "profile": {
+    "pins": "A 阳极、K 阴极，正向常规电流由 A 至 K",
+    "packages": "轴向、SMA、功率引脚封装",
+    "applications": "整流、续流、钳位",
+    "process": "结面积、势垒和漂移区共同决定正向压降、漏电及结电容。少数载流子存储使 PN 结构产生反向恢复。",
+    "check": "对照热态反向漏电、换流尖峰和结温，分清恢复电荷与电容电流。",
+    "symbol": "d"
+  },
+  "example": {
+    "no": "1N4007",
+    "brand": "Vishay",
+    "package": "DO-41 · 轴向引线",
+    "use": "工频整流、反接保护",
+    "how": "阳极相对阴极为正时，PN 结的势垒降低，载流子注入并形成正向电流。反向偏置时，耗尽层展宽，正常阻断范围内仅有小漏电流。",
+    "detail": "整流时，两个方向不同的导电能力让负载获得单向脉动电流。银色环标记阴极 K。换向时需清除储存电荷，因此高频应用还应核查恢复特性。",
+    "formula": "PF ≈ VF · IF",
+    "meaning": "在正向 1 A、压降取上限 1.1 V 的工作点，瞬时导通损耗约为 1.1 W。",
+    "rows": [
+      [
+        "重复峰值反向电压",
+        "1,000 V",
+        "VRRM，1N4007 档"
+      ],
+      [
+        "平均整流电流",
+        "1.0 A",
+        "引线 9.5 mm，TA = 75 °C"
+      ],
+      [
+        "浪涌正向电流",
+        "30 A",
+        "8.3 ms 单次半正弦"
+      ],
+      [
+        "正向压降",
+        "≤1.1 V",
+        "IF = 1 A，25 °C"
+      ],
+      [
+        "反向漏电流",
+        "≤5 µA",
+        "额定反压，25 °C"
+      ],
+      [
+        "工作结温",
+        "−50 – 150 °C",
+        "TJ，数据手册范围"
+      ]
+    ],
+    "url": "https://www.vishay.com/docs/88503/1n4001.pdf",
+    "source": "1N4001–1N4007 · 第 1–2 页",
+    "ratings": [
+      "额定",
+      "额定",
+      "浪涌",
+      "上限",
+      "上限",
+      "范围"
+    ]
+  },
+  "also": [],
+  "labs": [
+    "rect"
+  ],
+  "references": [
+    "relay",
+    "sheetD01"
+  ],
   "calc": [
     "diode"
   ],
-  "references": [],
   "assets": {
-    "photos": [],
+    "photos": [
+      {
+        "path": "assets/photos/Diode_1N4007.jpg",
+        "kind": "photos",
+        "source": "https://commons.wikimedia.org/wiki/File:Diode_1N4007.jpg",
+        "author": "Zxelt",
+        "title": "1N4007 轴向二极管，色环端为阴极",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Commons 页面提供的缩略版本",
+        "sha256": "ecb586fb285e6464267fd2d9a7889afc6a06cb9aa99ec993e907c90ddf9a06ba"
+      }
+    ],
     "package": [
       {
-        "path": "assets/models/D_SOD-123.mesh.json",
+        "path": "assets/models/D_DO-41_SOD81_P10.16mm_Horizontal.glb",
+        "title": "轴向整流管 DO-41 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_THT.3dshapes/D_DO-41_SOD81_P10.16mm_Horizontal.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "190a7b2808d55da9e9bb726cec369b220b014c2bec25979c4cb02b4572da23e4",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "c7fe68cb900c918fb4566eca9b418fa16de68a2a5f2701b2f3ebfdf0e9e8a49a"
+      },
+      {
+        "path": "assets/models/D_SOD-123.glb",
         "title": "贴片二极管 · SOD-123 典型外形",
         "kind": "package-3d",
         "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_SMD.3dshapes/D_SOD-123.wrl",
@@ -50,10 +150,12 @@
         "licensePath": "assets/models/LICENSE-KICAD.md",
         "sourceSHA256": "5fd4e8488bd75b6b0fad9ad82e75257cf19dc83750caac25b29b758def07b636",
         "attribution": "Copyright (C) 2017, kicad StepUp",
-        "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "ad5bdd7b7b1f8a11d8db62f9d672733bed753faa893c464e25b86e074fbc3fbf"
       }
     ],
     "internal": [],
+    "section": [],
     "animations": [
       {
         "kind": "animation-gif",

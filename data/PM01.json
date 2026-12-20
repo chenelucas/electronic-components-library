@@ -10,23 +10,28 @@
   "params": [
     {
       "name": "压差",
-      "note": "核对实际负载、余量、频率和输出电容；掉压区性能与正常稳压不同。"
+      "note": "指定输出偏差判据、负载与温度下维持调节所需的输入输出余量。",
+      "unit": "mV"
     },
     {
       "name": "静态电流",
-      "note": "按输入电压、工作模式和温度核对，轻载或长期待机时尤其重要。"
+      "note": "规定供电及使能状态下的自身耗电，休眠、关断和轻载调节模式必须分别核对。",
+      "unit": "µA 或 mA"
     },
     {
       "name": "PSRR",
-      "note": "核对实际负载、余量、频率和输出电容；掉压区性能与正常稳压不同。"
+      "note": "以 20log₁₀(输入纹波/输出纹波) 表示抑制能力，按实际频率、负载及压差查曲线。",
+      "unit": "dB"
     },
     {
       "name": "热阻",
-      "note": "热边界决定能否使用额定功率；需区分持续热阻与短脉冲热阻抗。"
+      "note": "规定散热边界下温差与稳态耗散之比，区分结到壳和结到环境，瞬态用热阻抗。",
+      "unit": "K/W"
     },
     {
       "name": "限流",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "核对峰值、谷值或平均限流的检测方式，纳入纹波和延迟造成的额外电流。",
+      "unit": "A"
     }
   ],
   "origin": "V4审核目录",
@@ -34,10 +39,21 @@
   "exampleModels": [
     "TPS7A20"
   ],
-  "calc": [
+  "profile": {
+    "pins": "串联型 IN、OUT、GND，并联型按阴阳极及 REF 接线",
+    "packages": "SOT、SOIC、带散热焊盘封装",
+    "applications": "精密供电、ADC 参考、二次侧反馈",
+    "process": "基准单元配合误差放大及调整元件抑制输入和负载变化，串联型调压降，并联型分流。",
+    "check": "检查余量、静态电流和负载阶跃，核对输出电容及 ESR 稳定范围。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [
     "ldo"
   ],
-  "references": [
+  "calc": [
     "ldo"
   ],
   "assets": {
@@ -54,8 +70,24 @@
         "changes": ""
       }
     ],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/TO-220-3_Vertical.glb",
+        "title": "直立 TO-220-3 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "95d874ddf2e19792fbfb05bfec112d61db29a8e680b67d727c4627099febddfb"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

@@ -10,34 +10,80 @@
   "params": [
     {
       "name": "VF",
-      "note": "导通时的端压；按目标电流和温度读曲线，用来估算导通损耗。"
+      "note": "给定正向电流和温度下的端压，用脉冲测量减少自热误差。",
+      "unit": "V"
     },
     {
       "name": "IF",
-      "note": "按输入光源、输出负载和隔离等级核对，不用静态功率替代动态指标。"
+      "note": "分别对应正向、集电极或主通路电流。核对直流、有效值和脉冲条件及热边界。",
+      "unit": "A"
     },
     {
       "name": "波长",
-      "note": "按输入光源、输出负载和隔离等级核对，不用静态功率替代动态指标。"
+      "note": "发射峰值与光谱宽度决定传感器匹配，随结温和驱动电流漂移。",
+      "unit": "nm"
     },
     {
       "name": "光强",
-      "note": "按输入光源、输出负载和隔离等级核对，不用静态功率替代动态指标。"
+      "note": "规定方向的单位立体角光通量，需匹配观察角、测试电流及温度。",
+      "unit": "cd"
     },
     {
       "name": "热降额",
-      "note": "按输入光源、输出负载和隔离等级核对，不用静态功率替代动态指标。"
+      "note": "按实际温度、负载及原厂曲线确定允许工作额定的比例，不能跨系列固定套用。",
+      "unit": "%"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "用恒流或限流设计覆盖电源和 VF 极差；脉冲驱动需同时满足脉冲电流、占空比与结温。",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "阳极 A、阴极 K，发光时正向偏置，探测按模式选择偏置",
+    "packages": "透明直插、贴片、带光窗管壳",
+    "applications": "状态指示、光电检测",
+    "process": "发光结通过辐射复合产生光子，探测结将入射光转化为光电流，雪崩型利用碰撞电离倍增。",
+    "check": "控制结温和环境杂散光，分别测暗态基线与已知照度响应。",
+    "symbol": "led"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/LED_0603_1608Metric.glb",
+        "title": "贴片 LED 0603 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/LED_SMD.3dshapes/LED_0603_1608Metric.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "2ae6364ec5c5c4c39cb54e3edac681674f0bf0ce1d6c8b0b7e659ae0066c1ee8",
+        "attribution": "Copyright (C) 2018, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "266cf82cce63ee8eb029ccd153d3570938edf471eb0aaf162ff09cc3ddbeac5a"
+      },
+      {
+        "path": "assets/models/LED_D5.0mm.glb",
+        "title": "直插 LED Ø5 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/LED_THT.3dshapes/LED_D5.0mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "1d7aec1ec3d417cbaef9ac7db81d4fd6949590347cbedf4cdaf09d101ae02f9e",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "9c8467756c7dc733b47fdc0f40228ebf6506ebb6f2310ce6fcfafa3294ed65c5"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

@@ -10,40 +10,71 @@
   "params": [
     {
       "name": "VZ",
-      "note": "正常工作上限、击穿门槛和浪涌钳位是不同参数，应分别按指定电流与波形比较。"
+      "note": "稳压值 VZ 对应测试电流 IZT，动态阻抗为该点附近 ΔV/ΔI，小电流区稳压能力可能下降。",
+      "unit": "V / mA / Ω"
     },
     {
       "name": "IZT",
-      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+      "note": "稳压值 VZ 对应测试电流 IZT，动态阻抗为该点附近 ΔV/ΔI，小电流区稳压能力可能下降。",
+      "unit": "V / mA / Ω"
     },
     {
       "name": "动态阻抗",
-      "note": "反映损耗或小信号变化率；按工作频率、温度、偏置和安装条件取值。"
+      "note": "稳压值 VZ 对应测试电流 IZT，动态阻抗为该点附近 ΔV/ΔI，小电流区稳压能力可能下降。",
+      "unit": "V / mA / Ω"
     },
     {
       "name": "漏电",
-      "note": "按输入电压、工作模式和温度核对，轻载或长期待机时尤其重要。"
+      "note": "在规定偏压、温度和等待时间后测量的非理想电流。高阻负载和待机功耗对其敏感。",
+      "unit": "µA"
     },
     {
       "name": "功耗",
-      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+      "note": "稳态耗散取周期平均 v·i，按环境温度与安装方式核对降额，短脉冲另看过载能力。",
+      "unit": "W"
     },
     {
       "name": "温漂",
-      "note": "规定温度/电压范围的相对变化；既核对典型曲线，也核对保证上限。"
+      "note": "在恒定负载与偏置下比较输出或传输系数随温度的变化，注意区分相对漂移与绝对斜率。",
+      "unit": "ppm/K 或 mV/K"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "用最小供电和最大负载核查是否达到稳压测试电流，再用最大供电与空载核查耗散；标称 VZ 只对应指定电流。",
   "exampleModels": [],
-  "calc": [
-    "diode"
-  ],
+  "profile": {
+    "pins": "单向型反向工作时 K 接高电位，双向 TVS 按拓扑连接",
+    "packages": "轴向、贴片",
+    "applications": "稳压或瞬态过压限制",
+    "process": "反向击穿区的动态电阻使端压随电流变化。TVS 的脉冲能力不能用作稳态稳压功率。",
+    "check": "核对高温漏电和波形对应的钳位电压，缩短瞬态电流回路。",
+    "symbol": "z"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/D_DO-35_SOD27_P10.16mm_Horizontal.glb",
+        "title": "轴向二极管 DO-35 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_THT.3dshapes/D_DO-35_SOD27_P10.16mm_Horizontal.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "c3f11cbdcae2b6944d009344ddfed8d7b078475097d9f8318f4bd7261cc4d4ad",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "afafafb828788b1d9faffb010e8eb4bedbd7f026094b7089c3a04f3f87b2b809"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

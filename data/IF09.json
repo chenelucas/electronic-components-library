@@ -10,30 +10,61 @@
   "params": [
     {
       "name": "电容",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "对指定节点在给定频率、偏置和夹具下测量。位移电流 i≈C·dv/dt，影响耦合干扰与边沿。",
+      "unit": "pF"
     },
     {
       "name": "速率",
-      "note": "区分时钟、采样、数据率与实际吞吐；查看占空比、码型和带宽限制。"
+      "note": "单位时间实际可传输的数据量，计入编码、访问等待和仲裁开销，注意字节与比特换算。",
+      "unit": "bit/s 或 B/s"
     },
     {
       "name": "低电平偏移",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "缓冲器两侧低电平可能存在差值，串接后需检查最远接收端的低电平裕量。",
+      "unit": "mV"
     },
     {
       "name": "电压兼容性",
-      "note": "核对输入、输出和供电之间允许的关系；不要把绝对最大值当作可用范围。"
+      "note": "核对推荐工作上下限与逻辑电平，逐一检查掉电、反向灌电及不同供电域的容限。",
+      "unit": "V"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "用总线电容与上升时间约束选上拉，同时满足低电平灌电流；核对时钟拉伸和跨电压域掉电行为。",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "主机逻辑端、总线端、使能与参考电源按协议分域",
+    "packages": "SOIC、TSSOP、QFN",
+    "applications": "现场总线、调试口、板内扩展",
+    "process": "收发级进行电平及驱动能力转换。差分传输关注终端与共模，开漏总线关注上拉和总电容。",
+    "check": "从空闲电平、方向控制和时钟开始定位，结合边沿和反射检查布线及端接。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-16_3.9x9.9mm_P1.27mm.glb",
+        "title": "窄体 SOIC-16 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-16_3.9x9.9mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "0c5aed31467ef2b2650924689f8af00d0ae0ce595db29289c9ffd1bc8b74ca5f",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "287434dde7cb5c75d4e33328d174d60250f8e776f159af41ecd8614a3beb29c2"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": [
       {
         "kind": "animation-gif",

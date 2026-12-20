@@ -10,37 +10,82 @@
   "params": [
     {
       "name": "电压降额",
-      "note": "是容量、交流响应或可靠性的约束。核对工作的电压、频率和温度。"
+      "note": "按实际温度、负载及原厂曲线确定允许工作额定的比例，不能跨系列固定套用。",
+      "unit": "%"
     },
     {
       "name": "浪涌",
-      "note": "查明波形、脉宽、次数、冷却和测试电压；一次承受能力不等于周期额定。"
+      "note": "给定脉冲宽度、波形和初温下的短时电流能力，单次能力不能当作重复额定。",
+      "unit": "A"
     },
     {
       "name": "容值",
-      "note": "对比工作电压与温度下的有效容量；高介电常数陶瓷还应核对老化。"
+      "note": "在实际温度、偏置、幅值与频率下测得的小信号容量，滤波设计取最坏有效值。",
+      "unit": "F"
     },
     {
       "name": "ESR",
-      "note": "反映损耗或小信号变化率；按工作频率、温度、偏置和安装条件取值。"
+      "note": "电容损耗的等效串联电阻，测量频率、温度和老化都会影响数值，纹波发热约为 Irms²·ESR。",
+      "unit": "Ω"
     },
     {
       "name": "漏电",
-      "note": "按输入电压、工作模式和温度核对，轻载或长期待机时尤其重要。"
+      "note": "在规定偏压、温度和等待时间后测量的非理想电流。高阻负载和待机功耗对其敏感。",
+      "unit": "µA"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "二氧化锰钽电容对浪涌及低源阻抗敏感，上电需核查限流、降额和失效后果。",
   "exampleModels": [],
+  "profile": {
+    "pins": "阳极与阴极，常用色带标记阳极",
+    "packages": "模压贴片、树脂包封",
+    "applications": "低阻抗储能与板级去耦",
+    "process": "钽粉烧结成多孔阳极，形成氧化钽介质，再沉积二氧化锰或导电聚合物阴极。",
+    "check": "检查反接、启动浪涌和缺陷漏电。按系列核对浪涌筛选与降额要求。",
+    "symbol": "cp"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rc"
+  ],
+  "references": [],
   "calc": [
     "cap"
   ],
-  "references": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/CP_EIA-3216-18_Kemet-A.glb",
+        "title": "钽电容 A 型 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Capacitor_Tantalum_SMD.3dshapes/CP_EIA-3216-18_Kemet-A.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "48a41173cca4d8d409c4cdce66cc552795227538e7f152ce4735423c1212d3df",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "abde61f59a7af1b608e880d20c277ff5c205554c20320293976ac8d470880be2"
+      }
+    ],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/cap.gif",
+        "title": "电容连接电池后的充电",
+        "author": "Rameek85",
+        "source": "https://commons.wikimedia.org/wiki/File:Capacitor_charging.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "通用电容充电，不对应特定介质、偏压衰减或 X / Y 安规用途。",
+        "sha256": "c7a5b7c5090fe8690a491ddc1ca3cca48a54d895c8fa0f96a4849d818c05ec59"
+      }
+    ]
   },
   "related": [
     "CC02",

@@ -10,34 +10,65 @@
   "params": [
     {
       "name": "材料牌号",
-      "note": ""
+      "note": "明确配方、批次和热处理状态，比较相同频率、温度及偏置下的曲线，不按外形互换。",
+      "unit": "牌号"
     },
     {
       "name": "磁导率",
-      "note": ""
+      "note": "相对磁导率反映磁场建立磁通的能力，磁芯有效值还计入气隙。小信号值与偏置下增量值不同。",
+      "unit": "1"
     },
     {
       "name": "饱和磁通",
-      "note": ""
+      "note": "区分材料饱和磁通密度 Bs 和总磁通 Φ，均匀时 Φ≈B·Ae，按最高磁芯温度核对。",
+      "unit": "T 或 Wb"
     },
     {
       "name": "Pv",
-      "note": ""
+      "note": "在指定温度、波形、频率与磁通摆幅下读取损耗密度，Pcore=Pv·Ve。正弦拟合不能直接套任意 PWM。",
+      "unit": "W 或 kW/m³"
     },
     {
       "name": "温度",
-      "note": ""
+      "note": "核对材料曲线对应的芯体温度，不能把环境温度直接代入热点。",
+      "unit": "°C"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "MnZn/NiZn适用频段和损耗不同，按原厂家曲线选",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "磁芯本身没有电气引脚",
+    "packages": "E 型、环形、切口磁芯",
+    "applications": "储能磁路、隔离与抗干扰",
+    "process": "铁氧体烧结、绝缘金属粉压制、纳米晶带材卷绕退火形成不同磁路和涡流损耗。",
+    "check": "用匹配温度和波形的损耗曲线，检查接缝、气隙公差及绕组附近的边缘磁通。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [
+    "core"
+  ],
   "assets": {
-    "photos": [],
+    "photos": [
+      {
+        "path": "assets/photos/Ferrite_toroid.jpg",
+        "kind": "photos",
+        "source": "https://commons.wikimedia.org/wiki/File:Ferrite_toroid.jpg",
+        "author": "Karl-Martin Skontorp",
+        "title": "环形铁氧体磁芯",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "changes": "Commons 页面提供的缩略版本",
+        "sha256": "4023fd347605d208006fffd19443e451da8f99953e13ff95d2d2f4fca9c0d5b2"
+      }
+    ],
     "package": [],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

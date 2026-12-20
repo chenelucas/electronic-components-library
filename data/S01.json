@@ -10,39 +10,94 @@
   "params": [
     {
       "name": "VDS",
-      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+      "note": "漏源阻断额定值，在关断及规定漏电条件下核实，并留出寄生过冲余量。",
+      "unit": "V"
     },
     {
       "name": "RDS(on)(Tj)",
-      "note": "用实际驱动电压和最高结温取值；MOS 通道导通损耗近似 I²R。动态导通电阻需要独立测试。"
+      "note": "按实际控制电压、阻断预应力和结温测量导通电阻，双向结构确认数值是否已含两条沟道。",
+      "unit": "mΩ"
     },
     {
       "name": "Qg",
-      "note": "门极总电荷或米勒电荷；比较时核对 VDS、ID 和栅压范围，估算驱动功耗与切换时间。"
+      "note": "按给定漏压和电流读取栅电荷曲线，总电荷影响供电，米勒区电荷影响电压切换时间。",
+      "unit": "nC"
     },
     {
       "name": "Eoss",
-      "note": "输出/结电容相关参数随端电压变化；换流用电荷或储能数据，不只用单点电容。"
+      "note": "在给定电压下储存于输出电容的能量，不能直接用单点 Coss 套常电容公式。",
+      "unit": "µJ"
     },
     {
       "name": "第三象限 VF",
-      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+      "note": "在规定反向电流、温度和栅偏置下核对端压，死区损耗取反向导通区间积分。",
+      "unit": "V"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "高 dv/dt 半桥核查实际门极电压上下限、共源电感和 Kelvin 源极；热态通态电阻应使用与驱动匹配的曲线。",
   "exampleModels": [],
-  "calc": [
-    "mos"
+  "profile": {
+    "pins": "G 栅极、D 漏极、S 源极，部分功率封装有独立驱动回流端",
+    "packages": "TO-220、TO-247、无引线功率封装",
+    "applications": "逆变桥、同步整流或射频功率控制",
+    "process": "栅氧化层隔离控制电极，平面或沟槽决定沟道布局。漂移区设计、元胞密度与互连共同影响电阻及电荷。",
+    "check": "对齐栅源与漏源波形的时间基准，检查公共源电感反馈、关断过冲和高温导通损耗。",
+    "symbol": "mos"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "gate",
+    "dab",
+    "tank",
+    "llc",
+    "cllc"
   ],
   "references": [
     "dab",
+    "mos",
+    "clllc",
+    "phase",
+    "resonant"
+  ],
+  "calc": [
     "mos"
   ],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/TO-247-3_Vertical.glb",
+        "title": "直立 TO-247-3 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-247-3_Vertical.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "a816ff11055fbd3c0ee44b87bd7bf8eba3d389001c01858ce23eaef3c00413aa",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "e0d731bfba0897e1718a35d99abe10a9cce6264902b7c942901c50c30c2e7c42"
+      },
+      {
+        "path": "assets/models/TO-220-3_Vertical.glb",
+        "title": "直立 TO-220-3 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "d709bcacac23ef48788483fa8e39c36602b0e1ea05e54ea8110e3ae5b5b4a6f5",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "95d874ddf2e19792fbfb05bfec112d61db29a8e680b67d727c4627099febddfb"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": [
       {
         "kind": "animation-gif",
@@ -57,10 +112,10 @@
     ]
   },
   "related": [
+    "S02",
     "M01",
     "M02",
     "M03",
-    "M04",
-    "M07"
+    "M04"
   ]
 }

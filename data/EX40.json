@@ -1,0 +1,139 @@
+{
+  "id": "EX40",
+  "category": "集成芯片",
+  "sub": "信号调理",
+  "name": "电流检测放大器",
+  "en": "Current Sense Amplifier CSA",
+  "intro": "耐共模输入网络、低失调差分级和匹配增益电阻",
+  "principle": "放大分流器两端的微小差分电压并抑制同相开关跳变",
+  "equivalent": "以参考端为零点的差分增益级，加上输入失调和动态共模误差",
+  "params": [
+    {
+      "name": "增益",
+      "note": "信号增量的输出输入比，光电倍增与电压放大使用不同基准。核对偏置、温度和线性范围。",
+      "unit": "倍"
+    },
+    {
+      "name": "CMRR",
+      "note": "在规定频率测量不希望信号的衰减。共模抑制比为 20log₁₀abs(Ad/Acm)，工频陷波另取滤波器响应。",
+      "unit": "dB"
+    },
+    {
+      "name": "输入失调",
+      "note": "为得到指定零输出所需的等效差分输入，乘以噪声增益得到输出端误差估计。",
+      "unit": "µV"
+    },
+    {
+      "name": "带宽",
+      "note": "规定增益误差或 −3 dB 对应的频率范围，需注明负载、幅度和闭环增益。",
+      "unit": "Hz"
+    },
+    {
+      "name": "输入范围",
+      "note": "在规定电源、负载及共模下可线性转换的端口范围，留出温漂与瞬态余量。",
+      "unit": "V"
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "分流器采用开尔文取样，引脚滤波要对称。PWM 边沿后检查恢复时间，再安排 ADC 采样窗口",
+  "exampleModels": [
+    "INA240"
+  ],
+  "profile": {
+    "pins": "IN+ 与 IN− 跨接分流器，OUT 输出测量信号，参考端设置双向测量零点。",
+    "packages": "SOIC、TSSOP、小型贴片",
+    "applications": "误差放大、过流检测、传感器调理",
+    "process": "差分输入级比较两端电位。线性放大需要稳定负反馈，比较器可使用正反馈建立迟滞。",
+    "check": "核对共模范围与输出摆幅的交集，观察过载恢复和输入保护电流，开漏输出需要上拉。",
+    "symbol": "op"
+  },
+  "example": {
+    "no": "INA240",
+    "brand": "Texas Instruments",
+    "package": "系列参数",
+    "use": "电机相电流及逆变桥采样",
+    "how": "电流经分流器产生差压，内部差分网络抑制共模跳变。",
+    "detail": "增益由型号后缀确定。先算最大分流压降，再为输出参考偏置和双向摆幅预留空间。",
+    "formula": "ΔVo = G·I·Rs",
+    "meaning": "假设 G = 20、Rs = 2 mΩ、I = 10 A，相对参考端的电压变化为 0.4 V。",
+    "rows": [
+      [
+        "共模输入",
+        "−4 至 80 V",
+        "工作范围与供电电压分开"
+      ],
+      [
+        "增益",
+        "20 / 50 / 100 / 200 V/V",
+        "不同订货型号"
+      ],
+      [
+        "输入失调",
+        "±25 µV",
+        "系列筛选值"
+      ],
+      [
+        "CMRR",
+        "120 dB",
+        "直流指标不代表 PWM 边沿"
+      ],
+      [
+        "带宽",
+        "400 kHz",
+        "−3 dB 小信号指标"
+      ],
+      [
+        "静态电流",
+        "2.6 mA",
+        "电源预算另计输出负载"
+      ]
+    ],
+    "url": "https://www.ti.com/product/INA240",
+    "source": "INA240 原厂产品页及配套数据手册",
+    "ratings": [
+      "范围",
+      "分档",
+      "上限",
+      "下限",
+      "目录",
+      "上限"
+    ]
+  },
+  "also": [
+    "传感器"
+  ],
+  "labs": [],
+  "references": [
+    "sheetEX40"
+  ],
+  "calc": [],
+  "assets": {
+    "photos": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.glb",
+        "title": "窄体 SOIC-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "dcc7c486b85ffc4a1a8091b3b840669044ac2569e973c48ae20fdf4a4488a8a7"
+      }
+    ],
+    "internal": [],
+    "section": [],
+    "animations": []
+  },
+  "related": [
+    "EX39",
+    "AD10",
+    "AD11",
+    "CP01",
+    "EX19"
+  ]
+}

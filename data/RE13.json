@@ -10,34 +10,63 @@
   "params": [
     {
       "name": "拓扑",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "按内部连线识别公共端与独立端，核对电流方向，不能只按封装相同判断兼容。",
+      "unit": "连接图"
     },
     {
       "name": "阻值比",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "电阻比值与其随温度的相对变化，比单阻绝对精度更直接地影响分压和共模抑制。",
+      "unit": "比值 / ppm/K"
     },
     {
       "name": "TCR 跟踪",
-      "note": "规定温度/电压范围的相对变化；既核对典型曲线，也核对保证上限。"
+      "note": "电阻比值与其随温度的相对变化，比单阻绝对精度更直接地影响分压和共模抑制。",
+      "unit": "比值 / ppm/K"
     },
     {
       "name": "总功率",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "所有支路损耗之和，须同时满足单支路和整包温度降额上限。",
+      "unit": "W"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "电阻网络用于比值测量优先看比值容差与跟踪温漂，同时核对各单元功耗及封装总功耗。",
   "exampleModels": [],
+  "profile": {
+    "pins": "独立电阻对或共端，按网络拓扑接线",
+    "packages": "排针式、片式阵列",
+    "applications": "并行上拉、等比分压",
+    "process": "同一基片形成多个阻体，匹配精度和比值温漂可能优于独立绝对精度。",
+    "check": "相邻支路同时通电时检查整包功率与热耦合。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [
+    "cmos"
+  ],
   "calc": [
     "resistor",
     "divider"
   ],
-  "references": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/res.gif",
+        "title": "电源、电阻负载与电流方向",
+        "author": "Chetvorno",
+        "source": "https://commons.wikimedia.org/wiki/File:Electric_load_animation.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用电阻负载示意，不演示特殊阻膜、熔断、四端误差或 NTC 温度特性。",
+        "sha256": "1f725c80eec5fbe7545b5e1dcbaac869dfa35f4fe1c19c2defc3168857717f38"
+      }
+    ]
   },
   "related": [
     "RE01",

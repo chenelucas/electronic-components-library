@@ -10,34 +10,51 @@
   "params": [
     {
       "name": "响应度",
-      "note": ""
+      "note": "指定波长下光生电流与入射光功率之比，测量先扣暗电流，注明偏压及倍增条件。",
+      "unit": "A/W"
     },
     {
       "name": "暗电流",
-      "note": ""
+      "note": "遮光时测得的偏置电流，随温度与反向电压改变，决定弱光检测基线。",
+      "unit": "nA"
     },
     {
       "name": "VCE",
-      "note": ""
+      "note": "集电极与发射极之间的电压。比较增益或光响应时保持该偏置一致。",
+      "unit": "V"
     },
     {
       "name": "饱和压降",
-      "note": ""
+      "note": "在规定负载电流和控制激励下测量导通端压，损耗按周期平均 v·i 计算。",
+      "unit": "V"
     },
     {
       "name": "响应时间",
-      "note": ""
+      "note": "输入跨过规定阈值到输出达到判据的时间，分开测试两个方向、负载及温度。",
+      "unit": "s"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "饱和会降低关断速度，不等同于隔离光耦",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "受光端可能为 C、E、基极或有源输出，光耦另有 LED 输入端",
+    "packages": "透明封装、DIP、SOIC",
+    "applications": "光电开关、隔离反馈、逻辑隔离",
+    "process": "光敏区产生的载流子进入放大或检测级。光耦将发射和接收芯片封在绝缘光路两侧。",
+    "check": "检查光强、温漂与饱和恢复，有源输出先确认供电及上拉。线性光耦按两路光电流之比校准。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

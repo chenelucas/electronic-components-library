@@ -1,7 +1,7 @@
 {
   "id": "H07",
   "category": "传感器",
-  "sub": "电流、电压与温度检测",
+  "sub": "温度检测",
   "name": "温度检测热敏电阻",
   "en": "NTC",
   "intro": "模块内置与外贴测温结构",
@@ -10,41 +10,75 @@
   "params": [
     {
       "name": "R25",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "在规定参考温度、近似零自热下测得。NTC 的 R25 对应 25 °C，影响启动峰值和温度反算。",
+      "unit": "Ω"
     },
     {
       "name": "B 值",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "NTC 温区常数 B=ln(R₁/R₂)/(1/T₁−1/T₂)，T 用开尔文，温区不同会改变拟合值。",
+      "unit": "K"
     },
     {
       "name": "容差",
-      "note": "这是允许偏差，需把初始值、温度、供电和负载偏差一起计入。"
+      "note": "初始允许偏差，最坏极限为标称值乘以 1±容差，长期漂移与温漂另计。",
+      "unit": "%"
     },
     {
       "name": "耗散系数",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "稳态自热功率与温升之比，环境介质和安装方式决定散热效率。ΔT≈P/δ。",
+      "unit": "mW/K"
     },
     {
       "name": "热时间常数",
-      "note": "热边界决定能否使用额定功率；需区分持续热阻与短脉冲热阻抗。"
+      "note": "一阶热系统达到最终温差约 63.2% 的时间，与包封和接触状态相关。",
+      "unit": "s"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "NTC测温需限制自热并选择靠近真实热点的位置；拿实测温度标定热耦合滞后。",
   "exampleModels": [],
+  "profile": {
+    "pins": "两个电极，无极性",
+    "packages": "珠状、圆片、贴片",
+    "applications": "测温、浪涌抑制或过温响应",
+    "process": "陶瓷烧结组织决定电阻温度曲线。测温要抑制自热，限流器利用自热，PTC 在转变区表现相反。",
+    "check": "用小测试电流测冷阻，记录热稳定时间，排除热接触不良。",
+    "symbol": "ntc"
+  },
+  "example": null,
+  "also": [
+    "电阻"
+  ],
+  "labs": [
+    "ntc"
+  ],
+  "references": [
+    "ntc"
+  ],
   "calc": [],
-  "references": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/res.gif",
+        "title": "电源、电阻负载与电流方向",
+        "author": "Chetvorno",
+        "source": "https://commons.wikimedia.org/wiki/File:Electric_load_animation.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用电阻负载示意，不演示特殊阻膜、熔断、四端误差或 NTC 温度特性。",
+        "sha256": "1f725c80eec5fbe7545b5e1dcbaac869dfa35f4fe1c19c2defc3168857717f38"
+      }
+    ]
   },
   "related": [
     "FU08",
-    "H02",
-    "H03",
-    "H06",
-    "H01"
+    "EX22",
+    "RE02",
+    "RE04",
+    "RE05"
   ]
 }

@@ -10,38 +10,73 @@
   "params": [
     {
       "name": "耐压",
-      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+      "note": "指定端口所允许的阻断电压或试验电压，区分直流、重复峰值与单次脉冲。",
+      "unit": "V"
     },
     {
       "name": "延时匹配",
-      "note": "核对传播方向、阈值和负载；成对通道还应看时差或不对称。"
+      "note": "两条通道在相同条件下传播延迟的最大差异，需与死区和隔离器偏差叠加。",
+      "unit": "ns"
     },
     {
       "name": "UVLO",
-      "note": "供电低于锁定阈值时禁止输出；核对开启/关闭阈值及滞回。"
+      "note": "欠压锁定的上升开启和下降关断门槛，启动跌落若跨过迟滞带会反复重启。",
+      "unit": "V"
     },
     {
       "name": "负瞬态",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "开关参考点低于驱动地的电压与持续时间，按原厂允许包络检查，注意探头地线影响。",
+      "unit": "V / ns"
     },
     {
       "name": "自举约束",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "最低刷新时间和允许浮动供电跌落共同限制最大占空比，计入漏电和静态电流。",
+      "unit": "V / µs"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "校核自举最低充电时间、UVLO、死区和负向开关节点瞬态；不可假设自举支持持续直通式高边导通。",
   "exampleModels": [],
-  "calc": [
-    "boot"
+  "profile": {
+    "pins": "控制信号、电源、参考端和驱动输出，高边浮动域另有供电与开关参考端",
+    "packages": "SOIC、DFN、直插",
+    "applications": "PWM 功率级、半桥换流",
+    "process": "逻辑与欠压保护控制推挽输出，驱动电流经栅电阻改变栅电荷。",
+    "check": "在器件端测门极波形，核实上电默认状态、死区和最低浮动供电。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rc",
+    "gate"
   ],
   "references": [
     "boot"
   ],
+  "calc": [
+    "boot"
+  ],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.glb",
+        "title": "窄体 SOIC-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "dcc7c486b85ffc4a1a8091b3b840669044ac2569e973c48ae20fdf4a4488a8a7"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

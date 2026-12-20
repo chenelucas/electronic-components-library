@@ -10,47 +10,77 @@
   "params": [
     {
       "name": "变比",
-      "note": ""
+      "note": "先定义一次对二次的方向，理想电压比等于匝比，电流比相反。实物还含绕组压降与相位误差。",
+      "unit": "1"
     },
     {
       "name": "漏感",
-      "note": ""
+      "note": "按指定短接或反串接法测量未耦合磁通形成的等效电感，换流时可产生 L·di/dt 尖峰。",
+      "unit": "H"
     },
     {
       "name": "寄生电容",
-      "note": ""
+      "note": "对指定节点在给定频率、偏置和夹具下测量。位移电流 i≈C·dv/dt，影响耦合干扰与边沿。",
+      "unit": "pF"
     },
     {
       "name": "铜厚",
-      "note": ""
+      "note": "导体或磁带的有效厚度。根据频率核对趋肤或涡流效应，同时考虑成品公差。",
+      "unit": "µm"
     },
     {
       "name": "磁芯损耗",
-      "note": ""
+      "note": "在指定温度、波形、频率与磁通摆幅下读取损耗密度，Pcore=Pv·Ve。正弦拟合不能直接套任意 PWM。",
+      "unit": "W 或 kW/m³"
     },
     {
       "name": "绝缘",
-      "note": ""
+      "note": "按测试端子、波形与时间核实介质强度。耐压试验值与长期工作绝缘要求分开。",
+      "unit": "V"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "交错绕法可减漏感但可能增层间电容",
   "exampleModels": [],
-  "calc": [
-    "turns"
+  "profile": {
+    "pins": "各绕组首尾与同名端决定感应极性，屏蔽端按结构接线",
+    "packages": "骨架绕组、环形、平面绕组",
+    "applications": "隔离变换、耦合滤波或电流检测",
+    "process": "分层、交错、绝缘和间距同时影响漏感及绕组电容。空心罗氏线圈需要积分，铁芯互感器受磁通上限约束。",
+    "check": "核对同名端和伏秒平衡，区分磁饱和与寄生振铃。电流互感器按规定接负载。",
+    "symbol": "xf"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "dab",
+    "tank",
+    "llc",
+    "cllc"
   ],
-  "references": [],
+  "references": [
+    "clllc",
+    "phase",
+    "resonant",
+    "dab",
+    "gan"
+  ],
+  "calc": [
+    "turns",
+    "core"
+  ],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [
-    "EX04",
     "EX05",
-    "EX06",
-    "EX08",
-    "EX09"
+    "EX09",
+    "LM05",
+    "EX04",
+    "EX06"
   ]
 }

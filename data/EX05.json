@@ -10,47 +10,88 @@
   "params": [
     {
       "name": "变比",
-      "note": ""
+      "note": "先定义一次对二次的方向，理想电压比等于匝比，电流比相反。实物还含绕组压降与相位误差。",
+      "unit": "1"
     },
     {
       "name": "励磁电感",
-      "note": ""
+      "note": "其他绕组开路，从指定绕组测得的励磁支路电感。矩形激励时 ΔI≈VΔt/Lm，偏置和气隙改变该值。",
+      "unit": "H"
     },
     {
       "name": "漏感",
-      "note": ""
+      "note": "按指定短接或反串接法测量未耦合磁通形成的等效电感，换流时可产生 L·di/dt 尖峰。",
+      "unit": "H"
     },
     {
       "name": "耐压",
-      "note": ""
+      "note": "指定端口所允许的阻断电压或试验电压，区分直流、重复峰值与单次脉冲。",
+      "unit": "V"
     },
     {
       "name": "损耗",
-      "note": ""
+      "note": "按额定波形求一个周期内输入和输出平均功率之差，空载及带载测试分离磁芯和绕组损耗。",
+      "unit": "W"
     },
     {
       "name": "温升",
-      "note": ""
+      "note": "规定安装、环境和负载下的热点与环境温差，达到热平衡后读取，并核对邻近热源。",
+      "unit": "K"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "核查伏秒和绕组交流损耗，使用实际波形",
   "exampleModels": [],
-  "calc": [
-    "turns"
+  "profile": {
+    "pins": "各绕组首尾与同名端决定感应极性，屏蔽端按结构接线",
+    "packages": "骨架绕组、环形、平面绕组",
+    "applications": "隔离变换、耦合滤波或电流检测",
+    "process": "分层、交错、绝缘和间距同时影响漏感及绕组电容。空心罗氏线圈需要积分，铁芯互感器受磁通上限约束。",
+    "check": "核对同名端和伏秒平衡，区分磁饱和与寄生振铃。电流互感器按规定接负载。",
+    "symbol": "xf"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "dab",
+    "tank",
+    "llc",
+    "cllc"
   ],
-  "references": [],
+  "references": [
+    "clllc",
+    "phase",
+    "resonant",
+    "dab",
+    "gan"
+  ],
+  "calc": [
+    "turns",
+    "core"
+  ],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/ct.gif",
+        "title": "交变磁通耦合两个绕组",
+        "author": "ThreePhaseAC",
+        "source": "https://commons.wikimedia.org/wiki/File:Isolation_Transformer_Animation_2.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "观察一次交变磁通与二次感应电压的关系。示意图不表示该条目的具体磁芯材料或工作频率。",
+        "sha256": "913c297b936ad7bb8591e981444cbc2a24de69cf22939e8c8761832199427207"
+      }
+    ]
   },
   "related": [
-    "EX04",
-    "EX06",
     "EX07",
-    "EX08",
-    "EX09"
+    "EX09",
+    "LM05",
+    "EX04",
+    "EX06"
   ]
 }

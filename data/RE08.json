@@ -10,34 +10,61 @@
   "params": [
     {
       "name": "芯体结构",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "区分绕线、膜层及填充方式，评估脉冲热容量、寄生电感和失效状态。",
+      "unit": "材料 / 绕法"
     },
     {
       "name": "功率",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "稳态耗散取周期平均 v·i，按环境温度与安装方式核对降额，短脉冲另看过载能力。",
+      "unit": "W"
     },
     {
       "name": "表温",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "区分环境、表面和内部最高温度，热平衡后在规定测点对照降额曲线。",
+      "unit": "°C"
     },
     {
       "name": "脉冲",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "对实际脉冲积分 ∫vi dt，同时检查峰值、脉宽和重复间隔，等能量不代表等效应力。",
+      "unit": "J / W / s"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "水泥电阻应留散热间距，不能让壳体贴住热敏元件；耐脉冲仍按所选芯体曲线核对。",
   "exampleModels": [],
+  "profile": {
+    "pins": "两个功率端，金属外壳的绝缘另查",
+    "packages": "轴向、陶瓷壳、螺装铝壳",
+    "applications": "制动泄放、预充和假负载",
+    "process": "绕制或封装电阻体后，通过灌封材料把热量导向外表面。非感绕法也存在端部寄生电感。",
+    "check": "核对脉冲间隔与壳温，铝壳型号应复现额定散热板条件。",
+    "symbol": "r"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [],
   "calc": [
     "resistor",
     "divider"
   ],
-  "references": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/res.gif",
+        "title": "电源、电阻负载与电流方向",
+        "author": "Chetvorno",
+        "source": "https://commons.wikimedia.org/wiki/File:Electric_load_animation.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用电阻负载示意，不演示特殊阻膜、熔断、四端误差或 NTC 温度特性。",
+        "sha256": "1f725c80eec5fbe7545b5e1dcbaac869dfa35f4fe1c19c2defc3168857717f38"
+      }
+    ]
   },
   "related": [
     "RE01",

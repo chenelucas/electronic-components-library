@@ -10,40 +10,75 @@
   "params": [
     {
       "name": "容差",
-      "note": "这是允许偏差，需把初始值、温度、供电和负载偏差一起计入。"
+      "note": "初始允许偏差，最坏极限为标称值乘以 1±容差，长期漂移与温漂另计。",
+      "unit": "%"
     },
     {
       "name": "TCR",
-      "note": "规定温度/电压范围的相对变化；既核对典型曲线，也核对保证上限。"
+      "note": "在给定温区计算 ΔR/(R₀·ΔT) 或相应物理量的相对温度系数，零点漂移与比例漂移需分开。",
+      "unit": "ppm/K"
     },
     {
       "name": "长期漂移",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "规定负载与老化时长后的相对变化，测前后回到相同温度以排除可逆温漂。",
+      "unit": "% 或 ppm"
     },
     {
       "name": "功率系数",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "耗散变化引起的相对阻值变化，包含自热影响，精密分压需保持两臂温度一致。",
+      "unit": "ppm/W"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "薄膜适合低噪声精密分压；成对阻值比及其漂移通常比单颗绝对精度更重要。",
   "exampleModels": [],
+  "profile": {
+    "pins": "两端无极性，精密型也有四端引出",
+    "packages": "片式、精密模封",
+    "applications": "反馈网络、模拟采样",
+    "process": "厚膜浆料印刷烧结，薄膜可用溅射沉积，金属箔则通过图形化控制路径。按阻值漂移预算决定工艺。",
+    "check": "检查焊接应力、板弯与自热导致的不可逆偏移，测量前统一热平衡时间。",
+    "symbol": "r"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rc",
+    "ntc",
+    "amp"
+  ],
+  "references": [
+    "rs",
+    "ntc",
+    "photo"
+  ],
   "calc": [
     "resistor",
     "divider"
   ],
-  "references": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/res.gif",
+        "title": "电源、电阻负载与电流方向",
+        "author": "Chetvorno",
+        "source": "https://commons.wikimedia.org/wiki/File:Electric_load_animation.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用电阻负载示意，不演示特殊阻膜、熔断、四端误差或 NTC 温度特性。",
+        "sha256": "1f725c80eec5fbe7545b5e1dcbaac869dfa35f4fe1c19c2defc3168857717f38"
+      }
+    ]
   },
   "related": [
-    "RE01",
     "RE02",
-    "RE03",
     "RE04",
+    "RE01",
+    "RE03",
     "RE06"
   ]
 }

@@ -10,34 +10,66 @@
   "params": [
     {
       "name": "精度",
-      "note": "这是允许偏差，需把初始值、温度、供电和负载偏差一起计入。"
+      "note": "以 Δf/f₀ 表示频率相对偏差，分别按出厂、温区和规定年限统计。",
+      "unit": "ppm"
     },
     {
       "name": "温漂",
-      "note": "规定温度/电压范围的相对变化；既核对典型曲线，也核对保证上限。"
+      "note": "在恒定负载与偏置下比较输出或传输系数随温度的变化，注意区分相对漂移与绝对斜率。",
+      "unit": "ppm/K 或 mV/K"
     },
     {
       "name": "噪声",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "说明输入折算位置和积分带宽，白噪声近似密度乘等效噪声带宽平方根，低频另计闪烁噪声。",
+      "unit": "V RMS 或 V/√Hz"
     },
     {
       "name": "负载调整率",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "保持输入和温度不变时，输出随负载变化的稳态偏差，与负载阶跃瞬态分开。",
+      "unit": "mV 或 %"
     },
     {
       "name": "压差",
-      "note": "核对实际负载、余量、频率和输出电容；掉压区性能与正常稳压不同。"
+      "note": "指定输出偏差判据、负载与温度下维持调节所需的输入输出余量。",
+      "unit": "mV"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "把初始误差、温漂和长期漂移分别预算，并按原厂曲线检查输出电容和动态负载。",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "串联型 IN、OUT、GND，并联型按阴阳极及 REF 接线",
+    "packages": "SOT、SOIC、带散热焊盘封装",
+    "applications": "精密供电、ADC 参考、二次侧反馈",
+    "process": "基准单元配合误差放大及调整元件抑制输入和负载变化，串联型调压降，并联型分流。",
+    "check": "检查余量、静态电流和负载阶跃，核对输出电容及 ESR 稳定范围。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOT-23-5.glb",
+        "title": "SOT-23-5 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_TO_SOT_SMD.3dshapes/SOT-23-5.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "948f0fac31be6678900268969b124c7b1083633da2cd0068604780e562484a86",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "102e43200f093fbe5177200fde5611654154d57af9db12364d756feb0e6f7fcd"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

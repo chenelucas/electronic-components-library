@@ -10,30 +10,104 @@
   "params": [
     {
       "name": "线圈电压",
-      "note": "用于线圈驱动、触点切换或触点寿命判断。注意交流、直流和浪涌工况不同。"
+      "note": "规定吸合、保持和释放的线圈端电压。热态绕组电阻增加会降低给定电压下的电流。",
+      "unit": "V"
     },
     {
       "name": "吸合释放",
-      "note": "用于线圈驱动、触点切换或触点寿命判断。注意交流、直流和浪涌工况不同。"
+      "note": "核对热态吸合电压与释放电压，再按实际线圈钳位方式测动作时间及弹跳。",
+      "unit": "V / ms"
     },
     {
       "name": "触点负载",
-      "note": "用于线圈驱动、触点切换或触点寿命判断。注意交流、直流和浪涌工况不同。"
+      "note": "分别核对接通、承载和分断能力，感性或容性负载不能沿用阻性额定。",
+      "unit": "A / V"
     },
     {
       "name": "寿命",
-      "note": "用原厂规定的失效判据、循环次数、温度和负载搭配判断，不假设恒定。"
+      "note": "规定环境和负载下达到给定失效判据的时长或次数，耐久试验不能直接等同现场寿命。",
+      "unit": "h 或次"
     },
     {
       "name": "绝缘",
-      "note": "用于线圈驱动、触点切换或触点寿命判断。注意交流、直流和浪涌工况不同。"
+      "note": "按测试端子、波形与时间核实介质强度。耐压试验值与长期工作绝缘要求分开。",
+      "unit": "V"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "继电器按实际负载类型选触点额定值，马达、容性浪涌与直流电弧不能套用阻性额定。",
-  "exampleModels": [],
+  "exampleModels": [
+    "G5LE-1 DC12"
+  ],
+  "profile": {
+    "pins": "线圈两端接控制电源，COM 断电时接 NC、励磁后接 NO。接线前核对底视图。",
+    "packages": "PCB 继电器、导轨或螺栓安装",
+    "applications": "信号切换、负载隔离、直流预充",
+    "process": "线圈绕在磁路骨架上，衔铁带动触点簧片。触点材料及机械间隙决定适用负载。",
+    "check": "分别记录线圈电压、触点弹跳及实际负载浪涌，检查粘连与热机吸合裕量。",
+    "symbol": "relay"
+  },
+  "example": {
+    "no": "G5LE-1 DC12",
+    "brand": "OMRON",
+    "package": "直插 · 单刀双掷",
+    "use": "负载通断、控制隔离",
+    "how": "线圈通电后，铁芯与轭铁形成磁路。磁力吸引衔铁，推动公共端 COM 的动触点离开常闭端 NC，接通常开端 NO。",
+    "detail": "线圈断电后，复位簧片使衔铁回位。线圈和触点之间靠机械运动传力，两个电路彼此绝缘。",
+    "formula": "P = U² / R ≈ 0.40 W",
+    "meaning": "12 V 加在 360 Ω 线圈上，计算的是线圈功耗。触点负载另行核算。",
+    "rows": [
+      [
+        "线圈额定电压",
+        "12 V DC",
+        "标准型，直流线圈"
+      ],
+      [
+        "线圈电阻",
+        "360 Ω ±10%",
+        "线圈温度 23 °C"
+      ],
+      [
+        "额定线圈电流",
+        "33.3 mA",
+        "12 V，23 °C"
+      ],
+      [
+        "触点额定负载",
+        "10 A / 120 V AC",
+        "阻性，交流"
+      ],
+      [
+        "触点额定负载",
+        "8 A / 30 V DC",
+        "阻性，直流"
+      ],
+      [
+        "吸合 / 释放时间",
+        "≤10 / ≤5 ms",
+        "初始值，不计触点弹跳"
+      ]
+    ],
+    "url": "https://components.omron.com/us-en/datasheet_pdf/K100-E1.pdf",
+    "source": "G5LE 系列规格书 · 第 2 页",
+    "ratings": [
+      "额定",
+      "标称",
+      "额定",
+      "额定",
+      "额定",
+      "上限"
+    ]
+  },
+  "also": [],
+  "labs": [
+    "rl"
+  ],
+  "references": [
+    "relay",
+    "sheetRY02"
+  ],
   "calc": [],
-  "references": [],
   "assets": {
     "photos": [
       {
@@ -50,7 +124,18 @@
     ],
     "package": [],
     "internal": [],
+    "section": [],
     "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/relay.gif",
+        "title": "继电器线圈、触点和续流支路",
+        "author": "Cloullin",
+        "source": "https://commons.wikimedia.org/wiki/File:Relay_animation_with_flyback_diode.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "观察线圈激励、触点动作与释放瞬间的二极管电流。",
+        "sha256": "746801b3caecfb6d893871ea57c6f56dd4cd4ab841e0a6d54d982d4f029a21b5"
+      },
       {
         "kind": "animation-gif",
         "path": "assets/animation/mag.gif",
@@ -64,9 +149,10 @@
     ]
   },
   "related": [
+    "EX18",
+    "EX41",
     "RY03",
-    "EX16",
-    "EX17",
-    "EX18"
+    "D01",
+    "EX16"
   ]
 }

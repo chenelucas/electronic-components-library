@@ -10,41 +10,142 @@
   "params": [
     {
       "name": "MCOV",
-      "note": "正常工作上限、击穿门槛和浪涌钳位是不同参数，应分别按指定电流与波形比较。"
+      "note": "允许持续施加的工作电压，区分交流有效值和直流峰值，工作点需低于动作区。",
+      "unit": "V"
     },
     {
       "name": "压敏电压",
-      "note": "是动作或耐量的核对项。用指定的故障波形、温度和时间窗口比较。"
+      "note": "规定测试电流下进入击穿或非线性区的端压，不能直接当作浪涌残压。",
+      "unit": "V"
     },
     {
       "name": "钳位电压",
-      "note": "正常工作上限、击穿门槛和浪涌钳位是不同参数，应分别按指定电流与波形比较。"
+      "note": "指定脉冲波形和峰值电流下的端压，负载实际应力还含引线 L·di/dt。",
+      "unit": "V"
     },
     {
       "name": "浪涌电流",
-      "note": "查明波形、脉宽、次数、冷却和测试电压；一次承受能力不等于周期额定。"
+      "note": "给定上升时间、脉宽及重复次数的峰值电流条件，不同波形之间不能直接换算。",
+      "unit": "A / µs"
     },
     {
       "name": "能量",
-      "note": "是动作或耐量的核对项。用指定的故障波形、温度和时间窗口比较。"
+      "note": "对脉冲期间电压与电流乘积积分，再考虑环境温度和重复冲击间隔。",
+      "unit": "J"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "MOV先核查最大持续电压，再看重复浪涌、老化漏电与热失控，必要时配热脱扣。",
-  "exampleModels": [],
+  "exampleModels": [
+    "S14K275K11"
+  ],
+  "profile": {
+    "pins": "保护通路跨接被保护节点，组合模块按保护模式区分端口",
+    "packages": "圆片、陶瓷管、贴片或模块",
+    "applications": "电源与接口浪涌分流",
+    "process": "非线性材料、气体电离或半导体再生导通形成低阻旁路，触发后的续流特性差异显著。",
+    "check": "核对残压、源阻抗与重复脉冲，检查热失控和续流无法熄灭的风险。",
+    "symbol": "mov"
+  },
+  "example": {
+    "no": "S14K275K11",
+    "brand": "TDK Electronics",
+    "package": "径向引线 · 金属氧化物",
+    "use": "瞬态过压抑制",
+    "how": "氧化锌陶瓷内部有大量晶粒与晶界。正常电压下，晶界势垒使器件呈高阻。浪涌到来时，电场增强，电流随电压非线性增大，压敏电阻分流并限制端电压。",
+    "detail": "浪涌能量主要转化为热。连续工作电压、1 mA 下的压敏电压和指定脉冲下的箝位电压分别表示三个工作点。重复冲击需查降额曲线。",
+    "formula": "W = ∫ u(t) · i(t) dt",
+    "meaning": "脉冲能量取决于完整波形。峰值电流和单脉冲能量来自不同试验。",
+    "rows": [
+      [
+        "持续交流电压",
+        "275 V RMS",
+        "最大连续交流有效值"
+      ],
+      [
+        "持续直流电压",
+        "350 V DC",
+        "最大连续直流值"
+      ],
+      [
+        "压敏电压",
+        "430 V ±10%",
+        "1 mA，25 °C"
+      ],
+      [
+        "箝位电压",
+        "≤710 V",
+        "50 A，8/20 µs 脉冲"
+      ],
+      [
+        "单次峰值电流",
+        "4.5 kA",
+        "8/20 µs，单次"
+      ],
+      [
+        "单脉冲能量",
+        "71 J",
+        "2 ms 脉冲"
+      ]
+    ],
+    "url": "https://www.tdk-electronics.tdk.com/inf/70/ds/SIOV_Leaded_StandarD_S14_compact_series.pdf#page=3",
+    "source": "B72314S0271K101 · 第 3 页",
+    "ratings": [
+      "额定",
+      "额定",
+      "容差",
+      "上限",
+      "浪涌",
+      "脉冲"
+    ]
+  },
+  "also": [
+    "电阻"
+  ],
+  "labs": [],
+  "references": [
+    "sheetF02"
+  ],
   "calc": [],
-  "references": [],
   "assets": {
-    "photos": [],
-    "package": [],
+    "photos": [
+      {
+        "path": "assets/photos/Metal_Oxide_Varistor.jpg",
+        "kind": "photos",
+        "source": "https://commons.wikimedia.org/wiki/File:Metal_Oxide_Varistor.jpg",
+        "author": "Soumyapatra13",
+        "title": "金属氧化物压敏电阻外形",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Commons 页面提供的缩略版本",
+        "sha256": "1f2807f9f659b4fbea417c9d51a35e7e7021f5f471961851750444672a4b3824"
+      }
+    ],
+    "package": [
+      {
+        "path": "assets/models/RV_Disc_D12mm_W4.2mm_P7.5mm.glb",
+        "title": "圆片压敏 Ø12 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Varistor.3dshapes/RV_Disc_D12mm_W4.2mm_P7.5mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "aa1b16e52b16e35a5e33e530b00ba9af87ec6bdeeb78a1b9972eb02c5bcd1c3f",
+        "attribution": "Copyright (C) 2018, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "a1a27953df7aee3e0eb12665022bef7480c0def4e3c9db0a0e2aee6968f45683"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [
     "F01",
     "F03",
+    "EX43",
     "FU01",
-    "FU02",
-    "FU03"
+    "FU02"
   ]
 }

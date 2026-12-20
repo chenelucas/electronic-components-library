@@ -1,0 +1,81 @@
+{
+  "id": "EX38",
+  "category": "二极管",
+  "sub": "信号及射频",
+  "name": "小信号开关二极管",
+  "en": "Small Signal Switching Diode",
+  "intro": "小面积硅 PN 结配合短引线或贴片封装",
+  "principle": "少数载流子储存使导通转截止需要时间，小结面积有利于降低结电容",
+  "equivalent": "带串联电阻、结电容和扩散电荷的二极管",
+  "params": [
+    {
+      "name": "VF",
+      "note": "给定正向电流和温度下的端压，用脉冲测量减少自热误差。",
+      "unit": "V"
+    },
+    {
+      "name": "trr",
+      "note": "按指定正向电流、反向斜率及终止判据计算反向恢复时间，结温会改变存储电荷。",
+      "unit": "ns"
+    },
+    {
+      "name": "结电容",
+      "note": "反偏耗尽区小信号电容，使用手册给定偏压和频率。高阻源下会限制带宽。",
+      "unit": "pF"
+    },
+    {
+      "name": "漏电",
+      "note": "在规定偏压、温度和等待时间后测量的非理想电流。高阻负载和待机功耗对其敏感。",
+      "unit": "µA"
+    }
+  ],
+  "origin": "V1扩充目录",
+  "engineering": "信号钳位需同时校验源阻抗、注入电流和反向偏压下的电容，不能直接用整流二极管替换",
+  "exampleModels": [],
+  "profile": {
+    "pins": "A 阳极、K 阴极，正向常规电流由 A 至 K",
+    "packages": "轴向、SMA、功率引脚封装",
+    "applications": "整流、续流、钳位",
+    "process": "结面积、势垒和漂移区共同决定正向压降、漏电及结电容。少数载流子存储使 PN 结构产生反向恢复。",
+    "check": "对照热态反向漏电、换流尖峰和结温，分清恢复电荷与电容电流。",
+    "symbol": "d"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rect"
+  ],
+  "references": [],
+  "calc": [
+    "diode"
+  ],
+  "assets": {
+    "photos": [],
+    "package": [
+      {
+        "path": "assets/models/D_DO-35_SOD27_P10.16mm_Horizontal.glb",
+        "title": "轴向二极管 DO-35 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_THT.3dshapes/D_DO-35_SOD27_P10.16mm_Horizontal.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "c3f11cbdcae2b6944d009344ddfed8d7b078475097d9f8318f4bd7261cc4d4ad",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "afafafb828788b1d9faffb010e8eb4bedbd7f026094b7089c3a04f3f87b2b809"
+      }
+    ],
+    "internal": [],
+    "section": [],
+    "animations": []
+  },
+  "related": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05"
+  ]
+}

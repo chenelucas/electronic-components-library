@@ -10,34 +10,61 @@
   "params": [
     {
       "name": "工作电压",
-      "note": "与阻值稳定性或承载能力有关。按偏置、环境与脉冲工况校核。"
+      "note": "在规定环境和波形下的允许端压，直流、交流有效值及峰值分别核验。",
+      "unit": "V"
     },
     {
       "name": "VCR",
-      "note": "规定温度/电压范围的相对变化；既核对典型曲线，也核对保证上限。"
+      "note": "规定电压区间的相对阻值变化率，测试需控制自热，影响高压分压的线性。",
+      "unit": "ppm/V"
     },
     {
       "name": "耐压",
-      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+      "note": "指定端口所允许的阻断电压或试验电压，区分直流、重复峰值与单次脉冲。",
+      "unit": "V"
     },
     {
       "name": "爬电距离",
-      "note": "区分工作绝缘、短时耐压与共模瞬变抗扰；按系统绝缘等级及原厂认证核对。"
+      "note": "沿绝缘表面的最短路径，按污染等级、材料组及适用标准核实，与空气间隙分开。",
+      "unit": "mm"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "高压电阻核查元件工作电压、暂态能量及PCB爬电；串联分压还须检查瞬态分压不均。",
   "exampleModels": [],
+  "profile": {
+    "pins": "两端无极性",
+    "packages": "轴向、阻燃涂覆",
+    "applications": "高阻分压或规定过载下的保护",
+    "process": "阻体表面电场、刻槽和涂层共同影响过载失效方式，高压型和可熔型用途不同。",
+    "check": "检查涂层裂纹、板面爬电和浪涌记录，阻值相同不能证明保护功能相同。",
+    "symbol": "r"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [],
   "calc": [
     "resistor",
     "divider"
   ],
-  "references": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
-    "animations": []
+    "section": [],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/res.gif",
+        "title": "电源、电阻负载与电流方向",
+        "author": "Chetvorno",
+        "source": "https://commons.wikimedia.org/wiki/File:Electric_load_animation.gif",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "通用电阻负载示意，不演示特殊阻膜、熔断、四端误差或 NTC 温度特性。",
+        "sha256": "1f725c80eec5fbe7545b5e1dcbaac869dfa35f4fe1c19c2defc3168857717f38"
+      }
+    ]
   },
   "related": [
     "RE01",

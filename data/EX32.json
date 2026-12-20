@@ -10,42 +10,80 @@
   "params": [
     {
       "name": "频率",
-      "note": ""
+      "note": "单位时间周期数，f=1/T。额定频率要连同激励幅度、温度、负载和允许偏差使用。",
+      "unit": "Hz"
     },
     {
       "name": "负载电容",
-      "note": ""
+      "note": "晶体两端见到的等效负载，常用 CL≈C₁C₂/(C₁+C₂)+C杂散，影响频偏。",
+      "unit": "pF"
     },
     {
       "name": "ESR",
-      "note": ""
+      "note": "测试频率下等效串联支路的耗散电阻，晶体起振时还需比较放大器负阻裕量。",
+      "unit": "Ω"
     },
     {
       "name": "驱动功率",
-      "note": ""
+      "note": "晶体动态等效电阻上的损耗约为 I动,rms²·Rm，过驱会加剧老化。",
+      "unit": "µW"
     },
     {
       "name": "温漂",
-      "note": ""
+      "note": "相对标称频率的温度变化，按晶体切型与负载电容读取完整温区的频率包络。",
+      "unit": "ppm"
     },
     {
       "name": "老化",
-      "note": ""
+      "note": "以 Δf/f₀ 表示频率相对偏差，分别按出厂、温区和规定年限统计。",
+      "unit": "ppm"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "需要外部振荡环路，核查起振裕量与负载电容",
   "exampleModels": [],
-  "calc": [],
-  "references": [],
+  "profile": {
+    "pins": "谐振端两脚，额外端子可能是外壳地或内置负载电容公共端",
+    "packages": "直插、贴片谐振器",
+    "applications": "时钟选频、微控制器时基",
+    "process": "压电材料经切割、研磨和电极沉积后产生机械谐振。几何尺寸与负载共同影响频率。",
+    "check": "评估负阻裕量与晶体驱动功率，探头电容会拉偏频率或导致停振。",
+    "symbol": "xtal"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [
+    "clock"
+  ],
+  "calc": [
+    "xtal"
+  ],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/Crystal_HC18-U_Vertical.glb",
+        "title": "石英晶体 HC18-U · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Crystal.3dshapes/Crystal_HC18-U_Vertical.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "782e822cd1e8866313e0d9b8b473127bbd22fd1f70cc782300570d39ad3caaa4",
+        "attribution": "KiCad Libraries community",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "6937b830ca93a50d7f9448dd7ad2b9edbf8297947f9083c844b4121cf4cea2cd"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [
     "EX34",
+    "CC02",
     "EX33",
     "EX35"
   ]

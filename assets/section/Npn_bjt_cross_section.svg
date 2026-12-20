@@ -1,0 +1,5 @@
+<svg width="126mm" height="56mm" version="1.1" viewBox="0 0 126 56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><rect width="126" height="56" fill="#fff"/>
+ <g stroke="#000" stroke-width=".5"><rect x="2" y="19" width="122" height="35" fill="#bbb"/><path id="b" d="m63 38-39 0c-4 0-6-3-6-7l0-12 45 0" fill="#9bd"/><path id="c" d="m63 28h-9c-2 0-3-2-3-4v-5h12" fill="#bbb"/>
+ <g id="a"><path d="m63 19 0-10"/><rect x="57" y="16" width="12" height="3"/><circle cx="63" cy="9" r="1" fill="#fff"/></g>
+ <use transform="translate(29)" xlink:href="#a"/><use transform="translate(54)" xlink:href="#a"/><use transform="matrix(-1 0 0 1 126 0)" xlink:href="#b"/><use transform="matrix(-1 0 0 1 126 0)" xlink:href="#c"/></g>
+ <g font-family="Times" font-size="6px" font-style="italic"><text x="62" y="6" >E</text><text x="90" y="6" >B</text><text x="115" y="6" >C</text><text x="29" y="32" >p</text><text x="61" y="25" >n</text><text x="61" y="48" >n</text></g></svg>

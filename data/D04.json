@@ -10,38 +10,73 @@
   "params": [
     {
       "name": "VF",
-      "note": "导通时的端压；按目标电流和温度读曲线，用来估算导通损耗。"
+      "note": "给定正向电流和温度下的端压，用脉冲测量减少自热误差。",
+      "unit": "V"
     },
     {
       "name": "IR(Tj)",
-      "note": "用于区分阻断、导通或换流性能。对照目标工况下的额定表和特性曲线。"
+      "note": "在规定反压下测量反向漏电，热态阻断损耗约为 VR·IR，需检查自热反馈。",
+      "unit": "µA"
     },
     {
       "name": "VRRM",
-      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+      "note": "可重复反向峰值，核对热态阻断和每周期尖峰，非重复浪涌额定值不能替代。",
+      "unit": "V"
     },
     {
       "name": "Cj",
-      "note": "输出/结电容相关参数随端电压变化；换流用电荷或储能数据，不只用单点电容。"
+      "note": "耗尽区小信号电容，注明反偏电压和测试频率，决定高频位移电流。",
+      "unit": "pF"
     },
     {
       "name": "IFSM",
-      "note": "查明波形、脉宽、次数、冷却和测试电压；一次承受能力不等于周期额定。"
+      "note": "非重复正向浪涌峰值，必须匹配半波时长、初始结温和允许次数，常用于核对首次充电。",
+      "unit": "A"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "低压高频整流比较 VF 与热态反漏的合计损耗；高温反漏可显著抬升结温，反压裕量不足时不能只追求低 VF。",
   "exampleModels": [],
-  "calc": [
-    "diode"
+  "profile": {
+    "pins": "A 阳极、K 阴极，正向常规电流由 A 至 K",
+    "packages": "轴向、SMA、功率引脚封装",
+    "applications": "整流、续流、钳位",
+    "process": "结面积、势垒和漂移区共同决定正向压降、漏电及结电容。少数载流子存储使 PN 结构产生反向恢复。",
+    "check": "对照热态反向漏电、换流尖峰和结温，分清恢复电荷与电容电流。",
+    "symbol": "d"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rect",
+    "buck"
   ],
   "references": [
     "buck"
   ],
+  "calc": [
+    "diode"
+  ],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/D_SMA.glb",
+        "title": "SMA · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Diode_SMD.3dshapes/D_SMA.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "4849d3fbd602476ed88a0edada41a1eb3acf69a785ee9624d1d76873134011d2",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "212b85acd0290f0d5c257b10eaf050a2f5f123c814f9091fc3d90052fd020222"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": [
       {
         "kind": "animation-gif",

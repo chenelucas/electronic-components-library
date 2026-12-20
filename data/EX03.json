@@ -10,44 +10,58 @@
   "params": [
     {
       "name": "冷态阻值",
-      "note": ""
+      "note": "在规定参考温度、近似零自热下测得。NTC 的 R25 对应 25 °C，影响启动峰值和温度反算。",
+      "unit": "Ω"
     },
     {
       "name": "转变温度",
-      "note": ""
+      "note": "PTC 阻值显著上升区域的规定温度，按厂家阻值判据读取，保持电流与环境散热有关。",
+      "unit": "°C"
     },
     {
       "name": "最高电压",
-      "note": ""
+      "note": "在规定环境和波形下的允许端压，直流、交流有效值及峰值分别核验。",
+      "unit": "V"
     },
     {
       "name": "功耗",
-      "note": ""
+      "note": "稳态耗散取周期平均 v·i，按环境温度与安装方式核对降额，短脉冲另看过载能力。",
+      "unit": "W"
     },
     {
       "name": "R-T曲线",
-      "note": ""
+      "note": "零功率电阻随温度的轨迹。区分升温和降温路径，不能用单一线性系数覆盖转变区。",
+      "unit": "Ω / °C"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "区分测温、加热和限流用途，不等同于聚合物自恢复保险丝",
   "exampleModels": [],
-  "calc": [
-    "resistor",
-    "divider"
-  ],
+  "profile": {
+    "pins": "两个电极，无极性",
+    "packages": "珠状、圆片、贴片",
+    "applications": "测温、浪涌抑制或过温响应",
+    "process": "陶瓷烧结组织决定电阻温度曲线。测温要抑制自热，限流器利用自热，PTC 在转变区表现相反。",
+    "check": "用小测试电流测冷阻，记录热稳定时间，排除热接触不良。",
+    "symbol": "ptc"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
     "package": [],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [
     "EX01",
     "EX02",
+    "EX37",
     "H01",
-    "RE01",
-    "RE02"
+    "RE01"
   ]
 }

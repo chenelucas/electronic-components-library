@@ -10,30 +10,63 @@
   "params": [
     {
       "name": "速率",
-      "note": "区分时钟、采样、数据率与实际吞吐；查看占空比、码型和带宽限制。"
+      "note": "单位时间实际可传输的数据量，计入编码、访问等待和仲裁开销，注意字节与比特换算。",
+      "unit": "bit/s 或 B/s"
     },
     {
       "name": "共模范围",
-      "note": "核对输入、输出和供电之间允许的关系；不要把绝对最大值当作可用范围。"
+      "note": "允许输入共模和可用输出幅度同时受供电与负载影响，需按实际增益核对工作点。",
+      "unit": "V"
     },
     {
       "name": "节点负载",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "总线所有接收器及偏置的等效负载，决定最大节点数和最差差分摆幅。",
+      "unit": "单位负载"
     },
     {
       "name": "故障保护",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "核对过压、短路、欠压时的允许持续时间、默认状态和复位条件，区别保护动作与永久损坏边界。",
+      "unit": "故障条件"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "终端只放在总线物理两端，核查偏置、支线长度、地电位差与浪涌保护。",
   "exampleModels": [],
+  "profile": {
+    "pins": "主机逻辑端、总线端、使能与参考电源按协议分域",
+    "packages": "SOIC、TSSOP、QFN",
+    "applications": "现场总线、调试口、板内扩展",
+    "process": "收发级进行电平及驱动能力转换。差分传输关注终端与共模，开漏总线关注上拉和总电容。",
+    "check": "从空闲电平、方向控制和时钟开始定位，结合边沿和反射检查布线及端接。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [
+    "rs"
+  ],
   "calc": [],
-  "references": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.glb",
+        "title": "窄体 SOIC-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "dcc7c486b85ffc4a1a8091b3b840669044ac2569e973c48ae20fdf4a4488a8a7"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

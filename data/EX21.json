@@ -10,38 +10,85 @@
   "params": [
     {
       "name": "频率",
-      "note": ""
+      "note": "单位时间周期数，f=1/T。额定频率要连同激励幅度、温度、负载和允许偏差使用。",
+      "unit": "Hz"
     },
     {
       "name": "占空比限制",
-      "note": ""
+      "note": "D=ton/T，控制器最小导通和关断时间随频率限制可用变比。",
+      "unit": "%"
     },
     {
       "name": "控制方式",
-      "note": ""
+      "note": "区分电压模式、电流模式和脉冲跳跃，模式切换会改变纹波和补偿要求。",
+      "unit": "模式"
     },
     {
       "name": "UVLO",
-      "note": ""
+      "note": "欠压锁定的上升开启和下降关断门槛，启动跌落若跨过迟滞带会反复重启。",
+      "unit": "V"
     },
     {
       "name": "电流阈值",
-      "note": ""
+      "note": "限流比较器动作点，采样电阻方式 I≈Vth/Rs，另计传播延迟期间的电流增长。",
+      "unit": "A 或 mV"
     },
     {
       "name": "驱动",
-      "note": ""
+      "note": "保证输入动作所需的电压或电流范围，在电源下限和温度角点核对驱动余量。",
+      "unit": "V / mA"
     }
   ],
   "origin": "V1扩充目录",
   "engineering": "按拓扑确定反馈符号，电流模式核查斜坡补偿",
   "exampleModels": [],
-  "calc": [],
+  "profile": {
+    "pins": "控制信号、电源、参考端和驱动输出，高边浮动域另有供电与开关参考端",
+    "packages": "SOIC、DFN、直插",
+    "applications": "PWM 功率级、半桥换流",
+    "process": "逻辑与欠压保护控制推挽输出，驱动电流经栅电阻改变栅电荷。",
+    "check": "在器件端测门极波形，核实上电默认状态、死区和最低浮动供电。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
   "references": [],
+  "calc": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/SOIC-8_3.9x4.9mm_P1.27mm.glb",
+        "title": "窄体 SOIC-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_SO.3dshapes/SOIC-8_3.9x4.9mm_P1.27mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "2b84645ac35f878381da69ebf467feab9e5f054922c809c1b28a1586dd4e462d",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "dcc7c486b85ffc4a1a8091b3b840669044ac2569e973c48ae20fdf4a4488a8a7"
+      },
+      {
+        "path": "assets/models/DIP-8_W7.62mm.glb",
+        "title": "双列直插 DIP-8 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_DIP.3dshapes/DIP-8_W7.62mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "eebd3ff6052ef2db634e6a5de6812310666c08b90e0356887759648a3cc93a13",
+        "attribution": "Copyright (C) 2017, your name",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "0d3c3a877b7da7105bb0b8d4ae86d60c31f0d18c142b5940161d62951b3fa292"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [

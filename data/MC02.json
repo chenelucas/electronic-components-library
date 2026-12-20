@@ -10,41 +10,77 @@
   "params": [
     {
       "name": "吞吐",
-      "note": "区分时钟、采样、数据率与实际吞吐；查看占空比、码型和带宽限制。"
+      "note": "单位时间实际可传输的数据量，计入编码、访问等待和仲裁开销，注意字节与比特换算。",
+      "unit": "bit/s 或 B/s"
     },
     {
       "name": "位宽",
-      "note": "是配置或资源规格；与系统所需通道、分辨率、接口或时序逐项核对。"
+      "note": "每操作或传输可处理的数据位数，算术范围、累加溢出和总线带宽分别判断。",
+      "unit": "bit"
     },
     {
       "name": "时延",
-      "note": "核对传播方向、阈值和负载；成对通道还应看时差或不对称。"
+      "note": "从规定触发点至输出有效的时间，按最长路径与时序角点核对，调度和等待周期另计。",
+      "unit": "ns 或 µs"
     },
     {
       "name": "存储带宽",
-      "note": "反映频率相关的响应或损耗，按实际信号幅度、偏置与负载查曲线。"
+      "note": "单位时间实际可传输的数据量，计入编码、访问等待和仲裁开销，注意字节与比特换算。",
+      "unit": "bit/s 或 B/s"
     },
     {
       "name": "功耗",
-      "note": "是选择功能或接口的约束。查对应电源、负载、时序和模式的保证条件。"
+      "note": "稳态耗散取周期平均 v·i，按环境温度与安装方式核对降额，短脉冲另看过载能力。",
+      "unit": "W"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "用实际采样到 PWM 更新的最坏延迟评估控制裕量；核查定点溢出或浮点异常处理。",
   "exampleModels": [],
+  "profile": {
+    "pins": "电源域、时钟、复位、下载或配置端及复用 I/O",
+    "packages": "QFP、BGA、QFN",
+    "applications": "实时控制、数字信号处理、时序接口",
+    "process": "CMOS 逻辑与存储阵列集成。处理器顺序执行指令，可编程逻辑按并行数据路径工作。",
+    "check": "验证电源时序和启动配置，再核实时钟、最坏路径时延与引脚复用冲突。",
+    "symbol": "-"
+  },
+  "example": null,
+  "also": [],
+  "labs": [],
+  "references": [
+    "solar",
+    "clllc",
+    "pcs"
+  ],
   "calc": [],
-  "references": [],
   "assets": {
     "photos": [],
-    "package": [],
+    "package": [
+      {
+        "path": "assets/models/LQFP-48_7x7mm_P0.5mm.glb",
+        "title": "LQFP-48 · 代表封装",
+        "kind": "package-3d",
+        "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Package_QFP.3dshapes/LQFP-48_7x7mm_P0.5mm.wrl",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kicadLicenseUrl": "https://www.kicad.org/libraries/license/",
+        "licensePath": "assets/models/LICENSE-KICAD.md",
+        "sourceSHA256": "d9bb166b76d34470d09eb349a5bd00e7245217d1d912c9edd9b1bd6656cc2f04",
+        "attribution": "Copyright (C) 2017, kicad StepUp",
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "744dbaae7e5e14dccecb6db2e52e6f2a96c35ffb66be9e7c70e0d2ebdd8335ce"
+      }
+    ],
     "internal": [],
+    "section": [],
     "animations": []
   },
   "related": [
-    "MC01",
-    "MC03",
-    "MC04",
-    "MC05",
-    "MC06"
+    "PM04",
+    "PM05",
+    "PM13",
+    "V03",
+    "MC01"
   ]
 }

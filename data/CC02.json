@@ -10,40 +10,73 @@
   "params": [
     {
       "name": "容差",
-      "note": "这是允许偏差，需把初始值、温度、供电和负载偏差一起计入。"
+      "note": "初始允许偏差，最坏极限为标称值乘以 1±容差，长期漂移与温漂另计。",
+      "unit": "%"
     },
     {
       "name": "温度系数",
-      "note": "规定温度/电压范围的相对变化；既核对典型曲线，也核对保证上限。"
+      "note": "相对于参考温度的变化量，非线性介质应直接读取全温范围包络。",
+      "unit": "ppm/K 或 %"
     },
     {
       "name": "Q",
-      "note": "反映频率相关的响应或损耗，按实际信号幅度、偏置与负载查曲线。"
+      "note": "给定频率下储能与耗散的相对量，串联等效时 Q=abs(X)/R，过高可能增加谐振峰。",
+      "unit": "比值"
     },
     {
       "name": "SRF",
-      "note": "反映频率相关的响应或损耗，按实际信号幅度、偏置与负载查曲线。"
+      "note": "器件与寄生电抗的自谐振频率，超过该点后端口性质可能反转。",
+      "unit": "Hz"
     },
     {
       "name": "耐压",
-      "note": "在规定温度与漏电条件下的承压能力；重复额定、浪涌和绝对最大值不能互换。"
+      "note": "指定端口所允许的阻断电压或试验电压，区分直流、重复峰值与单次脉冲。",
+      "unit": "V"
     }
   ],
   "origin": "V4审核目录",
   "engineering": "C0G用于谐振或定时时看容差、Q值和自谐振频率，不能用X7R标称同容值直接替换。",
   "exampleModels": [],
-  "calc": [
-    "cap"
+  "profile": {
+    "pins": "两个端电极，无极性",
+    "packages": "MLCC 片式",
+    "applications": "旁路、高频滤波、定时",
+    "process": "流延介质片印制内电极，错位叠压、共烧和端头电镀。高介电材料能提高体积容量，同时会引入偏压敏感性。",
+    "check": "检查分板应力与端头裂纹，直流偏压下复测有效容量，留意压电噪声。",
+    "symbol": "c"
+  },
+  "example": null,
+  "also": [],
+  "labs": [
+    "rc",
+    "buck"
   ],
   "references": [
     "buck",
-    "bias"
+    "bias",
+    "photo",
+    "clock"
+  ],
+  "calc": [
+    "cap"
   ],
   "assets": {
-    "photos": [],
+    "photos": [
+      {
+        "path": "assets/photos/Ceramic_capacitors_mounted_on_a_PCB.jpg",
+        "kind": "photos",
+        "source": "https://commons.wikimedia.org/wiki/File:Ceramic_capacitors_mounted_on_a_PCB.jpg",
+        "author": "Giovanna 27",
+        "title": "板上陶瓷电容，外形不能识别介质等级",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "Commons 页面提供的缩略版本",
+        "sha256": "7e3f4c472d05b6ba3dfdfdc03212479aa00da399fa3c62ae572542f43986cb6e"
+      }
+    ],
     "package": [
       {
-        "path": "assets/models/C_0603_1608Metric.mesh.json",
+        "path": "assets/models/C_0603_1608Metric.glb",
         "title": "片式陶瓷电容 · 0603 典型外形",
         "kind": "package-3d",
         "source": "https://github.com/KiCad/kicad-packages3D/blob/master/Capacitor_SMD.3dshapes/C_0603_1608Metric.wrl",
@@ -53,11 +86,36 @@
         "licensePath": "assets/models/LICENSE-KICAD.md",
         "sourceSHA256": "d8b095ab562bf44b3a6bcb4059c87775c51b7c5672480f3b2fdc796f165c8505",
         "attribution": "Copyright (C) 2017, kicad StepUp",
-        "changes": "VRML 转为三角网格 JSON；外部封装几何，非内部结构"
+        "changes": "VRML 转 GLB，按外观材质分组，未补绘内部结构",
+        "sha256": "f8a0edcaa296a1df4e3183cf2dad2948e29c7076ee54741e2695e8fd34ea8a2e"
       }
     ],
     "internal": [],
-    "animations": []
+    "section": [
+      {
+        "path": "assets/section/MLCC_cross_section_detail.jpg",
+        "kind": "section",
+        "source": "https://commons.wikimedia.org/wiki/File:MLCC_cross_section_detail.jpg",
+        "author": "TubeTimeUS",
+        "title": "多层陶瓷电容剖面，可见交错内电极，无法从图中确定介质类别",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "原文件",
+        "sha256": "ed72e818d219e3c369d9e4c5f5bd3e8ce5cf3e18100cf48a91bf2c951a100a03"
+      }
+    ],
+    "animations": [
+      {
+        "kind": "animation-gif",
+        "path": "assets/animation/cap.gif",
+        "title": "电容连接电池后的充电",
+        "author": "Rameek85",
+        "source": "https://commons.wikimedia.org/wiki/File:Capacitor_charging.gif",
+        "license": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+        "scope": "通用电容充电，不对应特定介质、偏压衰减或 X / Y 安规用途。",
+        "sha256": "c7a5b7c5090fe8690a491ddc1ca3cca48a54d895c8fa0f96a4849d818c05ec59"
+      }
+    ]
   },
   "related": [
     "CC03",

@@ -66,5 +66,292 @@
     "P03",
     "P05",
     "I01"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "三相六管IGBT模块",
+      "Sixpack IGBT",
+      "三相两电平逆变模块",
+      "Three-phase inverter IGBT module",
+      "B6 IGBT module"
+    ],
+    "applications": [
+      "家用和工业三相电机驱动：U/V/W三相PWM",
+      "三相储能PCS：直流链路与三相电网交换能量",
+      "三相UPS：由直流母线合成交流三相输出",
+      "有源前端AFE：在配套滤波及控制下双向能量传递"
+    ],
+    "summary": "三个半桥并列于同一直流母线，三个中点形成U/V/W，每相具有两只IGBT及两条反向二极管路径；NTC等辅助温度监视不等于测出六芯片结温。",
+    "appearance": {
+      "pins": "P/+、N/−、U、V、W；六组栅极G及各自E感测/回流，模块可有NTC端。B11示例p.8可读到温度端5/6。",
+      "packages": "EconoPACK 2、EasyPACK、HybridPACK等六开关集成模块，针脚、PressFIT或焊接端不通用。",
+      "notes": "FS75R12KT4_B11 为PressFIT版本，原厂端子图有并排多个针脚连接同一电气节点；勿把多针看作额外独立输出。"
+    },
+    "structure": [
+      {
+        "region": "三相桥腿",
+        "description": "U、V、W 三个中点各由上、下IGBT连接P,N；正负母线为三相公共功率端。"
+      },
+      {
+        "region": "六个反并联二极管",
+        "description": "每相上二极管由相节点回P、下二极管由N流至相节点。负载电感电流可回灌母线。"
+      },
+      {
+        "region": "独立控制参考",
+        "description": "每个上管的E参考是自身相节点而非负母线；下管E通常回N；模块辅助回流缩短驱动共用段。"
+      },
+      {
+        "region": "温度传感与封装",
+        "description": "部分型号含基板NTC以感知局部温度，温度与芯片结温间存在热滞后；共同绝缘基板/底板承载多位置功率损耗。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "六开关与温度传感器图",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf#page=8",
+        "locator": "p.8 Circuit diagram",
+        "caption": "三相半桥、中点、重复主端及NTC独立端子。"
+      },
+      {
+        "title": "产品外观与机械连接",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf#page=1",
+        "locator": "p.1",
+        "caption": "原厂 EconoPACK 2 实物、六管模块说明。"
+      }
+    ],
+    "working": [
+      {
+        "state": "各相开关",
+        "description": "对于U相，上管导通将U靠近P，下管将U靠近N；V/W同理，线电压取相间差。"
+      },
+      {
+        "state": "给定电流组合",
+        "description": "若U相向负载流出，而V相电流回模块，且U上管和V下管导通，传统电流 P→U上→负载U至V→V下→N；第三相按其实际电流和开关状态处理。"
+      },
+      {
+        "state": "零矢量与死区",
+        "description": "三上或三下同态时理想线电压为零但相电流仍流，经有源和二极管组合闭合；单相上下同时开通仍绝对禁止。"
+      },
+      {
+        "state": "感性负载续流与再生",
+        "description": "开关关闭后，电流方向决定上/下二极管从相端至P或从N至相端导通，电机/并网电感储能可回母线。"
+      },
+      {
+        "state": "热监视",
+        "description": "NTC值随温度变化，用于模块热状态辅助保护；热点可能远高于传感位置，不能替代Tj信息。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VCES / ICnom",
+        "zh": "单位置阻断与额定电流",
+        "en": "Collector-emitter voltage / nominal current",
+        "unit": "V / A",
+        "meaning": "每位置在指定壳温、结温下的最大/额定。",
+        "factors": "三相波形、PWM、温升和端子。",
+        "read": "示例75A按TC=95℃。",
+        "misconception": "不能据75A直接声明三相相电流或模块整体450A。"
+      },
+      {
+        "symbol": "VCE(sat) / VF",
+        "zh": "IGBT/二极管压降",
+        "en": "Saturation / diode voltage",
+        "unit": "V",
+        "meaning": "三相不同方向的导电路径压降。",
+        "factors": "温度、电流、栅极。",
+        "read": "分别查IGBT与diode特性。",
+        "misconception": "同一相电流并不始终流经IGBT。"
+      },
+      {
+        "symbol": "Eon/Eoff/Erec",
+        "zh": "切换/恢复能量",
+        "en": "Switching and reverse recovery energy",
+        "unit": "mJ",
+        "meaning": "三相每个桥臂事件在给定换流条件的能量。",
+        "factors": "负载功率因数、PWM、门阻和TJ。",
+        "read": "看条件与每事件归属。",
+        "misconception": "不是固定每相持续损耗。"
+      },
+      {
+        "symbol": "RthJC / ZthJC",
+        "zh": "稳态和瞬态结壳热阻",
+        "en": "Thermal resistance / impedance",
+        "unit": "K/W",
+        "meaning": "给各IGBT或二极管到壳体的热约束。",
+        "factors": "六开关共同封装、冷却和负荷时间。",
+        "read": "阅读每颗芯片与模块整体的区别。",
+        "misconception": "不同相可存在不同结温。"
+      },
+      {
+        "symbol": "RNTC / B",
+        "zh": "热敏电阻与B值",
+        "en": "NTC resistance / B constant",
+        "unit": "Ω / K",
+        "meaning": "感知传感器所在位置温度；B描述温阻敏感性。",
+        "factors": "环境/基板热响应与测量功率。",
+        "read": "查指定温度范围和容差。",
+        "misconception": "NTC输出不是即时TJ，不能用它直接证明短路安全。"
+      },
+      {
+        "symbol": "VISOL / pinout",
+        "zh": "绝缘试验与针脚连接",
+        "en": "Insulation / pin assignment",
+        "unit": "kV / —",
+        "meaning": "底板和端子隔离与多个并接引脚的定义。",
+        "factors": "PressFIT/焊接、材料、间距。",
+        "read": "确认原厂内接图与机械装配说明。",
+        "misconception": "同外形或针数并非互换。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "三温通态曲线/额定",
+        "description": "原厂p.2列出75A、VGE=15V条件下，25/125/150°C的典型通态压降，热态损耗显著不同。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf",
+        "locator": "p.2 Characteristic values"
+      },
+      {
+        "title": "温度传感器",
+        "description": "NTC电阻随温度下降的趋势；数据表的NTC栏用于静态温度换算，不给单芯片瞬态结温。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf",
+        "locator": "NTC-Thermistor p.3、R-T典型曲线 p.7"
+      }
+    ],
+    "strengths": [
+      "三相完整功率级集成，减小外部功率连接数",
+      "三相共同驱动与NTC监视端在统一模块中",
+      "标准六管两电平拓扑，可由同一模块实现三相逆变和主动整流"
+    ],
+    "limitations": [
+      "集成后很难单独更换故障相的芯片",
+      "共享热路，负载不平衡时局部热点不能由总体平均温度判断",
+      "六管控制必须有调制、驱动隔离和保护；普通模块不等于带保护的IPM"
+    ],
+    "failures": [
+      {
+        "symptom": "某相电流失衡或保护触发",
+        "cause": "该相上/下管、续流二极管或栅极连接断开",
+        "sensitive": "相腿、辅助针"
+      },
+      {
+        "symptom": "桥臂直通导致母线短路",
+        "cause": "互补PWM故障、驱动串扰与错误参考地",
+        "sensitive": "同相上下IGBT"
+      },
+      {
+        "symptom": "NTC正常但相腿过温",
+        "cause": "局部芯片损耗偏高或热接触不均，传感器有延迟",
+        "sensitive": "键合层、陶瓷附近热点"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "拓扑",
+        "主输出",
+        "控制",
+        "特征"
+      ],
+      "rows": [
+        [
+          "半桥",
+          "1相中点",
+          "2开关",
+          "外部拼接三相"
+        ],
+        [
+          "全桥",
+          "2个中点",
+          "4开关",
+          "单相差模输出"
+        ],
+        [
+          "三相六管桥",
+          "U/V/W",
+          "6开关",
+          "三相主动调制"
+        ],
+        [
+          "三相整流桥R02",
+          "P/N",
+          "无栅",
+          "自然整流不可控"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "Infineon",
+        "part": "FS75R12KT4_B11",
+        "package": "EconoPACK 2, PressFIT",
+        "specs": [
+          {
+            "parameter": "VCES",
+            "value": "1200 V",
+            "kind": "最大额定",
+            "conditions": "Tvj=25℃"
+          },
+          {
+            "parameter": "ICnom",
+            "value": "75 A",
+            "kind": "额定",
+            "conditions": "TC=95℃,Tvjmax=175℃"
+          },
+          {
+            "parameter": "ICRM",
+            "value": "150 A",
+            "kind": "重复峰值",
+            "conditions": "tp=1ms"
+          },
+          {
+            "parameter": "VCE(sat)",
+            "value": "1.85 / 2.15 V",
+            "kind": "典型 / 最大",
+            "conditions": "75A,15V,Tvj=25℃"
+          },
+          {
+            "parameter": "QG",
+            "value": "0.57 µC",
+            "kind": "典型",
+            "conditions": "VGE=-15~15V"
+          }
+        ],
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf",
+        "revision": "3.0, 2013-11-04",
+        "locator": "p.1–2,8",
+        "structureStatus": "确认六开关反并联二极管与NTC，未修改具体模型剖面。"
+      }
+    ],
+    "references": [
+      {
+        "title": "FS75R12KT4_B11 datasheet",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf",
+        "manufacturer": "Infineon",
+        "revision": "3.0 2013-11-04",
+        "locator": "p.1–8",
+        "scope": "额定参数、三相桥和NTC端子"
+      },
+      {
+        "title": "Industrial IGBT modules technical information",
+        "url": "https://www.infineon.com/assets/row/public/documents/60/42/infineon-an2011-05-igbt-modules-explanation-applicationnotes-en.pdf",
+        "manufacturer": "Infineon",
+        "revision": "AN2011-05 V1.2, 2015-11",
+        "locator": "p.7模块命名",
+        "scope": "半桥、全桥、六管配置"
+      }
+    ],
+    "gaps": [
+      "真实裸片排布与NTC相对每芯片的位置未披露。",
+      "本版没有与具体应用对应的三相相电流热耦合保证；不能由每管75A直接推系统。"
+    ],
+    "related": [
+      "I03",
+      "P01",
+      "P02",
+      "P03",
+      "R02",
+      "P07",
+      "A02",
+      "A03"
+    ]
+  }
 }

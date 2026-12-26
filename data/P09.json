@@ -66,5 +66,314 @@
     "N03",
     "N04",
     "P01"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "GaN半桥功率级",
+      "氮化镓半桥模块",
+      "集成驱动GaN功率模块",
+      "GaN half-bridge module",
+      "GaN integrated power stage",
+      "Co-packaged GaN half bridge"
+    ],
+    "applications": [
+      "48V数据中心电源：高频同步Buck半桥",
+      "低压隔离DC/DC：两座半桥组成双向桥式变换",
+      "紧凑电池电机驱动：低压三相逆变每相功率级",
+      "高频功率转换：高频谐振/降压节点，减少外部门驱互连"
+    ],
+    "summary": "由上下两只GaN开关形成VIN-SW-PGND半桥，可能把独立驱动芯片与GaN裸片封在一起，也可能为单片集成；高频反向路径和驱动接口与Si MOSFET体二极管方案不同。",
+    "appearance": {
+      "pins": "分立驱动型可能G_H/S_H及G_L/S_L。LMG5200示例引脚1 VIN、8 SW、9 PGND，2 HB、3 HS、4 HI、5 LI、6 VCC、7 AGND。HS/SW与AGND/PGND内部相连，功能用途不同。",
+      "packages": "低压QFM/LGA、无引线功率封装，亦有更高压模块；驱动是否集成、顶/底散热须据型号图。",
+      "notes": "LMG5200用6×8mm QFM9共封装，外部是独立逻辑控制HI/LI与5V驱动电源；栅极不直接对外。HB-HS需外部自举元件，功率去耦在VIN-PGND附近。"
+    },
+    "structure": [
+      {
+        "region": "两个GaN HEMT",
+        "description": "上FET漏至VIN、源至SW；下FET漏至SW、源至PGND。典型增强型GaN不包含硅MOSFET式PN体二极管，反向通流经异质结沟道。"
+      },
+      {
+        "region": "驱动器和自举",
+        "description": "LMG5200含上下门驱、输入级、欠压和自举钳位，HB/HS高侧供电参考跟随SW。逻辑AGND与功率PGND有不同回流角色。"
+      },
+      {
+        "region": "功率环与电容",
+        "description": "高频电流在VIN去耦—上/下FET—PGND之间换流；SW连负载/电感。共封装缩短栅回流及功率路径但外部VIN-PGND去耦仍重要。"
+      },
+      {
+        "region": "封装热路",
+        "description": "小尺寸裸露功率焊盘/端子连PCB铜层散热；若是顶部散热型号路径不同。TI示例温度曲线基于特定PCB层数和铜厚。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "原厂功能框图、功率与控制端",
+        "url": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf#page=1",
+        "locator": "p.1 Simplified Block Diagram",
+        "caption": "两增强GaN FET与集成驱动，VIN/SW/PGND、HB/HS等端口。"
+      },
+      {
+        "title": "芯片封装引脚图",
+        "url": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf#page=3",
+        "locator": "p.3 Pin configuration",
+        "caption": "QFM-9顶部视图与实际编号。"
+      }
+    ],
+    "working": [
+      {
+        "state": "正向受控导通",
+        "description": "HI或LI为有效信号，驱动器建立各GaN沟道，对应VIN→SW或SW→PGND传统电流。上下输入独立，不允许两臂直通。"
+      },
+      {
+        "state": "反向同步导通",
+        "description": "若电流反向且对应H/L开关开启，反向沟道可载流；没有Si本征体二极管作为该原生GaN的通路。"
+      },
+      {
+        "state": "死区反向",
+        "description": "两臂关闭时，负载迫使S高于D，栅与漏参考关系可使增强型GaN反向沟道开启，端压与I、门状态有关，可高于同步导通压降。"
+      },
+      {
+        "state": "换流与去耦",
+        "description": "对侧开通改变SW电压，给Coss充/放电；本型号GaN功率管QRR表为0，但Qoss非零且驱动自举二极管QRR另列，不能把整个模块视作零反向电荷。"
+      },
+      {
+        "state": "驱动供电与限制",
+        "description": "高侧驱动通过HB-HS浮动电源随SW变动，低侧参考PGND。欠压锁定/钳位有助正常门压，并非自动提供所有过流/死区保护。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VIN/VDS",
+        "zh": "母线/漏源额定",
+        "en": "Bus/drain-source voltage",
+        "unit": "V",
+        "meaning": "半桥每个FET的最大连续阻断及脉冲条件。",
+        "factors": "SW振铃、驱动时序、电源。",
+        "read": "LMG5200 80 V连续与规定100 V脉冲分开读取。",
+        "misconception": "100 V不是可用连续工作电压。"
+      },
+      {
+        "symbol": "IOUT",
+        "zh": "输出端电流",
+        "en": "Output current",
+        "unit": "A",
+        "meaning": "功率级SW允许承受的电流。",
+        "factors": "开关频率、PCB、环境温度与风冷。",
+        "read": "10A绝对额定与该型号测得SOA同时看。",
+        "misconception": "不意味着任意PCB和开关频率下均可输出10A。"
+      },
+      {
+        "symbol": "RDS(on) / RDS,dyn",
+        "zh": "静态/动态通态电阻",
+        "en": "Static/dynamic on-resistance",
+        "unit": "mΩ",
+        "meaning": "导通沟道电阻随温度、阻断历史与陷阱状态变化。",
+        "factors": "VDS预应力、时间、门压、Tj。",
+        "read": "静态typ/max与动态测试单独评价；该型号未给完整动态曲线。",
+        "misconception": "不能把静态导阻直接视作高频工况保证。"
+      },
+      {
+        "symbol": "VSD",
+        "zh": "第三象限压降",
+        "en": "Third quadrant conduction drop",
+        "unit": "V",
+        "meaning": "关闭/反向条件下通过GaN沟道的端压。",
+        "factors": "源漏相对门极参考、反向电流、温度。",
+        "read": "看各输入状态与规定测试电流。",
+        "misconception": "不能按硅体二极管固定0.7V模型。"
+      },
+      {
+        "symbol": "Qoss / Qg / QRR",
+        "zh": "输出电荷、栅电荷、恢复电荷",
+        "en": "Output / gate / reverse recovery charge",
+        "unit": "nC",
+        "meaning": "切换SW所需电荷与驱动耗电来源；GaN功率管和内部自举二极管的恢复电荷不同。",
+        "factors": "母线偏置、驱动电压和温度。",
+        "read": "按测量VDS/ID及组件归属读取。",
+        "misconception": "功率管QRR=0不代表整个半桥反向电流为零。"
+      },
+      {
+        "symbol": "tpd / mismatch",
+        "zh": "传播延迟与匹配差",
+        "en": "Propagation delay / mismatch",
+        "unit": "ns",
+        "meaning": "逻辑输入到FET响应的延迟和上下通道相对误差。",
+        "factors": "门驱电源、温度、负载。",
+        "read": "分别核对两路上升/下降边沿。",
+        "misconception": "低mismatch不能替代有效死区和同步逻辑。"
+      },
+      {
+        "symbol": "VCC / HB-HS / Rθ",
+        "zh": "驱动及浮地供电/热阻",
+        "en": "Driver supply / bootstrap / thermal resistance",
+        "unit": "V / K/W",
+        "meaning": "供电保证内部驱动正确；热指标依板级散热条件。",
+        "factors": "自举补电、PCB铜层、Tj。",
+        "read": "检查推荐、绝对额定及SOA图。",
+        "misconception": "VCC=5V不等于功率母线5V；热阻不独立于PCB。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "反向沟道",
+        "description": "源漏电压增加至适当阈值后反向电流快速增加，关断反向压降明显不同于正向充分开通的导阻压降。",
+        "source": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf",
+        "locator": "p.7 Fig.3"
+      },
+      {
+        "title": "导阻-结温",
+        "description": "横轴结温，纵轴典型通态电阻；结温升高导阻增加。曲线不等于动态RDS(on)保证。",
+        "source": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf",
+        "locator": "p.7 Fig.4"
+      },
+      {
+        "title": "板级SOA与驱动电流",
+        "description": "SOA纵轴环境温度横轴输出电流，受风量及1MHz指定Buck工况影响；空载VDD电流随频率上升。",
+        "source": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf",
+        "locator": "p.7 Fig.1–2"
+      }
+    ],
+    "strengths": [
+      "对高频半桥，驱动与开关共封装可减小共享源电感",
+      "增强GaN功率管反向无硅体二极管少子恢复",
+      "小封装实现紧凑功率级，逻辑输入比裸管栅极更易控制"
+    ],
+    "limitations": [
+      "死区反向导通端压可能较高，输出电荷仍非零",
+      "独立HI/LI及自举供电限制仍需理解，不能假设内部互锁或任意高频",
+      "芯片内门极访问受限；热、动态导阻和耐压均按具体硬件验证"
+    ],
+    "failures": [
+      {
+        "symptom": "SW过压、器件击穿",
+        "cause": "快速边沿与外部母线寄生引起过冲超过指定极限",
+        "sensitive": "高侧/低侧GaN 漏源及互连"
+      },
+      {
+        "symptom": "驱动异常、漏极导通不充分",
+        "cause": "HB-HS自举欠压或VCC电源噪声/逻辑时序冲突",
+        "sensitive": "高侧驱动/门控参考"
+      },
+      {
+        "symptom": "连续反向阶段异常发热",
+        "cause": "关闭状态第三象限压降与死区太长，或局部PCB散热差",
+        "sensitive": "GaN沟道、焊盘和PCB热路"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "架构",
+        "受控开关/驱动",
+        "反向路径",
+        "区别"
+      ],
+      "rows": [
+        [
+          "集成驱动GaN半桥",
+          "2 GaN+驱动共封装",
+          "原生GaN反向沟道",
+          "直接逻辑输入、低寄生"
+        ],
+        [
+          "分立GaN半桥",
+          "2 GaN+外置驱动",
+          "同样取决于GaN结构",
+          "可独立门控与布局"
+        ],
+        [
+          "级联GaN",
+          "耗尽GaN+低压Si MOSFET",
+          "复合器件反向路径",
+          "不可按原生GaN无体二极管处理"
+        ],
+        [
+          "Si/SiC MOS半桥",
+          "纵向MOS+驱动",
+          "体二极管与同步沟道",
+          "门压、恢复和热路不同"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "Texas Instruments",
+        "part": "LMG5200MOFR",
+        "package": "QFM-9 (6×8mm)",
+        "specs": [
+          {
+            "parameter": "VIN-PGND",
+            "value": "80 V",
+            "kind": "绝对最大连续额定",
+            "conditions": "规格p.4；100V pulse条件单独"
+          },
+          {
+            "parameter": "IOUT",
+            "value": "10 A",
+            "kind": "绝对最大额定",
+            "conditions": "SW端；实际热约束见SOA"
+          },
+          {
+            "parameter": "RDS(on)HS/LS",
+            "value": "15 / 20 mΩ",
+            "kind": "典型/最大",
+            "conditions": "10A,TJ=25℃,5V门驱,相应HI/LI置位"
+          },
+          {
+            "parameter": "VSD",
+            "value": "2 V",
+            "kind": "典型",
+            "conditions": "ISD=0.5A,VIN悬空,VCC=5V,HI=LI=0"
+          },
+          {
+            "parameter": "Qoss",
+            "value": "21 nC",
+            "kind": "典型",
+            "conditions": "VDS=40V,ID=10A"
+          },
+          {
+            "parameter": "QRR",
+            "value": "0 nC",
+            "kind": "典型值",
+            "conditions": "GaN功率管S-D恢复，不含自举二极管"
+          }
+        ],
+        "source": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf",
+        "revision": "SNOSCY4E Rev.E, 2018-10",
+        "locator": "p.1,3–7",
+        "structureStatus": "确认两个增强GaN FET与高频驱动共封装，未确认具体p-GaN门结构，未假称单片集成。"
+      }
+    ],
+    "references": [
+      {
+        "title": "LMG5200 80-V 10-A GaN half-bridge power stage datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf",
+        "manufacturer": "Texas Instruments",
+        "revision": "SNOSCY4E Rev.E, 2018-10",
+        "locator": "p.1,3–7, §7",
+        "scope": "真实内部电路、引脚、反向通路、静态及动态规格与SOA"
+      },
+      {
+        "title": "GaN third-quadrant conduction",
+        "url": "https://www.ti.com/lit/an/snoaa36/snoaa36.pdf",
+        "manufacturer": "Texas Instruments",
+        "revision": "SNOAA36, 2019-02",
+        "locator": "§2–3 p.2–3",
+        "scope": "原生GaN反向沟道与死区；不替代本型号数据。"
+      }
+    ],
+    "gaps": [
+      "无本产品真实裸片剖面或内部物理互连尺寸、芯片数以外的门工艺细节。",
+      "动态RDS(on)在不同阻断应力和频率下的完整实测曲线未披露；实际热边界取决于用户PCB。"
+    ],
+    "related": [
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "P06",
+      "P07",
+      "A03"
+    ]
+  }
 }

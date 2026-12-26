@@ -80,5 +80,402 @@
     "I04",
     "I05",
     "P01"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "PT-IGBT",
+      "Punch-Through IGBT",
+      "Punch Through Insulated Gate Bipolar Transistor",
+      "穿通型 IGBT",
+      "缓冲层式 IGBT",
+      "外延型 IGBT（传统 PT 工艺）"
+    ],
+    "applications": [
+      "工业焊接、等离子电源中的中高压变换级功率开关；按器件软硬开关能力选择。",
+      "传统工业变频器的电机侧桥臂，利用双极电导调制降低高压芯片导通损耗。",
+      "UPS 或交流变换设备的逆变桥功率级，传统 PT 型号可作为维修和替代评估对象。",
+      "部分高速度 PT IGBT 用于较高频率的开关电源、桥式变换器；反并联二极管需按换流条件选定。"
+    ],
+    "summary": "穿通型 IGBT（Punch-Through Insulated Gate Bipolar Transistor, PT-IGBT）是一种经典纵向 IGBT 结构，背面 n+ 缓冲层使正向阻断电场能够延伸至漂移区末端并在缓冲层衰减；并非危险击穿。与较厚漂移区的 NPT 不同，传统 PT 依赖 p+ 基片注入及载流子寿命设计，在导通压降与关断尾电流间权衡。",
+    "appearance": {
+      "pins": "标准 N 沟道 IGBT：G（绝缘栅）、C（集电极）、E（发射极）；模块可能有辅助发射极作驱动回路参考。传统电流正向 C→E。原厂 APT60GA60JD60 的 SOT-227 端子与同封装反并二极管见手册首页内部接线，不套用 TO-247 针脚。",
+      "packages": "典型传统 PT 产品有 TO-247 等分立封装以及 SOT-227 等绝缘底板模块。",
+      "notes": "栅结构和纵向结构为两个维度：历史 PT 常以平面栅为例，PT 一词本身不证明某型号平面栅。普通 IGBT 与外接/共封装续流二极管的符号、引脚和电流额定分开。"
+    },
+    "structure": [
+      {
+        "region": "G 栅、栅氧及 p 基区",
+        "description": "正门压通过电场在 p 基区形成 n 型反型沟道，门极不是持续主电流入口；绝缘栅与功率区耦合电容造成 Miller 效应。"
+      },
+      {
+        "region": "n+ 发射区 / p 体区",
+        "description": "从 E 端供给电子；p 体区的发射极短接旁路有利抑制寄生 PNPN 闩锁."
+      },
+      {
+        "region": "n− 外延漂移区",
+        "description": "关断承担主要 C-E 正电压；导通时 p+ 集电极注入空穴、E 端注入电子，电导调制抑制厚高阻区压降。"
+      },
+      {
+        "region": "n+ 缓冲层",
+        "description": "位于 p+ 集电极和 n− 漂移区之间，掺杂较高，使穿入此层的电场迅速衰减；可影响注入效率与载流子清除。"
+      },
+      {
+        "region": "p+ 背面集电极（传统 PT 常为厚 p+ 基片）",
+        "description": "对 n− 区注入少子空穴；注入越强，漂移区导电越好但关断需清除更多载流子。寿命控制可改变此取舍。"
+      },
+      {
+        "region": "边缘终端、寄生晶闸管",
+        "description": "芯片边缘的终端需控制场强集中，等效 pnp 与寄生 npn 互连可能闩锁；结构参数和温度为关键。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "三种纵向结构剖面",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+        "locator": "p.5，Construction 三联图",
+        "caption": "左列传统 PT 的外延层和缓冲层；中列 NPT 无缓冲层；右列 FS 用薄型场截止层。结构族示意，不是具体料号剖面。"
+      },
+      {
+        "title": "载流子清除与关断拖尾",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+        "locator": "p.6，Switching Speed",
+        "caption": "示意各类 IGBT 关断时电场扩张与剩余载流子；不能把示意图当定量时间曲线。"
+      },
+      {
+        "title": "代表型号外观及电路符号",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ProductDocuments/DataSheets/APT60GA60JD60_D.pdf",
+        "locator": "p.1 产品外观/内部接线",
+        "caption": "SOT-227 的 PT IGBT 和独立续流二极管，具体引脚按该图。"
+      }
+    ],
+    "working": [
+      {
+        "state": "正向阻断",
+        "description": "VGE 低于维持导通所需偏置时 MOS 沟道消失，C 相对 E 为正；漂移区耗尽并承受电场。在设计高电压下电场达到 n+ 缓冲层并在其中衰减。穿通这里指耗尽场分布，不表示漏电失控。"
+      },
+      {
+        "state": "开通",
+        "description": "驱动向栅充电；门压达到有效阈值后 E 端电子沿反型沟道进入漂移区并引发 C 侧空穴注入，C-E 电压降低。电压过渡区的电流可叠加外部续流二极管的恢复电流。"
+      },
+      {
+        "state": "正向通态",
+        "description": "传统电流 C→E，电子主要 E→C，空穴主要 C→E；双载流子改变漂移区电导。传统 PT 较强集电极注入有利通态压降，但不是一定比所有其他工艺低。"
+      },
+      {
+        "state": "关断与尾电流",
+        "description": "栅电荷移走，MOS 通道关闭，C-E 电压上升；漂移区残余载流子靠电场扫出及复合，形成关断尾电流。PT 的寿命调节能缩短此过程，但也影响 VCE(sat)。"
+      },
+      {
+        "state": "反向与换流",
+        "description": "经典 PT 裸开关 E→C 不具有 MOSFET 体二极管式的额定反向通路；反并 FWD 若另有配置，负向电流由 E→C 二极管承载。额定 VCES 不证明反向阻断。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VCES / V(BR)CES",
+        "zh": "集电极-发射极阻断/击穿电压",
+        "en": "Collector-emitter voltage / breakdown voltage",
+        "unit": "V",
+        "meaning": "关断且栅极按规定偏置时，C 相对 E 为正的阻断能力；击穿电压为规定微小集电极电流时的最低值。",
+        "factors": "漂移区厚度与掺杂、缓冲或场截止层、边缘终端、结温。",
+        "read": "额定极限与击穿试验条件分读，核对 VGE、IC、Tj，观察低温特性及开关尖峰。",
+        "misconception": "正向耐压不代表 E 对 C 的反向耐压，也不是可长期运行的母线建议值。"
+      },
+      {
+        "symbol": "IC / ICM",
+        "zh": "连续/脉冲集电极电流",
+        "en": "Continuous / pulsed collector current",
+        "unit": "A",
+        "meaning": "在指定壳温和最大结温下的电流边界，脉冲值另受脉宽、热阻和安全工作区限制。",
+        "factors": "芯片面积、导通压降、热路径、封装互连与环境。",
+        "read": "同时查看 TC、TJmax 及脉冲脚注；注意额定电流等级与 25℃ 理想壳温极限不同。",
+        "misconception": "不是恒流保护设定值，也不能把 IC 和 ICM 或模块全电流互换。"
+      },
+      {
+        "symbol": "VGE / VGES",
+        "zh": "栅极-发射极电压",
+        "en": "Gate-emitter voltage",
+        "unit": "V",
+        "meaning": "栅极相对发射极的电压控制 MOS 沟道，绝缘栅限制其最大电场。",
+        "factors": "栅氧厚度、驱动源阻抗、封装共发射极电感、Miller 耦合。",
+        "read": "区分推荐驱动偏置、稳态绝对最大值和限时脉冲值；以器件 E 或指定辅助 E 为基准。",
+        "misconception": "不能把绝对最大 VGE 当推荐常用驱动电压。"
+      },
+      {
+        "symbol": "VGE(th)",
+        "zh": "栅极阈值电压",
+        "en": "Gate-emitter threshold voltage",
+        "unit": "V",
+        "meaning": "达到手册中指定微小 IC 时的 VGE；只说明沟道开始形成。",
+        "factors": "温度、阈值工艺、栅氧和偏置老化。",
+        "read": "看 VCE=VGE 等测试接线及 IC 定义；比较三温最小、典型、最大值。",
+        "misconception": "达到阈值不等于额定电流下已充分导通。"
+      },
+      {
+        "symbol": "VCE(sat)",
+        "zh": "集电极-发射极饱和压降",
+        "en": "Collector-emitter saturation voltage",
+        "unit": "V",
+        "meaning": "在门极充足驱动和规定集电极电流时的通态压降，包含结压降、沟道及电导调制后的漂移区压降。",
+        "factors": "注入效率、载流子寿命、漂移区厚度、栅压、结温和电流密度。",
+        "read": "看静态表及 IC-VCE、VCE(sat)-Tj 曲线，区分芯片与封装端子测值。",
+        "misconception": "不是一个与电流无关的固定电压，也不能直接套 MOSFET 的 RDS(on) 模型。"
+      },
+      {
+        "symbol": "Qg / Qgc",
+        "zh": "总栅电荷 / 栅-集电极电荷",
+        "en": "Total / gate-collector gate charge",
+        "unit": "nC 或 µC",
+        "meaning": "为改变栅电位及集电极电压需送入或移出的电荷，Qgc 对应主要 Miller 阶段。",
+        "factors": "栅面积、栅结构、栅-集电极电容、电压摆幅、测试 VCE/IC。",
+        "read": "读门电荷曲线与相同栅压摆幅的 Qg；Qgc 不是所有驱动电荷。",
+        "misconception": "仅看输入电容或 VGE(th) 不能确定完整动态驱动能力。"
+      },
+      {
+        "symbol": "Eon / Eoff",
+        "zh": "开通/关断损耗能量",
+        "en": "Turn-on / turn-off switching energy",
+        "unit": "µJ 或 mJ",
+        "meaning": "开关事件中 C-E 电压与电流同时存在所形成的耗散能量；Eoff 可含关断尾电流。",
+        "factors": "母线电压、电流、结温、载流子存储、门极电阻、杂散电感以及换流二极管。",
+        "read": "核对动态测试电路、VCC、IC、Rg、VGE、Tj 和积分口径，尤其确认 Eon 是否包含对侧二极管恢复电流引起的 IGBT 耗散。",
+        "misconception": "不同测试条件的典型能量不能直接排优劣；不要简单重复计入已包含的恢复分量。"
+      },
+      {
+        "symbol": "RBSOA",
+        "zh": "反偏安全工作区",
+        "en": "Reverse-biased safe operating area",
+        "unit": "V / A",
+        "meaning": "关断时芯片承受 C-E 正电压及尚未消失的正向集电极电流的允许区域。",
+        "factors": "关断栅压、Rg、杂散电感、芯片终端、电流集中、Tj。",
+        "read": "查 RBSOA/SSOA 图及脚注，注意脉冲限制和工作温度。",
+        "misconception": "Reverse-biased 指关断时栅结/控制状态；不代表器件具有反向 C-E 耐压。"
+      },
+      {
+        "symbol": "SCSOA / tSC",
+        "zh": "短路安全工作区/耐受时间",
+        "en": "Short-circuit safe operating area / withstand time",
+        "unit": "V / A / µs",
+        "meaning": "指定高压短路条件下受器件自身电流及瞬态温升限制的耐受能力。",
+        "factors": "VGE、短路电流、直流母线/峰值电压、初始 Tj 与局部热容量。",
+        "read": "仅使用指定母线、栅压、Tj 和短路类型的正式额定/保证值；未列出时视为未保证。",
+        "misconception": "不是正常重复工作的时间，也不能从 RBSOA 或额定电流推算。"
+      },
+      {
+        "symbol": "Rth(j-c) / Zth(j-c)",
+        "zh": "结-壳热阻/瞬态热阻抗",
+        "en": "Junction-to-case thermal resistance / transient thermal impedance",
+        "unit": "K/W",
+        "meaning": "稳态及随脉冲时间变化的热传递指标，温差基准位于器件结与规定壳面。",
+        "factors": "芯片厚度面积、焊层、底板、热路径、热耦合、封装。",
+        "read": "分辨 IGBT 芯片与二极管的各自热阻，辨认 Zth 的单次/重复脉冲条件。",
+        "misconception": "绝不能把 Rth(j-c) 等同于装到散热器后的完整结-环境热阻。"
+      },
+      {
+        "symbol": "ICES / IGES",
+        "zh": "集电极截止/栅极漏电流",
+        "en": "Collector cut-off / gate-emitter leakage current",
+        "unit": "µA / nA",
+        "meaning": "集电极阻断时的泄漏与栅氧相关漏电是两种不同电流。",
+        "factors": "结温、阻断电压、边缘终端、栅氧完整性和污染。",
+        "read": "分别查看对应偏置条件和保证最大值，注意温度尤其影响 ICES。",
+        "misconception": "不能用 ICES 推断驱动的稳态输出能力，也不能把反向漏电误作续流电流。"
+      },
+      {
+        "symbol": "VF / IF",
+        "zh": "续流二极管正向压降/电流",
+        "en": "Freewheeling diode forward voltage/current",
+        "unit": "V / A",
+        "meaning": "反并联二极管在 E→C 的传统电流方向导通，VF 是该路径压降；IF 边界不一定等于 IGBT 的 IC。",
+        "factors": "二极管芯片面积、温度、载流子注入、漂移区和器件散热。",
+        "read": "查二极管独立额定表、正向曲线及条件，核实是否实物另有二极管芯片。",
+        "misconception": "普通 IGBT 自身不是 MOSFET 那样的可逆沟道与体二极管；反并联二极管参数不能套用 IGBT 参数。"
+      },
+      {
+        "symbol": "trr / Qrr / Irrm",
+        "zh": "续流反向恢复时间/电荷/峰值电流",
+        "en": "Reverse recovery time/charge/peak current",
+        "unit": "ns / nC / A",
+        "meaning": "二极管从正向导通到反向阻断的载流子清除动态，与开关关断拖尾不是同一件事。",
+        "factors": "先前 IF、反向电压、换流 di/dt、Tj、二极管技术、回路寄生。",
+        "read": "检查 IF、VR、di/dt、Tj 及电流方向、积分和恢复终点定义。",
+        "misconception": "trr 很短并不自动表示 Qrr 小或软恢复；有二极管符号也不代表具备硬换流能力。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "开通压降与栅压/结温",
+        "description": "横轴分别为 VGE、TJ，纵轴 VCE(on)，不同 IC 的曲线显示通态压降对驱动、电流和温度的依赖。APT60GA60JD60 静态表在相同 IC 62 A、VGE 15 V 时 25℃典型值 2.0 V，125℃典型 1.9 V；此历史型号的该工况为负温度变化，不推广成所有 PT 的固定温度系数。",
+        "source": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ProductDocuments/DataSheets/APT60GA60JD60_D.pdf",
+        "locator": "p.3 Figure 5、6，p.1 静态表"
+      },
+      {
+        "title": "栅电荷及传输特性",
+        "description": "横轴 Qg (nC)、纵轴 VGE (V) 的平台段对应集电极电压主要变化；平台位置、总门电荷与母线电压有关，沟道开始导通并未达到额定工况。",
+        "source": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ProductDocuments/DataSheets/APT60GA60JD60_D.pdf",
+        "locator": "p.3 Figure 3、4"
+      },
+      {
+        "title": "温度下的开关损耗变化",
+        "description": "同型号动态表在 VCC 400 V、IC 62 A、VGE 15 V、外 Rg 4.7 Ω 时，Eon、Eoff 的 125℃典型值都较25℃高；对照其他器件需同温、同电流、同母线及能量定义。",
+        "source": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ProductDocuments/DataSheets/APT60GA60JD60_D.pdf",
+        "locator": "p.2 Dynamic Characteristics，clamped inductive Eon2/Eoff"
+      }
+    ],
+    "strengths": [
+      "在传统强注入、外延漂移区工艺下可获得良好的高压大电流通态压降。",
+      "缓冲层使正向耐压与漂移区厚度优化具备灵活性。",
+      "采用少子寿命控制的历史高速 PT 产品适用于某些软开关及较高速场景，实际用表中动态数据判断。"
+    ],
+    "limitations": [
+      "强注入和储存载流子造成尾电流及关断损耗；温升会改变这些特性，不能只看 VCE(sat)。",
+      "传统 PT 的负温度系数区间可能加剧并联局部抢流，即使同工艺也要看具体电流与结温。",
+      "无默认反向阻断/反向导通功能；高压应用中的裸开关与带 FWD 型号不得混同。",
+      "外延与寿命控制引入工艺取舍；老型号的供货、性能和新设计适用性应另查。"
+    ],
+    "failures": [
+      {
+        "symptom": "关断 VCE 过冲、永久 C-E 短路",
+        "cause": "高速 di/dt 与寄生 L 叠加过压，超出实际 RBSOA 触发局部场强/热集中。",
+        "sensitive": "边缘终端、漂移区、缓冲层及功率互连"
+      },
+      {
+        "symptom": "局部过热、并联支路电流不均",
+        "cause": "特定工况 VCE(sat) 的温度系数为负，热支路可能吸收更多电流；储存少子也使高温关断损耗增加。",
+        "sensitive": "漂移区、焊层、封装热耦合、键合线"
+      },
+      {
+        "symptom": "异常高流、门极失去关断控制",
+        "cause": "寄生 PNPN 闩锁或栅氧损伤；并非仅凭尾电流即可确定闩锁。",
+        "sensitive": "p 体区电势、发射极短接、栅氧"
+      },
+      {
+        "symptom": "驱动失效、漏电升高",
+        "cause": "栅过压或 Miller 耦合诱发的异常开启，加剧电气和热应力。",
+        "sensitive": "栅氧、栅极-发射极驱动回路"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "纵向结构维度",
+        "典型漂移区与集电极",
+        "阻断电场",
+        "导通与关断取舍",
+        "常见应用"
+      ],
+      "rows": [
+        [
+          "PT（穿通）",
+          "传统外延 n− 漂移区、n+ 缓冲层、p+ 集电极",
+          "高正向阻断电压时电场达到缓冲层，在层内衰减",
+          "强注入可降低通态压降；寿命控制有助清除存储载流子，温度系数依实际设计",
+          "传统中高压开关、部分高速度 PT 软/硬开关"
+        ],
+        [
+          "NPT（非穿通）",
+          "通常较厚 n− 基片、薄 p 集电极，经典结构无 n+ 缓冲层",
+          "电场在漂移区内降至近零，未延伸至后侧 PN 结",
+          "较低/可控背面注入；在部分设计余留低幅拖尾，通态压降可较高",
+          "适当频率的工业驱动与传统高压逆变"
+        ],
+        [
+          "FS（场截止）",
+          "薄 n− 漂移区、适当掺杂的 n 型场截止层、薄 p 集电极",
+          "利用 FS 层加速电场衰减，漂移区可以更薄",
+          "可联合优化 VCE(sat) 与 Eoff，仍有少子存储和关断拖尾",
+          "光伏、储能 PCS、UPS、工业变频等"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "Microchip（原 Microsemi/APT）",
+        "part": "APT60GA60JD60",
+        "package": "SOT-227",
+        "specs": [
+          {
+            "parameter": "VCES",
+            "value": "600 V",
+            "kind": "绝对最大额定",
+            "conditions": "p.1；C-E 正向阻断"
+          },
+          {
+            "parameter": "IC",
+            "value": "112 A / 60 A",
+            "kind": "绝对最大额定",
+            "conditions": "p.1；TC=25℃ / 100℃连续"
+          },
+          {
+            "parameter": "VCE(on)",
+            "value": "2.0 V / 2.5 V",
+            "kind": "典型 / 最大保证",
+            "conditions": "p.1；IC=62 A，VGE=15 V，TJ=25℃"
+          },
+          {
+            "parameter": "Qg",
+            "value": "296 nC",
+            "kind": "典型",
+            "conditions": "p.2；VGE=15 V，VCE=300 V，IC=62 A，TJ=25℃"
+          },
+          {
+            "parameter": "Eon2 / Eoff",
+            "value": "1450 / 1255 µJ",
+            "kind": "典型",
+            "conditions": "p.2；VCC=400 V，IC=62 A，VGE=15 V，外Rg=4.7 Ω，TJ=25℃；Eon2含换流二极管恢复电流导致的开通能量"
+          },
+          {
+            "parameter": "RθJC",
+            "value": "0.35 / 0.60 ℃/W",
+            "kind": "最大保证",
+            "conditions": "p.2；IGBT / 续流二极管为分别的热阻"
+          }
+        ],
+        "source": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ProductDocuments/DataSheets/APT60GA60JD60_D.pdf",
+        "revision": "052-6340 Rev D，2011-06",
+        "locator": "p.1–3；p.1 标题/说明；p.1–2 额定/静态/动态/热参数",
+        "structureStatus": "原厂明确 High Speed Punch-Through IGBT（POWER MOS 8 系列）及 Combi 配置；具体元胞截面和栅形未披露。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IGBT Technical Overview (APT0408)",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+        "manufacturer": "APT（现 Microchip）",
+        "revision": "2004-11-29",
+        "locator": "p.2、p.4–6",
+        "scope": "MOS 控制 PNP 的基本模型、典型 PT/NPT/FS 纵向结构、阻断电场和拖尾对比。历史技术资料，不是任何新产品的参数保证。"
+      },
+      {
+        "title": "Switching behavior and optimal driving of IGBT³ modules (AN2003-03)",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon---an2003-03---switching-behaviour-and-optimal-driving-of-igbt3-modules.pdf",
+        "manufacturer": "eupec / Infineon",
+        "revision": "2003-04-08",
+        "locator": "p.1 图 1.1、p.2",
+        "scope": "历史 PT/NPT/Trench+FS 纵向结构对照及驱动响应。"
+      },
+      {
+        "title": "APT60GA60JD60 原厂规格书",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ProductDocuments/DataSheets/APT60GA60JD60_D.pdf",
+        "manufacturer": "Microchip（原 Microsemi）",
+        "revision": "052-6340 Rev D，2011-06",
+        "locator": "p.1–3",
+        "scope": "结构声明、外观、静态/动态/热参数及多温曲线。"
+      }
+    ],
+    "gaps": [
+      "无可确认许可的型号真实芯片剖面/内部三维照片；本页仅提供原厂静态图及图号链接。",
+      "具体元胞掺杂、寿命控制参数、热循环失效阈值等为工艺细节，原厂未在引用手册披露。",
+      "该代表型号未引入 SCSOA/tSC 正式保证值；不能由 PT 或 SSOA 名称猜测。",
+      "未复制原厂曲线图片，引用定位后可打开原始规格书。"
+    ],
+    "related": [
+      "I02",
+      "I03",
+      "I04",
+      "I05",
+      "P01",
+      "D02",
+      "D03"
+    ]
+  }
 }

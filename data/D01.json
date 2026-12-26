@@ -175,5 +175,322 @@
     "D04",
     "D05",
     "D06"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "普通整流二极管",
+      "标准恢复整流二极管",
+      "Standard-recovery rectifier",
+      "PN/PIN diode"
+    ],
+    "applications": [
+      "工频变压器次级整流及桥式整流",
+      "低频继电器与电磁阀续流",
+      "低频直流反接保护及方向隔离",
+      "低重复率感性回路电压钳位"
+    ],
+    "summary": "普通功率整流二极管依靠PN结正向导通、反向耗尽区阻断；高耐压器件常使用轻掺杂漂移区。正向少数载流子储存使反向恢复显著，适用于工频或低重复率场合，不应仅凭耐压、电流选择高频开关整流器。",
+    "appearance": {
+      "pins": "A（阳极）、K（阴极），轴向封装色环一般标记K；以封装图为准。",
+      "packages": "DO-41/DO-204AL、DO-201AD、SMA/SMB等；大电流器件也有螺栓和桥式封装。",
+      "notes": "同尺寸外观不能识别标准恢复或快速恢复工艺。"
+    },
+    "structure": [
+      {
+        "region": "P型区与阳极",
+        "description": "与N型区构成主整流结；正向偏置时向漂移区注入空穴。"
+      },
+      {
+        "region": "轻掺杂漂移区",
+        "description": "中高耐压通常有较厚轻掺杂区，反向耗尽扩展分担电压；正向注入可降低其有效电阻。"
+      },
+      {
+        "region": "N型衬底与阴极",
+        "description": "形成低阻背面接触和电流引出；电子参与正向注入。"
+      },
+      {
+        "region": "终端与封装",
+        "description": "边缘终端、钝化以及引线/焊接提供耐压和散热；具体构造因厂商而异。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "1N4007封装与额定值",
+        "url": "https://www.vishay.com/docs/88503/1n4001.pdf",
+        "locator": "p.1、p.4",
+        "caption": "原厂引脚、色环和机械外形；不是芯片剖面。"
+      },
+      {
+        "title": "正向、反向及结电容曲线",
+        "url": "https://www.vishay.com/docs/88503/1n4001.pdf",
+        "locator": "p.3，图4–6",
+        "caption": "观察电压、电流及温度条件，非原厂实测芯片结构图。"
+      }
+    ],
+    "working": [
+      {
+        "state": "正向导通",
+        "description": "A相对K为正，结势垒降低，电子与空穴越过结区并在漂移区内建立储存电荷；传统电流A流向K。"
+      },
+      {
+        "state": "反向阻断",
+        "description": "K高于A，耗尽区扩展并支持反向电压；存在结漏电和电场电荷。"
+      },
+      {
+        "state": "正向转反向",
+        "description": "电路先抽取/复合此前的少数载流子，反向电流可能暂时较大，随后恢复阻断。"
+      },
+      {
+        "state": "浪涌",
+        "description": "短时间大正向电流下导通发热与互连应力增加；须按初始温度及厂家指定单脉冲限制。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VRRM",
+        "zh": "重复峰值反向电压",
+        "en": "Repetitive peak reverse voltage",
+        "unit": "V",
+        "meaning": "反复反向偏置时允许承受的峰值电压。",
+        "factors": "反向偏置、温度、终端电场及瞬态过冲",
+        "read": "1N4007见p.1，VRRM=1000 V。",
+        "misconception": "标称耐压不是可反复工作的雪崩电压；不等于一次性耐压。"
+      },
+      {
+        "symbol": "IF(AV)",
+        "zh": "平均正向电流",
+        "en": "Average forward current",
+        "unit": "A",
+        "meaning": "规定热条件和波形下的长期平均正向电流能力。",
+        "factors": "脉冲占空、波形、热阻、壳温或环境温度",
+        "read": "p.1以环境温度75°C、规定引线长度为基准；图1是温度降额。",
+        "misconception": "同额定平均电流并不意味着相同峰值、RMS或封装散热条件。"
+      },
+      {
+        "symbol": "IF(RMS)",
+        "zh": "均方根正向电流",
+        "en": "RMS forward current",
+        "unit": "A",
+        "meaning": "与封装导体电阻损耗和发热相关的有效电流限制。",
+        "factors": "占空比、脉冲峰值、互连能力和热条件",
+        "read": "此型号规格书不单列IF(RMS)；实际脉冲电流与热限制需单独评估。",
+        "misconception": "不能用IF(AV)替代；缺数据也不代表不限制。"
+      },
+      {
+        "symbol": "IFSM",
+        "zh": "非重复峰值浪涌正向电流",
+        "en": "Non-repetitive surge forward current",
+        "unit": "A",
+        "meaning": "规定单次浪涌波形与持续时间下的承受能力。",
+        "factors": "初始结温、脉宽、波形、热容、重复间隔",
+        "read": "p.1为8.3 ms单半正弦叠加额定负载，另列1 ms方波，波形不能混用。",
+        "misconception": "不是长期或每周期重复的峰值电流额定值。"
+      },
+      {
+        "symbol": "VF",
+        "zh": "正向压降",
+        "en": "Forward voltage",
+        "unit": "V",
+        "meaning": "指定电流和温度时的端子导通压降，与损耗和热有关。",
+        "factors": "载流机制、温度、正向电流、串联电阻",
+        "read": "p.2的1 A最大值与p.3图4典型曲线用途不同。",
+        "misconception": "不能把摘要中某个小电流典型值当成满负载保证值。"
+      },
+      {
+        "symbol": "IR",
+        "zh": "反向漏电流",
+        "en": "Reverse leakage current",
+        "unit": "µA / mA",
+        "meaning": "反向阻断下非理想漏电流，影响静态损耗与热稳定性。",
+        "factors": "反向电压、结温、势垒、表面和边缘工艺",
+        "read": "p.2分别列TA 25/125°C额定直流反压下保证上限。",
+        "misconception": "高温漏电可能远高于常温；不能取常温典型值代表最坏工况。"
+      },
+      {
+        "symbol": "trr",
+        "zh": "反向恢复时间",
+        "en": "Reverse recovery time",
+        "unit": "ns",
+        "meaning": "指定正向导通换至反偏后，电流达到规定恢复终点的时间。",
+        "factors": "换流斜率、电流、电压、温度、测试终点和器件工艺",
+        "read": "该规格书没有trr值；标准恢复不能当作快恢复使用。",
+        "misconception": "不同起始和终点、不同温度的纳秒值不可直接排序。"
+      },
+      {
+        "symbol": "Qrr",
+        "zh": "反向恢复电荷",
+        "en": "Reverse recovery charge",
+        "unit": "nC / µC",
+        "meaning": "规定反向恢复电流波形所对应的电荷；结电容分量与少数载流子分量可能同时存在。",
+        "factors": "先前正向电流、二极管结温、换流速度及测试定义",
+        "read": "该型号未给Qrr；实际高频应用需向厂家获取。",
+        "misconception": "不能只看trr判断实际换流应力；若电容电荷已含在测量定义，不可重复计入。"
+      },
+      {
+        "symbol": "Cj",
+        "zh": "结电容",
+        "en": "Junction capacitance",
+        "unit": "pF",
+        "meaning": "结区或势垒储存电场电荷造成的电压相关电容。",
+        "factors": "反偏、测试频率和扰动幅度、芯片面积",
+        "read": "p.3图6：典型25°C、1 MHz、50 mVpp。",
+        "misconception": "它是依偏置变化的微分电容，不能用单点值代替整个换流过程。"
+      },
+      {
+        "symbol": "Tj",
+        "zh": "结温",
+        "en": "Junction temperature",
+        "unit": "°C",
+        "meaning": "半导体有源区内部温度，影响允许电流与电气参数。",
+        "factors": "环境、冷却、导通与换流损耗、互连热路径",
+        "read": "p.1：结温-50至150°C；图1说明实际允许平均电流随环境温度降额。",
+        "misconception": "封装表面温度、环境温度与芯片结温不相同。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "环境温度降额与浪涌",
+        "description": "图1：平均电流随环境温度下降而提高；图2、3分别针对脉冲次数及方波浪涌，不能外推稳态额定。",
+        "source": "https://www.vishay.com/docs/88503/1n4001.pdf",
+        "locator": "p.2图1–2；p.3图3"
+      },
+      {
+        "title": "正向I–V",
+        "description": "图4以正向压降为横轴，正向电流为纵轴，Tj=25°C、300 µs、1%占空；典型曲线仅供估计。",
+        "source": "https://www.vishay.com/docs/88503/1n4001.pdf",
+        "locator": "p.3图4"
+      },
+      {
+        "title": "高温漏电和结电容",
+        "description": "图5以反向电压占峰值反压比例为横轴，漏电随温度显著增大；图6以反偏为横轴，典型结电容降低。",
+        "source": "https://www.vishay.com/docs/88503/1n4001.pdf",
+        "locator": "p.3图5–6"
+      }
+    ],
+    "strengths": [
+      "结构成熟、成本低、可供应高耐压类型",
+      "工频整流及低频应用易取得较高浪涌额定值",
+      "两端器件，无需驱动"
+    ],
+    "limitations": [
+      "少子储存影响开关速度和损耗；未标trr/Qrr不能视为零",
+      "额定平均电流强依赖封装和热条件",
+      "浪涌额定一般不可重复使用与忽视初始温度"
+    ],
+    "failures": [
+      {
+        "symptom": "整流管短路或击穿",
+        "cause": "反压过冲超过器件额定或边缘终端能力",
+        "sensitive": "VRRM、结温"
+      },
+      {
+        "symptom": "高温漏电增加、焊点或芯片损伤",
+        "cause": "工作热状态超限或反复浪涌造成局部发热",
+        "sensitive": "IR、IF(AV)、IFSM、Tj"
+      },
+      {
+        "symptom": "高频桥臂过热和尖峰",
+        "cause": "慢恢复电荷叠加对侧开通及回路寄生",
+        "sensitive": "trr、Qrr、Irrm"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "器件类型",
+        "内部载流机制",
+        "主要优势",
+        "选型限制"
+      ],
+      "rows": [
+        [
+          "普通功率PN/PIN",
+          "注入型少数载流子",
+          "工频、低频、浪涌参数明确",
+          "通常恢复较慢"
+        ],
+        [
+          "快恢复PN",
+          "寿命/复合特性优化",
+          "更适合开关换流",
+          "VF、Qrr、温度折衷"
+        ],
+        [
+          "Si肖特基",
+          "金属-半导体多数载流子",
+          "低压低VF、少子恢复弱",
+          "高温漏电、耐压折衷"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "Vishay",
+        "part": "1N4007",
+        "package": "DO-204AL（DO-41）",
+        "specs": [
+          {
+            "parameter": "VRRM",
+            "value": "1000 V",
+            "kind": "额定最大",
+            "conditions": "TA=25°C，除另列条件"
+          },
+          {
+            "parameter": "IF(AV)",
+            "value": "1 A",
+            "kind": "额定最大",
+            "conditions": "TA=75°C；引线长度9.5 mm"
+          },
+          {
+            "parameter": "IFSM",
+            "value": "30 A",
+            "kind": "额定最大",
+            "conditions": "8.3 ms单半正弦、叠加额定负载"
+          },
+          {
+            "parameter": "VF",
+            "value": "1.1 V",
+            "kind": "最大保证",
+            "conditions": "IF=1 A；TA=25°C"
+          },
+          {
+            "parameter": "IR",
+            "value": "5 µA / 50 µA",
+            "kind": "最大保证",
+            "conditions": "额定直流反压；TA=25/125°C"
+          },
+          {
+            "parameter": "Tj",
+            "value": "−50…150°C",
+            "kind": "额定范围",
+            "conditions": "绝对最大值表"
+          }
+        ],
+        "source": "https://www.vishay.com/docs/88503/1n4001.pdf",
+        "revision": "Doc 88503，29-Apr-2020",
+        "locator": "p.1绝对最大；p.2电气特性；p.3曲线",
+        "structureStatus": "原厂只确认标准恢复系列与封装；内部剖面/掺杂未披露。"
+      }
+    ],
+    "references": [
+      {
+        "title": "1N4001–1N4007 General Purpose Plastic Rectifier",
+        "url": "https://www.vishay.com/docs/88503/1n4001.pdf",
+        "manufacturer": "Vishay",
+        "revision": "Doc 88503，29-Apr-2020",
+        "locator": "p.1–4",
+        "scope": "额定值、特性曲线、封装。"
+      }
+    ],
+    "gaps": [
+      "未获1N4007获许可的芯片内部剖面/真实内部3D",
+      "未公布trr、Qrr及同测量条件的Irrm",
+      "未给出IF(RMS)独立额定；不能补成零或推算保证值"
+    ],
+    "related": [
+      "D02",
+      "D03",
+      "D04",
+      "D05"
+    ]
+  }
 }

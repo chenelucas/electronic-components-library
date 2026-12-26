@@ -63,5 +63,278 @@
     "R04",
     "R05",
     "R06"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "三相桥式整流器",
+      "六脉波整流桥",
+      "三相不控整流",
+      "Three-phase bridge rectifier",
+      "B6 diode bridge",
+      "6-pulse rectifier"
+    ],
+    "applications": [
+      "三相工厂变频器 AC 输入：将线电压整流为 DC-link",
+      "三相 UPS 前级：向直流母线及充电支路供电",
+      "工业整流电源：电机再供电或电池充电的直流前端",
+      "三相 PCS 单向辅助变换：为非回馈直流支路整流"
+    ],
+    "summary": "六只二极管组成三个桥臂；无门极，瞬时电压最高的相经上桥流入直流正端，最低的相经下桥回流，理想连续电流时每60°换一次导通组合。",
+    "appearance": {
+      "pins": "L1/L2/L3（三相交流，常标 ~）、P/+、N/−（DC 母线）。六只二极管的桥符号相当于三个带上下二极管的桥臂；无中性线端。",
+      "packages": "D-63 插接/焊接桥堆，三相整流螺栓模块及独立六管构造。",
+      "notes": "五个功能端子不代表实际针脚一定只有五根；某些模块并联多个接点。按具体型号 pinout 与端子标记连接，壳体绝缘需核对。"
+    },
+    "structure": [
+      {
+        "region": "上组三只整流结",
+        "description": "各交流相接一个二极管的阳极，三个阴极汇合成正直流端。"
+      },
+      {
+        "region": "下组三只整流结",
+        "description": "三个阳极汇合成负直流端，阴极分别接各相。瞬时最高、最低相之间形成线间回路。"
+      },
+      {
+        "region": "相节点与绝缘",
+        "description": "三个交流节点彼此独立，两个直流汇流节点共享输出；封装内承载铜与绝缘壳体均应允许线间及母线电压。"
+      },
+      {
+        "region": "多芯片热耦合",
+        "description": "各芯片在连续电流理想时约120°导通，但散热到同一封装界面，缺相或严重电网不平衡改变各芯片分配。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "三相桥堆外观与结构",
+        "url": "https://www.vishay.com/docs/93565/vs-36mtseries.pdf#page=1",
+        "locator": "p.1",
+        "caption": "D-63 封装及原厂三相桥产品说明。"
+      },
+      {
+        "title": "实际六二极管接线与端子",
+        "url": "https://www.vishay.com/docs/93565/vs-36mtseries.pdf#page=3",
+        "locator": "p.3 Fig.1/2",
+        "caption": "降额曲线上的三相桥电路小图，标注三相输入与正负母线；物理芯片排布未公开。"
+      }
+    ],
+    "working": [
+      {
+        "state": "最高相选通",
+        "description": "当A相最高、B相最低时，传统电流 A→A上桥→P→负载→N→B下桥→B；中间电压的C相不导通。"
+      },
+      {
+        "state": "典型六步顺序",
+        "description": "若定义 va=sinθ，vb=sin(θ−120°)，vc=sin(θ+120°)，从 θ=30°到90°为 A+/B−；随后 A+/C−、B+/C−、B+/A−、C+/A−、C+/B−，每60°换一只，周期重复。"
+      },
+      {
+        "state": "连续与脉动",
+        "description": "理想大电感负载时每只二极管导通约120°，直流电压是最高与最低线电压之差，纹波为6倍电网频率。电容输入时各段只在电压足够高时导通。"
+      },
+      {
+        "state": "换流重叠",
+        "description": "电网漏感使相电流不可突变，旧相退出和新相进入有一段同时导通；二极管恢复及寄生电感叠加峰压，不等同于主动PWM。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VRRM",
+        "zh": "重复峰值反压",
+        "en": "Repetitive peak reverse voltage",
+        "unit": "V",
+        "meaning": "任一截止二极管承受的重复峰值。",
+        "factors": "三相线间峰压、浪涌和换流。",
+        "read": "对照产品电压代码，按线电压而非相电压。",
+        "misconception": "1200 V不能直接等同1200 V三相输入。"
+      },
+      {
+        "symbol": "IO",
+        "zh": "平均直流输出电流",
+        "en": "Maximum average DC output current",
+        "unit": "A",
+        "meaning": "完整三相桥输出的平均直流电流。",
+        "factors": "壳温、导通角、负载波形。",
+        "read": "例如35 A仅在指定TC与120°矩形导通条件。",
+        "misconception": "不是每相的RMS电流，也不是六芯片额定总和。"
+      },
+      {
+        "symbol": "IFSM",
+        "zh": "非重复峰值电流",
+        "en": "Non-repetitive surge forward current",
+        "unit": "A",
+        "meaning": "单次冲击电流能力。",
+        "factors": "50/60Hz时长、热态与后续反压。",
+        "read": "同一料号在10ms和8.3ms峰值可不同。",
+        "misconception": "不适合描述长期整流峰值。"
+      },
+      {
+        "symbol": "I²t",
+        "zh": "熔断热量指标",
+        "en": "Fusing integral",
+        "unit": "A²s",
+        "meaning": "冲击电流平方的时间积累指标，供配合保护。",
+        "factors": "脉冲持续时间、初始温度、反压。",
+        "read": "与原厂规定单次波形、熔断保护曲线对应。",
+        "misconception": "不是任意脉冲都可按同一常数换算。"
+      },
+      {
+        "symbol": "VFM",
+        "zh": "瞬时正向压降",
+        "en": "Maximum forward voltage",
+        "unit": "V",
+        "meaning": "导电结在指定电流下的端电压。",
+        "factors": "电流、结温、导体。",
+        "read": "区分每芯片与整桥。",
+        "misconception": "整桥同样是两只串联压降。"
+      },
+      {
+        "symbol": "RthJC",
+        "zh": "结壳热阻",
+        "en": "Junction-to-case thermal resistance",
+        "unit": "K/W",
+        "meaning": "结温与壳温差按规定耗散口径表示。",
+        "factors": "六芯片耦合、导通条件与封装。",
+        "read": "例如VS-36MT系列按整个桥总损耗的DC操作定义。",
+        "misconception": "不能把整桥热阻当作单二极管热阻。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "壳温允许值随输出变化",
+        "description": "横轴总输出电流、纵轴最大壳温，120°矩形导通。电流越大热负荷越高，允许壳温越低。",
+        "source": "https://www.vishay.com/docs/93565/vs-36mtseries.pdf",
+        "locator": "p.2–3 Fig.1–2"
+      },
+      {
+        "title": "前向冲击与热口径",
+        "description": "资料分别给出50Hz和60Hz一次非重复浪涌；波形时间不同导致峰值不同。RthJC按整桥热损定义。",
+        "source": "https://www.vishay.com/docs/93565/vs-36mtseries.pdf",
+        "locator": "p.1–2 Major ratings / Thermal data"
+      }
+    ],
+    "strengths": [
+      "三相条件下输出脉动高于单相全波，更易建立直流链路",
+      "六管自然换流，无栅驱和相位控制",
+      "不需要中性点即可用三相线间电压"
+    ],
+    "limitations": [
+      "不能主动调节或控制功率因数、不能双向能量回馈",
+      "大母线电容会集中采样在电压峰段，引入5/7等低次谐波",
+      "电源不平衡、缺相和线路电感改变导电区间、热应力"
+    ],
+    "failures": [
+      {
+        "symptom": "输出6脉波退化并有三相电流不平衡",
+        "cause": "缺相或一只整流芯片/连接开路",
+        "sensitive": "交流端、单二极管"
+      },
+      {
+        "symptom": "母线短路/输入熔断",
+        "cause": "反向尖峰、浪涌或热过载击穿一个或多个结",
+        "sensitive": "芯片边缘与内部连线"
+      },
+      {
+        "symptom": "三相相同电流但桥体局部热点",
+        "cause": "芯片间热路不均、局部接触电阻或散热问题",
+        "sensitive": "端子接点与封装热界面"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "结构",
+        "控制",
+        "输出与换流",
+        "典型限制"
+      ],
+      "rows": [
+        [
+          "单相桥",
+          "自然",
+          "2脉波、2对",
+          "单相输入"
+        ],
+        [
+          "三相六脉波桥",
+          "自然",
+          "最高/最低相，6脉波",
+          "不可主动功率调节"
+        ],
+        [
+          "三相全控SCR桥",
+          "门极触发",
+          "六脉波可调",
+          "自然换流/触发限制"
+        ],
+        [
+          "三相有源整流器",
+          "PWM开关",
+          "双向及控制输入电流",
+          "需控制和保护"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "Vishay",
+        "part": "VS-36MT120",
+        "package": "D-63",
+        "specs": [
+          {
+            "parameter": "VRRM",
+            "value": "1200 V",
+            "kind": "绝对最大额定值",
+            "conditions": "电压代码120"
+          },
+          {
+            "parameter": "IO",
+            "value": "35 A",
+            "kind": "最大平均输出电流",
+            "conditions": "TC=60℃，120°矩形导通"
+          },
+          {
+            "parameter": "IFSM",
+            "value": "475 A",
+            "kind": "非重复峰值",
+            "conditions": "50Hz, 10ms, 无反压重新施加、初始TJ最高"
+          },
+          {
+            "parameter": "IFSM",
+            "value": "500 A",
+            "kind": "非重复峰值",
+            "conditions": "60Hz, 8.3ms；见p.2测试条件"
+          },
+          {
+            "parameter": "RthJC",
+            "value": "1.35 K/W",
+            "kind": "最大值",
+            "conditions": "DC操作，按整桥总损耗"
+          }
+        ],
+        "source": "https://www.vishay.com/docs/93565/vs-36mtseries.pdf",
+        "revision": "2019-01-15",
+        "locator": "p.1–3",
+        "structureStatus": "已确认三相桥和D-63封装；未披露具体芯片截面/连接金属。"
+      }
+    ],
+    "references": [
+      {
+        "title": "VS-26MT, VS-36MT series",
+        "url": "https://www.vishay.com/docs/93565/vs-36mtseries.pdf",
+        "manufacturer": "Vishay",
+        "revision": "2019-01-15",
+        "locator": "p.1–3，Fig.1–2",
+        "scope": "六二极管产品、降额与电流额定"
+      }
+    ],
+    "gaps": [
+      "未取得允许直接转载的三相桥内部真实剖面；提供官方资料链接。",
+      "无该型号Qrr或三相缺相动态恢复曲线，不编造。"
+    ],
+    "related": [
+      "D01",
+      "R01",
+      "R03",
+      "R06",
+      "P04"
+    ]
+  }
 }

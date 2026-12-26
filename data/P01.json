@@ -65,5 +65,297 @@
     "P04",
     "P05",
     "I01"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "单管IGBT模块",
+      "单开关功率模块",
+      "单管并联芯片模块",
+      "Single-switch IGBT module",
+      "1-pack IGBT"
+    ],
+    "applications": [
+      "大功率光储 PCS：由独立单开关组合成桥臂",
+      "工业感应加热电源：主开关的高电流通断",
+      "风电大功率变流器：灵活组合母线桥臂",
+      "大功率UPS斩波或逆变：按实际续流拓扑设置单开关"
+    ],
+    "summary": "单开关模块只有一个独立受栅极控制的 IGBT 功率开关位置，并不是只有一颗晶粒；可由若干 IGBT 芯片并联形成大额定电流，常另含 C-E 反并联二极管。",
+    "appearance": {
+      "pins": "主端 C（集电极）、E（发射极），控制 G；常另有 E_aux/辅助发射极及有条件的 C_aux。多颗粗端子可能同一电气节点，控制端不能搬运主电流。",
+      "packages": "铜底板隔离式62mm、IHM、大功率螺栓模块；压接式另见P05。",
+      "notes": "FZ400R12KE4 的型号图明确为单开关加反并联二极管。针脚编号只能按p.7具体图；壳体绝缘不是主端之间绝缘。"
+    },
+    "structure": [
+      {
+        "region": "IGBT 电流单元",
+        "description": "集电极金属与芯片背电极相连，发射极芯片上表面接键合/铜片。栅极细互连共同驱动开关；内部可采用多片并联但本例片数未公开。"
+      },
+      {
+        "region": "反并联二极管",
+        "description": "二极管阳接E、阴接C，给反向负载电流独立通路；它不是由IGBT栅极直接控制的MOSFET式体二极管。"
+      },
+      {
+        "region": "辅助回路",
+        "description": "Kelvin E 从芯片附近取样，使驱动回路不必跨越主发射极互连的电压降，降低共同发射极电感回授。"
+      },
+      {
+        "region": "典型焊接堆叠",
+        "description": "芯片/连接层→覆铜陶瓷（电气隔离及热扩散）→底板→导热界面→散热器；上方可能键合线和封装凝胶。具体材料及键合拓扑不从型号推断。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "单开关与反并联二极管",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fz400r12ke4-datasheet-cn.pdf#page=1",
+        "locator": "p.1 Typical Appearance / symbol",
+        "caption": "主电流C→E、反向E→C；模块实物与功能电路图。"
+      },
+      {
+        "title": "端子和安装尺寸",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fz400r12ke4-datasheet-cn.pdf#page=7",
+        "locator": "p.7 Circuit diagram / package outline",
+        "caption": "以编号区分主端、独立栅极及控制回流。"
+      }
+    ],
+    "working": [
+      {
+        "state": "关断阻断",
+        "description": "VGE低于导通要求，C正于E时IGBT漂移区承担母线；反并联二极管反偏。"
+      },
+      {
+        "state": "受控导通",
+        "description": "栅极相对E建立沟道，集电侧少子注入并电导调制，传统电流由 C→E。多个并联芯片分配电流。"
+      },
+      {
+        "state": "感性负载关断",
+        "description": "栅极放电使沟道关断，储存载流子清除而出现尾流；外部续流路径决定C-E电压。"
+      },
+      {
+        "state": "反向续流",
+        "description": "E较C为正并满足二极管导通时电流E→反并联二极管→C；门极不能阻断这个负载电流。若模块无二极管需外部实现。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VCES",
+        "zh": "集射阻断电压",
+        "en": "Collector-emitter blocking voltage",
+        "unit": "V",
+        "meaning": "每个开关位置关断C-E的最大额定。",
+        "factors": "结温、电场及外部过冲。",
+        "read": "查 VGE=0 等测试条件和绝对最大值。",
+        "misconception": "1200V不是容许母线长期取1200V。"
+      },
+      {
+        "symbol": "IC / ICRM",
+        "zh": "连续/重复峰值集电电流",
+        "en": "DC / repetitive peak collector current",
+        "unit": "A",
+        "meaning": "模块开关总电流在指定壳温与脉宽的额定。",
+        "factors": "片数、集流端、热阻、TJ与SOA。",
+        "read": "FZ示例400A标称和800A/1ms分别列示。",
+        "misconception": "峰值不是稳态；不能估算每颗内部芯片额定。"
+      },
+      {
+        "symbol": "VCE(sat)",
+        "zh": "通态压降",
+        "en": "Collector-emitter saturation voltage",
+        "unit": "V",
+        "meaning": "规定 IC、VGE、Tj 下受控开关端压。",
+        "factors": "电导调制、温度、门压、集流金属。",
+        "read": "查typ/max和热态曲线。",
+        "misconception": "不适用MOSFET固定RDS(on)解释。"
+      },
+      {
+        "symbol": "Eon/Eoff",
+        "zh": "开通/关断能量",
+        "en": "Turn-on / turn-off energy",
+        "unit": "mJ",
+        "meaning": "一次指定感性换流条件的损耗能量；Eon可能含对侧二极管作用。",
+        "factors": "VDC、IC、RG、驱动幅值、TJ与回路。",
+        "read": "查看开关测试条件和对侧二极管。",
+        "misconception": "不同测试电压电流数据不能简单横向排名。"
+      },
+      {
+        "symbol": "QG / VGE",
+        "zh": "栅电荷 / 门源工作及极限",
+        "en": "Gate charge / gate-emitter voltage",
+        "unit": "µC / V",
+        "meaning": "充放电荷决定驱动动态；VGE约束栅氧及充分导通。",
+        "factors": "并联单元、Miller耦合、驱动路径。",
+        "read": "查推荐门极点和绝对极限。",
+        "misconception": "VGE(th)不是可用满载驱动电压。"
+      },
+      {
+        "symbol": "RthJC",
+        "zh": "结壳热阻",
+        "en": "Junction-to-case thermal resistance",
+        "unit": "K/W",
+        "meaning": "指定热边界下每个IGBT或二极管至壳体热阻。",
+        "factors": "芯片面积、连接层、基板。",
+        "read": "分别查IGBT、Diode和模块至冷却的口径。",
+        "misconception": "壳温不等于结温；热阻不能直接相加替代并联芯片耦合。"
+      },
+      {
+        "symbol": "VISOL / Ls",
+        "zh": "隔离试验电压/模块杂散电感",
+        "en": "Isolation test voltage / stray inductance",
+        "unit": "kV / nH",
+        "meaning": "电气隔离与内部功率换流回路分别衡量。",
+        "factors": "陶瓷与封装几何、内部母线。",
+        "read": "看测试时间、频率及电感回路边界。",
+        "misconception": "VISOL不是VCES；Ls不包含整个外部母线。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "输出曲线",
+        "description": "横轴 VCE、纵轴 IC；门压固定15V、不同结温下通态压降不同。高电流段温度系数影响并联静态均流。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fz400r12ke4-datasheet-cn.pdf",
+        "locator": "p.5 输出特性"
+      },
+      {
+        "title": "开关能量曲线",
+        "description": "横轴 IC 或 RG，纵轴单脉冲 Eon/Eoff；600V测试条件，门压和外部回路有别时曲线不可直接套用。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fz400r12ke4-datasheet-cn.pdf",
+        "locator": "p.5–6 switching losses"
+      }
+    ],
+    "strengths": [
+      "单个开关可独立选择电流、电压与冷却设计",
+      "大功率片级组合与螺栓主端适于高电流",
+      "存在辅助发射极的型号可改善栅极回流"
+    ],
+    "limitations": [
+      "组成半桥/全桥仍需多个模块，外母线面积和寄生可能高于一体桥",
+      "IGBT尾流限制高频能力；二极管额定与IGBT需分别读取",
+      "并联芯片静态与动态电流分配不能仅靠模块额定值推知"
+    ],
+    "failures": [
+      {
+        "symptom": "高温通态VCE逐渐增大",
+        "cause": "键合线疲劳或芯片连接层空洞导致电阻升高",
+        "sensitive": "发射极互连/芯片焊接层"
+      },
+      {
+        "symptom": "关断过压、持续短路",
+        "cause": "杂散电感与关断电流、高栅压误导通或SOA越限",
+        "sensitive": "芯片漂移区与门氧"
+      },
+      {
+        "symptom": "底板绝缘泄漏",
+        "cause": "绝缘基板裂纹或界面受污染导致电场集中",
+        "sensitive": "陶瓷边缘/壳体"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "类型",
+        "控制与节点",
+        "集成内容",
+        "典型适用"
+      ],
+      "rows": [
+        [
+          "单开关",
+          "C/E+独立G",
+          "一受控位置，可含二极管",
+          "按需组合大功率桥"
+        ],
+        [
+          "半桥P02",
+          "P,N,AC+2G",
+          "上下桥臂及反向支路",
+          "标准模块化逆变"
+        ],
+        [
+          "全桥P03",
+          "P,N,A,B+4G",
+          "两桥臂",
+          "单相/变压器全桥"
+        ],
+        [
+          "压接P05",
+          "双面电极与栅",
+          "压接芯片/可串联",
+          "高压大功率"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "Infineon",
+        "part": "FZ400R12KE4",
+        "package": "62 mm 单开关模块",
+        "specs": [
+          {
+            "parameter": "VCES",
+            "value": "1200 V",
+            "kind": "最大额定",
+            "conditions": "Tvj=25℃"
+          },
+          {
+            "parameter": "ICnom",
+            "value": "400 A",
+            "kind": "额定",
+            "conditions": "TC=100℃, Tvjmax=175℃"
+          },
+          {
+            "parameter": "ICRM",
+            "value": "800 A",
+            "kind": "重复峰值额定",
+            "conditions": "tp=1ms"
+          },
+          {
+            "parameter": "VGES",
+            "value": "±20 V",
+            "kind": "绝对最大额定",
+            "conditions": "峰值门极-发射极电压"
+          },
+          {
+            "parameter": "VISOL",
+            "value": "4.0 kV AC RMS",
+            "kind": "试验值",
+            "conditions": "50Hz, 1min"
+          }
+        ],
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fz400r12ke4-datasheet-cn.pdf",
+        "revision": "2.2, 2013-11-04（原文标 Preliminary Data）",
+        "locator": "p.1–4, p.7",
+        "structureStatus": "确认IGBT4单开关及EC4反并联二极管，实际芯片剖面和数量未披露。"
+      }
+    ],
+    "references": [
+      {
+        "title": "FZ400R12KE4 数据表",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fz400r12ke4-datasheet-cn.pdf",
+        "manufacturer": "Infineon",
+        "revision": "2.2 2013-11-04（初步数据）",
+        "locator": "p.1–7",
+        "scope": "内部接线、额定与输出/开关特性"
+      },
+      {
+        "title": "62mm 功率模块安装资料",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2012-05-mounting-instructions-62mm-applicationnotes-en.pdf",
+        "manufacturer": "Infineon",
+        "revision": "AN2012-05 V2.0, 2013-02",
+        "locator": "模块安装及散热接触章节",
+        "scope": "真实安装结构参考；不作本型号无证据压力值"
+      }
+    ],
+    "gaps": [
+      "无原厂可复用本型号实物拆解或芯片外观剖面，提供数据表端子图。",
+      "精确并联芯片数、每个内部栅电阻、芯片互连位置未公开；公开数据含 preliminary 标记，量产设计再核最新版。"
+    ],
+    "related": [
+      "I03",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "A02",
+      "A03"
+    ]
+  }
 }

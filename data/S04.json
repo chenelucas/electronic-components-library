@@ -70,5 +70,386 @@
     "S03",
     "EX14",
     "EX15"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "SiC级联场效应晶体管",
+      "SiC Cascode FET",
+      "SiC JFET + Si MOSFET"
+    ],
+    "applications": [
+      "储能及工业高频功率桥，便于使用硅MOS型外部驱动接口",
+      "高压PFC与Boost开关",
+      "高压DAB、SRC或LLC桥臂",
+      "需评估外端反向导通和Kelvin驱动的高压变换级"
+    ],
+    "summary": "SiC Cascode把常开高压SiC JFET与常关低压硅MOSFET按级联方式组合，使外部单个G端在零偏时关断。需要区分高压芯片、内部X节点和低压硅MOS端；反向路径内含硅体二极管，所以不能说它没有体二极管或恢复电荷。",
+    "appearance": {
+      "pins": "常见外G、D、S及KS；UF3C120040K4S特殊顺序D1、S2、KS3、G4，务必按原厂。",
+      "packages": "TO247-4、TO247-3及复合功率封装",
+      "notes": "外部G驱动低压硅MOS，与SiC JFET门端不是同一节点；KS是驱动源参考。"
+    },
+    "structure": [
+      {
+        "region": "HV SiC JFET",
+        "description": "D直接接外D，S接内部X；其门极接外S参考，具体可包含内部电阻。"
+      },
+      {
+        "region": "LV硅MOSFET",
+        "description": "D接X、S接外S、G接外部G，通常增强型。"
+      },
+      {
+        "region": "内部X节点",
+        "description": "LV关断时随高压级电容/漏电升高，使JFET相对源门压变负而关断。"
+      },
+      {
+        "region": "LV硅MOS体二极管",
+        "description": "阳极接外S、阴极接X；反向端电流可由此经高压级到外D。"
+      },
+      {
+        "region": "寄生与互连",
+        "description": "两裸片互连电感、电容及共同源布局会影响动态内节点电压。"
+      },
+      {
+        "region": "Kelvin源",
+        "description": "有四端封装时驱动返回独立于大电流源引脚；须按型号连接。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "SiC Cascode电路与封装组织",
+        "url": "https://www.onsemi.com/download/application-notes/pdf/and90328-d.pdf",
+        "locator": "p1 Fig.1–2",
+        "caption": "标明两管内部节点X及实际门极连接。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+      },
+      {
+        "title": "Cascode开关过程",
+        "url": "https://www.onsemi.com/download/application-notes/pdf/and90328-d.pdf",
+        "locator": "p2–3；Fig.5–6",
+        "caption": "高压JFET随LV硅MOS内部节点偏置开关。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+      },
+      {
+        "title": "具体端子定义",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/uf3c120040k4s-d.pdf",
+        "locator": "p1及封装图",
+        "caption": "UF3C120040K4S端子顺序不同于常用TO247-4。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+      }
+    ],
+    "working": [
+      {
+        "state": "外部正向关断",
+        "description": "LV MOS关断后X略抬高，HV JFET栅相对其源为负，夹断通道；高压大部分由HV JFET承受。"
+      },
+      {
+        "state": "外部正向导通",
+        "description": "正偏外部G打开LV MOS，X接近S，JFET门源偏置接近0并开放；传统电流D→HV JFET→X→LV MOS→S。"
+      },
+      {
+        "state": "外部反向门关断",
+        "description": "外S高于外D时，LV MOS体二极管可S→X导通，JFET在相应内部偏置下允许X→D；反向还须考虑栅PN结及寄生。"
+      },
+      {
+        "state": "外部反向门导通",
+        "description": "LV MOS通道已打开，可减少反向压降；HV JFET反向导通依实际内节点。"
+      },
+      {
+        "state": "换流",
+        "description": "X节点应力、硅体二极管恢复与高压级非线性电容共同决定端口动态；不能按单一理想MOS推断全部内部应力。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "V_{DS,max}",
+        "zh": "漏源耐压",
+        "en": "Drain-source voltage",
+        "unit": "V",
+        "meaning": "关断状态下的漏源耐压上限。",
+        "factors": "结温、端电场结构及实际过冲。",
+        "read": "查看绝对最大额定值、击穿的测试电流与栅偏置、推荐母线裕量。",
+        "misconception": "不能把绝对最大值作为推荐连续工作母线或雪崩允许值。"
+      },
+      {
+        "symbol": "I_D / I_{DM}",
+        "zh": "连续/脉冲漏极电流",
+        "en": "Continuous/pulsed drain current",
+        "unit": "A",
+        "meaning": "指定热边界和脉宽下的额定端电流。",
+        "factors": "热阻、壳温、封装载流、占空比、SOA。",
+        "read": "在额定表中核对Tc/Tj、脉宽、SOA和实际动态应力。",
+        "misconception": "封装额定或理论电流均不等于可长期工作峰值。"
+      },
+      {
+        "symbol": "V_{GS(ext)}",
+        "zh": "外部门源电压",
+        "en": "External gate-source voltage",
+        "unit": "V",
+        "meaning": "对低压硅MOS栅的驱动与绝对极限。",
+        "factors": "驱动回路、LV MOS栅氧、寄生门极过冲。",
+        "read": "看原厂具体驱动建议和外部门源最大值；不能等同HV JFET的内栅压。",
+        "misconception": "常见较宽栅驱动范围不意味着±极限可持续当工作值。"
+      },
+      {
+        "symbol": "V_{GS(th)}",
+        "zh": "栅阈值",
+        "en": "Gate threshold voltage",
+        "unit": "V",
+        "meaning": "指定极小漏电流条件下的门槛。",
+        "factors": "温度、体区、界面陷阱、器件分布。",
+        "read": "看测试ID、VDS、温度以及Rds在实际门压的保证值。",
+        "misconception": "门槛不等于完全导通驱动电压。"
+      },
+      {
+        "symbol": "R_{DS(on)}",
+        "zh": "导通电阻",
+        "en": "On-state drain-source resistance",
+        "unit": "mΩ",
+        "meaning": "指定门压及电流下的端子电阻。",
+        "factors": "沟道、JFET区、漂移层、接触、温度与封装。",
+        "read": "核实典型/最大值和指定VGS、ID、结温，再看温度曲线。",
+        "misconception": "低温或典型值不是全部运行场景的保证。"
+      },
+      {
+        "symbol": "Q_g / Q_{gd}",
+        "zh": "总栅电荷/米勒电荷",
+        "en": "Total gate charge / gate-drain charge",
+        "unit": "nC",
+        "meaning": "指定开关轨迹中驱动器须搬运的电荷及其中的米勒段。",
+        "factors": "母线、负载、门压、寄生与门漏电容。",
+        "read": "以Qg曲线和相应VDS、ID、目标驱动电压为条件；比较同工况。",
+        "misconception": "总Qg不是电容常数，也不等于全部开关损耗。"
+      },
+      {
+        "symbol": "C_{oss}, Q_{oss}, E_{oss}",
+        "zh": "输出电容、输出电荷、储能",
+        "en": "Output capacitance, output charge, stored energy",
+        "unit": "pF / nC / µJ",
+        "meaning": "输出端非线性电容、电荷/储能的不同描述；数据随端电压变化。",
+        "factors": "耗尽区、电压、结构、温度、测量法。",
+        "read": "分别寻找C-V、Q-V、E-V曲线及栅状态；三者不能用一点的Coss直接替代。",
+        "misconception": "不能因为Qrr为零就把Qoss或换流损耗视作零。"
+      },
+      {
+        "symbol": "V_{FSD} / Q_{rr}",
+        "zh": "复合端口反向导通及恢复",
+        "en": "Terminal reverse voltage/recovery",
+        "unit": "V / nC",
+        "meaning": "低压MOS体二极管及HV JFET通路共同形成第三象限行为，端口电荷含位移项。",
+        "factors": "MOS门状态、di/dt、IF、Tj、X节点与Coss。",
+        "read": "严格使用型号指定测试条件，对比开门和关门的Vsd曲线。",
+        "misconception": "SiC高压级无MOS体二极管不代表复合端口Qrr=0。"
+      },
+      {
+        "symbol": "E_{on}, E_{off}",
+        "zh": "开通/关断能量",
+        "en": "Turn-on / turn-off energy",
+        "unit": "µJ",
+        "meaning": "指定双脉冲条件下一次开关过渡的能量。",
+        "factors": "母线、负载、电感、温度、门阻、共源电感、对管与死区。",
+        "read": "按原厂E-I/E-Rg曲线及测试条件阅读，软开关不能直接套用硬开关图。",
+        "misconception": "不是恒定损耗，也不是Eoss或Qg的同义词。"
+      },
+      {
+        "symbol": "t_{SC} / SOA",
+        "zh": "短路耐受与安全工作区",
+        "en": "Short-circuit withstand / safe operating area",
+        "unit": "µs / A,V",
+        "meaning": "指定母线、栅压、温度等条件的故障耐受范围。",
+        "factors": "沟道电流密度、温度、保护速度、封装。",
+        "read": "仅采用原厂明确给出的实验条件/保证值，未给出时视为未验证。",
+        "misconception": "SiC/GaN宽禁带材料不意味着通用短路耐量。"
+      },
+      {
+        "symbol": "T_j / R_{θJC}",
+        "zh": "结温/结壳热阻",
+        "en": "Junction temperature / junction-to-case thermal resistance",
+        "unit": "°C / K/W",
+        "meaning": "芯片允许结温与规定热流路径的温差关系。",
+        "factors": "封装、界面热阻、散热路径、瞬态热容。",
+        "read": "同时看绝对最大Tj、RθJC/瞬态Zθ、实际壳温定义和降额条件。",
+        "misconception": "不是环境温度，也不能直接把任意RθJA套到不同PCB。"
+      },
+      {
+        "symbol": "V_X",
+        "zh": "内部节点电压（概念量）",
+        "en": "Internal cascode node voltage",
+        "unit": "V",
+        "meaning": "控制HV JFET实际栅源偏置的复合内节点。",
+        "factors": "JFET阈值、低压MOS耐压、电容、寄生电感。",
+        "read": "查原厂级联说明和内部可靠性边界；不外接或从端口稳态值推定峰值。",
+        "misconception": "不能把外D–S总耐压视作低压MOS内部单管耐压。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "导通电阻与温度/电流",
+        "description": "数据表Rds是两级及互连的总端口电阻。",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/uf3c120040k4s-d.pdf",
+        "locator": "p4 Fig.5"
+      },
+      {
+        "title": "反向恢复与温度",
+        "description": "关注LV硅体结、电容和原厂给定换流条件。",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/uf3c120040k4s-d.pdf",
+        "locator": "p7 Fig.22"
+      },
+      {
+        "title": "内部开关电容耦合",
+        "description": "控制端口与高压级可有内节点动态，不把MOS外栅的VGS曲线误作内JFET栅压。",
+        "source": "https://www.onsemi.com/download/application-notes/pdf/and90328-d.pdf",
+        "locator": "p3 Fig.5–6"
+      }
+    ],
+    "strengths": [
+      "外部零栅偏可关断，改善原生常开JFET对外部负压的依赖。",
+      "兼顾纵向高压JFET与较成熟的硅MOS外栅接口。",
+      "器件提供组合端口的原厂电阻、换流和封装数据，便于与其他技术在同工况比较。"
+    ],
+    "limitations": [
+      "复合内部节点与硅MOS体二极管不可忽略。",
+      "门源绝对最大值不等于推荐值；高压JFET仍不能由外部G直接控制。",
+      "封装寄生和内节点的动态耦合影响EMI及可靠性。",
+      "不能从无高压MOS栅氧推断整体不存在栅氧失效模式。"
+    ],
+    "failures": [
+      {
+        "symptom": "复合器件异常关断尖峰",
+        "cause": "外部功率回路与X节点非线性电容/互连耦合",
+        "sensitive": "Coss、回路电感、关断门阻"
+      },
+      {
+        "symptom": "外部栅损坏",
+        "cause": "低压硅MOS氧化层承受过冲",
+        "sensitive": "VGSS、Kelvin、门阻"
+      },
+      {
+        "symptom": "反向死区损耗过高",
+        "cause": "误认为复合结构无硅二极管或Qrr=0",
+        "sensitive": "V_FSD、IF、Qrr、死区"
+      },
+      {
+        "symptom": "热态电阻/温升超估",
+        "cause": "只按HV裸片特性或25℃典型端口Rds",
+        "sensitive": "Rds(T)、热路径"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "器件",
+        "结构和载流",
+        "栅控与零偏",
+        "反向路径",
+        "特点与用途"
+      ],
+      "rows": [
+        [
+          "SiC Cascode",
+          "SiC常开JFET+Si常关MOS",
+          "外部零偏关；驱动LV MOS",
+          "LV体PN结+HV通道",
+          "复合端口高压开关"
+        ],
+        [
+          "原生SiC JFET",
+          "PN栅纵向沟道",
+          "常开较常见，负门压关",
+          "反向沟道；门结影响",
+          "需要独立模式和关断驱动验证"
+        ],
+        [
+          "原生SiC MOSFET",
+          "氧化物栅+SiC沟道",
+          "常关",
+          "SiC体PN结及沟道",
+          "栅压/氧化层需按型号"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "onsemi",
+        "part": "UF3C120040K4S",
+        "package": "TO247-4 Case 340AN",
+        "specs": [
+          {
+            "parameter": "VDSS",
+            "value": "1200 V",
+            "kind": "绝对最大值",
+            "conditions": "关断"
+          },
+          {
+            "parameter": "RDS(on)",
+            "value": "35 mΩ typ；45 mΩ max",
+            "kind": "典型/最大",
+            "conditions": "VGS=12 V、ID=40 A、Tj=25°C"
+          },
+          {
+            "parameter": "VGSS",
+            "value": "−25…+25 V",
+            "kind": "直流绝对最大值",
+            "conditions": "外部硅MOS栅，非推荐范围"
+          },
+          {
+            "parameter": "VGS(th)",
+            "value": "4–6 V",
+            "kind": "最小/最大值",
+            "conditions": "VDS=5 V、ID=10 mA"
+          },
+          {
+            "parameter": "VFSD",
+            "value": "1.5 V typ；2 V max",
+            "kind": "典型/最大",
+            "conditions": "VGS=0 V、IS=20 A、Tj=25°C"
+          },
+          {
+            "parameter": "Qrr",
+            "value": "358 nC",
+            "kind": "典型值",
+            "conditions": "VDS=800 V、IS=40 A、VGS=−5 V、Rg=10 Ω、di/dt=2400 A/µs、Tj=25°C"
+          }
+        ],
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/uf3c120040k4s-d.pdf",
+        "revision": "Rev.2，2025-03",
+        "locator": "pp1–3 绝对最大值及电气特性",
+        "structureStatus": "原厂级联技术及型号资料；AND90328提供原理拓扑，不提供该器件真实剖面。"
+      }
+    ],
+    "references": [
+      {
+        "title": "UF3C120040K4S datasheet",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/uf3c120040k4s-d.pdf",
+        "manufacturer": "onsemi",
+        "revision": "Rev.2 2025-03",
+        "locator": "pp1–3；p4 Fig.5；p7 Fig.22",
+        "scope": "实际端口规格、温度/恢复"
+      },
+      {
+        "title": "SiC Cascode技术说明",
+        "url": "https://www.onsemi.com/download/application-notes/pdf/and90328-d.pdf",
+        "manufacturer": "onsemi",
+        "revision": "AND90328/D Rev.2 2025-05",
+        "locator": "p1 Fig.1–2，pp2–3",
+        "scope": "两级内连接和开关"
+      },
+      {
+        "title": "SiC JFET基础说明",
+        "url": "https://www.onsemi.com/download/application-notes/pdf/and90329-d.pdf",
+        "manufacturer": "onsemi",
+        "revision": "AND90329/D Rev.1 2025-02",
+        "locator": "p1 Fig.1",
+        "scope": "高压原生级的PN栅"
+      }
+    ],
+    "gaps": [
+      "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。",
+      "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。",
+      "未获得可合法转载该实际级联芯片互连及内部X节点可靠性实测细节；仅以原厂等效结构图解释。"
+    ],
+    "related": [
+      "S01",
+      "S02",
+      "S03",
+      "N03",
+      "D05"
+    ]
+  }
 }

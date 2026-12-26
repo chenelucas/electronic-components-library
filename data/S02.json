@@ -117,5 +117,400 @@
     "M02",
     "M03",
     "M04"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "沟槽型SiC MOSFET",
+      "Trench SiC MOSFET",
+      "双沟槽碳化硅MOSFET"
+    ],
+    "applications": [
+      "组串逆变器或储能高压母线桥臂",
+      "DAB和谐振DC/DC高压侧",
+      "高功率密度OBC/工业电源",
+      "三相电机驱动与有源整流"
+    ],
+    "summary": "沟槽栅把反型沟道布置在蚀刻沟槽的侧壁，电流转入下方垂直漂移区。通过单元节距、沟道及屏蔽结构优化导通阻抗与栅氧场；双沟槽是具体结构而非全部沟槽工艺的统称。",
+    "appearance": {
+      "pins": "G、D、S；部分封装增加Kelvin KS。SCT3040KL：1 G、2 D、3 S。",
+      "packages": "TO-247N、TO-247-4、模块和高功率表贴",
+      "notes": "以产品端口图为准；沟槽和屏蔽形状不能由封装或Rds推断。"
+    },
+    "structure": [
+      {
+        "region": "源区与p体区",
+        "description": "n+源/p体接触源金属；p体与漂移层仍构成PN体二极管。"
+      },
+      {
+        "region": "栅沟槽",
+        "description": "栅电极由沟槽氧化层与半导体隔离；栅沟槽侧壁的体区形成反型沟道。"
+      },
+      {
+        "region": "ROHM双沟槽的源沟槽",
+        "description": "另一个接源的沟槽对栅沟槽底部场分布进行屏蔽；这是第三代示意，不代表所有厂商。"
+      },
+      {
+        "region": "沟槽底角/屏蔽",
+        "description": "槽角和底部在关断大电场下需控制氧化物应力；部分工艺采用深p型屏蔽区。"
+      },
+      {
+        "region": "n−漂移区与背面D",
+        "description": "垂直漂移层负责承压与导通，漏极背面连接。"
+      },
+      {
+        "region": "体PN结及寄生元件",
+        "description": "PN二极管、栅漏电容、输出电容和寄生晶体管均需保留在电气解释中。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "ROHM第三代双沟槽比较",
+        "url": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/common/sic_appli-e.pdf",
+        "locator": "p23 Fig.3-17 / Tab.3-1",
+        "caption": "源沟槽与栅沟槽分别承担场屏蔽和沟道控制。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+      },
+      {
+        "title": "型号封装与端口",
+        "url": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct3040kl-e.pdf",
+        "locator": "p1及尺寸图",
+        "caption": "SCT3040KL TO-247N；不可据外形识别沟槽几何。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+      },
+      {
+        "title": "其他厂商沟槽技术",
+        "url": "https://www.infineon.com/technology/coolsic-technology-details",
+        "locator": "CoolSiC MOSFET technology",
+        "caption": "用于说明存在其他栅场屏蔽工艺；非ROHM型号剖面。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+      }
+    ],
+    "working": [
+      {
+        "state": "阻断",
+        "description": "关断门压下侧壁无反型导电沟道，耗尽漂移层使正向VDS承压，屏蔽降低敏感氧化区域电场。"
+      },
+      {
+        "state": "正向导通",
+        "description": "正门压在侧壁p体形成电子通道；电子S→D，传统电流D→S。"
+      },
+      {
+        "state": "死区反向",
+        "description": "关断且VSD达到体PN正向条件时体二极管可承载S→D。"
+      },
+      {
+        "state": "同步反向",
+        "description": "正栅压让已形成沟道可双向导电，实际分流依赖各路径压降。"
+      },
+      {
+        "state": "换流",
+        "description": "栅电荷、Cgd、Coss和电感耦合控制电压速度；不能因Trench名称推断Qrr、短路或雪崩值。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "V_{DS,max}",
+        "zh": "漏源耐压",
+        "en": "Drain-source voltage",
+        "unit": "V",
+        "meaning": "关断状态下的漏源耐压上限。",
+        "factors": "结温、端电场结构及实际过冲。",
+        "read": "查看绝对最大额定值、击穿的测试电流与栅偏置、推荐母线裕量。",
+        "misconception": "不能把绝对最大值作为推荐连续工作母线或雪崩允许值。"
+      },
+      {
+        "symbol": "I_D / I_{DM}",
+        "zh": "连续/脉冲漏极电流",
+        "en": "Continuous/pulsed drain current",
+        "unit": "A",
+        "meaning": "指定热边界和脉宽下的额定端电流。",
+        "factors": "热阻、壳温、封装载流、占空比、SOA。",
+        "read": "在额定表中核对Tc/Tj、脉宽、SOA和实际动态应力。",
+        "misconception": "封装额定或理论电流均不等于可长期工作峰值。"
+      },
+      {
+        "symbol": "V_{GS} / V_{GS,abs}",
+        "zh": "门极电压及绝对极限",
+        "en": "Gate-source voltage / absolute maximum",
+        "unit": "V",
+        "meaning": "工作驱动与栅氧允许极限彼此独立。",
+        "factors": "栅氧场、温度、回路过冲与栅源寄生电感。",
+        "read": "区分推荐驱动、电压绝对最大值及暂态限制。",
+        "misconception": "不能以氧化层绝对最大值作为正常驱动设定。"
+      },
+      {
+        "symbol": "V_{GS(th)}",
+        "zh": "栅阈值",
+        "en": "Gate threshold voltage",
+        "unit": "V",
+        "meaning": "指定极小漏电流条件下的门槛。",
+        "factors": "温度、体区、界面陷阱、器件分布。",
+        "read": "看测试ID、VDS、温度以及Rds在实际门压的保证值。",
+        "misconception": "门槛不等于完全导通驱动电压。"
+      },
+      {
+        "symbol": "R_{DS(on)}",
+        "zh": "导通电阻",
+        "en": "On-state drain-source resistance",
+        "unit": "mΩ",
+        "meaning": "指定门压及电流下的端子电阻。",
+        "factors": "沟道、JFET区、漂移层、接触、温度与封装。",
+        "read": "核实典型/最大值和指定VGS、ID、结温，再看温度曲线。",
+        "misconception": "低温或典型值不是全部运行场景的保证。"
+      },
+      {
+        "symbol": "Q_g / Q_{gd}",
+        "zh": "总栅电荷/米勒电荷",
+        "en": "Total gate charge / gate-drain charge",
+        "unit": "nC",
+        "meaning": "指定开关轨迹中驱动器须搬运的电荷及其中的米勒段。",
+        "factors": "母线、负载、门压、寄生与门漏电容。",
+        "read": "以Qg曲线和相应VDS、ID、目标驱动电压为条件；比较同工况。",
+        "misconception": "总Qg不是电容常数，也不等于全部开关损耗。"
+      },
+      {
+        "symbol": "C_{oss}, Q_{oss}, E_{oss}",
+        "zh": "输出电容、输出电荷、储能",
+        "en": "Output capacitance, output charge, stored energy",
+        "unit": "pF / nC / µJ",
+        "meaning": "输出端非线性电容、电荷/储能的不同描述；数据随端电压变化。",
+        "factors": "耗尽区、电压、结构、温度、测量法。",
+        "read": "分别寻找C-V、Q-V、E-V曲线及栅状态；三者不能用一点的Coss直接替代。",
+        "misconception": "不能因为Qrr为零就把Qoss或换流损耗视作零。"
+      },
+      {
+        "symbol": "V_{SD} / Q_{rr}",
+        "zh": "反向导通压降/恢复电荷",
+        "en": "Source-drain voltage / reverse recovery charge",
+        "unit": "V / nC",
+        "meaning": "反向电流通道的压降及关断恢复所涉及端电荷。",
+        "factors": "栅状态、体PN结/沟道、温度、di/dt与输出电容。",
+        "read": "看测量方向、门压、IF、di/dt和母线，区别位移电流与少子贡献。",
+        "misconception": "SiC MOSFET仍有体二极管，不可把Qrr视为必然零。"
+      },
+      {
+        "symbol": "E_{on}, E_{off}",
+        "zh": "开通/关断能量",
+        "en": "Turn-on / turn-off energy",
+        "unit": "µJ",
+        "meaning": "指定双脉冲条件下一次开关过渡的能量。",
+        "factors": "母线、负载、电感、温度、门阻、共源电感、对管与死区。",
+        "read": "按原厂E-I/E-Rg曲线及测试条件阅读，软开关不能直接套用硬开关图。",
+        "misconception": "不是恒定损耗，也不是Eoss或Qg的同义词。"
+      },
+      {
+        "symbol": "t_{SC} / SOA",
+        "zh": "短路耐受与安全工作区",
+        "en": "Short-circuit withstand / safe operating area",
+        "unit": "µs / A,V",
+        "meaning": "指定母线、栅压、温度等条件的故障耐受范围。",
+        "factors": "沟道电流密度、温度、保护速度、封装。",
+        "read": "仅采用原厂明确给出的实验条件/保证值，未给出时视为未验证。",
+        "misconception": "SiC/GaN宽禁带材料不意味着通用短路耐量。"
+      },
+      {
+        "symbol": "T_j / R_{θJC}",
+        "zh": "结温/结壳热阻",
+        "en": "Junction temperature / junction-to-case thermal resistance",
+        "unit": "°C / K/W",
+        "meaning": "芯片允许结温与规定热流路径的温差关系。",
+        "factors": "封装、界面热阻、散热路径、瞬态热容。",
+        "read": "同时看绝对最大Tj、RθJC/瞬态Zθ、实际壳温定义和降额条件。",
+        "misconception": "不是环境温度，也不能直接把任意RθJA套到不同PCB。"
+      },
+      {
+        "symbol": "C_{rss}",
+        "zh": "反向传输电容",
+        "en": "Reverse transfer capacitance",
+        "unit": "pF",
+        "meaning": "等效门漏电容，门极受漏极电压变化耦合。",
+        "factors": "沟槽几何、屏蔽、耗尽与VDS。",
+        "read": "看Crss-VDS非线性曲线以及实际门源过冲。",
+        "misconception": "较低Crss仍不能代替正确布局和驱动回路。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "沟槽与平面寄生电阻",
+        "description": "同代技术对照说明沟槽可改善单元导通结构；不同电压和芯片面积不能直接排名。",
+        "source": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/common/sic_appli-e.pdf",
+        "locator": "p23 Fig.3-17 / Tab.3-1"
+      },
+      {
+        "title": "Rds与实际VGS/结温",
+        "description": "SCT3040KL 18V门压条件的电阻需与热态曲线一起阅读。",
+        "source": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct3040kl-e.pdf",
+        "locator": "p9 Fig.15–17"
+      },
+      {
+        "title": "第三象限和恢复条件",
+        "description": "数据表给定IS、VGS和di/dt；对管开关损耗还受测试回路影响。",
+        "source": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct3040kl-e.pdf",
+        "locator": "p4 体二极管特性"
+      },
+      {
+        "title": "Kelvin源寄生",
+        "description": "不同沟槽产品均应独立验证共源寄生电感。",
+        "source": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/common/sic_appli-e.pdf",
+        "locator": "p26–27 Fig.3-22,24,25"
+      }
+    ],
+    "strengths": [
+      "纵向侧壁沟道允许更紧凑的有效单元设计。",
+      "高压漂移区和低导通阻抗适合高压高功率级。",
+      "栅场屏蔽若设计良好有助于降低局部高场；实际效果以型号数据为准。"
+    ],
+    "limitations": [
+      "槽底氧化层的高场管理与工艺可靠性须确认；不能从结构名称推定寿命。",
+      "仍含PN体二极管，死区导通压降及恢复不可忽略。",
+      "推荐门压随系列变化，短路耐量没有通用值。",
+      "高dv/dt布局、共源电感及实际结温直接影响可靠性。"
+    ],
+    "failures": [
+      {
+        "symptom": "栅氧击穿/漏电上升",
+        "cause": "沟槽角部高场、门压过冲或不当长期偏置",
+        "sensitive": "VGSS、驱动、栅场及原厂可靠性文件"
+      },
+      {
+        "symptom": "对管误开通",
+        "cause": "米勒电流与共源电感扰动关断门压",
+        "sensitive": "Crss、Rg、门压和布局"
+      },
+      {
+        "symptom": "死区发热及尖峰",
+        "cause": "体二极管压降、恢复与电容换流叠加",
+        "sensitive": "VSD、Qrr、Qoss、死区"
+      },
+      {
+        "symptom": "过流损坏",
+        "cause": "故障电流与保护速度超出实际产品耐量",
+        "sensitive": "SOA、tSC、Tj"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "器件",
+        "结构和载流",
+        "栅控与零偏",
+        "反向路径",
+        "特点与用途"
+      ],
+      "rows": [
+        [
+          "双沟槽SiC MOSFET",
+          "栅沟槽侧壁+源沟槽屏蔽",
+          "增强型、氧化物栅",
+          "PN体结+沟道",
+          "具体ROHM结构，低导通电阻目标"
+        ],
+        [
+          "平面SiC MOSFET",
+          "表面沟道与JFET狭颈",
+          "增强型、氧化物栅",
+          "PN体结+沟道",
+          "成熟结构，设计需考虑狭颈"
+        ],
+        [
+          "不同厂商沟槽",
+          "侧壁沟道及各自屏蔽",
+          "核各产品门压",
+          "通常体PN结+沟道",
+          "不能直接套用双沟槽图或可靠性"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "ROHM",
+        "part": "SCT3040KL / SCT3040KLGC11",
+        "package": "TO-247N",
+        "specs": [
+          {
+            "parameter": "VDSS",
+            "value": "1200 V",
+            "kind": "绝对最大值",
+            "conditions": "关断"
+          },
+          {
+            "parameter": "RDS(on)",
+            "value": "40 mΩ typ；52 mΩ max",
+            "kind": "典型/最大",
+            "conditions": "VGS=18 V，ID=20 A，Tvj=25°C"
+          },
+          {
+            "parameter": "VGS",
+            "value": "关断0 V，导通+18 V",
+            "kind": "推荐工作值",
+            "conditions": "数据表p1；绝对DC −4～+22 V 不等于推荐值"
+          },
+          {
+            "parameter": "Qg",
+            "value": "107 nC",
+            "kind": "典型值",
+            "conditions": "VDS=600 V，ID=20 A，VGS=18 V"
+          },
+          {
+            "parameter": "Coss",
+            "value": "76 pF",
+            "kind": "典型值",
+            "conditions": "VDS=800 V，VGS=0 V，1 MHz"
+          },
+          {
+            "parameter": "VSD",
+            "value": "3.2 V",
+            "kind": "典型值",
+            "conditions": "VGS=0 V，IS=20 A，Tvj=25°C"
+          }
+        ],
+        "source": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct3040kl-e.pdf",
+        "revision": "Rev.006，2022-11-13",
+        "locator": "pp1–4 电气特性",
+        "structureStatus": "产品页与ROHM第三代双沟槽技术资料关联；无可复用型号实测微观结构图。"
+      }
+    ],
+    "references": [
+      {
+        "title": "SCT3040KL产品页",
+        "url": "https://www.rohm.com/products/sic-power-devices/sic-mosfet/sct3040kl-product",
+        "manufacturer": "ROHM",
+        "revision": "网页未标版次",
+        "locator": "产品类别/型号",
+        "scope": "原厂沟槽分类"
+      },
+      {
+        "title": "SCT3040KL datasheet",
+        "url": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct3040kl-e.pdf",
+        "manufacturer": "ROHM",
+        "revision": "Rev.006 2022-11-13",
+        "locator": "pp1–4，9",
+        "scope": "型号条件及曲线"
+      },
+      {
+        "title": "SiC应用手册",
+        "url": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/common/sic_appli-e.pdf",
+        "manufacturer": "ROHM",
+        "revision": "No.63AN102E Rev.003 2020.11",
+        "locator": "p23 Fig.3-17/p26–27",
+        "scope": "双沟槽技术和驱动寄生"
+      },
+      {
+        "title": "CoolSiC技术",
+        "url": "https://www.infineon.com/technology/coolsic-technology-details",
+        "manufacturer": "Infineon",
+        "revision": "网页未标版次",
+        "locator": "MOSFET technology",
+        "scope": "其他工艺参照，不能代替ROHM资料"
+      }
+    ],
+    "gaps": [
+      "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。",
+      "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。",
+      "不同厂商沟槽屏蔽几何与工艺不宜凭电气性能推断，原厂未公开尺寸则不填写。"
+    ],
+    "related": [
+      "S01",
+      "S03",
+      "S04",
+      "D05",
+      "M02"
+    ]
+  }
 }

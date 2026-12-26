@@ -63,5 +63,274 @@
     "R04",
     "R05",
     "R06"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "双二极管整流模块",
+      "共阴/共阳双管",
+      "二极管串联模块",
+      "Dual diode module",
+      "Common cathode / common anode / doubler diode module",
+      "ADD-A-PAK"
+    ],
+    "applications": [
+      "中心抽头变压器次级共阴整流：两半绕组交替接正输出",
+      "中心抽头负压电源：共阳结构汇合负输出",
+      "高压直流链路半个整流桥臂：利用同向串联中点",
+      "功率电源多路阻断/续流：在接法与恢复速度匹配时整合两支路"
+    ],
+    "summary": "同一壳体内两只二极管可共享阴极、共享阳极，或以一只阴极接另一只阳极形成串联中点；外形相近而通电路径完全不同，必须先看原厂内接线图。",
+    "appearance": {
+      "pins": "共阴：A1、A2、K；共阳：A、K1、K2；串联：A1→中点（K1=A2）→K2。独立双管可能为四端。",
+      "packages": "三端螺栓式 ADD-A-PAK（TO-240AA）、INT-A-PAK、单独绝缘壳体及较小共阴双管 TO-247。",
+      "notes": "Vishay VSK91 家族内 D/C/J/E 为不同电路代码，不能用封装或脚号外观推断极性。"
+    },
+    "structure": [
+      {
+        "region": "共阴",
+        "description": "两只二极管阴极连为共同K；导通源从任一阳极流向共同输出。"
+      },
+      {
+        "region": "共阳",
+        "description": "两只阳极连为共同A；电流从共端分别流向两阴极。"
+      },
+      {
+        "region": "串联中点",
+        "description": "D1阴极与D2阳极连在一起。在三端拓扑里两个外端为正向串接，中点另引出；不等同供相同方向并联电流。"
+      },
+      {
+        "region": "绝缘热路",
+        "description": "两个芯片可装在共用覆铜陶瓷基板上；连接岛与终端决定电路极性。VSK91 使用公开资料所示外露 DBC 型热路，底部电气隔离与热路需查看该型号说明。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "原厂四种接线代码",
+        "url": "https://www.vishay.com/docs/94627/vs-vsk91.pdf#page=7",
+        "locator": "p.7 Circuit Configuration",
+        "caption": "D 倍压/串联、C 共阴、J 共阳、E 单二极管；按图识别端子。"
+      },
+      {
+        "title": "双管模块实物及封装",
+        "url": "https://www.vishay.com/docs/94627/vs-vsk91.pdf#page=1",
+        "locator": "p.1",
+        "caption": "ADD-A-PAK 外观、三颗主端接点与安装结构。"
+      }
+    ],
+    "working": [
+      {
+        "state": "共阴中心抽头整流",
+        "description": "次级A1相对于中心抽头为正时 A1→D1→K→负载→抽头；次级A2正半周改由D2。另一只承受两半绕组电位差。"
+      },
+      {
+        "state": "共阳中心抽头负压整流",
+        "description": "负载电流从抽头经负载进入共阳端，再经当前电位较低的阴极支路返回次级绕组。"
+      },
+      {
+        "state": "串联模块用作桥臂",
+        "description": "中点连接交流相；相较正时经上二极管到正母线，较负时负母线经下二极管回到中点。无需并联短接。"
+      },
+      {
+        "state": "换流和同时导通",
+        "description": "取决于实际源阻抗/负载。当两阳极或两阴极共同激励时可能同时通流；不能假定自然均流。PN快速/工频恢复与肖特基应分别选型。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "IF(AV)",
+        "zh": "平均正向电流",
+        "en": "Average forward current",
+        "unit": "A",
+        "meaning": "规定导通角下某只二极管的平均电流。",
+        "factors": "壳温与共享热路。",
+        "read": "核对 per diode 和180°半正弦工况。",
+        "misconception": "不能把共用端子允许总电流自动设为2倍单管。"
+      },
+      {
+        "symbol": "IF(RMS)",
+        "zh": "有效值正向电流",
+        "en": "RMS forward current",
+        "unit": "A",
+        "meaning": "用于互连及电阻热应力的有效电流。",
+        "factors": "通流波形、峰值、内部端子。",
+        "read": "读取最大RMS与平均值的不同条件。",
+        "misconception": "平均额定通过不表示RMS也通过。"
+      },
+      {
+        "symbol": "VRRM",
+        "zh": "重复峰值反向电压",
+        "en": "Repetitive peak reverse voltage",
+        "unit": "V",
+        "meaning": "每支路反向阻断极限。",
+        "factors": "中心抽头两半绕组幅值、寄生过冲、温度。",
+        "read": "需要逐支路核对。",
+        "misconception": "串联结构不是简单把两只额定相加来得到动态均压保证。"
+      },
+      {
+        "symbol": "VF",
+        "zh": "正向压降",
+        "en": "Forward voltage",
+        "unit": "V",
+        "meaning": "单支路导通电压。",
+        "factors": "电流/结温/结构。",
+        "read": "找指定电流温度和max/typ列。",
+        "misconception": "不能将共用端两支路的压降相加来表示单向通路。"
+      },
+      {
+        "symbol": "IFSM",
+        "zh": "非重复浪涌",
+        "en": "Non-repetitive forward surge",
+        "unit": "A",
+        "meaning": "规定单次脉冲峰值。",
+        "factors": "脉宽及初始温度。",
+        "read": "按原厂单支路冲击数据。",
+        "misconception": "不可长期重复使用浪涌额定。"
+      },
+      {
+        "symbol": "ZthJC",
+        "zh": "瞬态结壳热阻抗",
+        "en": "Transient thermal impedance",
+        "unit": "K/W",
+        "meaning": "反映热容引起的加热时长依赖。",
+        "factors": "器件面积、基板、互相热耦合。",
+        "read": "确认曲线针对每只及边界条件。",
+        "misconception": "单支路Zth不能无条件代表两只同时损耗的温升。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "正向额定条件",
+        "description": "VSK91 用180°半正弦电流并注明壳温，100A等级与157A RMS分别限定，不可混为总输出。",
+        "source": "https://www.vishay.com/docs/94627/vs-vsk91.pdf",
+        "locator": "p.1–2"
+      },
+      {
+        "title": "瞬态热阻抗",
+        "description": "横轴加热时长、纵轴ZthJC；短脉冲时热容尚未完全充热，随持续时间上升，最终接近稳态热阻。",
+        "source": "https://www.vishay.com/docs/94627/vs-vsk91.pdf",
+        "locator": "Fig.11, p.6"
+      }
+    ],
+    "strengths": [
+      "可缩短中心抽头整流或高压桥臂接线",
+      "统一外壳减少机械安装点",
+      "每只二极管独立的有效值/压降/温度应力可直接匹配模块接线"
+    ],
+    "limitations": [
+      "内部电路固定，不能将任意共阳模块改作共阴",
+      "热/电流在共端耦合；不能由两只额定简单相加",
+      "工频PN模块不一定满足高频整流和快速恢复要求"
+    ],
+    "failures": [
+      {
+        "symptom": "整流输出极性异常或电源启动即短路",
+        "cause": "把共阳、共阴或串联模块按同一端子接线",
+        "sensitive": "共同母线与芯片"
+      },
+      {
+        "symptom": "一侧半周消失、纹波显著增大",
+        "cause": "一只二极管键合开路或结损伤",
+        "sensitive": "单支路芯片/端子"
+      },
+      {
+        "symptom": "共用端子发热、两支路压降不一致",
+        "cause": "共端接触电阻、热耦合或分流失衡",
+        "sensitive": "共用导体与热基板"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "拓扑",
+        "共享节点",
+        "传统电流",
+        "适用位置"
+      ],
+      "rows": [
+        [
+          "共阴",
+          "K",
+          "A1/A2→K",
+          "正输出中心抽头"
+        ],
+        [
+          "共阳",
+          "A",
+          "A→K1/K2",
+          "负输出中心抽头"
+        ],
+        [
+          "串联",
+          "K1=A2",
+          "A1→中点→K2",
+          "桥式单相柱/倍压"
+        ],
+        [
+          "双独立",
+          "无",
+          "各自A→K",
+          "希望外部自定义连接"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "Vishay",
+        "part": "VS-VSKC91/12",
+        "package": "ADD-A-PAK Gen 7 (TO-240AA)",
+        "specs": [
+          {
+            "parameter": "VRRM",
+            "value": "1200 V",
+            "kind": "绝对最大额定值",
+            "conditions": "代码12"
+          },
+          {
+            "parameter": "IF(AV)",
+            "value": "100 A",
+            "kind": "额定值",
+            "conditions": "TC=112℃，180°半正弦"
+          },
+          {
+            "parameter": "IF(RMS)",
+            "value": "157 A",
+            "kind": "最大值",
+            "conditions": "见p.2 Forward conduction"
+          },
+          {
+            "parameter": "IFSM",
+            "value": "2020 A",
+            "kind": "非重复峰值",
+            "conditions": "50Hz, 条件以p.2为准"
+          }
+        ],
+        "source": "https://www.vishay.com/docs/94627/vs-vsk91.pdf",
+        "revision": "2018-09-18",
+        "locator": "p.1–2, p.7",
+        "structureStatus": "型号按原厂 C/12 订购代码确认共阴；公开连接图，不代表实际芯片结构。"
+      }
+    ],
+    "references": [
+      {
+        "title": "VS-VSKD91, VS-VSKC91, VS-VSKJ91, VS-VSKE91 series",
+        "url": "https://www.vishay.com/docs/94627/vs-vsk91.pdf",
+        "manufacturer": "Vishay",
+        "revision": "2018-09-18",
+        "locator": "p.1–2, Fig.11, p.7",
+        "scope": "产品结构、订购代码、各支路额定、热特性"
+      }
+    ],
+    "gaps": [
+      "原厂未披露各型号晶圆截面及实际芯片间互连细节；真实内部图缺失。",
+      "VSK91 未给足高频 Qrr/ trr 数据；不能将中心抽头开关电源应用当成该具体料号推荐。"
+    ],
+    "related": [
+      "D01",
+      "D02",
+      "D04",
+      "R01",
+      "R02",
+      "R05",
+      "A02"
+    ]
+  }
 }

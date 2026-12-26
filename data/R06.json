@@ -68,5 +68,627 @@
     "R01",
     "R02",
     "R03"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "可控整流桥",
+      "晶闸管整流桥",
+      "SCR bridge",
+      "phase controlled rectifier",
+      "全控桥",
+      "半控桥",
+      "B6C",
+      "B6HK",
+      "B2HKF",
+      "六脉波可控整流"
+    ],
+    "applications": [
+      "工业直流母线供电：工频交流经可控桥整流，按触发延迟调节输出平均电压。",
+      "传统直流电机电枢或励磁供电：连接相控输出，为单向调压或满足条件的回馈应用提供整流环节。",
+      "变频器、光储或工业电源的交流输入整流/预充支路：选择符合架构的半控桥，限制直流电容充电浪涌。",
+      "工频大功率电镀、充电和整流设备：三相桥形成多脉波输出，为直流负载提供受控电流通道。"
+    ],
+    "summary": "可控整流桥模块把整个交流至直流桥的多只SCR（全控）或SCR与二极管（半控）集成在同一封装；桥的具体接线与触发相序决定输出和换流能力，而单芯片SCR原理见EX14。",
+    "appearance": {
+      "pins": "单相交流两端、三相交流三个端，另有DC+与DC−、若干G及对应阴极参考。IXYS VHF28 p.1半控单相桥：4/6为AC、2为DC+、8为DC−、1/3为两只上臂SCR门极，另有反并联在直流输出的续流D。VTO39/VVZ39 p.1三相桥：I/L/N为三相、F为DC+、A为DC−；两型的上臂G为H/J/M，VTO全控另有下臂G B/E/G。各G的阴极参考由其原厂桥图识别（不是所有门极以DC−为参考）。",
+      "packages": "PCB插脚式隔离底板、快接插片或带大电流螺栓的桥模块。示例：VHF28为FO-F，VTO39/VVZ39为ECO-PAC 1（2026选型指南p.108）。",
+      "notes": "单相半控、三相半控及三相全控外形可能相似；端子字母和编号是示例料号，模块可能有额外续流管、NTC/软启动支路或独立阴极参考，应按各自数据手册识别。"
+    },
+    "structure": [
+      {
+        "region": "整流桥的上、下桥组",
+        "description": "上桥组允许传统电流从相线流入DC+，下桥组从DC−返回不同的交流相线。单相桥共有四个主支路，三相桥共有六个主支路。"
+      },
+      {
+        "region": "全控桥（B2C/B6C）",
+        "description": "四只或六只SCR分别组成上下桥组，各路门极可独立触发。导通仍是每颗SCR单向，在外部直流能源和交流侧线换流条件满足时，整体全控桥才可能成为线换流逆变器。"
+      },
+      {
+        "region": "半控桥（B2H/B6H等）",
+        "description": "典型上组为SCR、下组为二极管（也可有反向排列的半控结构）。二极管按偏置自然导通，SCR门极决定受控桥组的导通顺序。VHF28带一只额外跨直流母线的续流二极管，VVZ39三相半控图未画独立续流二极管。"
+      },
+      {
+        "region": "芯片基板和封装",
+        "description": "VHF28、VTO39及VVZ39资料确认DCB（Direct Copper Bonded，直接覆铜陶瓷）基板与平面钝化芯片。芯片热量通过基板传递，具体焊料/互连形式、每片尺寸和微观剖面未公开。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "VHF28带续流二极管的单相半控桥",
+        "url": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vhf28-datasheet?assetguid=5d9048a0-5255-499e-b5ec-d6bf0eb5dce9",
+        "locator": "p.1，实际内部电路、外观及端子安排",
+        "caption": "两只上方SCR共阴于DC+；下组两个D从DC−流向4/6相线；独立续流D的A接8、K接2。外观和功率端口对应明确。"
+      },
+      {
+        "title": "VTO39全控/VVZ39半控三相桥",
+        "url": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vto39-vvz39-datasheet?assetguid=5151f6b1-dc79-42d9-a4a7-a42f5d92c566",
+        "locator": "p.1 两张实际内部接线图；p.2 端子机械图",
+        "caption": "VTO内含6只SCR而VVZ是上3只SCR与下3只D；F、A是直流端，I/L/N为交流端，门极按图区分。资料标为Preliminary data。"
+      },
+      {
+        "title": "2026整流桥结构分类与具体型号",
+        "url": "https://www.littelfuse.com/assetdocs/power-semiconductor-selection-guide-2026-edition?assetguid=09ab0fa7-ee68-4903-a97c-1c596867b6f2",
+        "locator": "p.108，Three-Phase Half- & Full-Controlled Rectifier Bridges",
+        "caption": "厂家选型指南确认VVZ对应B6HK、VTO对应B6C和ECO-PAC 1封装，不把三相交流控制器误作整流桥。"
+      }
+    ],
+    "working": [
+      {
+        "state": "不可控整流基准",
+        "description": "D桥不依赖门极，在正向偏置下由瞬时交流线电压与直流负载自然选择通路；不能主动调整开始导通的角度。"
+      },
+      {
+        "state": "单相全控桥正/负半周",
+        "description": "设交流端a、b、上桥臂Ta+/Tb+及下桥臂Ta−/Tb−。a侧送电的一对为Ta+与Tb−，传统电流a→Ta+→DC+→负载→DC−→Tb−→b；交换交流极性时由Tb+及Ta−成对接续。阻性与连续感性负载导通结束时刻不同。"
+      },
+      {
+        "state": "VHF28单相半控桥",
+        "description": "当端4对6处于正向送电条件且G1（端1）触发，上SCR从4→2，负载回到8后经二极管8→6；另一半周相应G3（端3）触发，上SCR从6→2，回流经8→4。连续感性负载有在8→2的续流路径，并非任意阻性/电容负载都经历额外续流。"
+      },
+      {
+        "state": "VTO39三相全控桥典型顺序",
+        "description": "对正相序且连续直流电流、理想无换流重叠的三相桥，定义a=I、b=L、c=N。用U、L分别表示上/下桥臂，依次为U_a+L_b、U_a+L_c、U_b+L_c、U_b+L_a、U_c+L_a、U_c+L_b，按每60°自然换流参考推进；每次换流更换一只同组SCR，实际有源电阻抗时存在重叠。VTO门极H/J/M、B/E/G在图上分别对应a/b/c各组。"
+      },
+      {
+        "state": "VVZ39三相半控桥",
+        "description": "仅上组SCR采用交替触发，按正相序依次a、b、c；下组D自然选择符合正向条件的回流相，因此下组没有对应B/E/G三个SCR门极。电机电感保持电流时，可通过拓扑允许的同相器件形成续流阶段。"
+      },
+      {
+        "state": "关断与交流换流",
+        "description": "工频桥以交流相电压变化使旧导通器件的正向电流消失，通过线路换流实现交接，并留出恢复时间。电网扰动、相序、负载电流连续性及电感均影响实际换流，不等于门极脉冲一结束就关断。全控桥是否能平均输出负电压并回馈取决于直流端能量及换流条件；半控桥通常限制为单向直流供能。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "α",
+        "zh": "触发延迟角",
+        "en": "Firing angle",
+        "unit": "°（电角度）",
+        "meaning": "按交流自然换流参考时刻计量的触发延迟，决定SCR开始导通的区间。",
+        "factors": "同步基准、相序、负载电流连续性、电网电感。",
+        "read": "原厂电路组别与设计资料确定各相参考，α通常为控制变量而非模组额定参数。",
+        "misconception": "不能把触发角等同于导通角，电感负载的关断也不发生在简单的电压过零时。"
+      },
+      {
+        "symbol": "IdAV/IdAVM",
+        "zh": "模块直流输出平均电流",
+        "en": "Average DC output current",
+        "unit": "A",
+        "meaning": "整流桥直流端输出的平均电流额定值，原厂可针对指定负载给最大值。",
+        "factors": "负载类型、壳温/基板温度、导通次序与散热。",
+        "read": "明确是模块输出还是单只ITAV/IFAV，在原厂指定的负载、环境下读。",
+        "misconception": "32 A模块不等于每臂32 A；电容输入负载也不能直接采用阻性负载铭牌。"
+      },
+      {
+        "symbol": "VDRM",
+        "zh": "重复峰值正向断态电压",
+        "en": "Repetitive peak off-state voltage",
+        "unit": "V",
+        "meaning": "器件未触发时可重复承受的正向峰值，在SCR是A相对K为正；TRIAC要分别关注MT2对MT1的两种极性。",
+        "factors": "漂移区掺杂、厚度、边缘终端、结温、阻断条件。",
+        "read": "与规定结温、漏电流、门极状态配合查看；区分VDSM非重复峰值和正常阻断。",
+        "misconception": "不是交流有效值、触发电压或可长期依赖的雪崩钳位电压。"
+      },
+      {
+        "symbol": "VRRM",
+        "zh": "重复峰值反向电压",
+        "en": "Repetitive peak reverse voltage",
+        "unit": "V",
+        "meaning": "SCR/整流二极管能重复承受的反向峰值；对TRIAC对应另一极性断态能力。",
+        "factors": "反向结、边缘终端、结温；对称SCR与不对称SCR差异。",
+        "read": "读取对应器件的额定值与反向漏电；区分VRSM非重复额定。",
+        "misconception": "不能假定所有SCR的VRRM等于VDRM；模块端口耐压也不是任意两端的简单相加。"
+      },
+      {
+        "symbol": "IT(AV)",
+        "zh": "平均通态电流",
+        "en": "Average on-state current",
+        "unit": "A",
+        "meaning": "规定周期和导通波形下一个SCR主路电流的平均值，涉及通态功耗和散热。",
+        "factors": "导通角、电流形状、壳温、芯片热阻。",
+        "read": "核对是否每臂、波形类型及壳温，和IT(RMS)分别读取。",
+        "misconception": "不能当作整桥输出电流、瞬时峰值或与RMS相同。"
+      },
+      {
+        "symbol": "IT(RMS)",
+        "zh": "通态电流有效值",
+        "en": "RMS on-state current",
+        "unit": "A",
+        "meaning": "反映电流平方平均热效应的主路电流，限制结温和互连电流。",
+        "factors": "波形、导通角、封装、壳温、散热条件。",
+        "read": "读取额定有效值所对应的全波/半波及壳温；模块注意每臂或端子。",
+        "misconception": "不能将正弦峰值、整机直流平均电流或短时浪涌与它混用。"
+      },
+      {
+        "symbol": "ITSM",
+        "zh": "非重复浪涌峰值通态电流",
+        "en": "Non-repetitive surge peak on-state current",
+        "unit": "A",
+        "meaning": "在定义的短时浪涌条件下允许承受的SCR峰值主电流。",
+        "factors": "初始结温、脉冲宽度、波形、反向再加电压、散热扩散。",
+        "read": "看半正弦或全周期说明、10/8.3/20 ms的区别、重复性及I²t额定。",
+        "misconception": "单次浪涌额定值不是连续工作电流，也不是任意波形的重复能力。"
+      },
+      {
+        "symbol": "IGT",
+        "zh": "门极触发电流",
+        "en": "Gate trigger current",
+        "unit": "mA",
+        "meaning": "在规定主端偏置和温度下，从门极注入触发再生的电流阈值。",
+        "factors": "门极结构、器件灵敏度、温度、负载；TRIAC还取决于象限。",
+        "read": "按相应器件的最大值及温度条件读；同时识别VGT、门极脉冲能力和最小触发规定。",
+        "misconception": "IGT不是门极长期额定电流，也不等于锁定所需主电流。"
+      },
+      {
+        "symbol": "VGT",
+        "zh": "门极触发电压",
+        "en": "Gate trigger voltage",
+        "unit": "V",
+        "meaning": "达到指定触发条件时门极相对阴极或MT1的电压。",
+        "factors": "结温、电流、门极PN结及象限。",
+        "read": "与IGT的相同主端试验条件阅读，驱动还受峰值门极电流和功耗限制。",
+        "misconception": "不是绝缘栅MOS的阈值，也不是仅施加固定电压就保证触发。"
+      },
+      {
+        "symbol": "IL",
+        "zh": "锁定电流",
+        "en": "Latching current",
+        "unit": "mA",
+        "meaning": "触发后撤去门极脉冲的一刻，能让正反馈维持的最小主电流。",
+        "factors": "门极电流及宽度、结温、负载电流建立速度；TRIAC象限。",
+        "read": "查看规定IG/BJT再生条件及最大IL；注意在电流刚爬升时的定义。",
+        "misconception": "与IH不同；即便达到IGT，主电流未建立到IL时撤掉门极仍可能关闭。"
+      },
+      {
+        "symbol": "IH",
+        "zh": "维持电流",
+        "en": "Holding current",
+        "unit": "mA",
+        "meaning": "在器件已锁定且无门极驱动时，自维持通态所需的最小主电流。",
+        "factors": "温度、工艺、门极回路和TRIAC主电流方向。",
+        "read": "查看规定起始通态电流、门极开路或回路条件和结温，典型温漂不可作保证。",
+        "misconception": "不是门极电流或触发电流，电流降到该范围不代表已完整恢复耐压。"
+      },
+      {
+        "symbol": "tq",
+        "zh": "电路换流关断时间",
+        "en": "Circuit-commutated turn-off time",
+        "unit": "µs",
+        "meaning": "主电流反向换流后，内部存储载流子充分消散到可重新承受正向断态电压所需的时间。",
+        "factors": "结温、关断前电流、反向电压、-di/dt、再加电压及dv/dt。",
+        "read": "按具体型号指定换流条件查典型或保证值；TRIAC通常更强调双向换流斜率。",
+        "misconception": "不是门极撤信号的延时、也不是二极管trr；不应把某一典型tq当最坏保证。"
+      },
+      {
+        "symbol": "(dv/dt)cr",
+        "zh": "临界断态电压上升率",
+        "en": "Critical rate of rise of off-state voltage",
+        "unit": "V/µs",
+        "meaning": "关断器件不发生电容电流误触发时可承受的断态电压上升斜率。",
+        "factors": "结电容、温度、门极终端、所加电压、电流增益。",
+        "read": "按门极状态、试验电压和温度读取；TRIAC的静态dv/dt与换流(dv/dt)c须分开。",
+        "misconception": "耐压足够不等于斜率免疫，不能用静态值替代换流值。"
+      },
+      {
+        "symbol": "(di/dt)cr",
+        "zh": "临界通态电流上升率",
+        "en": "Critical rate of rise of on-state current",
+        "unit": "A/µs",
+        "meaning": "触发初期导电区域尚未扩展至全芯片时，允许的主电流上升斜率。",
+        "factors": "门极脉冲幅度/速度、开通区域、重复频率、结温、主端电压。",
+        "read": "核对IG、门极电流斜率及频率等原厂条件；区分重复和非重复限制。",
+        "misconception": "它不是换流电流下降率；即使平均电流低也可造成局部过热。"
+      },
+      {
+        "symbol": "IF(AV)/IF(RMS)",
+        "zh": "二极管平均/有效正向电流",
+        "en": "Average/RMS forward current",
+        "unit": "A",
+        "meaning": "不受门极控制的整流支路或续流二极管允许的电流额定。",
+        "factors": "波形、导通占比、壳温和芯片温升。",
+        "read": "分清二极管支路与SCR支路，按原厂波形和每臂条件。",
+        "misconception": "不能直接用SCR的IT代替二极管IF，尤其在续流期间分配不同。"
+      },
+      {
+        "symbol": "VF",
+        "zh": "二极管正向压降",
+        "en": "Forward voltage",
+        "unit": "V",
+        "meaning": "二极管在规定IF和结温下产生的压降。",
+        "factors": "结结构、电流密度、注入及温度。",
+        "read": "查IF与Tj条件，核对单片或路径、最大值或典型曲线。",
+        "misconception": "混合模块的通态路径一般由SCR和二极管压降共同决定，不能只计VF。"
+      },
+      {
+        "symbol": "RthJC",
+        "zh": "结壳热阻",
+        "en": "Thermal resistance, junction to case",
+        "unit": "K/W",
+        "meaning": "从结到规定壳温参考位置的稳态热阻，模块常分别给单臂及整模块。",
+        "factors": "压接或焊接、陶瓷基板、导通角、芯片共享热路。",
+        "read": "确认每臂/模块、直流/正弦、壳温参考，短脉冲另看Zth。",
+        "misconception": "不能把整模块热阻直接用于一颗芯片的局部热负荷，也不是结到环境热阻。"
+      },
+      {
+        "symbol": "VISOL",
+        "zh": "绝缘试验电压",
+        "en": "Isolation test voltage",
+        "unit": "V RMS",
+        "meaning": "绝缘基板两侧规定试验时间与漏电条件的耐受电压。",
+        "factors": "陶瓷绝缘层、爬电距离、封装和制造工艺。",
+        "read": "按试验频率和持续时间、端子对基板连接检查；最终绝缘等级依完整系统。",
+        "misconception": "一分钟耐压试验值不是连续工作绝缘电压，也不说明模块的门极与主功率端隔离。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "带续流D半控桥的冲击承受曲线",
+        "description": "横轴浪涌持续时间、纵轴每芯片浪涌峰值，VHF28 Fig.1区分初始45°C与125°C，持续时间增加后容许电流下降；该图指定反压0.8 VRRM，不能拿零反压表值直接对照。",
+        "source": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vhf28-datasheet?assetguid=5d9048a0-5255-499e-b5ec-d6bf0eb5dce9",
+        "locator": "p.4 Fig.1"
+      },
+      {
+        "title": "I²t与时间及热边界",
+        "description": "横轴为短时脉冲持续时间，纵轴是每芯片I²t，区分45°C与125°C；初始结温更高时同类脉冲热余量更小。",
+        "source": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vhf28-datasheet?assetguid=5d9048a0-5255-499e-b5ec-d6bf0eb5dce9",
+        "locator": "p.4 Fig.2"
+      },
+      {
+        "title": "三相桥的低温门极需求（表数据）",
+        "description": "VTO39/VVZ39初步规格书p.2给出25°C与−40°C的IGT、VGT上限，低温触发要求更高。该资料不含型号的完整连续温度曲线，不用线性插值假装原厂曲线。",
+        "source": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vto39-vvz39-datasheet?assetguid=5151f6b1-dc79-42d9-a4a7-a42f5d92c566",
+        "locator": "p.2，Characteristic Values"
+      }
+    ],
+    "strengths": [
+      "将完整桥芯片与内部互连集成，端子定义和热安装边界比多个分立器件更集中。",
+      "半控桥可减少受控器件和门极通道，适合整流调压或输入预充。",
+      "全控桥提供比半控桥更多的受控区间和在满足外部条件时的线换流逆变/能量回馈潜力。"
+    ],
+    "limitations": [
+      "触发角只调节工频导通时序；相控会引入电流畸变、功率因数变化和换流重叠，不等同于有源PFC。",
+      "所有普通SCR仍不能自由关断。连续电流、极端触发角、电网跌落或异常相序都会影响正常换流。",
+      "模块电流额定须分清输出平均、每臂平均/RMS、各自浪涌以及绝缘试验；不可由外形或芯片电流直接推断整机能力。"
+    ],
+    "failures": [
+      {
+        "symptom": "直流侧平均输出异常或波形缺脉冲",
+        "cause": "触发相序/参考错位、上/下桥组误辨或单支路失锁。",
+        "sensitive": "门极信号支路、公共K及功率端。"
+      },
+      {
+        "symptom": "旧通路无法换走，桥内电流异常",
+        "cause": "旧SCR残余电荷未清除，交流相间可用换流电压不足，存在换流重叠/失败。",
+        "sensitive": "线换流支路、电网电感和SCR漂移区。"
+      },
+      {
+        "symptom": "重复浪涌后支路击穿",
+        "cause": "电容充电峰值或故障电流超过器件的定义浪涌和热应力。",
+        "sensitive": "SCR导通区及D结区、基板互连。"
+      },
+      {
+        "symptom": "输出续流路径错误、负载恢复阶段过压",
+        "cause": "把不含独立跨母线续流二极管的模块误当作含续流管，或者端口方向接反。",
+        "sensitive": "桥臂D、SCR关断结和输出回路。"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "维度",
+        "二极管不可控桥",
+        "SCR+二极管半控桥",
+        "全SCR可控桥"
+      ],
+      "rows": [
+        [
+          "芯片组合",
+          "全二极管",
+          "部分SCR、部分二极管，部分型号另有续流管",
+          "全桥臂为SCR"
+        ],
+        [
+          "导通触发",
+          "正向偏置自行导通",
+          "对SCR施加触发脉冲，二极管自然换流",
+          "对应桥臂成对/交替触发"
+        ],
+        [
+          "反向路径",
+          "各二极管反向阻断",
+          "依二极管接线可形成续流，不能假设另有独立续流管",
+          "单个SCR仍单向；外部条件可使平均直流电压为负"
+        ],
+        [
+          "适用位置",
+          "固定极性AC/DC输入",
+          "柔性启动或单方向直流调压",
+          "相控整流及有源直流端/线换流条件下的逆变"
+        ],
+        [
+          "主要限制",
+          "不能主动控制开启时刻",
+          "一般不可通过该半控桥向交流端持续回馈",
+          "触发同步、隔离、换流裕量以及交流侧谐波"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "IXYS / Littelfuse",
+        "part": "VHF 28-16io5",
+        "package": "FO-F，DCB陶瓷底板，快接端子",
+        "specs": [
+          {
+            "parameter": "VDRM/VRRM",
+            "value": "1600 V",
+            "kind": "绝对最大额定",
+            "conditions": "16io5等级，重复峰值"
+          },
+          {
+            "parameter": "IdAV",
+            "value": "28 A",
+            "kind": "绝对最大额定",
+            "conditions": "模块TK=85°C，p.2"
+          },
+          {
+            "parameter": "IdAVM",
+            "value": "32 A",
+            "kind": "绝对最大额定",
+            "conditions": "阻性负载；p.2不同于28 A的模块TK额定"
+          },
+          {
+            "parameter": "IF(RMS)/IT(RMS)",
+            "value": "23 A",
+            "kind": "绝对最大额定",
+            "conditions": "每支路，p.2"
+          },
+          {
+            "parameter": "IGT",
+            "value": "65 mA（25°C）；80 mA（−40°C）；50 mA（125°C）",
+            "kind": "保证最大值",
+            "conditions": "VD=6 V，p.2，SCR门极"
+          },
+          {
+            "parameter": "IL",
+            "value": "150 mA（25°C）；200 mA（−40°C）；100 mA（125°C）",
+            "kind": "保证最大值",
+            "conditions": "IG=0.3 A，tG=30 µs，diG/dt=0.3 A/µs"
+          },
+          {
+            "parameter": "tq",
+            "value": "150 µs",
+            "kind": "典型值",
+            "conditions": "IT=15 A，tp=300 µs，VR=100 V，-di/dt=10 A/µs，dv/dt=20 V/µs，VD=2/3 VDRM，Tj=125°C"
+          },
+          {
+            "parameter": "VISOL",
+            "value": "3600 V RMS（1 s）；3000 V RMS（1 min）",
+            "kind": "保证最小试验值",
+            "conditions": "50/60 Hz，IISOL≤1 mA，p.3"
+          }
+        ],
+        "source": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vhf28-datasheet?assetguid=5d9048a0-5255-499e-b5ec-d6bf0eb5dce9",
+        "revision": "20191217a，2019",
+        "locator": "pp.1–4；p.1真实内部接线；p.2电气表、p.3封装表",
+        "structureStatus": "原厂确认2SCR+2D+1独立续流D、DCB和planar passivated chips；原厂p.2 IH行单位印为ns而非电流单位，原数值不录，需原厂订正/核对。内部具体芯片微结构未公开。"
+      },
+      {
+        "manufacturer": "IXYS / Littelfuse",
+        "part": "VTO 39-12ho7",
+        "package": "ECO-PAC 1，DCB陶瓷基板",
+        "specs": [
+          {
+            "parameter": "VDRM/VRRM",
+            "value": "1200 V",
+            "kind": "初步资料：绝对最大额定",
+            "conditions": "12ho7电压等级，p.1"
+          },
+          {
+            "parameter": "IdAV",
+            "value": "39 A",
+            "kind": "初步资料：绝对最大额定",
+            "conditions": "模块Tc=85°C，直流侧纯电阻负载脚注，p.1"
+          },
+          {
+            "parameter": "ITAVM",
+            "value": "16 A",
+            "kind": "初步资料：绝对最大额定",
+            "conditions": "每SCR，180°正弦，Tc=85°C，p.1"
+          },
+          {
+            "parameter": "ITSM",
+            "value": "200 A",
+            "kind": "初步资料：绝对最大额定",
+            "conditions": "每器件，Tj初始45°C，VR=0、10 ms；p.1"
+          },
+          {
+            "parameter": "IGT",
+            "value": "≤25 mA（25°C）；≤50 mA（−40°C）",
+            "kind": "初步资料：保证上限标注",
+            "conditions": "每SCR、VD=6 V，p.2，原文标Preliminary data，不等于最终保证"
+          },
+          {
+            "parameter": "IL",
+            "value": "≤75 mA",
+            "kind": "初步资料：保证上限标注",
+            "conditions": "Tj=25°C，tP=10 µs，IG=0.1 A，diG/dt=0.1 A/µs；p.2"
+          },
+          {
+            "parameter": "IH",
+            "value": "≤50 mA",
+            "kind": "初步资料：保证上限标注",
+            "conditions": "Tj=25°C，VD=6 V，RGK=∞；p.2"
+          },
+          {
+            "parameter": "VISOL",
+            "value": "2500 V RMS（1 min）；3000 V RMS（1 s）",
+            "kind": "初步资料：试验额定",
+            "conditions": "50/60 Hz，隔离电流≤1 mA；p.1"
+          },
+          {
+            "parameter": "RthJC",
+            "value": "1.3 K/W（单SCR/D）；0.22 K/W（模块）",
+            "kind": "初步资料：规格表列值",
+            "conditions": "单器件DC，原厂未注明典型/保证性质；p.2"
+          }
+        ],
+        "source": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vto39-vvz39-datasheet?assetguid=5151f6b1-dc79-42d9-a4a7-a42f5d92c566",
+        "revision": "20200117b，2020（Preliminary data）",
+        "locator": "p.1 VTO39实际全控桥接线和极限表；p.2特性值/机械图；2026选型指南p.108",
+        "structureStatus": "原厂p.1实际电路确认6SCR全控桥；DCB基板和平面钝化芯片有原厂文字，真实芯片截面未公开。初步资料限值未被标成正式量产保证。"
+      },
+      {
+        "manufacturer": "IXYS / Littelfuse",
+        "part": "VVZ 39-12ho7",
+        "package": "ECO-PAC 1，DCB陶瓷基板",
+        "specs": [
+          {
+            "parameter": "VDRM/VRRM",
+            "value": "1200 V",
+            "kind": "初步资料：绝对最大额定",
+            "conditions": "12ho7电压等级，p.1"
+          },
+          {
+            "parameter": "IdAV",
+            "value": "39 A",
+            "kind": "初步资料：绝对最大额定",
+            "conditions": "模块Tc=85°C，直流侧纯电阻负载脚注，p.1"
+          },
+          {
+            "parameter": "ITAVM",
+            "value": "16 A",
+            "kind": "初步资料：绝对最大额定",
+            "conditions": "每SCR，180°正弦，Tc=85°C，p.1"
+          },
+          {
+            "parameter": "ITSM",
+            "value": "200 A",
+            "kind": "初步资料：绝对最大额定",
+            "conditions": "每器件，Tj初始45°C，VR=0、10 ms；p.1"
+          },
+          {
+            "parameter": "IGT",
+            "value": "≤25 mA（25°C）；≤50 mA（−40°C）",
+            "kind": "初步资料：保证上限标注",
+            "conditions": "每SCR、VD=6 V，p.2，原文标Preliminary data，不等于最终保证"
+          },
+          {
+            "parameter": "IL",
+            "value": "≤75 mA",
+            "kind": "初步资料：保证上限标注",
+            "conditions": "Tj=25°C，tP=10 µs，IG=0.1 A，diG/dt=0.1 A/µs；p.2"
+          },
+          {
+            "parameter": "IH",
+            "value": "≤50 mA",
+            "kind": "初步资料：保证上限标注",
+            "conditions": "Tj=25°C，VD=6 V，RGK=∞；p.2"
+          },
+          {
+            "parameter": "VISOL",
+            "value": "2500 V RMS（1 min）；3000 V RMS（1 s）",
+            "kind": "初步资料：试验额定",
+            "conditions": "50/60 Hz，隔离电流≤1 mA；p.1"
+          },
+          {
+            "parameter": "RthJC",
+            "value": "1.3 K/W（单SCR/D）；0.22 K/W（模块）",
+            "kind": "初步资料：规格表列值",
+            "conditions": "单器件DC，原厂未注明典型/保证性质；p.2"
+          }
+        ],
+        "source": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vto39-vvz39-datasheet?assetguid=5151f6b1-dc79-42d9-a4a7-a42f5d92c566",
+        "revision": "20200117b，2020（Preliminary data）",
+        "locator": "p.1 VVZ39实际半控桥接线和极限表；p.2特性值/机械图；2026选型指南p.108",
+        "structureStatus": "原厂p.1确认三相上组SCR、下组D，并无额外独立续流D；初步额定值按原表状态保留，D具体微观结构与独立恢复参数未公开。"
+      }
+    ],
+    "references": [
+      {
+        "title": "VHF28单相半控整流桥规格书",
+        "url": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vhf28-datasheet?assetguid=5d9048a0-5255-499e-b5ec-d6bf0eb5dce9",
+        "manufacturer": "IXYS / Littelfuse",
+        "revision": "20191217a，2019",
+        "locator": "pp.1–4（电路、条件表、FO-F封装、Fig.1–2）",
+        "scope": "真实门极与主端编号、独立续流管、温度与浪涌；IH单位原表有疑义"
+      },
+      {
+        "title": "VTO39/VVZ39三相整流桥",
+        "url": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vto39-vvz39-datasheet?assetguid=5151f6b1-dc79-42d9-a4a7-a42f5d92c566",
+        "manufacturer": "IXYS / Littelfuse",
+        "revision": "20200117b，2020；Preliminary data",
+        "locator": "pp.1–2",
+        "scope": "原厂全控/半控桥实际接线、端口、额定与温度表；初步规范"
+      },
+      {
+        "title": "Power Semiconductor Selection Guide 2026",
+        "url": "https://www.littelfuse.com/assetdocs/power-semiconductor-selection-guide-2026-edition?assetguid=09ab0fa7-ee68-4903-a97c-1c596867b6f2",
+        "manufacturer": "Littelfuse",
+        "revision": "2026 Edition",
+        "locator": "p.108",
+        "scope": "B6C/B6HK分类、VTO39与VVZ39的ECO-PAC 1封装及选型额定"
+      },
+      {
+        "title": "AN4606：SCR/TRIAC及可控桥抑制启动浪涌",
+        "url": "https://www.st.com/resource/en/application_note/dm00140117-inrushcurrent-limiter-circuits-icl-with-triacs-and-thyristors-scr-and-controlled-bridge-design-tips-stmicroelectronics.pdf",
+        "manufacturer": "STMicroelectronics",
+        "revision": "Rev 3，2024-01",
+        "locator": "pp.2–4 Fig.1–5，§1",
+        "scope": "直流端旁路、交流端旁路及混合桥电路位置"
+      },
+      {
+        "title": "AN303：晶闸管和TRIAC锁定电流",
+        "url": "https://www.st.com/resource/en/application_note/an303-thyristors-and-triacs-latching-current-stmicroelectronics.pdf",
+        "manufacturer": "STMicroelectronics",
+        "revision": "Rev 3，2009-04",
+        "locator": "p.1 Fig.1；pp.2–3 Fig.2–3",
+        "scope": "锁定定义、主电流建立与门极脉冲关系"
+      },
+      {
+        "title": "AN302：晶闸管和TRIAC维持电流",
+        "url": "https://www.st.com/resource/en/application_note/cd00003853-thyristors-and-triacs-holding-current--an-important-parameter-stmicroelectronics.pdf",
+        "manufacturer": "STMicroelectronics",
+        "revision": "Rev 3，2008-03",
+        "locator": "p.1 Fig.1；pp.3–4",
+        "scope": "维持电流定义、温度和正负方向差异"
+      }
+    ],
+    "gaps": [
+      "未获得可复用的实物照片、模块内部3D/剖面源文件，保留官方实际电路和外观图链接。",
+      "VHF28原厂IH行单位印为ns，与维持电流定义不一致；未擅自把100改成100 mA，需订正版确认。",
+      "VTO/VVZ对应原厂手册标Preliminary data，未取得最终量产版；相关条目规格均明确标注初步数据。",
+      "三相桥没有新增实际波形测量、计算、控制工具或数字化特性曲线。"
+    ],
+    "related": [
+      "EX14",
+      "EX15",
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "A02",
+      "A03"
+    ]
+  }
 }

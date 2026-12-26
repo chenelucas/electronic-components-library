@@ -69,5 +69,311 @@
     "S02",
     "P01",
     "P02"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "全碳化硅模块",
+      "SiC MOSFET功率模块",
+      "Full-SiC power module",
+      "All SiC MOSFET module",
+      "CoolSiC模块（Infineon商品系列）"
+    ],
+    "applications": [
+      "800V级储能/光伏PCS：高压高速半桥逆变",
+      "DAB-SRC或CLLC高压全桥：减少受控换流能量",
+      "高压快充电源及PFC：设计紧凑高频开关",
+      "工业高压电驱：以低寄生相腿执行高dv/dt换流"
+    ],
+    "summary": "全SiC模块的主要开关为SiC MOSFET，反向通路可由其SiC体二极管和同步沟道承担，也可另设SiC肖特基；它不是把Si IGBT的续流二极管换成SiC的混合模块。",
+    "appearance": {
+      "pins": "以半桥为例 P/DC+、N/DC−、AC/SW；两组G和各自辅助S，部分型号含NTC。全桥/三相多出其它中点。",
+      "packages": "EasyDUAL、62mm模块、无底板和双面冷却封装；PressFIT只是端子工艺而非芯片材料。",
+      "notes": "FF6MR12W2M1H_B11 为EasyDUAL带NTC半桥、CoolSiC沟槽MOSFET；其表给出体二极管章节。另含独立SiC二极管必须以具体型号内接图确认。"
+    },
+    "structure": [
+      {
+        "region": "宽禁带功率裸片",
+        "description": "SiC漂移区可用不同厚度和掺杂实现较高阻断电压与单极导电。沟槽/平面结构取决于厂家；本例原厂确认沟槽。"
+      },
+      {
+        "region": "反向路径",
+        "description": "同一 SiC MOSFET 在VGS开启时反向沟道导电，关闭时体二极管可续流；有独立 SiC SBD 的配置提供额外并联路径，不能笼统画成一个固定结构。"
+      },
+      {
+        "region": "低寄生模块连接",
+        "description": "功率DC节点、中点以及Kelvin驱动回路尽量缩短并分离；高di/dt下模块和外部回路总电感决定过压。"
+      },
+      {
+        "region": "绝缘基板与热路",
+        "description": "覆铜陶瓷承载裸片、互连导体并把热传到壳/散热器。基板材料、是否底板和冷却路径因型号。示例为Al2O3内隔离/PressFIT。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "CoolSiC 半桥内接图及引脚",
+        "url": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-ff6mr12w2m1h-b11-datasheet-en.pdf?fileId=8ac78c8c8b6555fe018b728b3af87c7a#page=14",
+        "locator": "§6 p.14",
+        "caption": "原厂实际半桥/温度传感器内接图；反向路径按关断状态读取。"
+      },
+      {
+        "title": "模块外观与封装",
+        "url": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-ff6mr12w2m1h-b11-datasheet-en.pdf?fileId=8ac78c8c8b6555fe018b728b3af87c7a#page=15",
+        "locator": "§7 p.15",
+        "caption": "EasyDUAL针脚轮廓与安装外形。"
+      }
+    ],
+    "working": [
+      {
+        "state": "关断",
+        "description": "高侧或低侧保持规定VGS(off)，截止器件承担母线电压；输出电容由相节点摆幅充放电。"
+      },
+      {
+        "state": "导通",
+        "description": "栅极正偏形成MOS沟道；高侧连接P→SW或低侧连接SW→N，沟道电流与温度、VGS共同影响RDS(on)。"
+      },
+      {
+        "state": "死区的反向通流",
+        "description": "负载电流持续，若MOS关闭而S高于D，则体二极管导通；开通同步MOS可使反向电流转由沟道承担并降低端压。"
+      },
+      {
+        "state": "硬/软换流",
+        "description": "对侧开通时输出电容与前向支路电荷重新分配。即使少子恢复较小也存在Eoss及回路电感损耗。ZVS需依据实际电压与电荷工作条件判断，不是全SiC自动获得。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VDSS / IDDC",
+        "zh": "漏源阻断与连续电流",
+        "en": "Drain-source voltage / DC drain current",
+        "unit": "V / A",
+        "meaning": "模块内单位置阻断和指定冷却/门压下导电额定。",
+        "factors": "过冲、Tj、VGS与端子电流。",
+        "read": "示例VDSS1200V, IDDC145A指定TH、TJ、VGS。",
+        "misconception": "预留阻断余量；勿把150A implemented current当任意TC保证。"
+      },
+      {
+        "symbol": "RDS(on)",
+        "zh": "开关漏源通态电阻",
+        "en": "On-state resistance",
+        "unit": "mΩ",
+        "meaning": "受温度及栅驱影响的沟道/串联导阻。",
+        "factors": "沟道、漂移区、温度、门压、封装。",
+        "read": "看15/18V、25/125/175℃，区分端子到芯片铜连接电阻的口径。",
+        "misconception": "无条件按常温型号名估热态电阻会低估。"
+      },
+      {
+        "symbol": "VGS(on/off) / VGSMAX",
+        "zh": "门源推荐及绝对极限",
+        "en": "Recommended / maximum gate voltage",
+        "unit": "V",
+        "meaning": "正确开通/截止与栅氧可靠性边界。",
+        "factors": "动态振铃、Kelvin回流、温度、时间。",
+        "read": "分开推荐、静态极限、受占空限制的瞬态极限。",
+        "misconception": "不能把瞬态23V极限当推荐18V上限。"
+      },
+      {
+        "symbol": "Qg / Crss",
+        "zh": "栅电荷与反向传输电容",
+        "en": "Gate charge / reverse transfer capacitance",
+        "unit": "µC / nF",
+        "meaning": "门驱充放电与Miller串扰相关。",
+        "factors": "母线、VGS变化、芯片并联、偏压。",
+        "read": "在实际偏置条件读数据。",
+        "misconception": "低Qg不表示不会被对侧dv/dt误导通。"
+      },
+      {
+        "symbol": "Coss / Eoss",
+        "zh": "输出电容及储能",
+        "en": "Output capacitance / stored energy",
+        "unit": "nF / µJ",
+        "meaning": "Coss为偏压相关电容；Eoss用于特定电压下电场储能。",
+        "factors": "VDS非线性及温度、换流拓扑。",
+        "read": "按给定VDS与测量频率，不将单点Coss当全段常数。",
+        "misconception": "Eoss和Qrr不是同一物理量。"
+      },
+      {
+        "symbol": "VSD / Qr",
+        "zh": "反向压降及恢复电荷",
+        "en": "Source-drain voltage / recovered charge",
+        "unit": "V / µC",
+        "meaning": "关断/同步的反向通路特性，体二极管与外SBD不同。",
+        "factors": "电流、栅压、Tj、反压、di/dt。",
+        "read": "查仅body diode数据还是并联SBD整体。",
+        "misconception": "零少子恢复不等于不存在位移电流。"
+      },
+      {
+        "symbol": "Rth / Ls / VISOL",
+        "zh": "热阻、回路电感与隔离",
+        "en": "Thermal resistance / stray inductance / isolation",
+        "unit": "K/W / nH / kV",
+        "meaning": "模块封装相关指标，和裸芯片参数不同。",
+        "factors": "陶瓷、接触散热、模块铜排与引脚。",
+        "read": "Table 1/2及单MOS热数据；并联引脚仍有限制。",
+        "misconception": "Ls8nH不包括外接母线；隔离试验不是无限工作电压。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "导通电阻-温度及栅压",
+        "description": "Table5的18V条件，25℃典型5.4mΩ；高温增加。15V时同温导阻不同；不能视为门电压无关。",
+        "source": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-ff6mr12w2m1h-b11-datasheet-en.pdf?fileId=8ac78c8c8b6555fe018b728b3af87c7a",
+        "locator": "§2 Table 5, p.4; §5 characteristic diagrams"
+      },
+      {
+        "title": "体二极管与输出端电荷",
+        "description": "体二极管单列反向通路；Coss和Eoss在规定偏压时仍非零。软换流能量需结合电流及死区。",
+        "source": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-ff6mr12w2m1h-b11-datasheet-en.pdf?fileId=8ac78c8c8b6555fe018b728b3af87c7a",
+        "locator": "§3, p.6; §2 p.4"
+      },
+      {
+        "title": "模块寄生及端子限制",
+        "description": "模块内部电感8nH与每开关连接电阻1.4mΩ有各自定义，单针连续电流限制25Arms。",
+        "source": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-ff6mr12w2m1h-b11-datasheet-en.pdf?fileId=8ac78c8c8b6555fe018b728b3af87c7a",
+        "locator": "§1 Table2, p.3"
+      }
+    ],
+    "strengths": [
+      "在高耐压等级提供低单极导通阻抗，利于提高开关频率",
+      "可导通反向沟道，体二极管/同步策略可灵活调节",
+      "低寄生封装、辅助源极适合高速驱动和较高系统功率密度"
+    ],
+    "limitations": [
+      "栅压、短路和高dv/dt窗口需型号级证据",
+      "体二极管长期使用、反向导通损耗与实际Qrr不能忽略",
+      "高频热、电磁与绝缘验证仍不可省；成本由应用条件决定"
+    ],
+    "failures": [
+      {
+        "symptom": "VGS振铃导致误开启或栅氧损伤",
+        "cause": "快速dv/dt经Miller与共同源电感耦合",
+        "sensitive": "栅极及辅助源互连"
+      },
+      {
+        "symptom": "关断端出现异常过压",
+        "cause": "模块外部母线与漏源回路L、快速换流电流",
+        "sensitive": "芯片边缘、漏极节点"
+      },
+      {
+        "symptom": "热态电阻异常/局部结温上升",
+        "cause": "不充分门驱、并联支路不均或连接退化",
+        "sensitive": "沟道、键合/铜箔和基板"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "类型",
+        "主开关",
+        "反向路径",
+        "主要差别"
+      ],
+      "rows": [
+        [
+          "硅IGBT模块",
+          "Si IGBT",
+          "独立Si PN二极管",
+          "少子尾流与恢复"
+        ],
+        [
+          "混合SiC模块",
+          "Si IGBT",
+          "SiC SBD（按配置）",
+          "恢复减小但仍IGBT尾流"
+        ],
+        [
+          "全SiC",
+          "SiC MOSFET",
+          "体二极管/同步沟道、可另有SiC SBD",
+          "高耐压单极开关"
+        ],
+        [
+          "GaN半桥",
+          "GaN HEMT",
+          "第三象限沟道",
+          "更紧凑高频，栅压和耐压依产品"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "Infineon",
+        "part": "FF6MR12W2M1H_B11",
+        "package": "EasyDUAL 2B, PressFIT",
+        "specs": [
+          {
+            "parameter": "VDSS",
+            "value": "1200 V",
+            "kind": "绝对最大额定值",
+            "conditions": "Tvj=25℃"
+          },
+          {
+            "parameter": "IDDC",
+            "value": "145 A",
+            "kind": "连续额定",
+            "conditions": "Tvj=175℃, VGS=18V, TH=65℃"
+          },
+          {
+            "parameter": "RDS(on)",
+            "value": "5.4 / 8 mΩ",
+            "kind": "典型 / 最大",
+            "conditions": "ID=150A, VGS=18V, Tvj=25℃"
+          },
+          {
+            "parameter": "VGS(on/off)",
+            "value": "+15~18 / −5~0 V",
+            "kind": "推荐值",
+            "conditions": "Table 4"
+          },
+          {
+            "parameter": "LsCE",
+            "value": "8 nH",
+            "kind": "典型值",
+            "conditions": "模块内部 Table 2"
+          },
+          {
+            "parameter": "R terminal-chip",
+            "value": "1.4 mΩ",
+            "kind": "典型值",
+            "conditions": "每开关 TH=25℃；连接口径"
+          }
+        ],
+        "source": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-ff6mr12w2m1h-b11-datasheet-en.pdf?fileId=8ac78c8c8b6555fe018b728b3af87c7a",
+        "revision": "1.10, 2025-03-14",
+        "locator": "§1–3 p.3–6，§6 p.14",
+        "structureStatus": "确认CoolSiC沟槽MOSFET、半桥/体二极管与NTC。未披露晶圆截面，也不假设额外SiC肖特基。"
+      }
+    ],
+    "references": [
+      {
+        "title": "FF6MR12W2M1H_B11 datasheet",
+        "url": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-ff6mr12w2m1h-b11-datasheet-en.pdf?fileId=8ac78c8c8b6555fe018b728b3af87c7a",
+        "manufacturer": "Infineon",
+        "revision": "1.10 2025-03-14",
+        "locator": "§1–7",
+        "scope": "实际模块参数、体二极管、封装与电路"
+      },
+      {
+        "title": "CoolSiC MOSFET M1H for modules",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-coolsic-mosfet-m1h-for-modules-applicationnotes-en.pdf",
+        "manufacturer": "Infineon",
+        "revision": "AN2017-4613 Rev 2.0, 2024-11-20",
+        "locator": "§1 M1H沟槽结构 p.3；§2 门源电压 p.4–",
+        "scope": "仅示意同技术平台，精确晶粒以型号原厂披露为准"
+      }
+    ],
+    "gaps": [
+      "没有本型号裸片/真实内部线焊拆解公开可复用图，采用原厂端子图。",
+      "精确芯片配置和体二极管外额外器件未独立公开，需按具体SKU核验。"
+    ],
+    "related": [
+      "S01",
+      "S02",
+      "S04",
+      "D05",
+      "P06",
+      "P08",
+      "P09",
+      "A02",
+      "A03"
+    ]
+  }
 }

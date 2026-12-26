@@ -67,5 +67,294 @@
     "S02",
     "P01",
     "P02"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "混合碳化硅功率模块",
+      "Si IGBT + SiC 二极管",
+      "Si/SiC Hybrid power module",
+      "IGBT SiC Schottky hybrid",
+      "CoolSiC hybrid（Infineon商品名）"
+    ],
+    "applications": [
+      "光伏Boost高频整流：SiC升压二极管减轻反向换流",
+      "单相储能逆变与UPS：部分续流支路采用SiC SBD",
+      "三电平逆变特定钳位/整流支路：硅开关与SiC整流配合",
+      "PFC及馈能辅助电源：在原硅IGBT平台改善换流"
+    ],
+    "summary": "经典混合SiC模块在同一拓扑内使用硅IGBT作为受控开关，部分或全部二极管采用SiC肖特基；降低二极管少子恢复和对侧开通损耗，但IGBT本身的少子关断尾流仍存在。",
+    "appearance": {
+      "pins": "随内接图变化：半桥为P/N/SW及G/E辅助；Boost混合模块可有L、DC+、DC−及G/E。本例DF80R07W1H5FP_B11含两个独立Boost单元、独立正负端、G1/E1、G2/E2及NTC。",
+      "packages": "EasyPACK等隔离型、螺栓或PressFIT模块；混合材料不等于固定封装。",
+      "notes": "该Infineon型号原厂称IGBT5 H5+CoolSiC Schottky，p.3分别列Inverter diode及Boost diode；不假定每个功能二极管均为同一半导体结构。"
+    },
+    "structure": [
+      {
+        "region": "硅IGBT开关",
+        "description": "具有受控MOS栅及双极注入层的硅IGBT，C→E为受控导电，关断仍须清除漂移区少子。"
+      },
+      {
+        "region": "SiC肖特基区",
+        "description": "金属/SiC势垒整流为主的宽禁带二极管，阻断能力较高且少子储存低。MPS/JBS具体结构依型号。"
+      },
+      {
+        "region": "典型反并联混合单元",
+        "description": "若SiC SBD作为反并联续流管，A接IGBT E/K接C；若作为Boost升压二极管则A接电感SW、K接DC+，与反并联有别。"
+      },
+      {
+        "region": "示范模块双Boost分支",
+        "description": "DF80 的L1、L2各自经升压二极管连接DC+1/+2，并经IGBT连DC−1/−2，每IGBT另有反并联二极管；上层芯片/材料映射不能仅从三角符号推断。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "两Boost单元接线",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-df80r07w1h5fp-b11-datasheet-cn.pdf#page=10",
+        "locator": "p.10 Circuit diagram",
+        "caption": "原厂分别标L1/L2、DC+1/2、DC−1/2、G/E及NTC，不是普通半桥。"
+      },
+      {
+        "title": "SiC MPS结构技术资料",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/54/infineon-article-advantages-of-the-1200v-sic-schottky-diode-with-mps-design-article-en.pdf",
+        "locator": "p.1–后续技术说明",
+        "caption": "结合原厂文章理解混合硅开关/SiC肖特基换流改善；并非该模块的晶圆实拍。"
+      }
+    ],
+    "working": [
+      {
+        "state": "典型混合逆变半桥",
+        "description": "IGBT导通时C→E；反向负载电流经反并联SiC SBD（若型号如此配置），门极并不控制SBD。"
+      },
+      {
+        "state": "对侧开通",
+        "description": "SiC肖特基少子恢复少，反向瞬态主要涉及结电荷与寄生振荡，因此与硅PN二极管方案相比有机会降低对侧IGBT开通尖流和能量。"
+      },
+      {
+        "state": "IGBT关断",
+        "description": "硅IGBT仍需抽取少数载流子，Eoff和尾流不会因替换二极管而消失；也不能因此宣称软开关。"
+      },
+      {
+        "state": "实际双Boost示例",
+        "description": "传统电流：输入电感L→IGBT→DC−时储能；IGBT关断后L→升压二极管→DC+释放；并联IGBT的反向二极管只在相应反向电流条件下通流。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VCES / IC",
+        "zh": "IGBT阻断/额定电流",
+        "en": "IGBT blocking voltage / collector current",
+        "unit": "V / A",
+        "meaning": "受控开关独立的电压、电流指标。",
+        "factors": "母线、TC/TJ、开关时序与过冲。",
+        "read": "查看IGBT每功能位置的ICN与ICDC，不按型号名判断。",
+        "misconception": "换SiC二极管并不提高IGBT阻断额定。"
+      },
+      {
+        "symbol": "VCE(sat) / Eoff",
+        "zh": "IGBT通态压降/关断能量",
+        "en": "IGBT on voltage / turn-off energy",
+        "unit": "V / mJ",
+        "meaning": "硅IGBT电导调制及存储载流子决定开关通路损耗。",
+        "factors": "门压、电流、温度及RG。",
+        "read": "按IGBT表读取，与SiC二极管参数分离。",
+        "misconception": "混合模块仍不是纯SiC MOSFET导阻模型。"
+      },
+      {
+        "symbol": "VRRM / IF / VF",
+        "zh": "二极管反压、电流及压降",
+        "en": "Diode reverse/forward ratings",
+        "unit": "V / A / V",
+        "meaning": "依据具体续流或Boost二极管支路。",
+        "factors": "温度、导通角、结结构与安装。",
+        "read": "例如DF80的Inverter/Boost diode是不同章节。",
+        "misconception": "不能取IGBT40A当Boost diode40A连续。"
+      },
+      {
+        "symbol": "Qr / Irrm / Erec",
+        "zh": "恢复电荷、电流与能量",
+        "en": "Recovered charge / peak current / recovery energy",
+        "unit": "µC / A / mJ",
+        "meaning": "包含规定换流波形中反向电荷和功率过程。",
+        "factors": "反压、di/dt、工作温度、SiC结电容。",
+        "read": "查对应支路和条件。SiC Schottky仍可给出非零Qr。",
+        "misconception": "零少子恢复不能解释为零反向电流。"
+      },
+      {
+        "symbol": "Eon",
+        "zh": "IGBT开通能量",
+        "en": "Turn-on energy",
+        "unit": "mJ",
+        "meaning": "指定对侧续流二极管及回路条件下的开通过程。",
+        "factors": "对侧恢复、VDC、RG及温度。",
+        "read": "比对相同工况的能量曲线。",
+        "misconception": "不能把实验中的差值普适到任意调制。"
+      },
+      {
+        "symbol": "RthJH / NTC",
+        "zh": "结至散热器及温度监视",
+        "en": "Junction-heatsink resistance / NTC",
+        "unit": "K/W / Ω",
+        "meaning": "按安装TIM的规定热边界描述各功能芯片到冷却面。",
+        "factors": "预涂导热界面、芯片位置、冷却。",
+        "read": "确认是per diode/per IGBT及NTC所在处。",
+        "misconception": "模块壳体或NTC读数不能替代结温。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "反向换流与温度",
+        "description": "原厂Boost diode表在20A/400V下给出25/125/150℃的Qr和Erec，仍有充放电相关反向电荷与电流；不能写为零。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-df80r07w1h5fp-b11-datasheet-cn.pdf",
+        "locator": "p.3 Diode, Boost"
+      },
+      {
+        "title": "硅IGBT开通与关断能量",
+        "description": "原厂IGBT表在400V/20A给出温度相关Eon、Eoff，关断能量仍非零且温度显著影响。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-df80r07w1h5fp-b11-datasheet-cn.pdf",
+        "locator": "p.2 IGBT, Inverter"
+      },
+      {
+        "title": "混合SiC的设计权衡",
+        "description": "原厂MPS文章说明与硅PN相比可降低二极管关断及IGBT开通能量，正向损耗/温度也应分别比较。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/54/infineon-article-advantages-of-the-1200v-sic-schottky-diode-with-mps-design-article-en.pdf",
+        "locator": "p.1 onward"
+      }
+    ],
+    "strengths": [
+      "在高频硬换流场景可减少PN恢复引起的损耗",
+      "保留成熟硅IGBT栅架构与高压模块工艺",
+      "按节点使用SiC整流器件能针对性提升性能"
+    ],
+    "limitations": [
+      "开关仍有双极尾流，频率上限受IGBT自身及热约束",
+      "SiC二极管额定可能比IGBT小；各芯片属性必须按产品分开核对",
+      "混合一词有多种实现，例如Si/SiC融合开关不是同一反并联架构"
+    ],
+    "failures": [
+      {
+        "symptom": "更换模块后IGBT关断仍过热",
+        "cause": "把二极管换流改善误作消除IGBT尾流",
+        "sensitive": "Si IGBT漂移区及局部热路"
+      },
+      {
+        "symptom": "低估换流过冲或峰流",
+        "cause": "SiC结电荷及高速开通引发位移电流和寄生振荡",
+        "sensitive": "SiC二极管、IGBT漏/集电节点"
+      },
+      {
+        "symptom": "升压支路热失衡",
+        "cause": "把整模块标称电流当各二极管额定，或双支路互连不均",
+        "sensitive": "Boost diode和电感节点"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "模块",
+        "受控开关",
+        "二极管/反向路径",
+        "特点"
+      ],
+      "rows": [
+        [
+          "传统硅IGBT",
+          "Si IGBT",
+          "Si PN",
+          "尾流和恢复能量"
+        ],
+        [
+          "混合SiC",
+          "Si IGBT",
+          "部分或全部SiC Schottky",
+          "改善二极管恢复与开通，不消除尾流"
+        ],
+        [
+          "全SiC",
+          "SiC MOSFET",
+          "SiC体二极管/沟道或SBD",
+          "单极开关与高频"
+        ],
+        [
+          "Si/SiC融合开关",
+          "Si IGBT+SiC MOSFET",
+          "依并联开关及二极管配置",
+          "不同架构，勿按混合SBD套用"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "Infineon",
+        "part": "DF80R07W1H5FP_B11",
+        "package": "EasyPACK 1B (PressFIT/TIM)",
+        "specs": [
+          {
+            "parameter": "VCES",
+            "value": "650 V",
+            "kind": "最大额定",
+            "conditions": "Tvj=25℃"
+          },
+          {
+            "parameter": "ICN / ICDC",
+            "value": "40 A / 20 A",
+            "kind": "配置 / 连续额定",
+            "conditions": "每IGBT表；ICDC TH=100℃,Tvjmax=175℃"
+          },
+          {
+            "parameter": "VCE(sat)",
+            "value": "1.40 / 1.72 V",
+            "kind": "典型/最大",
+            "conditions": "IC=20A,VGE=15V,Tvj=25℃"
+          },
+          {
+            "parameter": "Boost diode IF",
+            "value": "20 A",
+            "kind": "连续额定",
+            "conditions": "Diode, Boost"
+          },
+          {
+            "parameter": "Boost diode Qr",
+            "value": "0.31 µC",
+            "kind": "典型值",
+            "conditions": "IF=20A,VR=400V, −diF/dt=6300A/µs (Tvj=150℃), Tvj=25℃"
+          }
+        ],
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-df80r07w1h5fp-b11-datasheet-cn.pdf",
+        "revision": "V3.0, 2018-10-05",
+        "locator": "p.2–3,p.10",
+        "structureStatus": "原厂明确H5 IGBT和CoolSiC Schottky、双Boost图；未擅自将反并联支路标成同一种材料。"
+      }
+    ],
+    "references": [
+      {
+        "title": "DF80R07W1H5FP_B11 datasheet",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-df80r07w1h5fp-b11-datasheet-cn.pdf",
+        "manufacturer": "Infineon",
+        "revision": "V3.0 2018-10-05",
+        "locator": "p.1–3,p.10",
+        "scope": "独立IGBT/逆变二极管/Boost二极管规格及连接"
+      },
+      {
+        "title": "Advantages of the 1200V SiC Schottky diode with MPS design",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/54/infineon-article-advantages-of-the-1200v-sic-schottky-diode-with-mps-design-article-en.pdf",
+        "manufacturer": "Infineon",
+        "revision": "网页版次未明确",
+        "locator": "p.1起",
+        "scope": "混合IGBT/SiC整流器换流机理、与硅PN比较"
+      }
+    ],
+    "gaps": [
+      "具体反并联二极管裸片工艺与真实内部剖面未逐芯片公开。",
+      "原厂网页摘要额定与详细数据表每位置额定口径不同，本页以datasheet每支路条件为准。"
+    ],
+    "related": [
+      "D05",
+      "I03",
+      "P01",
+      "P02",
+      "P07",
+      "S01",
+      "A02",
+      "A03"
+    ]
+  }
 }

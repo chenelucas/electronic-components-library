@@ -96,5 +96,384 @@
     "D06",
     "D01",
     "D04"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "超快恢复二极管",
+      "Ultrafast recovery diode",
+      "UFRD",
+      "Fast soft-recovery diode（软恢复为特性，不是统一工艺）"
+    ],
+    "applications": [
+      "PFC及Boost高频受迫换流整流",
+      "开关电源次级或高压辅助电源整流",
+      "PWM逆变或电感续流回路",
+      "高压电流换向及钳位回路"
+    ],
+    "summary": "超快恢复PN/PIN器件进一步降低少子储存和恢复时间。高速并不必然意味着低尖峰：恢复电荷、峰值、软度、温度和换流斜率必须一起判断。部分产品通过优化载流子分布改善软度，但不能仅凭“超快”名称判断所有工况。",
+    "appearance": {
+      "pins": "A阳极、K阴极；TO-220AC两端器件；裸露金属与引脚连接依具体原厂图。",
+      "packages": "TO-220AC、TO-220FPAC、DPAK/D2PAK、SMB/SMC等。",
+      "notes": "常用于高频功率，封装寄生参数仍需审查。"
+    },
+    "structure": [
+      {
+        "region": "PN整流结",
+        "description": "正向仍有电子与空穴注入，反向靠耗尽区阻断；不是多数载流子的SiC肖特基。"
+      },
+      {
+        "region": "耐压漂移区",
+        "description": "为反向阻断提供空间，并在注入条件下形成电导调制；兼顾VF与储存电荷。"
+      },
+      {
+        "region": "寿命和注入优化",
+        "description": "常见方向是调节局部复合、注入效率或载流子空间分布；具体技术依产品，未公开截面不可推断。"
+      },
+      {
+        "region": "边缘终端及互连",
+        "description": "决定耐压、电场分布、局部电流密度和热传导；不同封装的热阻与有效电流不相同。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "STTH8R06动态特性与软度",
+        "url": "https://www.st.com/resource/en/datasheet/stth8r06.pdf",
+        "locator": "p.3 Table 5，p.4图5–8",
+        "caption": "恢复峰值、时间、电荷及软度随换流斜率的实测典型曲线。"
+      },
+      {
+        "title": "不同结温下正向特性",
+        "url": "https://www.st.com/resource/en/datasheet/stth8r06.pdf",
+        "locator": "p.3 图2",
+        "caption": "典型V–I曲线，和最大值栏分别使用。"
+      }
+    ],
+    "working": [
+      {
+        "state": "正向注入",
+        "description": "PN结导通并累积较少或经控制的储存电荷，仍不同于纯肖特基势垒。"
+      },
+      {
+        "state": "电流过零后",
+        "description": "换流电流先反向，抽取存储电荷，达到Irrm后进入衰减阶段。"
+      },
+      {
+        "state": "恢复尾部",
+        "description": "尾部陡降会通过寄生电感激发较大过冲与振荡，软恢复倾向缓和该过程；不能忽略较长尾部电荷。"
+      },
+      {
+        "state": "反向阻断",
+        "description": "储存电荷消退后耗尽区承担反向电压；静态漏电和结电容仍存在。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VRRM",
+        "zh": "重复峰值反向电压",
+        "en": "Repetitive peak reverse voltage",
+        "unit": "V",
+        "meaning": "反复反向偏置时允许承受的峰值电压。",
+        "factors": "反向偏置、温度、终端电场及瞬态过冲",
+        "read": "p.2 Table2：600 V绝对额定。",
+        "misconception": "标称耐压不是可反复工作的雪崩电压；不等于一次性耐压。"
+      },
+      {
+        "symbol": "IF(AV)",
+        "zh": "平均正向电流",
+        "en": "Average forward current",
+        "unit": "A",
+        "meaning": "规定热条件和波形下的长期平均正向电流能力。",
+        "factors": "脉冲占空、波形、热阻、壳温或环境温度",
+        "read": "TO-220AC：p.2方波占空0.5、Tc130°C。",
+        "misconception": "同额定平均电流并不意味着相同峰值、RMS或封装散热条件。"
+      },
+      {
+        "symbol": "IF(RMS)",
+        "zh": "均方根正向电流",
+        "en": "RMS forward current",
+        "unit": "A",
+        "meaning": "与封装导体电阻损耗和发热相关的有效电流限制。",
+        "factors": "占空比、脉冲峰值、互连能力和热条件",
+        "read": "p.2 TO-220AC标30 A；全封塑和贴片封装可能不同。",
+        "misconception": "不能用IF(AV)替代；缺数据也不代表不限制。"
+      },
+      {
+        "symbol": "IFSM",
+        "zh": "非重复峰值浪涌正向电流",
+        "en": "Non-repetitive surge forward current",
+        "unit": "A",
+        "meaning": "规定单次浪涌波形与持续时间下的承受能力。",
+        "factors": "初始结温、脉宽、波形、热容、重复间隔",
+        "read": "p.2在10 ms正弦浪涌条件。",
+        "misconception": "不是长期或每周期重复的峰值电流额定值。"
+      },
+      {
+        "symbol": "VF",
+        "zh": "正向压降",
+        "en": "Forward voltage",
+        "unit": "V",
+        "meaning": "指定电流和温度时的端子导通压降，与损耗和热有关。",
+        "factors": "载流机制、温度、正向电流、串联电阻",
+        "read": "p.2 Table4：8 A时分别给出25°C最大与125°C典型/最大。",
+        "misconception": "不能把摘要中某个小电流典型值当成满负载保证值。"
+      },
+      {
+        "symbol": "IR",
+        "zh": "反向漏电流",
+        "en": "Reverse leakage current",
+        "unit": "µA / mA",
+        "meaning": "反向阻断下非理想漏电流，影响静态损耗与热稳定性。",
+        "factors": "反向电压、结温、势垒、表面和边缘工艺",
+        "read": "p.2在VR=600 V、25/125°C；高温显著增大。",
+        "misconception": "高温漏电可能远高于常温；不能取常温典型值代表最坏工况。"
+      },
+      {
+        "symbol": "trr",
+        "zh": "反向恢复时间",
+        "en": "Reverse recovery time",
+        "unit": "ns",
+        "meaning": "指定正向导通换至反偏后，电流达到规定恢复终点的时间。",
+        "factors": "换流斜率、电流、电压、温度、测试终点和器件工艺",
+        "read": "p.3 Table5：25 ns最大（IF0.5A、IR1A、终点0.25A），与45 ns最大（IF1A、di/dt−50A/µs、VR30V）不是同测试。",
+        "misconception": "不同起始和终点、不同温度的纳秒值不可直接排序。"
+      },
+      {
+        "symbol": "Qrr",
+        "zh": "反向恢复电荷",
+        "en": "Reverse recovery charge",
+        "unit": "nC / µC",
+        "meaning": "规定反向恢复电流波形所对应的电荷；结电容分量与少数载流子分量可能同时存在。",
+        "factors": "先前正向电流、二极管结温、换流速度及测试定义",
+        "read": "p.3 Table5，IF8A、VR400V、Tj125°C、di/dt−200A/µs的条件下典型150nC；p.4图7随斜率变化。",
+        "misconception": "不能只看trr判断实际换流应力；若电容电荷已含在测量定义，不可重复计入。"
+      },
+      {
+        "symbol": "Irrm",
+        "zh": "峰值反向恢复电流",
+        "en": "Peak reverse recovery current",
+        "unit": "A",
+        "meaning": "强迫换流时反向恢复电流的峰值，影响主开关应力与EMI。",
+        "factors": "正向初始电流、温度、di/dt、回路寄生",
+        "read": "p.3 Table5，同IF8A/VR400V/125°C/−200A/µs为典型5.5 A、最大7.2 A。",
+        "misconception": "不是静态反向漏电IR，不是器件可长期承受的反向电流。"
+      },
+      {
+        "symbol": "S",
+        "zh": "恢复软度",
+        "en": "Recovery softness factor",
+        "unit": "—",
+        "meaning": "描述反向恢复峰值后的拖尾缓和程度的相对比值；定义与时间截点需遵循原厂。",
+        "factors": "载流子分布、换流电流、温度、di/dt与端点算法",
+        "read": "p.3 Table5给恢复软度典型值，图8显示随di/dt变化，勿跨厂家套用未定义端点。",
+        "misconception": "软度较低的急降可能增加寄生振荡，但软度并非越大越好；须兼顾电荷与损耗。"
+      },
+      {
+        "symbol": "Tj",
+        "zh": "结温",
+        "en": "Junction temperature",
+        "unit": "°C",
+        "meaning": "半导体有源区内部温度，影响允许电流与电气参数。",
+        "factors": "环境、冷却、导通与换流损耗、互连热路径",
+        "read": "p.2 Tj上限175°C，并不意味着所有电气值可在该温度保证。",
+        "misconception": "封装表面温度、环境温度与芯片结温不相同。"
+      },
+      {
+        "symbol": "RθJC",
+        "zh": "结到壳热阻",
+        "en": "Junction-to-case thermal resistance",
+        "unit": "°C/W",
+        "meaning": "规定壳温参考下芯片到封装壳体的热阻。",
+        "factors": "封装、芯片安装、热路径",
+        "read": "p.2 Table3标准TO-220AC 2.2°C/W最大；其他封装不能直接套用。",
+        "misconception": "不等于结到环境热阻，不能忽略界面、散热器与PCB。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "恢复峰值随换流斜率",
+        "description": "图5横轴di/dt、纵轴I_RM，不同IF下测试，Tj125°C、VR400V；恢复尖峰不是稳态电流。",
+        "source": "https://www.st.com/resource/en/datasheet/stth8r06.pdf",
+        "locator": "p.4图5"
+      },
+      {
+        "title": "恢复时间与电荷",
+        "description": "图6、7的横轴为di/dt，分别给出trr与Qrr，固定Tj125°C、VR400V；斜率提高时trr可缩短而Qrr与Irrm不能等比例推断。",
+        "source": "https://www.st.com/resource/en/datasheet/stth8r06.pdf",
+        "locator": "p.4图6–7"
+      },
+      {
+        "title": "恢复软度",
+        "description": "图8在Tj125°C、VR400V给出S随di/dt变化；软度曲线只适用于指定测试条件。",
+        "source": "https://www.st.com/resource/en/datasheet/stth8r06.pdf",
+        "locator": "p.4图8"
+      },
+      {
+        "title": "正向特性和漏电",
+        "description": "正向I–V及温度条件用于估计损耗；绝对上限和典型曲线应分别使用。",
+        "source": "https://www.st.com/resource/en/datasheet/stth8r06.pdf",
+        "locator": "p.2 Table4、p.3图2"
+      }
+    ],
+    "strengths": [
+      "适合高频硅整流换流",
+      "规格中常有Qrr、Irrm、trr及软度等动态数据",
+      "可结合电压等级、正向损耗与EMI进行权衡"
+    ],
+    "limitations": [
+      "高温恢复可能更强，必须按斜率与电流条件核对",
+      "快恢复后的陡峭电流变化可能产生尖峰和EMI",
+      "典型Qrr/软度不是全批保证或全温度保证"
+    ],
+    "failures": [
+      {
+        "symptom": "主开关异常过温",
+        "cause": "反向恢复电荷增加主开关开通电流和损耗",
+        "sensitive": "Qrr、Irrm、Tj"
+      },
+      {
+        "symptom": "换流尖峰、振铃、误动作",
+        "cause": "急剧恢复及回路寄生耦合",
+        "sensitive": "软度、di/dt、VRRM"
+      },
+      {
+        "symptom": "芯片、引线或焊接热损伤",
+        "cause": "平均/RMS电流或浪涌超过额定热状态",
+        "sensitive": "IF(AV)、IF(RMS)、IFSM、RθJC"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "器件类型",
+        "内部载流机制",
+        "主要优势",
+        "选型限制"
+      ],
+      "rows": [
+        [
+          "普通PN",
+          "较多少子储存",
+          "高耐压工频成本",
+          "恢复较慢"
+        ],
+        [
+          "快恢复FRD",
+          "寿命优化",
+          "中高速换流",
+          "不同产品动态条件跨度大"
+        ],
+        [
+          "超快恢复",
+          "寿命、注入和软度进一步优化",
+          "高速换流、动态数据丰富",
+          "仍有少子Qrr与损耗"
+        ],
+        [
+          "SiC肖特基/JBS",
+          "正常多数载流子通路",
+          "常规工作少子恢复极低",
+          "Cj电荷及高注入例外仍存在"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "STMicroelectronics",
+        "part": "STTH8R06D",
+        "package": "TO-220AC",
+        "specs": [
+          {
+            "parameter": "VRRM",
+            "value": "600 V",
+            "kind": "额定最大",
+            "conditions": "p.2 Table2"
+          },
+          {
+            "parameter": "IF(RMS)",
+            "value": "30 A",
+            "kind": "额定最大",
+            "conditions": "TO-220AC"
+          },
+          {
+            "parameter": "IF(AV)",
+            "value": "8 A",
+            "kind": "额定最大",
+            "conditions": "TO-220AC，Tc130°C，方波δ0.5"
+          },
+          {
+            "parameter": "IFSM",
+            "value": "80 A",
+            "kind": "额定最大",
+            "conditions": "10 ms正弦浪涌"
+          },
+          {
+            "parameter": "VF",
+            "value": "2.9 V",
+            "kind": "最大保证",
+            "conditions": "IF8A，Tj25°C"
+          },
+          {
+            "parameter": "VF",
+            "value": "1.4 / 1.8 V",
+            "kind": "典型 / 最大",
+            "conditions": "IF8A，Tj125°C"
+          },
+          {
+            "parameter": "trr",
+            "value": "25 ns / 45 ns",
+            "kind": "最大保证",
+            "conditions": "Tj25°C；分别IF0.5A、IR1A、终点0.25A与IF1A、−50A/µs、VR30V"
+          },
+          {
+            "parameter": "I_RM",
+            "value": "5.5 / 7.2 A",
+            "kind": "典型 / 最大",
+            "conditions": "IF8A，VR400V，Tj125°C，di/dt−200A/µs"
+          },
+          {
+            "parameter": "Qrr",
+            "value": "150 nC",
+            "kind": "典型",
+            "conditions": "IF8A，VR400V，Tj125°C，di/dt−200A/µs"
+          },
+          {
+            "parameter": "RθJC",
+            "value": "2.2 °C/W",
+            "kind": "最大",
+            "conditions": "TO-220AC"
+          },
+          {
+            "parameter": "Tj",
+            "value": "175°C",
+            "kind": "额定最大",
+            "conditions": "p.2 Table2"
+          }
+        ],
+        "source": "https://www.st.com/resource/en/datasheet/stth8r06.pdf",
+        "revision": "DocID7688 Rev.8，Apr.2015",
+        "locator": "p.2 Table2–4；p.3 Table5；p.4图5–8",
+        "structureStatus": "原厂Turbo 2高速技术；未公开此型号精确芯片截面与寿命工艺。"
+      }
+    ],
+    "references": [
+      {
+        "title": "STTH8R06 Turbo 2 ultrafast high voltage rectifier",
+        "url": "https://www.st.com/resource/en/datasheet/stth8r06.pdf",
+        "manufacturer": "STMicroelectronics",
+        "revision": "DocID7688 Rev.8，Apr.2015",
+        "locator": "p.2–4",
+        "scope": "原厂额定、测试条件及恢复软度和电荷曲线。"
+      }
+    ],
+    "gaps": [
+      "无此型号可复用许可的内部芯片剖面/3D",
+      "Qrr和软度仅典型数据，缺少全温保证范围",
+      "未获得同一台架下各品牌软度可比数据"
+    ],
+    "related": [
+      "D01",
+      "D02",
+      "D04",
+      "D05"
+    ]
+  }
 }

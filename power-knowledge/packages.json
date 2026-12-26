@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "title": "功率封装识别与结构对照",
+  "scope": "封装示意及原厂资料指引；不据封装名、尺寸或耐压推断芯片工艺/引脚兼容性。各图仅定性结构，非真实尺寸、焊盘或正式机械图；图上金属电位必须查型号。",
+  "packages": [
+    {
+      "id": "TO220",
+      "name": "TO-220",
+      "formal": "Infineon PG-TO220 等通孔 TO 家族；常见 TO-220AB / FullPAK 变体",
+      "view": "tht3",
+      "outline": "塑封矩形本体、三引线、常见带安装孔的金属耳；也有全包塑封版本。",
+      "pins": "单 MOSFET 常见 G/D/S；例如 IRF540 以所示正面视角 G、D、S。IGBT 为 G/C/E；二极管可能仅两有效端或共节点。",
+      "current": "高电流经过主端 D/S 或 C/E，也可由指定共节点金属耳参与连接；不要将安装孔本身当额定通流端。",
+      "driver": "三端结构通常与功率 S/E 共用封装引线；无独立 Kelvin 端。",
+      "heat": "芯片→芯片连接层→背面金属耳→界面材料/绝缘片→散热器。全包版本的热路由其封装结构决定。",
+      "metal": "开放金属耳在许多单 MOSFET 中接 D，IGBT 中常接 C；实际查端口图。全包版本外表面不是裸露带电耳。",
+      "insulation": "普通金属耳不等于绝缘面；带绝缘片、绝缘套或 FullPAK 仍需核对具体隔离额定和装配要求。",
+      "assembly": "直插焊接；背耳螺钉、夹具或外部散热器按原厂安装规范。不得凭外形确定扭矩。",
+      "uses": "中小功率整流、辅助电源开关、功率继电/半导体驱动。",
+      "warning": "TO-220 只是外形家族，型号前后缀和 FullPAK 不能互换尺寸、引脚或额定。",
+      "references": [
+        {
+          "title": "Infineon PG-TO220-3-1 封装页",
+          "url": "https://www.infineon.com/package/PG-TO220-3-1",
+          "locator": "Package outline / THT、FullPAK说明"
+        },
+        {
+          "title": "Vishay IRF540 原厂规格书",
+          "url": "https://www.vishay.com/docs/91021/irf540.pdf#page=1",
+          "locator": "首页封装与端口示例"
+        }
+      ]
+    },
+    {
+      "id": "TO2473",
+      "name": "TO-247-3",
+      "formal": "Infineon PG-TO247-3；三主外引脚的 TO-247 变体",
+      "view": "tht3",
+      "outline": "较 TO-220 本体通常更大，背面金属热扩散片及常见安装孔，长直插引脚。",
+      "pins": "单 IGBT 常见 G/C/E；单 MOSFET 常见 G/D/S。IKW40N65H5 为 TO-247-3 IGBT 示例，具体脚位按规格书。",
+      "current": "主电流通过 D/S 或 C/E 引脚及内部引线框/互连；热片一般与芯片背面电极相连。",
+      "driver": "功率源极/发射极引脚兼做驱动回路参考；驱动回流共享一段主电流路径。",
+      "heat": "背面热片到散热器；封装与界面材料共同决定散热。",
+      "metal": "常见单管裸露片是 D 或 C 等电极；全绝缘变体及组合器件需看型号。",
+      "insulation": "非绝缘金属片不能直接视作接地散热面；相邻器件的金属片可能处于不同开关电位。",
+      "assembly": "通孔焊接、螺钉/夹紧安装及绝缘隔离按型号文件。",
+      "uses": "光伏 Boost、逆变桥、工业变换器；与同芯片四引脚版本作封装级比较。",
+      "warning": "三端 TO-247 不是 Kelvin 四引脚的尺寸或驱动回流替代品。",
+      "references": [
+        {
+          "title": "Infineon PG-TO247 封装家族",
+          "url": "https://www.infineon.com/package-family/PG-TO247",
+          "locator": "封装家族与机械装配说明"
+        },
+        {
+          "title": "Infineon IKW40N65H5 产品页",
+          "url": "https://www.infineon.com/part/IKW40N65H5",
+          "locator": "Package Type TO-247-3；完整规格书链接"
+        },
+        {
+          "title": "Infineon IPW65R041CFD7 规格书",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+          "locator": "首页 TO-247 封装/端口图；封装附图"
+        }
+      ]
+    },
+    {
+      "id": "TO2474",
+      "name": "TO-247-4",
+      "formal": "Infineon PG-TO247-4；Kelvin source/emitter 四引脚版",
+      "view": "tht4",
+      "outline": "外观与 TO-247-3 类似，但从本体伸出四根引线，实际间距、偏置排列需查封装图。",
+      "pins": "G、D/C、功率 S/E 和独立驱动 S_K/E_K；原厂 TRENCHSTOP 5 四引脚图分别定义 E1/E2。",
+      "current": "主电流走功率 S/E 与 D/C，不经独立 Kelvin 引脚。电流和驱动路径在靠近芯片处取得不同连接。",
+      "driver": "Kelvin 端给驱动电压提供更接近芯片的参考，减小共用源极/发射极引线压降对驱动的影响。",
+      "heat": "仍以背面热片为主要热路径，新增 Kelvin 端不是散热端。",
+      "metal": "常见裸金属片 D/C；看单管或隔离变体。",
+      "insulation": "四引脚增加信号回流分离，不能证明背片绝缘或驱动系统隔离。",
+      "assembly": "四孔直插件焊接与外部散热器固定；以具体引脚次序、机械图和爬电约束为准。",
+      "uses": "快开关 IGBT/SiC/MOSFET 功率级、高频 Boost、隔离变换器。",
+      "warning": "不要短接或交换主 S/E 与 Kelvin 端当作任意外接并联脚；第四脚不是第四个功率端。",
+      "references": [
+        {
+          "title": "Infineon PG-TO247 封装家族",
+          "url": "https://www.infineon.com/package-family/PG-TO247",
+          "locator": "封装家族与机械装配说明"
+        },
+        {
+          "title": "Infineon Evaluation Board TRENCHSTOP 5 TO-247 4pin",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-evaluationboard-trenchstop5-to-247-4pin-applicationnotes-en.pdf#page=4",
+          "locator": "Rev.1.0（2014-10-16），p4 Fig.3：功率端/驱动端"
+        },
+        {
+          "title": "Infineon TO-247 4pin：MOSFET Kelvin source",
+          "url": "https://www.infineon.com/products/power/mosfet/n-channel/500v-950v/coolmos-latest-packages/to-247-4pin-package",
+          "locator": "Kelvin connection / shared source inductance"
+        }
+      ]
+    },
+    {
+      "id": "D2PAK",
+      "name": "D²PAK",
+      "formal": "D2PAK / TO-263；如 TO-263-3L、TO-263-7L",
+      "view": "dpak",
+      "outline": "低矮矩形 SMD 塑封，侧边短引脚，通常底部大金属焊盘；常有多引脚及单管/双管版本。",
+      "pins": "单管 G、D/C、S/E；onsemi FDB0165N807L 七引脚示例的 D 与 tab 连接。二极管及组合模块由具体接线图定义。",
+      "current": "大电流经过底部集流焊盘与指定侧边引脚；铜箔同时承担通流与扩热。",
+      "driver": "传统版本共享主源极/发射极；部分多脚产品可提供 Kelvin，需按 datasheet 接线。",
+      "heat": "芯片/引线框→底部焊盘→焊料→PCB 铜层→下方 TIM/散热器；顶部塑封不是默认主热面。",
+      "metal": "onsemi AND90333 所述 SiC JFET/级联 SMT 例中，tab 连 D。其他器件不作统一推定。",
+      "insulation": "底焊盘常为主电极，不能当独立绝缘热焊盘；PCB 绝缘与装配边界需另看。",
+      "assembly": "贴片回流焊；焊盘、钢网、散热过孔布局以具体封装文件为准。",
+      "uses": "高频整流、功率开关、逆变器与 DC/DC 功率级。",
+      "warning": "D²PAK 并非单一固定引脚数，也不能用外形名推断具体 tab 电位。",
+      "references": [
+        {
+          "title": "onsemi AND90333：SiC JFET Surface Mount Technology Devices",
+          "url": "https://www.onsemi.com/download/application-notes/pdf/and90333-d.pdf#page=1",
+          "locator": "p1 Fig.1，D2PAK-3L/7L 与 TOLL；底部漏极焊盘示例"
+        },
+        {
+          "title": "onsemi FDB0165N807L 规格书",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/fdb0165n807l-d.pdf",
+          "locator": "首页 D2PAK（TO263）引脚图；tab 与 D"
+        }
+      ]
+    },
+    {
+      "id": "TOLL",
+      "name": "TOLL",
+      "formal": "TO-Leadless（Infineon TOLL / PG-HSOF-7、PG-HSOF-8 等）",
+      "view": "toll",
+      "outline": "低矮无长外引脚塑封，短侧边/底面焊端；底面大面积金属连接区域。",
+      "pins": "例如 IPT015N10N5 的 G、S(多个并联端子) 与 D 底部区域；准确编号见 p1、p10。",
+      "current": "多并联焊端与大片主电极焊盘组成低阻主电流路径；外板铜层需提供实际通流回路。",
+      "driver": "一般用指定 G 对 S 回流；只有明确提供 S_K 的器件才可按独立 Kelvin 接线。",
+      "heat": "常规 TOLL 主要向底部散热，经焊料与 PCB 铜层到外部冷却边界。",
+      "metal": "通常底部露铜在具体 MOSFET 示例为 D，不能套用于其他厂商所有 leadless 结构。",
+      "insulation": "底露金属是可能带电的主电极，非电气绝缘热片；板端隔离需另核实。",
+      "assembly": "底焊端 SMT 回流；不同 HSOF 变体焊盘和端数需查封装图。",
+      "uses": "低压大电流同步整流、马达功率级、储能/电池电源路径。",
+      "warning": "TOLL 与 TOLG（gullwing）/TOLT（顶部散热）不应因商品名相似直接替换，外形、势点与热路均核对。",
+      "references": [
+        {
+          "title": "Infineon TO-Leadless (TOLL) 封装页",
+          "url": "https://www.infineon.com/package-technology/to-leadless-package-toll",
+          "locator": "名称、低高度及电流/装配用途"
+        },
+        {
+          "title": "Infineon PG-HSOF 封装家族",
+          "url": "https://www.infineon.com/package-family/PG-HSOF",
+          "locator": "HSOF-7、HSOF-8 TOLL 变体及封装图"
+        },
+        {
+          "title": "Infineon IPT015N10N5 规格书",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+          "locator": "p1 Pin configuration；p10 封装图 Fig.1"
+        }
+      ]
+    },
+    {
+      "id": "TOLT",
+      "name": "TOLT",
+      "formal": "TO-Leaded Top-Side Cooling（Infineon；HDSOP-16-x 顶部散热变体）",
+      "view": "tolt",
+      "outline": "低高度矩形本体，两边 gullwing 引脚；顶面露金属热片是常见识别点。",
+      "pins": "Infineon TOLT 文档示例一侧 D 端，另一侧 G 和多个 S 端；引脚图、方向按 Fig.2–6/具体料号。",
+      "current": "主电流仍通过底板侧两侧引脚及内部翻置引线框，不依靠外部散热器通流。",
+      "driver": "文档示例为 G 和并联 S；具体有无 Kelvin 端须按型号确认，不能因顶冷自动假设。",
+      "heat": "采用顶向主热路的型号中，芯片→翻置引线框/顶部热片→TIM→上方散热器；板焊点并非主要热串联路径。",
+      "metal": "所引用 Infineon TOLT 顶露金属与 D 相连；其他厂商相似外形须查 Pin/Tab definition。",
+      "insulation": "顶露 D 不是绝缘接触面；TIM 可能仅导热，是否绝缘及耐压应按实际材料/系统。",
+      "assembly": "引脚回流焊到 PCB；顶部与冷却面通过规定界面材料接触，固定结构按原厂装配说明。",
+      "uses": "大电流双向 DC/DC、马达驱动、紧凑高功率开关板；顶部冷却空间充足时。",
+      "warning": "TOLT 的官方展开是 TO-Leaded Top-Side Cooling；不要写成 TOLL 的引脚兼容版。",
+      "references": [
+        {
+          "title": "Infineon TO-Leaded Top-Side Cooling (TOLT) application note",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-power-mosfet-to-leaded-top-side-cooling-tolt-package-applicationnotes-en.pdf#page=2",
+          "locator": "V1.1（2022-12-06）§1.2、Fig.2–4、Fig.6–9"
+        },
+        {
+          "title": "Infineon PG-HDSOP 封装家族",
+          "url": "https://www.infineon.com/package-family/PG-HDSOP",
+          "locator": "HDSOP-16/22、BSC/TSC、QDPAK Dual 变体"
+        }
+      ]
+    },
+    {
+      "id": "QDPAK",
+      "name": "QDPAK / Q-DPAK",
+      "formal": "Quadruple DPAK；Infineon PG-HDSOP-22 单管家族及其他变体",
+      "view": "qd",
+      "outline": "扁平矩形，两侧多只鸥翼引脚；本文对应顶部露铜 TSC 单管示例。双芯片与 BSC 版本可能不同。",
+      "pins": "IMCQ120R005M2H p1：1=G、2=Kelvin sense，3–11=S，12–22及 Tab=D。仅此料号示例，Q-DPAK Dual 或其他变体不可套用。",
+      "current": "D/S 并联脚负责主电流，内部引线框和芯片互连承担电流；顶侧散热界面不作为外部主电流端。",
+      "driver": "此单管示例提供独立 Kelvin sense；驱动返回与主源功率回路不能随意互换。",
+      "heat": "TSC 示例热量主要经顶露金属、TIM 至上方散热器，PCB 侧承担电连接；BSC 版本方向相反。",
+      "metal": "此示例 Tab 与漏极 D 电位相同；高压 PG-HDSOP-22-3 官方说明也明确顶露金属接 D。",
+      "insulation": "顶片可能是高压快速变化节点；不能认为接触散热器即绝缘。隔离材料与爬电、间隙按产品和系统。",
+      "assembly": "贴片回流，按封装高度公差与厂商所述冷却面装配；无通用压紧力/扭矩。",
+      "uses": "光伏逆变器、储能高压变换、OBC/DCDC 以及大电流 SiC 单开关。",
+      "warning": "Q-DPAK 单管、双芯片及 TSC/BSC 均需看准确 HDSOP 后缀与端口图，不能混淆所有型号的热面和引脚。",
+      "references": [
+        {
+          "title": "Infineon PG-HDSOP 封装家族",
+          "url": "https://www.infineon.com/package-family/PG-HDSOP",
+          "locator": "HDSOP-16/22、BSC/TSC、QDPAK Dual 变体"
+        },
+        {
+          "title": "Infineon CoolSiC IMCQ120R005M2H 规格书",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-imcq120r005m2h-datasheet-en.pdf#page=1",
+          "locator": "Rev.1.20（2026-10-02），p1 Pin definition，PG-HDSOP-22-U03 单管示例"
+        },
+        {
+          "title": "Infineon 高压 Q-DPAK 顶部散热技术说明",
+          "url": "https://documentation.infineon.com/atv-high-power/docs/mhd1762749828600",
+          "locator": "Fig.5 高压 Q-DPAK PG-HDSOP-22-3：顶露金属为漏极"
+        }
+      ]
+    },
+    {
+      "id": "DFN",
+      "name": "功率 DFN / SON",
+      "formal": "Dual Flat No-lead / Small-outline No-lead；按厂商商品名如 TDSON、SuperSO8、Dual Cool 区分",
+      "view": "dfn",
+      "outline": "小型塑封矩形，底部周边焊端，可能有一至多个大面积焊盘；顶部是否露铜、双面热路因结构不同。",
+      "pins": "TI CSD18540Q5B SON 5×6 示例：1–3 S、4 G、5–8 D；不同 DFN、GaN 或合封器件必须看各自焊盘图。",
+      "current": "主电流走底面大焊盘、多并联指定端及相连 PCB 铜箔；不要把热焊盘独立于电路节点猜测。",
+      "driver": "某些产品共享 S；有独立 Source sense 时分离驱动回流。高频 GaN 可能有独立辅助端，不能用 MOSFET 脚位推断。",
+      "heat": "常规底端版本向 PCB 导热；Dual Cool 例可另经顶露铜导热并保留底侧路径。",
+      "metal": "不能以 DFN 这一名称推定露铜为 D。onsemi NTMFSCHT1D5N06C Dual Cool 图示顶部 S，底部露面也按该料号定义。",
+      "insulation": "裸焊盘/热片通常是某个电气端；除非明确隔离额定，不作电气绝缘假设。",
+      "assembly": "无引脚 SMT 回流，焊盘与焊点检查按厂商机械图及处理说明。",
+      "uses": "Buck/DC-DC 高频整流、低压马达驱动、紧凑功率开关、部分 GaN。",
+      "warning": "DFN、SON、PQFN、SuperSO8 是不同封装家族/商品名；即便标称 5×6 mm 也不能据此外形判定脚位或兼容性。",
+      "references": [
+        {
+          "title": "Infineon PG-TDSON 封装家族",
+          "url": "https://www.infineon.com/package-family/PG-TDSON",
+          "locator": "无引脚、底端接触、SuperSO8 等商品封装名"
+        },
+        {
+          "title": "TI CSD18540Q5B 规格书",
+          "url": "https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf#page=1",
+          "locator": "SLPS488B Rev.B（2017-04），p1 Top View SON 5×6 示例"
+        },
+        {
+          "title": "TI SMD 功率器件底部散热资料",
+          "url": "https://www.ti.com/document-viewer/lit/html/ssztct5",
+          "locator": "Fig.1 PCB、底部热路径示意；仅引用结构"
+        },
+        {
+          "title": "onsemi NTMFSCHT1D5N06C DFN8 Dual Cool 规格书",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/ntmfscht1d5n06c-d.pdf#page=1",
+          "locator": "Rev.0（2026-10），p1 Top/Bottom pin and pad 图；此双面版本裸露面为 S"
+        }
+      ]
+    },
+    {
+      "id": "MODULE_BASE",
+      "name": "带底板绝缘功率模块",
+      "formal": "例如 Infineon 62 mm / Econo 系列；各厂商壳体、拓扑与极性独立",
+      "view": "module",
+      "outline": "绝缘壳体、多只功率螺接或焊接端子、小信号端、底面金属底板；内部含多个芯片及绝缘基板。",
+      "pins": "主端子按内部连接拓扑定义，例如 DC+、DC−、相端或 C/E；辅助 G/E_K 或 NTC 只在相应型号提供。",
+      "current": "芯片通过焊接、烧结、键合线/铜互连及基板铜走线汇集到主端口，某些模块并联多芯片。",
+      "driver": "辅助源/发射极和门极路径由内部图指定；只有明确的 Kelvin 辅助端才可独立回流。",
+      "heat": "芯片→芯片连接层→覆铜陶瓷基板→底板连接层→底板→TIM→冷却器；有些材料/连接层用其他工艺替换。",
+      "metal": "端子和基板上层铜为活动节点；模块底板的电位及隔离属性以具体产品绝缘试验/端子图为准。",
+      "insulation": "典型隔离基板将主回路与底板分隔；不能由外观或陶瓷材料名推定基本/加强绝缘等级或触摸安全。",
+      "assembly": "固定到底部散热器，接主端与辅助端，按模块厂商装配说明；无通用扭矩、压力或 TIM 参数。",
+      "uses": "工业驱动、光伏及储能逆变器、UPS、高功率 DC/DC。",
+      "warning": "半桥/全桥/整流模块外形可能近似，内部电路/端子/绝缘、冷却方式均以型号为准。",
+      "references": [
+        {
+          "title": "ROHM 功率模块散热器装配资料",
+          "url": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/power_module/sic_module_installing_an-e.pdf#page=1",
+          "locator": "p1 模块分层及 TIM/基板结构；不引用装配数值"
+        },
+        {
+          "title": "Infineon 62 mm 模块应用与装配资料 AN2012-05",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2012-05-mounting-instructions-62mm-applicationnotes-en.pdf#page=18",
+          "locator": "模块底板、热界面材料及装配说明"
+        },
+        {
+          "title": "Infineon 功率模块封装家族",
+          "url": "https://www.infineon.com/product-information/power/igbt/overview-igbt-module-packages",
+          "locator": "Easy 无底板 / Econo 底板型 / 模块端子与集成变体"
+        }
+      ]
+    },
+    {
+      "id": "MODULE_NOB",
+      "name": "无底板绝缘功率模块",
+      "formal": "例如 Infineon Easy / EasyPressFIT baseplate-less 系列",
+      "view": "moduleNoBase",
+      "outline": "低高度模块，底部由绝缘基板及其金属层构成热安装面，通常没有传统厚铜底板。",
+      "pins": "主端与控制端可为针脚焊接或 PressFIT；内部电路、NTC/Kelvin 辅助端按型号图。",
+      "current": "多芯片经基板上层铜及互连汇入规定主端；PressFIT 只是外部连接工艺，不是压接芯片结构。",
+      "driver": "有实际辅助回流端时区分功率与驱动路径；无该脚不得凭模块名推定。",
+      "heat": "芯片/连接层→覆铜陶瓷基板→TIM→冷却器；省去传统底板及其连接层。",
+      "metal": "外部金属冷却接触面与内部电气节点的电位隔离关系按模块规格说明。",
+      "insulation": "无底板不意味着无绝缘；绝缘等级由基板材料、结构与额定试验共同确定，TIM 不自动提供绝缘。",
+      "assembly": "针脚焊接或压入 PCB、基板与冷却面装配按厂商产品说明。",
+      "uses": "空间受限的半桥/三相桥、高功率密度储能与光伏变换、PCS。",
+      "warning": "无底板模块与带底板模块的 Rth 参考边界可能不同，不直接比较热阻型号。",
+      "references": [
+        {
+          "title": "Infineon Easy-PressFIT 模块装配资料 AN2023-07",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2023-07-assembly-instructions-for-the-easy-modules-applicationnotes-en.pdf#page=4",
+          "locator": "p4 Fig.1 Easy baseplate-less 系列"
+        },
+        {
+          "title": "Infineon 功率模块封装家族",
+          "url": "https://www.infineon.com/product-information/power/igbt/overview-igbt-module-packages",
+          "locator": "Easy 无底板 / Econo 底板型 / 模块端子与集成变体"
+        },
+        {
+          "title": "ROHM 功率模块散热器装配资料",
+          "url": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/power_module/sic_module_installing_an-e.pdf#page=1",
+          "locator": "p1 模块分层及 TIM/基板结构；不引用装配数值"
+        }
+      ]
+    },
+    {
+      "id": "PRESS",
+      "name": "压接式模块",
+      "formal": "Press-pack IGBT/Diode；例如 Hitachi Energy StakPak 家族",
+      "view": "press",
+      "outline": "通常两个相对功率接触面、绝缘外壳或绝缘环、若干并列芯片单元及独立控制连接。",
+      "pins": "功率极面 A/K 或 C/E 与门极/辅助控制端；各型号机械及电气图确定端子与极性。",
+      "current": "芯片单元通过弹性/压力接触和极板构成通流；不同产品对芯片压力分配采用不同结构。",
+      "driver": "门极和辅助回流经规定信号连接，不经过无关机械加载件；具体内部连接见型号图。",
+      "heat": "典型双面电热极面向外导热，可配置双侧冷却；不是传统单面 DBC—底板—TIM 堆叠。",
+      "metal": "上下功率极面为电气端，可处于高电位；外壳绝缘不能据此认为接触面安全。",
+      "insulation": "与普通绝缘底板模块不同，压接极面通常是导电端；系统层叠、冷却器与绝缘配合须按厂商。",
+      "assembly": "产品机械要求控制接触压力分布和冷却接触；不提供无型号依据的压力、螺钉或扭矩。",
+      "uses": "HVDC、高压大功率串联器件、电力变换与工业大功率设备。",
+      "warning": "PressFIT PCB 端子与 press-pack 压接芯片不是同一概念；不同压接模块失效行为不能由封装名称保证。",
+      "references": [
+        {
+          "title": "Hitachi Energy StakPak 压接 IGBT/二极管模块",
+          "url": "https://www.hitachienergy.com/us/en/products-and-solutions/semiconductors/stakpak",
+          "locator": "Press-pack IGBT and diode modules：家族构造、均匀芯片压力及串联场合"
+        },
+        {
+          "title": "Infineon 功率模块封装家族",
+          "url": "https://www.infineon.com/product-information/power/igbt/overview-igbt-module-packages",
+          "locator": "Easy 无底板 / Econo 底板型 / 模块端子与集成变体"
+        }
+      ]
+    }
+  ],
+  "allOn": "P05",
+  "relatedMaterials": [
+    "A02",
+    "A03"
+  ],
+  "byDevice": {
+    "D01": [
+      "TO220",
+      "TO2473",
+      "D2PAK",
+      "MODULE_BASE"
+    ],
+    "D02": [
+      "TO220",
+      "TO2473",
+      "D2PAK",
+      "MODULE_BASE"
+    ],
+    "D03": [
+      "TO220",
+      "TO2473",
+      "D2PAK",
+      "MODULE_BASE"
+    ],
+    "D04": [
+      "TO220",
+      "D2PAK",
+      "DFN",
+      "MODULE_BASE"
+    ],
+    "D05": [
+      "TO220",
+      "TO2473",
+      "D2PAK",
+      "MODULE_BASE"
+    ],
+    "D06": [
+      "TO220",
+      "D2PAK",
+      "DFN"
+    ],
+    "I01": [
+      "TO220",
+      "TO2473",
+      "MODULE_BASE",
+      "PRESS"
+    ],
+    "I02": [
+      "TO2473",
+      "MODULE_BASE",
+      "PRESS"
+    ],
+    "I03": [
+      "TO2473",
+      "TO2474",
+      "TO220",
+      "MODULE_BASE",
+      "MODULE_NOB"
+    ],
+    "I04": [
+      "TO2473",
+      "TO2474",
+      "MODULE_BASE"
+    ],
+    "I05": [
+      "TO2473",
+      "MODULE_BASE",
+      "MODULE_NOB"
+    ],
+    "S01": [
+      "TO2473",
+      "TO2474",
+      "D2PAK",
+      "QDPAK",
+      "MODULE_BASE"
+    ],
+    "S02": [
+      "TO2473",
+      "TO2474",
+      "D2PAK",
+      "TOLT",
+      "QDPAK",
+      "MODULE_NOB"
+    ],
+    "S03": [
+      "TO2473",
+      "D2PAK",
+      "QDPAK"
+    ],
+    "S04": [
+      "TO2473",
+      "D2PAK",
+      "TOLL"
+    ],
+    "N01": [
+      "DFN",
+      "TOLL"
+    ],
+    "N02": [
+      "DFN",
+      "TOLL"
+    ],
+    "N03": [
+      "DFN",
+      "TOLL",
+      "TO2473"
+    ],
+    "N04": [
+      "DFN",
+      "TOLL"
+    ],
+    "EX14": [
+      "TO220",
+      "TO2473",
+      "MODULE_BASE",
+      "PRESS"
+    ],
+    "EX15": [
+      "TO220",
+      "TO2473",
+      "MODULE_BASE"
+    ],
+    "R01": [
+      "MODULE_BASE",
+      "MODULE_NOB"
+    ],
+    "R02": [
+      "MODULE_BASE",
+      "MODULE_NOB"
+    ],
+    "R03": [
+      "MODULE_BASE",
+      "MODULE_NOB",
+      "PRESS"
+    ],
+    "R04": [
+      "MODULE_BASE",
+      "PRESS"
+    ],
+    "R05": [
+      "MODULE_BASE",
+      "PRESS"
+    ],
+    "R06": [
+      "MODULE_BASE",
+      "MODULE_NOB"
+    ],
+    "P01": [
+      "MODULE_BASE",
+      "MODULE_NOB",
+      "TO2474"
+    ],
+    "P02": [
+      "MODULE_BASE",
+      "MODULE_NOB"
+    ],
+    "P03": [
+      "MODULE_BASE",
+      "MODULE_NOB"
+    ],
+    "P04": [
+      "MODULE_BASE",
+      "MODULE_NOB"
+    ],
+    "P05": [
+      "TO220",
+      "TO2473",
+      "TO2474",
+      "D2PAK",
+      "TOLL",
+      "TOLT",
+      "QDPAK",
+      "DFN",
+      "MODULE_BASE",
+      "MODULE_NOB",
+      "PRESS"
+    ],
+    "P06": [
+      "MODULE_BASE",
+      "MODULE_NOB",
+      "TOLL",
+      "TOLT",
+      "DFN"
+    ],
+    "P07": [
+      "MODULE_BASE",
+      "MODULE_NOB",
+      "TO2474",
+      "QDPAK"
+    ],
+    "P08": [
+      "MODULE_BASE",
+      "MODULE_NOB",
+      "TO2474"
+    ],
+    "P09": [
+      "MODULE_BASE",
+      "MODULE_NOB",
+      "DFN"
+    ]
+  },
+  "gaps": [
+    "本轮不搬运原厂照片、封装实测尺寸/STEP、原厂剖面截图或许可未明的图纸；各型号的精确焊盘、电位及引脚随原厂链接核对。",
+    "静态层图为抽象说明，不是特定模块芯片工艺或真实爆炸文件；不提供通用压紧力、扭矩、绝缘、散热能力保证。"
+  ]
+}

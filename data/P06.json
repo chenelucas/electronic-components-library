@@ -65,5 +65,284 @@
     "P03",
     "P04",
     "P05"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "硅功率MOS模块",
+      "低压大电流硅MOSFET模组",
+      "Silicon MOSFET power module",
+      "Phase leg Si MOSFET",
+      "多芯片MOSFET模块"
+    ],
+    "applications": [
+      "低压储能电池DAB一侧：低导阻双向相腿",
+      "大电流同步Buck/Boost：主开关与同步续流",
+      "低压电机驱动：半桥组合逆变大电流",
+      "工业焊接和UPS低压链路：高电流换流输出"
+    ],
+    "summary": "将低导阻硅 MOSFET 裸片按单管、半桥、全桥或共源方式连接，低压大电流模块通常依靠多片并联及低阻功率端子；比IGBT更强调导阻、源极反馈与电流分布。",
+    "appearance": {
+      "pins": "单管D/G/S、可有Kelvin S；半桥P(VBUS)、N(0/VBUS)、OUT以及G1/S1、G2/S2。其他桥式/共源必须重新看内接图。",
+      "packages": "SP6C、隔离底板螺栓型、SOT-227单管模块、铜互连或面贴型；非所有内部工艺相同。",
+      "notes": "APTM10AM02FG原厂图给出三颗主端与两套独立源极回流，型号为100V相腿FREDFET，不由型号推断芯片片数。"
+    },
+    "structure": [
+      {
+        "region": "并联MOSFET裸片",
+        "description": "低压芯片借助沟道与纵向漂移区导电，提高总面积可降低通态等效电阻；内部并联支路随路径几何、电阻、热分布而不完全相同。"
+      },
+      {
+        "region": "漏源回路",
+        "description": "上开关漏接VBUS、源接OUT，下开关漏接OUT、源接负母线。每个MOS含自身体二极管；有些产品另外集成外部SBD。"
+      },
+      {
+        "region": "栅回流与Kelvin源",
+        "description": "G/S辅助控制端从芯片附近引出，避开负载电流引起的主S电压降，降低门实际VGS误差。Kelvin源并非功率端。"
+      },
+      {
+        "region": "电流扩展与隔离热路",
+        "description": "主端螺钉/厚铜导体导通大电流，芯片经绝缘基板至底面散热。局部电流集中或并联迟滞影响温升。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "相腿完整内接图与引脚",
+        "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf#page=1",
+        "locator": "p.1 Schematic / pin configuration",
+        "caption": "VBUS、0/VBUS、OUT及G1/S1、G2/S2，双MOSFET相腿。"
+      },
+      {
+        "title": "原厂封装外形尺寸",
+        "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf",
+        "locator": "SP6 Package outline, p.3",
+        "caption": "以真实SP6C轮廓区分主端与信号端。"
+      }
+    ],
+    "working": [
+      {
+        "state": "正向导通",
+        "description": "满足VGS后，上臂D→S沟道连接VBUS至OUT，下臂D→S连接OUT至负母线；只能按互补状态选择。"
+      },
+      {
+        "state": "反向电流",
+        "description": "MOSFET开通沟道可双向通流；关断且源极电位高于漏极时体二极管S→D导通，死区期间常通过体二极管。"
+      },
+      {
+        "state": "换流",
+        "description": "体二极管由正向转反向时会发生少子恢复；Coss随VDS变化、需要充放电。源回路寄生造成门极实际VGS与逻辑命令差异。"
+      },
+      {
+        "state": "均流",
+        "description": "静态导阻随结温变化可有一定均流作用，但开关瞬态由输入电容、栅阻与支路寄生决定；热均流不能保证动态均流。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VDSS",
+        "zh": "漏源阻断额定",
+        "en": "Drain-source breakdown voltage",
+        "unit": "V",
+        "meaning": "关断条件允许的漏源峰值。",
+        "factors": "母线及寄生尖峰、温度。",
+        "read": "按max与测试电流，不将雪崩峰值当正常额定。",
+        "misconception": "100V不是100V母线无需余量。"
+      },
+      {
+        "symbol": "RDS(on)",
+        "zh": "模块开关漏源通态电阻",
+        "en": "Drain-source on-resistance",
+        "unit": "mΩ",
+        "meaning": "在具体门压、电流与Tj下通态电阻，含模块口径的互连。",
+        "factors": "裸片面积、导体、温度、VGS。",
+        "read": "APTM示例10V、200A下2.25typ/2.5max。",
+        "misconception": "不要把模块RDS(on)当成每个内部裸片导阻。"
+      },
+      {
+        "symbol": "ID / IDM",
+        "zh": "漏极连续/脉冲电流",
+        "en": "Continuous/pulsed drain current",
+        "unit": "A",
+        "meaning": "受热边界和封装主端约束的单位置额定。",
+        "factors": "TC、脉宽、热路。",
+        "read": "查25/80℃的连续额定和脉冲单独条件。",
+        "misconception": "脉冲1900A不能用于长期工作。"
+      },
+      {
+        "symbol": "Qg / Qgd",
+        "zh": "总栅电荷/米勒电荷",
+        "en": "Gate / Miller charge",
+        "unit": "nC",
+        "meaning": "决定充放电负担与高频切换边沿。",
+        "factors": "内部并联片数、母线、驱动点。",
+        "read": "查具体VGS,Vbus,ID。",
+        "misconception": "QG并不等于Ciss乘任意门压，注意非线性。"
+      },
+      {
+        "symbol": "Coss / Qrr",
+        "zh": "输出电容及体二极管恢复电荷",
+        "en": "Output capacitance / reverse recovery charge",
+        "unit": "nF / µC",
+        "meaning": "输出充放电与体二极管反向恢复是不同过程。",
+        "factors": "偏压、温度、导通时间和换流速率。",
+        "read": "分别看电容测量条件、体二极管表。",
+        "misconception": "低RDS不自动意味着低Qrr或ZVS。"
+      },
+      {
+        "symbol": "Ls / Kelvin S",
+        "zh": "回路电感与辅助源",
+        "en": "Stray inductance / gate return",
+        "unit": "nH / —",
+        "meaning": "共同源电感引起门极反馈，主回路电感引起过冲。",
+        "factors": "内部/外部连接长度与对称性。",
+        "read": "根据引脚配置和测量回路读数据。",
+        "misconception": "Kelvin端不可承受主回路电流。"
+      },
+      {
+        "symbol": "RthJC / VISOL",
+        "zh": "热阻与底板隔离",
+        "en": "Thermal resistance / isolation",
+        "unit": "K/W / V",
+        "meaning": "热量与壳体之间通道及规定绝缘试验。",
+        "factors": "隔离层、芯片面积、安装面。",
+        "read": "定位每开关与整个模块口径。",
+        "misconception": "底板隔离不代表两个功率节点隔离。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "电流上限与壳温",
+        "description": "原厂绝对额定在TC=25℃与80℃不同；实际可通流依赖散热、负载波形和端口温度。",
+        "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf",
+        "locator": "p.1 Absolute maximum ratings"
+      },
+      {
+        "title": "门电荷与电容",
+        "description": "p.2给出50V/400A/10V门极条件的Qg，输出电容在25V偏压1MHz下规定，不能照当全偏压常数。",
+        "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf",
+        "locator": "p.2 Dynamic characteristics"
+      }
+    ],
+    "strengths": [
+      "低压大电流场景能获得低导通压降",
+      "开通沟道可双向导电，适合主动续流",
+      "功率端与Kelvin控制端的分离利于高电流门控"
+    ],
+    "limitations": [
+      "高电压硅MOS漂移区导阻上升，不同电压级不能直接比较",
+      "并联MOS门电荷较大且内部动态均流不可完全保证",
+      "体二极管恢复及Coss充电依旧可能增加换流损耗"
+    ],
+    "failures": [
+      {
+        "symptom": "并联片局部热失控",
+        "cause": "支路R/L与门极驱动失配、接触面积变化",
+        "sensitive": "芯片和内部铜连接"
+      },
+      {
+        "symptom": "下桥振铃或交叉导通",
+        "cause": "共同源电感、Miller注入、体二极管恢复",
+        "sensitive": "G/S驱动参考及主回路"
+      },
+      {
+        "symptom": "终端局部发黑但芯片温度不明",
+        "cause": "螺栓或连接电阻增加，低压高电流使发热点集中",
+        "sensitive": "VBUS/N/OUT端子"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "模块",
+        "正向通路",
+        "反向/换流",
+        "适用"
+      ],
+      "rows": [
+        [
+          "硅MOSFET",
+          "单极沟道，导阻",
+          "体二极管/受控反向沟道",
+          "低压大电流"
+        ],
+        [
+          "IGBT",
+          "电导调制，VCEsat",
+          "反并联二极管和拖尾",
+          "较高耐压中低开关频率"
+        ],
+        [
+          "全SiC MOSFET",
+          "SiC沟道，高场耐压",
+          "体二极管/沟道或外SBD",
+          "较高耐压高频"
+        ],
+        [
+          "GaN半桥",
+          "横向2DEG沟道",
+          "反向沟道，无本征Si体二极管",
+          "适合高频紧凑节点"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "Microchip / Microsemi",
+        "part": "APTM10AM02FG",
+        "package": "SP6C",
+        "specs": [
+          {
+            "parameter": "VDSS",
+            "value": "100 V",
+            "kind": "绝对最大额定值",
+            "conditions": "p.1"
+          },
+          {
+            "parameter": "ID",
+            "value": "370 A",
+            "kind": "连续额定",
+            "conditions": "TC=80℃"
+          },
+          {
+            "parameter": "RDS(on)",
+            "value": "2.25 / 2.5 mΩ",
+            "kind": "典型 / 最大",
+            "conditions": "VGS=10V,ID=200A,Tj=25℃"
+          },
+          {
+            "parameter": "Qg",
+            "value": "1360 nC",
+            "kind": "典型值",
+            "conditions": "VGS=10V, Vbus=50V, ID=400A"
+          }
+        ],
+        "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf",
+        "revision": "Rev 2, 2012-10",
+        "locator": "p.1–2",
+        "structureStatus": "原厂确认相腿Si FREDFET、Kelvin源；内部芯片数和剖面未披露。"
+      }
+    ],
+    "references": [
+      {
+        "title": "APTM10AM02FG Phase leg MOSFET datasheet",
+        "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf",
+        "manufacturer": "Microchip/Microsemi",
+        "revision": "Rev2 2012-10",
+        "locator": "p.1–2及封装尺寸",
+        "scope": "真实电路、低压大电流额定和门电荷"
+      }
+    ],
+    "gaps": [
+      "无原厂公开的并联晶粒片数、热与电分布图，不能从2.25mΩ逆推。",
+      "单支路动态实测及互连截面缺失；现有模型不代替实际均流。"
+    ],
+    "related": [
+      "M01",
+      "M02",
+      "P01",
+      "P02",
+      "P07",
+      "P09",
+      "A02",
+      "A03"
+    ]
+  }
 }

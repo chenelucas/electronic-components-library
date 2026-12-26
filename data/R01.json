@@ -74,5 +74,284 @@
     "R04",
     "R05",
     "R06"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "单相全波桥式整流器",
+      "整流桥堆",
+      "单相二极管桥",
+      "Single-phase full-wave bridge rectifier",
+      "1φ diode bridge",
+      "Graetz bridge"
+    ],
+    "applications": [
+      "户用逆变器交流辅源：把单相交流变为母线脉动直流",
+      "单相 UPS 输入整流：给直流母线或后级 PFC 供能",
+      "家电变频控制器：以桥堆给驱动直流链路供电",
+      "工频电池充电器前端：将交流两个半周都送到直流端"
+    ],
+    "summary": "四个二极管按桥式连接组成两条交替导电路径；不受门极控制，两个交流半周给负载的电流方向相同，与仅用一个半波整流二极管不同。",
+    "appearance": {
+      "pins": "两只 ~（AC1、AC2）、+（DC+）和 −（DC−）。四个外部电气节点，无控制端。通用符号为四二极管菱形；+ 接两只阴极，− 接两只阳极。",
+      "packages": "小功率圆形或扁平桥堆、DIP/SMD 及 GBPC 方形金属安装桥堆；GBPC-W 为导线式。",
+      "notes": "以本页 GBPC3506-E4/51 为例，倒角附近是正端，外观照片与端子尺寸见原厂；不是所有桥堆都采用相同端子排序。壳体是否绝缘需核对 VISO。"
+    },
+    "structure": [
+      {
+        "region": "上桥组",
+        "description": "两只二极管的阴极共同焊接于 + 母线；分别从 AC1 和 AC2 向 + 端供电，较正交流端选择导通。"
+      },
+      {
+        "region": "下桥组",
+        "description": "两只阳极共同连接 −；分别从 − 通向 AC1 和 AC2。它们闭合负载回路，而非向同一交流端重复供电。"
+      },
+      {
+        "region": "整流芯片",
+        "description": "通常为工频硅 PN 整流结，有漂移层、结边缘钝化及金属电极；不同具体工艺的层厚不能从桥堆外形推断。"
+      },
+      {
+        "region": "壳体与热路",
+        "description": "多个分立芯片经内部导体相连，热量经承载体/底部至机壳或散热器。压接/焊接、封装胶及电气隔离由型号决定；裸露壳面不可默认可触摸。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "桥堆实物与四端符号",
+        "url": "https://www.vishay.com/docs/88612/gbpc12.pdf#page=1",
+        "locator": "p.1",
+        "caption": "GBPC/GBPC-W 外形与全波桥式连接，按端子标记识别 +、− 与 ~。"
+      },
+      {
+        "title": "实际封装图",
+        "url": "https://www.vishay.com/docs/88612/gbpc12.pdf#page=4",
+        "locator": "p.4",
+        "caption": "底部安装孔、快接片和导线式轮廓；不代表内部芯片真实剖面。"
+      }
+    ],
+    "working": [
+      {
+        "state": "AC1 高于 AC2 且超过负载端阈值",
+        "description": "传统电流 AC1→上桥 D1→+→负载→−→下桥 D4→AC2；其余两只反向阻断。"
+      },
+      {
+        "state": "AC2 高于 AC1",
+        "description": "电流 AC2→上桥 D2→+→负载→−→下桥 D3→AC1；输出极性不变，两只二极管串联压降始终存在。"
+      },
+      {
+        "state": "过零与换流",
+        "description": "交流极性反转时导电对更换；电源与布线电感可能产生重叠换流，硅 PN 芯片的少子清除会短暂形成反向电流。"
+      },
+      {
+        "state": "电容保持阶段",
+        "description": "若直流电容端电压高于瞬时整流输入，两组都截止，负载由储能电容供电；只有输入峰附近再次充电。不能把每只二极管视为恒定半周通流。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VRRM",
+        "zh": "重复峰值反向电压",
+        "en": "Repetitive peak reverse voltage",
+        "unit": "V",
+        "meaning": "每个截止二极管允许的重复反向峰值。",
+        "factors": "交流浪涌、母线、换流尖峰及结温。",
+        "read": "看电压代码对应 VRRM 而非 VAC RMS。",
+        "misconception": "600 V 桥堆不能直接用于600 V交流有效值输入。"
+      },
+      {
+        "symbol": "IF(AV) / IO",
+        "zh": "平均整流输出电流",
+        "en": "Average rectified output current",
+        "unit": "A",
+        "meaning": "按完整周期平均的桥直流端电流。",
+        "factors": "导通角、散热面、负载种类、温度。",
+        "read": "结合壳温-电流降额曲线与说明的60 Hz负载。",
+        "misconception": "不是四个芯片的电流额定相加，也不能替代峰值或RMS。"
+      },
+      {
+        "symbol": "IFSM",
+        "zh": "非重复浪涌电流",
+        "en": "Non-repetitive peak surge forward current",
+        "unit": "A",
+        "meaning": "一次规定波形下的导通短时承受能力。",
+        "factors": "脉冲波形、宽度、初始结温、重复次数。",
+        "read": "看单正弦脉冲与周期数曲线。",
+        "misconception": "不能用作每次工频充电的持续能力。"
+      },
+      {
+        "symbol": "VF",
+        "zh": "单二极管正向瞬态压降",
+        "en": "Instantaneous forward voltage",
+        "unit": "V",
+        "meaning": "导通结与串联电阻的端电压。",
+        "factors": "电流、温度、少子注入和互连电阻。",
+        "read": "规格通常按单只芯片给定IF；两只在路径中串联。",
+        "misconception": "表中1.1 V并非整桥总压降。"
+      },
+      {
+        "symbol": "IR",
+        "zh": "反向漏电流",
+        "en": "Reverse current",
+        "unit": "µA",
+        "meaning": "截止二极管的稳态漏电。",
+        "factors": "反向偏压、温度及表面保护。",
+        "read": "查规定偏压及热态最大值。",
+        "misconception": "25℃漏电不能代表125℃漏电。"
+      },
+      {
+        "symbol": "RθJC / VISO",
+        "zh": "结壳热阻 / 隔离试验电压",
+        "en": "Junction-to-case resistance / isolation voltage",
+        "unit": "K/W / V",
+        "meaning": "分别表示热量到壳体的困难程度、壳与端子间规定试验的隔离水平。",
+        "factors": "热路、安装、时间和绝缘材料。",
+        "read": "辨别每只/整桥口径以及试验条件。",
+        "misconception": "绝缘试验电压不是连续工作耐压；桥额定电流不脱离散热。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "输出电流与壳温",
+        "description": "壳温越高，允许平均输出电流下降；散热器和负载类别固定后才可阅读曲线。",
+        "source": "https://www.vishay.com/docs/88612/gbpc12.pdf",
+        "locator": "p.3 Fig.1–2"
+      },
+      {
+        "title": "电流浪涌与轮数",
+        "description": "横轴为连续60Hz周期数、纵轴为峰值浪涌；随热累积周期数增大，峰值允许值下降。",
+        "source": "https://www.vishay.com/docs/88612/gbpc12.pdf",
+        "locator": "p.3 Fig.4"
+      },
+      {
+        "title": "单芯片正向及漏电特性",
+        "description": "正向特性为瞬态电流对VF，反向特性为额定反压百分比与漏电。热态反漏通常增大。",
+        "source": "https://www.vishay.com/docs/88612/gbpc12.pdf",
+        "locator": "p.3 Fig.5–6"
+      }
+    ],
+    "strengths": [
+      "无需栅极与同步驱动，低频整流简单可靠",
+      "利用两个半周，未滤波输出脉动频率为输入的两倍",
+      "四只二极管在统一封装内，接线与热接触更紧凑"
+    ],
+    "limitations": [
+      "导电路径始终串联两个结，低电压大电流时损耗显著",
+      "不可直接回馈或调节输出；电容输入使电网电流尖峰与谐波突出",
+      "普通工频桥不能根据35A标称推断其高频恢复能力"
+    ],
+    "failures": [
+      {
+        "symptom": "插电瞬间短路或保险动作",
+        "cause": "大电容充电峰流超过芯片或互连浪涌能力",
+        "sensitive": "二极管结、金属化及内部焊点"
+      },
+      {
+        "symptom": "某一半周输出缺失",
+        "cause": "桥中单二极管开路，输出退化为半波",
+        "sensitive": "内部互连与端子"
+      },
+      {
+        "symptom": "热态漏电失控或壳体异常烫",
+        "cause": "反向漏电与导通热叠加，散热界面不良",
+        "sensitive": "热阻最大的芯片、安装面"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "器件",
+        "连接与控制",
+        "导电路径",
+        "区别/用途"
+      ],
+      "rows": [
+        [
+          "单相桥",
+          "四二极管，无控制",
+          "每半周两只",
+          "工频全波"
+        ],
+        [
+          "中心抽头双二极管",
+          "两个次级半绕组、共阴或共阳",
+          "每半周一只",
+          "低压隔离次级整流"
+        ],
+        [
+          "三相六脉波桥",
+          "六二极管，三相",
+          "最高/最低相各一只",
+          "三相直流母线"
+        ],
+        [
+          "单相可控桥",
+          "SCR替代全部或部分二极管",
+          "由触发和负载决定",
+          "需要相位调节"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "Vishay",
+        "part": "GBPC3506-E4/51",
+        "package": "GBPC",
+        "specs": [
+          {
+            "parameter": "VRRM",
+            "value": "600 V",
+            "kind": "绝对最大额定值",
+            "conditions": "TA=25℃，电压代码06"
+          },
+          {
+            "parameter": "IF(AV)",
+            "value": "35 A",
+            "kind": "额定值",
+            "conditions": "p.1；Fig.1所示壳温、60Hz负载与散热条件"
+          },
+          {
+            "parameter": "IFSM",
+            "value": "400 A",
+            "kind": "非重复峰值额定值",
+            "conditions": "单正弦脉冲叠加额定负载"
+          },
+          {
+            "parameter": "VF",
+            "value": "1.1 V",
+            "kind": "最大值",
+            "conditions": "每只二极管，IF=17.5A, TA=25℃"
+          },
+          {
+            "parameter": "VISO",
+            "value": "2500 V RMS",
+            "kind": "隔离试验值",
+            "conditions": "壳与引脚，见p.1"
+          }
+        ],
+        "source": "https://www.vishay.com/docs/88612/gbpc12.pdf",
+        "revision": "2021-11-30",
+        "locator": "p.1–4",
+        "structureStatus": "确认四二极管桥及封装；未披露芯片剖面、焊接细节。"
+      }
+    ],
+    "references": [
+      {
+        "title": "Glass Passivated Single-Phase Bridge Rectifier",
+        "url": "https://www.vishay.com/docs/88612/gbpc12.pdf",
+        "manufacturer": "Vishay",
+        "revision": "2021-11-30",
+        "locator": "p.1–4; Fig.1–8",
+        "scope": "内部符号、型号、降额和参数；仅原厂链接。"
+      }
+    ],
+    "gaps": [
+      "无可确认公开许可的真实内部拆解图/芯片截面；以原厂功能接线图代替。",
+      "GBPC 型号动态恢复数据、内部芯片数与互连材料未披露，不填写。"
+    ],
+    "related": [
+      "D01",
+      "D02",
+      "R02",
+      "R03",
+      "R06"
+    ]
+  }
 }

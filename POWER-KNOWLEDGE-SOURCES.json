@@ -1,0 +1,2468 @@
+{
+  "schemaVersion": 1,
+  "version": "1.2.0",
+  "notice": "原厂结构和曲线采用资料链接及位置说明；封装示意为原创定性图。未公开、无复用许可或仅初步资料的内容均明确标注。",
+  "devices": [
+    {
+      "id": "D01",
+      "name": "普通整流二极管",
+      "references": [
+        {
+          "title": "1N4001–1N4007 General Purpose Plastic Rectifier",
+          "url": "https://www.vishay.com/docs/88503/1n4001.pdf",
+          "manufacturer": "Vishay",
+          "revision": "Doc 88503，29-Apr-2020",
+          "locator": "p.1–4",
+          "scope": "额定值、特性曲线、封装。"
+        }
+      ],
+      "figures": [
+        {
+          "title": "1N4007封装与额定值",
+          "url": "https://www.vishay.com/docs/88503/1n4001.pdf",
+          "locator": "p.1、p.4",
+          "caption": "原厂引脚、色环和机械外形；不是芯片剖面。"
+        },
+        {
+          "title": "正向、反向及结电容曲线",
+          "url": "https://www.vishay.com/docs/88503/1n4001.pdf",
+          "locator": "p.3，图4–6",
+          "caption": "观察电压、电流及温度条件，非原厂实测芯片结构图。"
+        }
+      ],
+      "models": [
+        {
+          "part": "1N4007",
+          "manufacturer": "Vishay",
+          "source": "https://www.vishay.com/docs/88503/1n4001.pdf",
+          "revision": "Doc 88503，29-Apr-2020",
+          "locator": "p.1绝对最大；p.2电气特性；p.3曲线",
+          "structureStatus": "原厂只确认标准恢复系列与封装；内部剖面/掺杂未披露。"
+        }
+      ],
+      "gaps": [
+        "未获1N4007获许可的芯片内部剖面/真实内部3D",
+        "未公布trr、Qrr及同测量条件的Irrm",
+        "未给出IF(RMS)独立额定；不能补成零或推算保证值"
+      ]
+    },
+    {
+      "id": "D02",
+      "name": "快恢复二极管",
+      "references": [
+        {
+          "title": "1N4933–1N4937 Fast Recovery Rectifiers",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/1n4933-d.pdf#page=2",
+          "manufacturer": "onsemi",
+          "revision": "Rev.14，Nov.2023",
+          "locator": "p.1–3",
+          "scope": "动态测试、温度曲线、封装与订货。"
+        }
+      ],
+      "figures": [
+        {
+          "title": "快恢复轴向封装和电气表",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/1n4933-d.pdf#page=2",
+          "locator": "p.1–2",
+          "caption": "原厂确认玻璃钝化结、阴极标志及快恢复条件；未公布剖面。"
+        },
+        {
+          "title": "正向、反向、结电容及降额曲线",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/1n4933-d.pdf#page=2",
+          "locator": "p.2–3图1–4",
+          "caption": "曲线是在原厂各自温度、反偏、散热条件下的典型行为。"
+        }
+      ],
+      "models": [
+        {
+          "part": "1N4937",
+          "manufacturer": "onsemi",
+          "source": "https://www.onsemi.com/download/data-sheet/pdf/1n4933-d.pdf#page=2",
+          "revision": "1N4933/D Rev.14，Nov.2023",
+          "locator": "p.2 电气、绝对额定；p.3曲线与订购",
+          "structureStatus": "玻璃钝化快恢复；具体寿命控制配方和芯片截面未公开。"
+        }
+      ],
+      "gaps": [
+        "未获该型号内部结构3D及芯片截面",
+        "没有Qrr和软度保证值",
+        "单次浪涌表未给明确脉宽；找原厂补充资料再作比较"
+      ]
+    },
+    {
+      "id": "D03",
+      "name": "超快恢复二极管",
+      "references": [
+        {
+          "title": "STTH8R06 Turbo 2 ultrafast high voltage rectifier",
+          "url": "https://www.st.com/resource/en/datasheet/stth8r06.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "DocID7688 Rev.8，Apr.2015",
+          "locator": "p.2–4",
+          "scope": "原厂额定、测试条件及恢复软度和电荷曲线。"
+        }
+      ],
+      "figures": [
+        {
+          "title": "STTH8R06动态特性与软度",
+          "url": "https://www.st.com/resource/en/datasheet/stth8r06.pdf",
+          "locator": "p.3 Table 5，p.4图5–8",
+          "caption": "恢复峰值、时间、电荷及软度随换流斜率的实测典型曲线。"
+        },
+        {
+          "title": "不同结温下正向特性",
+          "url": "https://www.st.com/resource/en/datasheet/stth8r06.pdf",
+          "locator": "p.3 图2",
+          "caption": "典型V–I曲线，和最大值栏分别使用。"
+        }
+      ],
+      "models": [
+        {
+          "part": "STTH8R06D",
+          "manufacturer": "STMicroelectronics",
+          "source": "https://www.st.com/resource/en/datasheet/stth8r06.pdf",
+          "revision": "DocID7688 Rev.8，Apr.2015",
+          "locator": "p.2 Table2–4；p.3 Table5；p.4图5–8",
+          "structureStatus": "原厂Turbo 2高速技术；未公开此型号精确芯片截面与寿命工艺。"
+        }
+      ],
+      "gaps": [
+        "无此型号可复用许可的内部芯片剖面/3D",
+        "Qrr和软度仅典型数据，缺少全温保证范围",
+        "未获得同一台架下各品牌软度可比数据"
+      ]
+    },
+    {
+      "id": "D04",
+      "name": "硅肖特基二极管",
+      "references": [
+        {
+          "title": "STPS10L60 low-drop power Schottky rectifier",
+          "url": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "DS1593 Rev.5，May 2018",
+          "locator": "p.1–4",
+          "scope": "额定值，热态漏电、Cj与VF曲线。"
+        }
+      ],
+      "figures": [
+        {
+          "title": "STPS10L60D单管封装、极性和规格",
+          "url": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+          "locator": "p.1–2、机械外形页",
+          "caption": "原厂确认器件为硅肖特基功率整流器；该数据手册不提供内部截面。"
+        },
+        {
+          "title": "温度相关漏电、结电容及正向特性",
+          "url": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+          "locator": "p.4图5–7",
+          "caption": "从原厂曲线读取反偏、温度和典型正向压降。"
+        }
+      ],
+      "models": [
+        {
+          "part": "STPS10L60D",
+          "manufacturer": "STMicroelectronics",
+          "source": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+          "revision": "DS1593 Rev.5，May 2018",
+          "locator": "p.2额定与电气参数；p.3–4曲线",
+          "structureStatus": "仅确认肖特基原理及封装，未披露精确势垒金属/掺杂/终端几何。"
+        }
+      ],
+      "gaps": [
+        "缺可复用型号专用内部剖面与3D",
+        "未列Qc、trr/Qrr独立保证值",
+        "没有对应PCB及散热器的结到环境热数据"
+      ]
+    },
+    {
+      "id": "D05",
+      "name": "碳化硅肖特基二极管",
+      "references": [
+        {
+          "title": "STPSC6H065 650V power Schottky silicon carbide diode",
+          "url": "https://www.st.com/resource/en/datasheet/stpsc6h065.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "DS9064 Rev.9，Jan.2020",
+          "locator": "p.2–5",
+          "scope": "额定、动态电荷、结电容、温度曲线。"
+        },
+        {
+          "title": "AN4242 New generation of 650 V SiC diodes",
+          "url": "https://www.st.com/resource/en/application_note/an4242-new-generation-of-650-v-sic-diodes-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev.2",
+          "locator": "p.10–11、p.14–15、p.17",
+          "scope": "JBS与纯SBD原厂结构图、正向PN路径、高注入恢复边界以及具体型号的分类。"
+        }
+      ],
+      "figures": [
+        {
+          "title": "纯肖特基与JBS剖面原厂示意",
+          "url": "https://www.st.com/resource/en/application_note/an4242-new-generation-of-650-v-sic-diodes-stmicroelectronics.pdf",
+          "locator": "p.10 §3.1图9",
+          "caption": "官方结构示意，非实物截面；清楚区分P区屏蔽作用。"
+        },
+        {
+          "title": "JBS肖特基与PN路径在大电流的分担",
+          "url": "https://www.st.com/resource/en/application_note/an4242-new-generation-of-650-v-sic-diodes-stmicroelectronics.pdf",
+          "locator": "p.11图10–11；p.14–15图16",
+          "caption": "原厂说明高注入及恢复边界，不把无少子储存扩大到全部浪涌工况。"
+        },
+        {
+          "title": "STPSC6H065D电气特性曲线",
+          "url": "https://www.st.com/resource/en/datasheet/stpsc6h065.pdf",
+          "locator": "p.4图1–3，p.5图6",
+          "caption": "实际产品正向、漏电和电容典型曲线。"
+        }
+      ],
+      "models": [
+        {
+          "part": "STPSC6H065D",
+          "manufacturer": "STMicroelectronics",
+          "source": "https://www.st.com/resource/en/datasheet/stpsc6h065.pdf",
+          "revision": "DS9064 Rev.9，Jan.2020",
+          "locator": "p.2 Table1–3；p.3 Table4；p.4–5曲线",
+          "structureStatus": "原厂AN4242 p.17 Table4明确STPSC6H065D为JBS；非虚构结构，未公开单元尺寸。"
+        }
+      ],
+      "gaps": [
+        "没有获许可的型号专用真实3D和芯片实物剖面；保留原厂结构图链接",
+        "MPS与JBS细部工艺不宜按品牌泛化；其他型号须另行核实",
+        "Qcj为典型数据，高注入Qrr未提供全工况保证；实际高频应力仍需测试"
+      ]
+    },
+    {
+      "id": "D06",
+      "name": "场效应整流二极管",
+      "references": [
+        {
+          "title": "FERD20H100S field-effect rectifier diode",
+          "url": "https://www.st.com/resource/en/datasheet/ferd20h100s.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "DS11526 Rev.4，June 2020",
+          "locator": "p.1–4，p.14",
+          "scope": "实物封装、端子、额定、静态参数与曲线。"
+        },
+        {
+          "title": "EP4102545A1，Field-effect diode（原始公开专利）",
+          "url": "https://patents.google.com/patent/EP4102545A1/en",
+          "manufacturer": "STMicroelectronics（原始申请人）",
+          "revision": "EP4102545A1，公开2022-12-14",
+          "locator": "Fig.1–2、16–17，详细说明",
+          "scope": "原厂申请公开的自偏置场效应结构；不要视为特定型号真实剖面或保证参数。"
+        }
+      ],
+      "figures": [
+        {
+          "title": "ST原始公开专利：场效应二极管的典型结构",
+          "url": "https://patents.google.com/patent/EP4102545A1/en",
+          "locator": "EP4102545A1，Fig.1–2、16–17及相邻详细说明（published 2022-12-14）",
+          "caption": "专利实施例示意，不作为FERD20H100STS实际芯片剖面。"
+        },
+        {
+          "title": "FERD20H100STS封装及内部端子连接",
+          "url": "https://www.st.com/resource/en/datasheet/ferd20h100s.pdf",
+          "locator": "p.1产品图；p.14订货",
+          "caption": "两A引脚与K引脚、金属封装图，避免误认G/D/S。"
+        },
+        {
+          "title": "温度、反偏与电容曲线",
+          "url": "https://www.st.com/resource/en/datasheet/ferd20h100s.pdf",
+          "locator": "p.3图4、p.4图5–7",
+          "caption": "显示实际商用产品的漏电、Cj及VF；不等同专利曲线。"
+        }
+      ],
+      "models": [
+        {
+          "part": "FERD20H100STS",
+          "manufacturer": "STMicroelectronics",
+          "source": "https://www.st.com/resource/en/datasheet/ferd20h100s.pdf",
+          "revision": "DS11526 Rev.4，June 2020",
+          "locator": "p.1端子、p.2绝对额定/静态数据、p.3–4曲线、p.14订货",
+          "structureStatus": "原厂确认FERD技术及实际封装；EP4102545A1仅提供厂商公开实施例，商业产品内部结构未确认。"
+        }
+      ],
+      "gaps": [
+        "未获得FERD20H100STS具体芯片截面、内部3D和几何/掺杂数据",
+        "专利实施例与型号量产芯片的直接关联未被原厂确认",
+        "未公布该型号trr/Qrr/Irrm/Qc保证值；若要求高速量化必须获取进一步数据"
+      ]
+    },
+    {
+      "id": "I01",
+      "name": "穿通型绝缘栅双极晶体管",
+      "references": [
+        {
+          "title": "IGBT Technical Overview (APT0408)",
+          "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+          "manufacturer": "APT（现 Microchip）",
+          "revision": "2004-11-29",
+          "locator": "p.2、p.4–6",
+          "scope": "MOS 控制 PNP 的基本模型、典型 PT/NPT/FS 纵向结构、阻断电场和拖尾对比。历史技术资料，不是任何新产品的参数保证。"
+        },
+        {
+          "title": "Switching behavior and optimal driving of IGBT³ modules (AN2003-03)",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon---an2003-03---switching-behaviour-and-optimal-driving-of-igbt3-modules.pdf",
+          "manufacturer": "eupec / Infineon",
+          "revision": "2003-04-08",
+          "locator": "p.1 图 1.1、p.2",
+          "scope": "历史 PT/NPT/Trench+FS 纵向结构对照及驱动响应。"
+        },
+        {
+          "title": "APT60GA60JD60 原厂规格书",
+          "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ProductDocuments/DataSheets/APT60GA60JD60_D.pdf",
+          "manufacturer": "Microchip（原 Microsemi）",
+          "revision": "052-6340 Rev D，2011-06",
+          "locator": "p.1–3",
+          "scope": "结构声明、外观、静态/动态/热参数及多温曲线。"
+        }
+      ],
+      "figures": [
+        {
+          "title": "三种纵向结构剖面",
+          "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+          "locator": "p.5，Construction 三联图",
+          "caption": "左列传统 PT 的外延层和缓冲层；中列 NPT 无缓冲层；右列 FS 用薄型场截止层。结构族示意，不是具体料号剖面。"
+        },
+        {
+          "title": "载流子清除与关断拖尾",
+          "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+          "locator": "p.6，Switching Speed",
+          "caption": "示意各类 IGBT 关断时电场扩张与剩余载流子；不能把示意图当定量时间曲线。"
+        },
+        {
+          "title": "代表型号外观及电路符号",
+          "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ProductDocuments/DataSheets/APT60GA60JD60_D.pdf",
+          "locator": "p.1 产品外观/内部接线",
+          "caption": "SOT-227 的 PT IGBT 和独立续流二极管，具体引脚按该图。"
+        }
+      ],
+      "models": [
+        {
+          "part": "APT60GA60JD60",
+          "manufacturer": "Microchip（原 Microsemi/APT）",
+          "source": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ProductDocuments/DataSheets/APT60GA60JD60_D.pdf",
+          "revision": "052-6340 Rev D，2011-06",
+          "locator": "p.1–3；p.1 标题/说明；p.1–2 额定/静态/动态/热参数",
+          "structureStatus": "原厂明确 High Speed Punch-Through IGBT（POWER MOS 8 系列）及 Combi 配置；具体元胞截面和栅形未披露。"
+        }
+      ],
+      "gaps": [
+        "无可确认许可的型号真实芯片剖面/内部三维照片；本页仅提供原厂静态图及图号链接。",
+        "具体元胞掺杂、寿命控制参数、热循环失效阈值等为工艺细节，原厂未在引用手册披露。",
+        "该代表型号未引入 SCSOA/tSC 正式保证值；不能由 PT 或 SSOA 名称猜测。",
+        "未复制原厂曲线图片，引用定位后可打开原始规格书。"
+      ]
+    },
+    {
+      "id": "I02",
+      "name": "非穿通型 IGBT",
+      "references": [
+        {
+          "title": "IGBT Technical Overview (APT0408)",
+          "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+          "manufacturer": "APT（现 Microchip）",
+          "revision": "2004-11-29",
+          "locator": "p.2、p.4–6",
+          "scope": "MOS 控制 PNP 的基本模型、典型 PT/NPT/FS 纵向结构、阻断电场和拖尾对比。历史技术资料，不是任何新产品的参数保证。"
+        },
+        {
+          "title": "HGTG11N120CND 原厂规格书",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/hgtg11n120cnd-d.pdf",
+          "manufacturer": "onsemi",
+          "revision": "Rev.3，2026-04",
+          "locator": "p.1–3、Figures 7–8",
+          "scope": "真实 NPT 结构声明、封装、开关能量及短路边界。"
+        },
+        {
+          "title": "NGTG15N60S1 原厂产品页",
+          "url": "https://www.onsemi.com/products/discrete-power-modules/igbts/ngtg15n60s1",
+          "manufacturer": "onsemi",
+          "revision": "在线产品页（版次未列）",
+          "locator": "Description / Features",
+          "scope": "原厂明确 NPT trench construction，证明 NPT 和沟槽栅可组合；不从产品页补填无测试条件参数。 官方产品页标明 Obsolete，不推荐据此选取新设计。"
+        }
+      ],
+      "figures": [
+        {
+          "title": "NPT 与 PT、FS 典型剖面及阻断电场",
+          "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+          "locator": "p.5，Construction 中列",
+          "caption": "NPT 电场在 n− 漂移区内衰减，而 PT/FS 的电场可达到后侧层。"
+        },
+        {
+          "title": "NPT 关断残余载流子",
+          "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+          "locator": "p.6，Switching Speed 中列",
+          "caption": "场外区域残余少子扩散、复合及被扫出，可形成幅值较低但延续的尾电流。"
+        },
+        {
+          "title": "具体产品外观及反并二极管符号",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/hgtg11n120cnd-d.pdf",
+          "locator": "p.1 Circuit Symbol / Package",
+          "caption": "HGTG11N120CND 带独立反并快恢复芯片，原厂注明 NPT。"
+        }
+      ],
+      "models": [
+        {
+          "part": "HGTG11N120CND",
+          "manufacturer": "onsemi",
+          "source": "https://www.onsemi.com/download/data-sheet/pdf/hgtg11n120cnd-d.pdf",
+          "revision": "HGTG11N120CND/D，Rev.3，2026-04",
+          "locator": "p.1–3；Figs.7/8",
+          "structureStatus": "原厂明确 NPT，且说明 IGBT 与 Hyperfast 反并二极管为两个不同 development type；该料号的精确栅极与截面未公开。"
+        }
+      ],
+      "gaps": [
+        "无可确认许可的型号真实芯片剖面/内部三维照片；本页仅提供原厂静态图及图号链接。",
+        "具体元胞掺杂、寿命控制参数、热循环失效阈值等为工艺细节，原厂未在引用手册披露。",
+        "代表型号 HGTG11N120CND 的具体平面/沟槽栅结构未公开；保留原厂仅明确 NPT 的结论。",
+        "原厂动态图、反向阻断额定不在本页填写。"
+      ]
+    },
+    {
+      "id": "I03",
+      "name": "场截止型 IGBT",
+      "references": [
+        {
+          "title": "IGBT Technical Overview (APT0408)",
+          "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+          "manufacturer": "APT（现 Microchip）",
+          "revision": "2004-11-29",
+          "locator": "p.2、p.4–6",
+          "scope": "MOS 控制 PNP 的基本模型、典型 PT/NPT/FS 纵向结构、阻断电场和拖尾对比。历史技术资料，不是任何新产品的参数保证。"
+        },
+        {
+          "title": "Switching behavior and optimal driving of IGBT³ modules",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon---an2003-03---switching-behaviour-and-optimal-driving-of-igbt3-modules.pdf",
+          "manufacturer": "eupec / Infineon",
+          "revision": "AN2003-03，2003-04-08",
+          "locator": "p.1 Figure 1.1，p.2–3",
+          "scope": "比较三种结构及驱动相关过渡行为。"
+        },
+        {
+          "title": "Trench gate field-stop",
+          "url": "https://www.st.com/content/st_com/en/about/innovation-and-technology/trench-gate-field-stop.html",
+          "manufacturer": "STMicroelectronics",
+          "revision": "在线技术页（版次未列）",
+          "locator": "Technology description",
+          "scope": "沟槽栅 FS 技术特点及通态、开关损耗折中。"
+        },
+        {
+          "title": "STGW40H120DF2 / STGWA40H120DF2 原厂规格书",
+          "url": "https://www.st.com/resource/en/datasheet/stgw40h120df2.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "DS9298 Rev.6，2025-02",
+          "locator": "p.1–8，p.11–14 封装图",
+          "scope": "确认结构、引脚、功率级用例、静态/动态和保证边界。"
+        }
+      ],
+      "figures": [
+        {
+          "title": "PT/NPT/Trench+Field-stop 对照",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon---an2003-03---switching-behaviour-and-optimal-driving-of-igbt3-modules.pdf",
+          "locator": "p.1 Figure 1.1",
+          "caption": "右列示意沟槽栅与背面 FS 层的独立组合；图不是代表型号的显微实拍。"
+        },
+        {
+          "title": "Field-stop 技术说明",
+          "url": "https://www.st.com/content/st_com/en/about/innovation-and-technology/trench-gate-field-stop.html",
+          "locator": "网页：Trench gate field-stop",
+          "caption": "原厂技术路线，说明均匀电场与通态/动态的折中；仅作家族说明。"
+        },
+        {
+          "title": "1200 V 40 A TGFS 代表型号外观与符号",
+          "url": "https://www.st.com/resource/en/datasheet/stgw40h120df2.pdf",
+          "locator": "p.1 产品外观、符号；p.11–14 封装部分",
+          "caption": "TO-247 实际端子及反并续流二极管。"
+        }
+      ],
+      "models": [
+        {
+          "part": "STGW40H120DF2",
+          "manufacturer": "STMicroelectronics",
+          "source": "https://www.st.com/resource/en/datasheet/stgw40h120df2.pdf",
+          "revision": "DS9298 Rev.6，2025-02",
+          "locator": "p.1–4；p.5–8 Figs.5/6/13–19",
+          "structureStatus": "原厂明确 trench gate field-stop 及反并快速二极管；不是 RC-IGBT 声明；精确工艺、芯片终端和厚度未公开。"
+        }
+      ],
+      "gaps": [
+        "无可确认许可的型号真实芯片剖面/内部三维照片；本页仅提供原厂静态图及图号链接。",
+        "具体元胞掺杂、寿命控制参数、热循环失效阈值等为工艺细节，原厂未在引用手册披露。",
+        "代表型号的硅片真实厚度、FS 层掺杂值、栅氧应力分布未公开；不使用厂商命名代替结构参数。",
+        "光储 PCS 只是选型应用位置，不含具体硬件测试或仿真。"
+      ]
+    },
+    {
+      "id": "I04",
+      "name": "逆导型 IGBT",
+      "references": [
+        {
+          "title": "Reverse Conducting RC-DA IGBT according to AEC-Q Standard",
+          "url": "https://www.infineon.com/assets/row/public/documents/10/45/infineon-reverse-conducting-rcda-igbt-productbrief-en.pdf",
+          "manufacturer": "Infineon Technologies Austria AG",
+          "revision": "2014-04；B114-H9898-X-X-7600-DB2014-0011",
+          "locator": "p.1 Reverse conducting IGBT construction",
+          "scope": "单片二极管/IGBT结构家族声明及三联图。"
+        },
+        {
+          "title": "Reverse-conducting IGBTs for induction cooking and resonant applications (AN2014-01)",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2014-01-reverse-conducting-igbt-applicationnotes-en.pdf",
+          "manufacturer": "Infineon",
+          "revision": "V3.01，2021-08-24",
+          "locator": "p.7、p.14–15、p.23",
+          "scope": "原厂阐述软硬换流及谐振专用 RC 系列的不同约束。"
+        },
+        {
+          "title": "IKD04N60RC2 Datasheet",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ikd04n60rc2-datasheet-en.pdf",
+          "manufacturer": "Infineon",
+          "revision": "V2.1，2020-09-28",
+          "locator": "p.1、3–5、9、11–12",
+          "scope": "硬开关 RC 型号实际数据、电路符号、封装和特性曲线。"
+        }
+      ],
+      "figures": [
+        {
+          "title": "同片集成结构：二极管 + IGBT",
+          "url": "https://www.infineon.com/assets/row/public/documents/10/45/infineon-reverse-conducting-rcda-igbt-productbrief-en.pdf",
+          "locator": "p.1，Reverse conducting IGBT construction",
+          "caption": "原厂 RC-DA 系列结构概念的三联图，显示单片组合；不是 IKD04N60RC2 的完整真实掺杂截面。"
+        },
+        {
+          "title": "硬开关 RC 产品的外观及符号",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ikd04n60rc2-datasheet-en.pdf",
+          "locator": "p.1 Package appearance and terminal identification",
+          "caption": "明确说明器件是 monolithically integrated IGBT with diode，并标明 PG-TO252-3 的功率端。"
+        },
+        {
+          "title": "谐振拓扑下续流换流方向",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2014-01-reverse-conducting-igbt-applicationnotes-en.pdf",
+          "locator": "p.14–15 Figure 11–12",
+          "caption": "原厂谐振 RC 应用资料中半桥正反电流状态，用作原理阅读；不将电路作为本页新增设计案例。"
+        }
+      ],
+      "models": [
+        {
+          "part": "IKD04N60RC2",
+          "manufacturer": "Infineon",
+          "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ikd04n60rc2-datasheet-en.pdf",
+          "revision": "V2.1，2020-09-28",
+          "locator": "p.1、3–5、9、11–12；原厂明确 RC 硬开关应用。",
+          "structureStatus": "手册明确 TRENCHSTOP RC 硬开关系列，以及同片一体化 IGBT+Diode。该料号精确元胞、n+/p 背面图案未公开；RC-DA 家族结构材料是教学参照。"
+        }
+      ],
+      "gaps": [
+        "无可确认许可的型号真实芯片剖面/内部三维照片；本页仅提供原厂静态图及图号链接。",
+        "具体元胞掺杂、寿命控制参数、热循环失效阈值等为工艺细节，原厂未在引用手册披露。",
+        "具体料号共用硅区的热耦合矩阵、背面 n 区几何及最坏反向门压特性未公开，不推断。",
+        "软开关系列数据尚未标准化为第二个型号；已提供原厂原理和产品系列资料。"
+      ]
+    },
+    {
+      "id": "I05",
+      "name": "逆阻型 IGBT",
+      "references": [
+        {
+          "title": "RB-IGBT 三电平模块应用手册",
+          "url": "https://www.fujielectric.com/products/semiconductor/cn/model/power_modules/igbt/application/box/doc/pdf/MT5F30875/MT5F30875_C.pdf",
+          "manufacturer": "富士电机 Fuji Electric",
+          "revision": "MT5F30875，版本1.3，2015-08",
+          "locator": "p.4–9、p.23–24",
+          "scope": "实际模块、中点支路、反向阻断边缘结构、门压影响和反向恢复波形。"
+        },
+        {
+          "title": "4MBI300VG-120R-50 原厂规格书",
+          "url": "https://americas.fujielectric.com/files/4MBI300VG-120R-50.pdf",
+          "manufacturer": "Fuji Electric",
+          "revision": "7769d，2014-03",
+          "locator": "p.1–2、p.9–10",
+          "scope": "RB 与普通 IGBT 的分区额定、端子/芯片压降、封装及接线。"
+        },
+        {
+          "title": "IGBT Technical Overview (APT0408)",
+          "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+          "manufacturer": "APT（现 Microchip）",
+          "revision": "2004-11-29",
+          "locator": "p.2、p.5",
+          "scope": "普通 IGBT 电导调制及经典 NPT 纵向结构理解；不可作为 RB 反向额定依据。"
+        }
+      ],
+      "figures": [
+        {
+          "title": "逆阻型芯片与普通芯片截面比较",
+          "url": "https://www.fujielectric.com/products/semiconductor/cn/model/power_modules/igbt/application/box/doc/pdf/MT5F30875/MT5F30875_C.pdf",
+          "locator": "p.6 Figure 3.1（以原图面板标题为准）",
+          "caption": "原厂用 p+ 隔离区域抑制侧边缺陷导致的反向漏电；图中的结构针对富士技术路线。"
+        },
+        {
+          "title": "RB 漏电载流子路径及栅偏置影响",
+          "url": "https://www.fujielectric.com/products/semiconductor/cn/model/power_modules/igbt/application/box/doc/pdf/MT5F30875/MT5F30875_C.pdf",
+          "locator": "p.8–9 Figures 4.1–4.3",
+          "caption": "施加反向电压时的载流子生成、偏置对泄漏的影响，注意反向泄漏不等价于主导通。"
+        },
+        {
+          "title": "M403 模块外观与内部接线",
+          "url": "https://www.fujielectric.com/products/semiconductor/cn/model/power_modules/igbt/application/box/doc/pdf/MT5F30875/MT5F30875_C.pdf",
+          "locator": "p.4–5 Figure 2.1、2.2",
+          "caption": "P/N/M/U 端口及两个中点钳位 RB 反向并联的实际连接。"
+        },
+        {
+          "title": "代表模块封装与回路图",
+          "url": "https://americas.fujielectric.com/files/4MBI300VG-120R-50.pdf",
+          "locator": "p.10 Outline Drawings / Equivalent Circuit Schematic",
+          "caption": "特定 T 型单桥臂模块；T3、T4 为逆阻单元，不能将其额定与主开关 T1、T2 混用。"
+        }
+      ],
+      "models": [
+        {
+          "part": "4MBI300VG-120R-50",
+          "manufacturer": "Fuji Electric（富士电机）",
+          "source": "https://americas.fujielectric.com/files/4MBI300VG-120R-50.pdf",
+          "revision": "7769d，2014-03",
+          "locator": "p.1–2（绝对额定、静态参数），p.9–10 曲线及接线；配套应用手册 p.4–9",
+          "structureStatus": "原厂数据手册明确同封装的普通 IGBT 为 T1/T2，RB 芯片为 T3/T4；富士 MT5F30875 说明 NPT 基础和 p+ 隔离技术。确切元胞、栅形、掺杂未披露。"
+        }
+      ],
+      "gaps": [
+        "无可确认许可的型号真实芯片剖面/内部三维照片；本页仅提供原厂静态图及图号链接。",
+        "具体元胞掺杂、寿命控制参数、热循环失效阈值等为工艺细节，原厂未在引用手册披露。",
+        "代表型号为包含两个 RB 芯片的实际模块，未得到经查证的单片分立 RB 料号，不编造独立芯片编号。",
+        "未将富士官网其他版本编号与2014年 PDF 混用；不同版本图纸可能不同，引用页内按此手册编号。",
+        "原厂反向泄漏/恢复曲线未转录为数值数据库；其值与具体门偏置、温度、换流条件关联。"
+      ]
+    },
+    {
+      "id": "S01",
+      "name": "平面栅 SiC MOSFET",
+      "references": [
+        {
+          "title": "产品型号与技术类别",
+          "url": "https://www.rohm.com/products/sic-power-devices/sic-mosfet/sct2080ke-product",
+          "manufacturer": "ROHM",
+          "revision": "网页未标版次",
+          "locator": "产品特点/订购型号",
+          "scope": "二代平面型号"
+        },
+        {
+          "title": "SCT2080KE datasheet",
+          "url": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct2080ke-e.pdf",
+          "manufacturer": "ROHM",
+          "revision": "Rev.001 2021-03-29",
+          "locator": "pp1–3，8–11",
+          "scope": "型号数值和典型曲线"
+        },
+        {
+          "title": "SiC Power Devices and Modules",
+          "url": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/common/sic_appli-e.pdf",
+          "manufacturer": "ROHM",
+          "revision": "No.63AN102E Rev.003 2020.11",
+          "locator": "p15–16，p23，p26–27",
+          "scope": "平面/沟槽及封装回路资料"
+        }
+      ],
+      "figures": [
+        {
+          "title": "第二代平面与第三代双沟槽对照",
+          "url": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/common/sic_appli-e.pdf",
+          "locator": "p23 Fig.3-17 / Tab.3-1",
+          "caption": "左侧平面、右侧双沟槽；标出源/体/漂移区与栅。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        },
+        {
+          "title": "实物封装与端口",
+          "url": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct2080ke-e.pdf",
+          "locator": "p1,封装外形图；末页尺寸",
+          "caption": "SCT2080KE为TO-247N，具体引脚见该PDF。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        }
+      ],
+      "models": [
+        {
+          "part": "SCT2080KE / SCT2080KEGC11",
+          "manufacturer": "ROHM",
+          "source": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct2080ke-e.pdf",
+          "revision": "Rev.001，2021-03-29",
+          "locator": "pp1–3 额定值、电气特性",
+          "structureStatus": "原厂型号页明确二代平面；AN Figure 3-17提供该代技术示意，非型号真实显微照片。"
+        }
+      ],
+      "gaps": [
+        "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。",
+        "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。",
+        "没有该型号的原厂可转载剖面照片；不将技术代际示意当作精确生产尺寸。"
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "沟槽栅 SiC MOSFET",
+      "references": [
+        {
+          "title": "SCT3040KL产品页",
+          "url": "https://www.rohm.com/products/sic-power-devices/sic-mosfet/sct3040kl-product",
+          "manufacturer": "ROHM",
+          "revision": "网页未标版次",
+          "locator": "产品类别/型号",
+          "scope": "原厂沟槽分类"
+        },
+        {
+          "title": "SCT3040KL datasheet",
+          "url": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct3040kl-e.pdf",
+          "manufacturer": "ROHM",
+          "revision": "Rev.006 2022-11-13",
+          "locator": "pp1–4，9",
+          "scope": "型号条件及曲线"
+        },
+        {
+          "title": "SiC应用手册",
+          "url": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/common/sic_appli-e.pdf",
+          "manufacturer": "ROHM",
+          "revision": "No.63AN102E Rev.003 2020.11",
+          "locator": "p23 Fig.3-17/p26–27",
+          "scope": "双沟槽技术和驱动寄生"
+        },
+        {
+          "title": "CoolSiC技术",
+          "url": "https://www.infineon.com/technology/coolsic-technology-details",
+          "manufacturer": "Infineon",
+          "revision": "网页未标版次",
+          "locator": "MOSFET technology",
+          "scope": "其他工艺参照，不能代替ROHM资料"
+        }
+      ],
+      "figures": [
+        {
+          "title": "ROHM第三代双沟槽比较",
+          "url": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/common/sic_appli-e.pdf",
+          "locator": "p23 Fig.3-17 / Tab.3-1",
+          "caption": "源沟槽与栅沟槽分别承担场屏蔽和沟道控制。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        },
+        {
+          "title": "型号封装与端口",
+          "url": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct3040kl-e.pdf",
+          "locator": "p1及尺寸图",
+          "caption": "SCT3040KL TO-247N；不可据外形识别沟槽几何。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        },
+        {
+          "title": "其他厂商沟槽技术",
+          "url": "https://www.infineon.com/technology/coolsic-technology-details",
+          "locator": "CoolSiC MOSFET technology",
+          "caption": "用于说明存在其他栅场屏蔽工艺；非ROHM型号剖面。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        }
+      ],
+      "models": [
+        {
+          "part": "SCT3040KL / SCT3040KLGC11",
+          "manufacturer": "ROHM",
+          "source": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct3040kl-e.pdf",
+          "revision": "Rev.006，2022-11-13",
+          "locator": "pp1–4 电气特性",
+          "structureStatus": "产品页与ROHM第三代双沟槽技术资料关联；无可复用型号实测微观结构图。"
+        }
+      ],
+      "gaps": [
+        "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。",
+        "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。",
+        "不同厂商沟槽屏蔽几何与工艺不宜凭电气性能推断，原厂未公开尺寸则不填写。"
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "碳化硅结型场效应管",
+      "references": [
+        {
+          "title": "UJ3N120070K3S datasheet",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/uj3n120070k3s-d.pdf",
+          "manufacturer": "onsemi",
+          "revision": "Rev.3，2025-06",
+          "locator": "pp1–3及Fig.6–8",
+          "scope": "器件端口数据/模式"
+        },
+        {
+          "title": "SiC JFET技术说明",
+          "url": "https://www.onsemi.com/download/application-notes/pdf/and90329-d.pdf",
+          "manufacturer": "onsemi",
+          "revision": "AND90329/D Rev.1，2025-02",
+          "locator": "p1 Fig.1–2",
+          "scope": "栅结与耗尽层"
+        },
+        {
+          "title": "Cascode结构",
+          "url": "https://www.onsemi.com/download/application-notes/pdf/and90328-d.pdf",
+          "manufacturer": "onsemi",
+          "revision": "AND90328/D Rev.2，2025-05",
+          "locator": "p1 Fig.1–2",
+          "scope": "区分原生常开和外部常关"
+        }
+      ],
+      "figures": [
+        {
+          "title": "SiC JFET剖面",
+          "url": "https://www.onsemi.com/download/application-notes/pdf/and90329-d.pdf",
+          "locator": "p1 Fig.1",
+          "caption": "原厂纵向PN栅、n型通道和漂移区示意。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        },
+        {
+          "title": "栅压与耗尽层调节",
+          "url": "https://www.onsemi.com/download/application-notes/pdf/and90329-d.pdf",
+          "locator": "p1 Fig.2",
+          "caption": "更负门压压缩导电截面，正门偏可能正偏栅结；不将图当实际型号尺寸。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        },
+        {
+          "title": "UJ3N120070K3S封装端口",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/uj3n120070k3s-d.pdf",
+          "locator": "p1 及尺寸图",
+          "caption": "3引脚原生常开JFET。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        }
+      ],
+      "models": [
+        {
+          "part": "UJ3N120070K3S",
+          "manufacturer": "onsemi",
+          "source": "https://www.onsemi.com/download/data-sheet/pdf/uj3n120070k3s-d.pdf",
+          "revision": "Rev.3，2025-06",
+          "locator": "pp1–3 电气/绝对最大值",
+          "structureStatus": "原厂常开JFET；AND90329为技术示意，不是该裸片真实显微图。"
+        }
+      ],
+      "gaps": [
+        "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。",
+        "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。",
+        "本轮未核得公开且明确为单片原生常关SiC JFET的量产型号及规格书，不以Cascode或MOSFET伪作案例。"
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "级联型碳化硅开关",
+      "references": [
+        {
+          "title": "UF3C120040K4S datasheet",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/uf3c120040k4s-d.pdf",
+          "manufacturer": "onsemi",
+          "revision": "Rev.2 2025-03",
+          "locator": "pp1–3；p4 Fig.5；p7 Fig.22",
+          "scope": "实际端口规格、温度/恢复"
+        },
+        {
+          "title": "SiC Cascode技术说明",
+          "url": "https://www.onsemi.com/download/application-notes/pdf/and90328-d.pdf",
+          "manufacturer": "onsemi",
+          "revision": "AND90328/D Rev.2 2025-05",
+          "locator": "p1 Fig.1–2，pp2–3",
+          "scope": "两级内连接和开关"
+        },
+        {
+          "title": "SiC JFET基础说明",
+          "url": "https://www.onsemi.com/download/application-notes/pdf/and90329-d.pdf",
+          "manufacturer": "onsemi",
+          "revision": "AND90329/D Rev.1 2025-02",
+          "locator": "p1 Fig.1",
+          "scope": "高压原生级的PN栅"
+        }
+      ],
+      "figures": [
+        {
+          "title": "SiC Cascode电路与封装组织",
+          "url": "https://www.onsemi.com/download/application-notes/pdf/and90328-d.pdf",
+          "locator": "p1 Fig.1–2",
+          "caption": "标明两管内部节点X及实际门极连接。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        },
+        {
+          "title": "Cascode开关过程",
+          "url": "https://www.onsemi.com/download/application-notes/pdf/and90328-d.pdf",
+          "locator": "p2–3；Fig.5–6",
+          "caption": "高压JFET随LV硅MOS内部节点偏置开关。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        },
+        {
+          "title": "具体端子定义",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/uf3c120040k4s-d.pdf",
+          "locator": "p1及封装图",
+          "caption": "UF3C120040K4S端子顺序不同于常用TO247-4。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        }
+      ],
+      "models": [
+        {
+          "part": "UF3C120040K4S",
+          "manufacturer": "onsemi",
+          "source": "https://www.onsemi.com/download/data-sheet/pdf/uf3c120040k4s-d.pdf",
+          "revision": "Rev.2，2025-03",
+          "locator": "pp1–3 绝对最大值及电气特性",
+          "structureStatus": "原厂级联技术及型号资料；AND90328提供原理拓扑，不提供该器件真实剖面。"
+        }
+      ],
+      "gaps": [
+        "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。",
+        "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。",
+        "未获得可合法转载该实际级联芯片互连及内部X节点可靠性实测细节；仅以原厂等效结构图解释。"
+      ]
+    },
+    {
+      "id": "N01",
+      "name": "增强型氮化镓晶体管",
+      "references": [
+        {
+          "title": "原厂GaN HEMT结构原理",
+          "url": "https://www.infineon.com/product-information/gan-hemt-structure-architecture-physics-operation",
+          "manufacturer": "Infineon",
+          "revision": "网页无版次",
+          "locator": "HEMT structure/operation",
+          "scope": "2DEG和门控技术"
+        },
+        {
+          "title": "IGT60R070D1 datasheet",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-igt60r070d1-datasheet-en.pdf",
+          "manufacturer": "Infineon",
+          "revision": "Rev.2.14 2021-10-26",
+          "locator": "pp1,3,5–7；Fig.11/15/19",
+          "scope": "GIT具体数据"
+        },
+        {
+          "title": "IGT60R070D1产品状态",
+          "url": "https://www.infineon.com/part/IGT60R070D1",
+          "manufacturer": "Infineon",
+          "revision": "网页未标版次",
+          "locator": "Product status",
+          "scope": "历史型号/EOL"
+        },
+        {
+          "title": "GaN GIT驱动",
+          "url": "https://www.infineon.com/products/power/gate-driver-ics/driver-gan-hemts/driver-gan-git",
+          "manufacturer": "Infineon",
+          "revision": "网页未标版次",
+          "locator": "GIT gate driver",
+          "scope": "门电流特点"
+        },
+        {
+          "title": "GaN第三象限",
+          "url": "https://www.ti.com/lit/an/snoaa36/snoaa36.pdf",
+          "manufacturer": "Texas Instruments",
+          "revision": "SNOAA36 2019-02",
+          "locator": "p3 Fig.3–4",
+          "scope": "反向沟道和门偏"
+        },
+        {
+          "title": "GaN宽禁带功率技术",
+          "url": "https://www.ti.com/lit/wp/slyy091/slyy091.pdf",
+          "manufacturer": "Texas Instruments",
+          "revision": "SLYY091（版次见原文）",
+          "locator": "p15",
+          "scope": "动态Rds/俘获"
+        }
+      ],
+      "figures": [
+        {
+          "title": "GaN HEMT结构/工作原理",
+          "url": "https://www.infineon.com/product-information/gan-hemt-structure-architecture-physics-operation",
+          "locator": "器件结构与2DEG章节",
+          "caption": "典型增强型/异质结示意，不代表所有门栅。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        },
+        {
+          "title": "第三象限与死区",
+          "url": "https://www.ti.com/lit/an/snoaa36/snoaa36.pdf",
+          "locator": "p3 Fig.3–4",
+          "caption": "横向GaN反向沟道、Vgd及关断门偏影响，非硅体二极管。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        },
+        {
+          "title": "GIT型驱动结构",
+          "url": "https://www.infineon.com/products/power/gate-driver-ics/driver-gan-hemts/driver-gan-git",
+          "locator": "GaN GIT技术/驱动说明",
+          "caption": "厂商明确电流型注入栅；不与MIS或肖特基p栅混用。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        }
+      ],
+      "models": [
+        {
+          "part": "IGT60R070D1（历史GIT例，原厂标EOL）",
+          "manufacturer": "Infineon",
+          "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-igt60r070d1-datasheet-en.pdf",
+          "revision": "Rev.2.14，2021-10-26",
+          "locator": "pp1,3,5–7 Table1/5/6/7",
+          "structureStatus": "GIT资料与原厂型号/驱动族关联；非当前推荐采购型号。"
+        }
+      ],
+      "gaps": [
+        "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。",
+        "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。",
+        "未补可独立转载的p-GaN不同接触结构真实截面；GIT例仅为历史资料，不代表当前采购方案。"
+      ]
+    },
+    {
+      "id": "N02",
+      "name": "耗尽型氮化镓晶体管",
+      "references": [
+        {
+          "title": "CGH40010F Datasheet",
+          "url": "https://cdn.macom.com/datasheets/CGH40010.pdf",
+          "manufacturer": "MACOM",
+          "revision": "Rev.4.4 2022-10-28",
+          "locator": "pp1–2，p13",
+          "scope": "RF原生常开型号，非逆变器开关选型"
+        },
+        {
+          "title": "GaN transistors biasing",
+          "url": "https://www.qorvo.com/design-hub/technical-articles/how-to-bias-gan-transistors-without-damaging-the-device-video-tutorial",
+          "manufacturer": "Qorvo",
+          "revision": "网页未标版次",
+          "locator": "N-channel depletion/Bias sequence",
+          "scope": "原生常开及偏置安全"
+        },
+        {
+          "title": "GaNFET技术说明",
+          "url": "https://assets.nexperia.com/documents/technical-note/TN90004.pdf",
+          "manufacturer": "Nexperia",
+          "revision": "TN90004 Rev.1.0 2020-07-21",
+          "locator": "p2",
+          "scope": "异质结和级联高压级"
+        },
+        {
+          "title": "GaN HEMT结构",
+          "url": "https://www.infineon.com/product-information/gan-hemt-structure-architecture-physics-operation",
+          "manufacturer": "Infineon",
+          "revision": "网页无版次",
+          "locator": "结构/载流",
+          "scope": "原理背景"
+        }
+      ],
+      "figures": [
+        {
+          "title": "GaN异质结与耗尽型高压级",
+          "url": "https://assets.nexperia.com/documents/technical-note/TN90004.pdf",
+          "locator": "p2 异质结/双裸片说明",
+          "caption": "显示级联的原生D-mode高压GaN与低压硅MOS不同。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        },
+        {
+          "title": "正常开门特性与偏置说明",
+          "url": "https://www.qorvo.com/design-hub/technical-articles/how-to-bias-gan-transistors-without-damaging-the-device-video-tutorial",
+          "locator": "GaN bias sequence和器件零偏状态",
+          "caption": "原厂解释负门偏及避免上电失控。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        },
+        {
+          "title": "射频例CGH40010F封装/端口",
+          "url": "https://cdn.macom.com/datasheets/CGH40010.pdf",
+          "locator": "p1、p13",
+          "caption": "法兰实际端口资料；原厂未披露该型号芯片几何。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        }
+      ],
+      "models": [
+        {
+          "part": "CGH40010F（射频GaN例，非高压开关候选）",
+          "manufacturer": "MACOM",
+          "source": "https://cdn.macom.com/datasheets/CGH40010.pdf",
+          "revision": "Rev.4.4，2022-10-28",
+          "locator": "p1–2、p13",
+          "structureStatus": "负门槛及负偏置证明为D-mode；型号真实栅接触和内部剖面未公开。"
+        }
+      ],
+      "gaps": [
+        "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。",
+        "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。",
+        "未提供公开量产的独立高压D-mode开关裸片完整原厂指标；RF型号仅用来证明负门槛和常开模式，不能据此做PV、储能主功率选型。"
+      ]
+    },
+    {
+      "id": "N03",
+      "name": "级联型氮化镓开关",
+      "references": [
+        {
+          "title": "GAN063-650WSA Datasheet",
+          "url": "https://assets.nexperia.com/documents/data-sheet/GAN063-650WSA.pdf",
+          "manufacturer": "Nexperia",
+          "revision": "2020-03-20",
+          "locator": "pp1–7以及Fig.14",
+          "scope": "端口及实型号条件"
+        },
+        {
+          "title": "GAN063-650WSA产品页",
+          "url": "https://www.nexperia.com/product/GAN063-650WSA",
+          "manufacturer": "Nexperia",
+          "revision": "网页无版次",
+          "locator": "Product description",
+          "scope": "高压GaN+低压Si MOS"
+        },
+        {
+          "title": "GaN FET application note",
+          "url": "https://assets.nexperia.com/documents/application-note/AN90053.pdf",
+          "manufacturer": "Nexperia",
+          "revision": "AN90053 Rev.2 2025-12-09",
+          "locator": "pp3–4 Fig.1–3",
+          "scope": "级联内电路和换流原理"
+        },
+        {
+          "title": "GaNFET技术说明",
+          "url": "https://assets.nexperia.com/documents/technical-note/TN90004.pdf",
+          "manufacturer": "Nexperia",
+          "revision": "TN90004 Rev.1.0 2020-07-21",
+          "locator": "p2",
+          "scope": "材料和双裸片"
+        },
+        {
+          "title": "GaN FET产品册",
+          "url": "https://assets.nexperia.com/documents/leaflet/nexperia_document_leaflet_GaNFETs_2025.pdf",
+          "manufacturer": "Nexperia",
+          "revision": "2025",
+          "locator": "p2",
+          "scope": "生命周期，历史例非新设计建议"
+        }
+      ],
+      "figures": [
+        {
+          "title": "GaN Cascode内部电气结构",
+          "url": "https://assets.nexperia.com/documents/application-note/AN90053.pdf",
+          "locator": "p3 Fig.1；p4 Fig.2–3",
+          "caption": "原厂明确LV MOS与HV GaN内部级联节点及体二极管。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        },
+        {
+          "title": "双裸片技术与耗尽型高压级",
+          "url": "https://assets.nexperia.com/documents/technical-note/TN90004.pdf",
+          "locator": "p2 技术结构",
+          "caption": "区分单片e-mode与复合cascode。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        },
+        {
+          "title": "GAN063-650WSA引脚和封装",
+          "url": "https://assets.nexperia.com/documents/data-sheet/GAN063-650WSA.pdf",
+          "locator": "p1–2及封装图",
+          "caption": "标明1G/2S/3D与源电位安装基座。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        }
+      ],
+      "models": [
+        {
+          "part": "GAN063-650WSA（原厂2025产品册列NRND）",
+          "manufacturer": "Nexperia",
+          "source": "https://assets.nexperia.com/documents/data-sheet/GAN063-650WSA.pdf",
+          "revision": "Product data sheet，2020-03-20",
+          "locator": "pp1–5 电气特性、Fig.14恢复",
+          "structureStatus": "原厂产品明确双裸片级联；未公开型号真实剖面。"
+        }
+      ],
+      "gaps": [
+        "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。",
+        "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。",
+        "无真实型号芯片内部X的独立规格与可转载微观图；外网原厂等效图不当作3D实体资产。"
+      ]
+    },
+    {
+      "id": "N04",
+      "name": "单片双向氮化镓开关",
+      "references": [
+        {
+          "title": "IGLT65R110B2 Datasheet",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iglt65r110b2-datasheet-en.pdf",
+          "manufacturer": "Infineon",
+          "revision": "Rev.1.2 2026-10-20",
+          "locator": "p1, p3 Table2, p5 Table5, p5–6 Table6–7, p13 Table10–11",
+          "scope": "端口、热焊盘隔离、额定及四态"
+        },
+        {
+          "title": "IGLT65R110B2产品页",
+          "url": "https://www.infineon.com/part/IGLT65R110B2",
+          "manufacturer": "Infineon",
+          "revision": "网页无版次",
+          "locator": "产品说明",
+          "scope": "具体型号"
+        },
+        {
+          "title": "高压共漏GaN BDS结构",
+          "url": "https://www.infineon.com/technology-news/2025/infpss202505-103",
+          "manufacturer": "Infineon",
+          "revision": "2025 网页",
+          "locator": "共漏结构介绍",
+          "scope": "说明不同BDS系统架构"
+        },
+        {
+          "title": "单片双向GaN产品系列",
+          "url": "https://www.infineon.com/products/power/gallium-nitride/gan-bidirectional-switches",
+          "manufacturer": "Infineon",
+          "revision": "网页无版次",
+          "locator": "双向开关系列",
+          "scope": "不同电压和栅结构必须按型号"
+        },
+        {
+          "title": "低压单栅BDS技术参照",
+          "url": "https://www.infineon.com/technology-news/2024/infpss202406-111",
+          "manufacturer": "Infineon",
+          "revision": "2024 网页",
+          "locator": "40V产品说明",
+          "scope": "低压结构不同，非IGLT65R110B2规格"
+        }
+      ],
+      "figures": [
+        {
+          "title": "IGLT65R110B2双独立门及端口",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iglt65r110b2-datasheet-en.pdf",
+          "locator": "p1 端口图/引脚表；p13 Table10–11",
+          "caption": "原厂实际端口、四个开关状态，不按硅MOS符号简化。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        },
+        {
+          "title": "共漏型单片BDS",
+          "url": "https://www.infineon.com/technology-news/2025/infpss202505-103",
+          "locator": "共漏极双向GaN技术说明",
+          "caption": "高压双栅BDS的技术定位，非型号真实显微结构。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        },
+        {
+          "title": "BDS产品系列与封装",
+          "url": "https://www.infineon.com/products/power/gallium-nitride/gan-bidirectional-switches",
+          "locator": "Bidirectional switches product page；fl p14 outline",
+          "caption": "按型号核对端口、散热焊盘和技术结构。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+        }
+      ],
+      "models": [
+        {
+          "part": "IGLT65R110B2",
+          "manufacturer": "Infineon",
+          "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iglt65r110b2-datasheet-en.pdf",
+          "revision": "Rev.1.2，2026-10-20",
+          "locator": "pp1,3,5–6,13–14",
+          "structureStatus": "原厂明确单片共漏双栅机构、端口和四态；无许可公开精确芯片剖面，本页不冒充。"
+        }
+      ],
+      "gaps": [
+        "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。",
+        "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。",
+        "未公开可转载的单片内部剖面、完整内节点尺寸和实际双门布局显微图；仅以原厂实际端口与四态说明结构。未把某个BDS通用化为其他产品。"
+      ]
+    },
+    {
+      "id": "EX14",
+      "name": "单向晶闸管",
+      "references": [
+        {
+          "title": "TYN612系列标准12 A SCR规格书",
+          "url": "https://www.st.com/resource/en/datasheet/tyn612.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "DocID7475 Rev 11，2016-10",
+          "locator": "pp.1–5，Tables 1–4，Fig.1–7",
+          "scope": "料号、通态与门极电流、温度趋势、浪涌；该版本未给具体tq数值"
+        },
+        {
+          "title": "AN4607：SCR的结构与应用",
+          "url": "https://www.st.com/resource/en/application_note/dm00140123-basics-on-the-thyristor-scr-structure-and-its-application-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 2，2018-09",
+          "locator": "pp.2–4，Fig.1–2",
+          "scope": "通用PNPN剖面、双晶体管等效、阻断/锁定/自然换流；不是实际料号剖面"
+        },
+        {
+          "title": "AN303：晶闸管和TRIAC锁定电流",
+          "url": "https://www.st.com/resource/en/application_note/an303-thyristors-and-triacs-latching-current-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 3，2009-04",
+          "locator": "p.1 Fig.1；pp.2–3 Fig.2–3",
+          "scope": "锁定定义、主电流建立与门极脉冲关系"
+        },
+        {
+          "title": "AN302：晶闸管和TRIAC维持电流",
+          "url": "https://www.st.com/resource/en/application_note/cd00003853-thyristors-and-triacs-holding-current--an-important-parameter-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 3，2008-03",
+          "locator": "p.1 Fig.1；pp.3–4",
+          "scope": "维持电流定义、温度和正负方向差异"
+        },
+        {
+          "title": "AN4606：SCR/TRIAC及可控桥抑制启动浪涌",
+          "url": "https://www.st.com/resource/en/application_note/dm00140117-inrushcurrent-limiter-circuits-icl-with-triacs-and-thyristors-scr-and-controlled-bridge-design-tips-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 3，2024-01",
+          "locator": "pp.2–4 Fig.1–5，§1",
+          "scope": "直流端旁路、交流端旁路及混合桥电路位置"
+        }
+      ],
+      "figures": [
+        {
+          "title": "SCR符号、母体PNPN剖面和双晶体管等效",
+          "url": "https://www.st.com/resource/en/application_note/dm00140123-basics-on-the-thyristor-scr-structure-and-its-application-stmicroelectronics.pdf",
+          "locator": "p.2 Fig.1(a)(b)(c)",
+          "caption": "通用教学剖面：N1为阴极侧，P2为阳极层，两个BJT用交叉集电极反馈。不是TYN612RG的厂家显微截面。"
+        },
+        {
+          "title": "TYN612系列外观/符号",
+          "url": "https://www.st.com/resource/en/datasheet/tyn612.pdf",
+          "locator": "p.1；封装机械图见后续Package information",
+          "caption": "对照TO-220AB标注及K/A/G，区分散热片与主端子。"
+        },
+        {
+          "title": "锁定与维持阶段",
+          "url": "https://www.st.com/resource/en/application_note/an303-thyristors-and-triacs-latching-current-stmicroelectronics.pdf",
+          "locator": "p.1 Fig.1；p.3 Fig.3",
+          "caption": "横坐标时间，上下分别观察主路和门极脉冲；图用于区分门极先撤去和主电流实际达到锁定。"
+        }
+      ],
+      "models": [
+        {
+          "part": "TYN612RG",
+          "manufacturer": "STMicroelectronics",
+          "source": "https://www.st.com/resource/en/datasheet/tyn612.pdf",
+          "revision": "DocID7475 Rev 11，2016-10",
+          "locator": "pp.1–3，Tables 1–3；p.4 Fig.6",
+          "structureStatus": "原厂确认标准SCR类型、端子与封装；AN4607为通用PNPN结构，不是该型号实际芯片截面；未公开该料号微观掺杂与tq数值。"
+        }
+      ],
+      "gaps": [
+        "未获取该料号的可复用真实实物照片与显微PNPN剖面/内部3D；仅链接原厂外观及通用结构图。",
+        "TYN612RG选用的公开数据手册没有具体tq保证值，不能用其他SCR的典型值补齐。",
+        "温度及动态曲线仅引用原厂图并定性解读，未进行数字化或新计算。"
+      ]
+    },
+    {
+      "id": "EX15",
+      "name": "双向晶闸管",
+      "references": [
+        {
+          "title": "BTA16/BTB16/T1610/T1635/T1650规格书",
+          "url": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "DS2114 Rev 11，2018-05",
+          "locator": "pp.1–5 Tables 1–5，Fig.6–11；p.13",
+          "scope": "主端、封装、3/4象限参数、换流曲线"
+        },
+        {
+          "title": "AN4363：TRIAC、ACS和ACST选型",
+          "url": "https://www.st.com/resource/en/application_note/an4363-how-to-select-the-triac-acs-or-acst-that-fits-your-application-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 3，2024-01",
+          "locator": "pp.9–10 Fig.10–12、Table 2",
+          "scope": "通用TRIAC结构、符号及四象限支持差异"
+        },
+        {
+          "title": "AN5649：TRIAC快速瞬变免疫机理",
+          "url": "https://www.st.com/resource/en/application_note/an5649-how-to-evaluate-and-improve-triacs-immunity-to-eft-bursts-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 1",
+          "locator": "pp.7–8 Fig.7–8",
+          "scope": "负主端电压时门极结构、灵敏度与噪声免疫取舍"
+        },
+        {
+          "title": "AN303：晶闸管和TRIAC锁定电流",
+          "url": "https://www.st.com/resource/en/application_note/an303-thyristors-and-triacs-latching-current-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 3，2009-04",
+          "locator": "p.1 Fig.1；pp.2–3 Fig.2–3",
+          "scope": "锁定定义、主电流建立与门极脉冲关系"
+        },
+        {
+          "title": "AN302：晶闸管和TRIAC维持电流",
+          "url": "https://www.st.com/resource/en/application_note/cd00003853-thyristors-and-triacs-holding-current--an-important-parameter-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 3，2008-03",
+          "locator": "p.1 Fig.1；pp.3–4",
+          "scope": "维持电流定义、温度和正负方向差异"
+        }
+      ],
+      "figures": [
+        {
+          "title": "通用TRIAC剖面、等效和符号",
+          "url": "https://www.st.com/resource/en/application_note/an4363-how-to-select-the-triac-acs-or-acst-that-fits-your-application-stmicroelectronics.pdf",
+          "locator": "p.9 Fig.10–11",
+          "caption": "图示共享耗尽/注入区域、A1/A2及G端；对照ACS和ACST符号差异。"
+        },
+        {
+          "title": "四象限触发定义",
+          "url": "https://www.st.com/resource/en/application_note/an4363-how-to-select-the-triac-acs-or-acst-that-fits-your-application-stmicroelectronics.pdf",
+          "locator": "p.10 Fig.12、Table 2",
+          "caption": "纵轴是A2相对A1电压，横轴是流入G的电流；正负号不是负载功率方向。"
+        },
+        {
+          "title": "负主压触发及N+区影响",
+          "url": "https://www.st.com/resource/en/application_note/an5649-how-to-evaluate-and-improve-triacs-immunity-to-eft-bursts-stmicroelectronics.pdf",
+          "locator": "pp.7–8 Fig.7–8",
+          "caption": "厂家说明了门极敏感度和瞬变抗扰的结构取舍，不是BTA16真实芯片工艺照片。"
+        },
+        {
+          "title": "BTA16系列封装、主端及G",
+          "url": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+          "locator": "p.1；p.8 Fig.13",
+          "caption": "识别A1与A2、绝缘片和通态主路；门极回流参考A1。"
+        }
+      ],
+      "models": [
+        {
+          "part": "BTA16-600CRG",
+          "manufacturer": "STMicroelectronics",
+          "source": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+          "revision": "DS2114 Rev 11，2018-05",
+          "locator": "pp.1–3，Tables 1–3；p.13 型号编码",
+          "structureStatus": "原厂确认BTA绝缘TO-220AB及C标准四象限类别，实际扩散剖面未公开。"
+        },
+        {
+          "part": "BTA16-600CWRG",
+          "manufacturer": "STMicroelectronics",
+          "source": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+          "revision": "DS2114 Rev 11，2018-05",
+          "locator": "pp.1–3，Table 4；p.13 型号编码",
+          "structureStatus": "原厂确认CW为Snubberless三象限类别，未公开具体芯片扩散/共享区域尺寸。"
+        }
+      ],
+      "gaps": [
+        "已有TO-220通用3D外形，不是BTA16真实内部模型；真实器件照片及实际芯片剖面未取得可复用许可。",
+        "未制作/数字化曲线；原厂曲线和结构图通过链接查看。",
+        "Q IV不受支持的型号明确标示，不填造该象限数值。"
+      ]
+    },
+    {
+      "id": "R04",
+      "name": "双晶闸管模块",
+      "references": [
+        {
+          "title": "TT162N/TD162N相控晶闸管模块规格书",
+          "url": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-tt162n-datasheet-en.pdf?fileId=db3a304412b407950112b42f789a4bb5",
+          "manufacturer": "Infineon Technologies Bipolar",
+          "revision": "Rev 3.5，2021-05-21",
+          "locator": "pp.1–3 电气、绝缘和内部接法；pp.5–13 热/浪涌/门极特性曲线",
+          "scope": "系列资料同时列出TT、TD、TT-K、TD-A、TT-A连接，支持区分三主端及辅助门极。"
+        },
+        {
+          "title": "TT162N16KOF原厂产品页",
+          "url": "https://www.infineon.com/part/TT162N16KOF",
+          "manufacturer": "Infineon Technologies",
+          "revision": "在线产品页，无固定版次",
+          "locator": "Product details 与型号表",
+          "scope": "压力接触、34 mm、1600 V/162 A及OPN核对"
+        },
+        {
+          "title": "电网相控晶闸管/二极管模块命名规则",
+          "url": "https://www.infineon.com/dgdl/Infineon-Naming_system_Type_designation_thyristor_and_diode_modules-AP-v01_00-EN.pdf?fileId=5546d462636cc8fb0163ac578d241b18",
+          "manufacturer": "Infineon Technologies",
+          "revision": "v01_00",
+          "locator": "p.1 命名表",
+          "scope": "区分TT器件与TD器件组合、额定电压及封装；实际接线以对应规格书型号电路图为准。"
+        },
+        {
+          "title": "AN4607：SCR的结构与应用",
+          "url": "https://www.st.com/resource/en/application_note/dm00140123-basics-on-the-thyristor-scr-structure-and-its-application-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 2，2018-09",
+          "locator": "pp.2–4，Fig.1–2",
+          "scope": "通用PNPN剖面、双晶体管等效、阻断/锁定/自然换流；不是实际料号剖面"
+        },
+        {
+          "title": "AN303：晶闸管和TRIAC锁定电流",
+          "url": "https://www.st.com/resource/en/application_note/an303-thyristors-and-triacs-latching-current-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 3，2009-04",
+          "locator": "p.1 Fig.1；pp.2–3 Fig.2–3",
+          "scope": "锁定定义、主电流建立与门极脉冲关系"
+        },
+        {
+          "title": "AN302：晶闸管和TRIAC维持电流",
+          "url": "https://www.st.com/resource/en/application_note/cd00003853-thyristors-and-triacs-holding-current--an-important-parameter-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 3，2008-03",
+          "locator": "p.1 Fig.1；pp.3–4",
+          "scope": "维持电流定义、温度和正负方向差异"
+        }
+      ],
+      "figures": [
+        {
+          "title": "TT162N模块端子外形及TT/TT-K/TT-A结构接线",
+          "url": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-tt162n-datasheet-en.pdf?fileId=db3a304412b407950112b42f789a4bb5",
+          "locator": "p.3 内部接线图（左列）",
+          "caption": "实际系列图：TT同向串联3→1→2；TT-K外端2→1与3→1；TT-A公共端1→2与1→3。4/6是各门极、5/7是各参考K，确切节点依图。"
+        },
+        {
+          "title": "TT162N16KOF产品外观及配置",
+          "url": "https://www.infineon.com/part/TT162N16KOF",
+          "locator": "产品图与Product details",
+          "caption": "确认34 mm双SCR压力接触、隔离铜底板；实物图片版权归原厂。"
+        }
+      ],
+      "models": [
+        {
+          "part": "TT162N16KOF（OPN: TT162N16KOFHPSA2）",
+          "manufacturer": "Infineon Technologies",
+          "source": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-tt162n-datasheet-en.pdf?fileId=db3a304412b407950112b42f789a4bb5",
+          "revision": "Rev 3.5，2021-05-21",
+          "locator": "pp.1–3；原厂产品页型号与组合",
+          "structureStatus": "原厂确认双SCR、压力接触和绝缘铜底板，p.3 TT标准型连接图与两种替代接法明确；未提供芯片真实剖面。"
+        }
+      ],
+      "gaps": [
+        "真实模块芯片组内部照片、分层三维和压力接触剖面未取得可复用许可，提供原厂端子与内部电路图链接。",
+        "只对TT162N系列图作端子级核查；反并联具体料号尚未选入，反并联接法为功能型描述而非本型号声明。",
+        "未数字化曲线，未引入模块级自动计算、硬件测试或仿真。"
+      ]
+    },
+    {
+      "id": "R05",
+      "name": "晶闸管与二极管混合模块",
+      "references": [
+        {
+          "title": "TT162N/TD162N相控晶闸管模块规格书",
+          "url": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-tt162n-datasheet-en.pdf?fileId=db3a304412b407950112b42f789a4bb5",
+          "manufacturer": "Infineon Technologies Bipolar",
+          "revision": "Rev 3.5，2021-05-21",
+          "locator": "pp.1–3 电气、绝缘和内部接法；pp.5–13 热/浪涌/门极特性曲线",
+          "scope": "系列资料同时列出TT、TD、TT-K、TD-A、TT-A连接，支持区分三主端及辅助门极。"
+        },
+        {
+          "title": "TD162N16KOF原厂产品页",
+          "url": "https://www.infineon.com/part/TD162N16KOF",
+          "manufacturer": "Infineon Technologies",
+          "revision": "在线产品页，无固定版次",
+          "locator": "Product details 与OPN型号",
+          "scope": "确认SCR/Diode组合、34 mm封装和压力接触"
+        },
+        {
+          "title": "电网相控晶闸管/二极管模块命名规则",
+          "url": "https://www.infineon.com/dgdl/Infineon-Naming_system_Type_designation_thyristor_and_diode_modules-AP-v01_00-EN.pdf?fileId=5546d462636cc8fb0163ac578d241b18",
+          "manufacturer": "Infineon Technologies",
+          "revision": "v01_00",
+          "locator": "p.1 命名表",
+          "scope": "区分TT器件与TD器件组合、额定电压及封装；实际接线以对应规格书型号电路图为准。"
+        },
+        {
+          "title": "AN4606：SCR/TRIAC及可控桥抑制启动浪涌",
+          "url": "https://www.st.com/resource/en/application_note/dm00140117-inrushcurrent-limiter-circuits-icl-with-triacs-and-thyristors-scr-and-controlled-bridge-design-tips-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 3，2024-01",
+          "locator": "pp.2–4 Fig.1–5，§1",
+          "scope": "直流端旁路、交流端旁路及混合桥电路位置"
+        },
+        {
+          "title": "AN4607：SCR的结构与应用",
+          "url": "https://www.st.com/resource/en/application_note/dm00140123-basics-on-the-thyristor-scr-structure-and-its-application-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 2，2018-09",
+          "locator": "pp.2–4，Fig.1–2",
+          "scope": "通用PNPN剖面、双晶体管等效、阻断/锁定/自然换流；不是实际料号剖面"
+        }
+      ],
+      "figures": [
+        {
+          "title": "TD162N系列内部TD与TD-A接线图",
+          "url": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-tt162n-datasheet-en.pdf?fileId=db3a304412b407950112b42f789a4bb5",
+          "locator": "p.3 中列",
+          "caption": "TD的主路顺序为端3→二极管→端1→SCR→端2；TD-A为端1→SCR或D→两个不同外端，控制端4、5仅属于SCR。"
+        },
+        {
+          "title": "TD162N16KOF模块及产品配置",
+          "url": "https://www.infineon.com/part/TD162N16KOF",
+          "locator": "产品图与Product details",
+          "caption": "34 mm压力接触式SCR/Diode，隔离铜底板。"
+        },
+        {
+          "title": "实际带SCR混合整流桥位置",
+          "url": "https://www.st.com/resource/en/application_note/dm00140117-inrushcurrent-limiter-circuits-icl-with-triacs-and-thyristors-scr-and-controlled-bridge-design-tips-stmicroelectronics.pdf",
+          "locator": "p.2 Fig.3",
+          "caption": "原厂给出预充限流旁路组合；说明混合桥内部可控部分所处位置，不移植此电路设计或仿真。"
+        }
+      ],
+      "models": [
+        {
+          "part": "TD162N16KOF（OPN: TD162N16KOFHPSA2）",
+          "manufacturer": "Infineon Technologies",
+          "source": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-tt162n-datasheet-en.pdf?fileId=db3a304412b407950112b42f789a4bb5",
+          "revision": "Rev 3.5，2021-05-21",
+          "locator": "pp.1–3，TD电路图；TD162N16KOF原厂产品页",
+          "structureStatus": "原厂明确SCR/Diode压力接触模块及TD内部连接，未披露D的具体结结构和单独VF/trr。"
+        }
+      ],
+      "gaps": [
+        "未取得该模块真实芯片剖面或可复用分层照片；现有接线图为原厂可直接阅读的真实资料。",
+        "联合规格书未分别列出D芯片独立VF、trr和Qrr条件，不将SCR的VT、tq或其他恢复参数冒充D数据。",
+        "未制作新的案例、计算或动态展示。"
+      ]
+    },
+    {
+      "id": "R06",
+      "name": "可控整流桥模块",
+      "references": [
+        {
+          "title": "VHF28单相半控整流桥规格书",
+          "url": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vhf28-datasheet?assetguid=5d9048a0-5255-499e-b5ec-d6bf0eb5dce9",
+          "manufacturer": "IXYS / Littelfuse",
+          "revision": "20191217a，2019",
+          "locator": "pp.1–4（电路、条件表、FO-F封装、Fig.1–2）",
+          "scope": "真实门极与主端编号、独立续流管、温度与浪涌；IH单位原表有疑义"
+        },
+        {
+          "title": "VTO39/VVZ39三相整流桥",
+          "url": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vto39-vvz39-datasheet?assetguid=5151f6b1-dc79-42d9-a4a7-a42f5d92c566",
+          "manufacturer": "IXYS / Littelfuse",
+          "revision": "20200117b，2020；Preliminary data",
+          "locator": "pp.1–2",
+          "scope": "原厂全控/半控桥实际接线、端口、额定与温度表；初步规范"
+        },
+        {
+          "title": "Power Semiconductor Selection Guide 2026",
+          "url": "https://www.littelfuse.com/assetdocs/power-semiconductor-selection-guide-2026-edition?assetguid=09ab0fa7-ee68-4903-a97c-1c596867b6f2",
+          "manufacturer": "Littelfuse",
+          "revision": "2026 Edition",
+          "locator": "p.108",
+          "scope": "B6C/B6HK分类、VTO39与VVZ39的ECO-PAC 1封装及选型额定"
+        },
+        {
+          "title": "AN4606：SCR/TRIAC及可控桥抑制启动浪涌",
+          "url": "https://www.st.com/resource/en/application_note/dm00140117-inrushcurrent-limiter-circuits-icl-with-triacs-and-thyristors-scr-and-controlled-bridge-design-tips-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 3，2024-01",
+          "locator": "pp.2–4 Fig.1–5，§1",
+          "scope": "直流端旁路、交流端旁路及混合桥电路位置"
+        },
+        {
+          "title": "AN303：晶闸管和TRIAC锁定电流",
+          "url": "https://www.st.com/resource/en/application_note/an303-thyristors-and-triacs-latching-current-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 3，2009-04",
+          "locator": "p.1 Fig.1；pp.2–3 Fig.2–3",
+          "scope": "锁定定义、主电流建立与门极脉冲关系"
+        },
+        {
+          "title": "AN302：晶闸管和TRIAC维持电流",
+          "url": "https://www.st.com/resource/en/application_note/cd00003853-thyristors-and-triacs-holding-current--an-important-parameter-stmicroelectronics.pdf",
+          "manufacturer": "STMicroelectronics",
+          "revision": "Rev 3，2008-03",
+          "locator": "p.1 Fig.1；pp.3–4",
+          "scope": "维持电流定义、温度和正负方向差异"
+        }
+      ],
+      "figures": [
+        {
+          "title": "VHF28带续流二极管的单相半控桥",
+          "url": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vhf28-datasheet?assetguid=5d9048a0-5255-499e-b5ec-d6bf0eb5dce9",
+          "locator": "p.1，实际内部电路、外观及端子安排",
+          "caption": "两只上方SCR共阴于DC+；下组两个D从DC−流向4/6相线；独立续流D的A接8、K接2。外观和功率端口对应明确。"
+        },
+        {
+          "title": "VTO39全控/VVZ39半控三相桥",
+          "url": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vto39-vvz39-datasheet?assetguid=5151f6b1-dc79-42d9-a4a7-a42f5d92c566",
+          "locator": "p.1 两张实际内部接线图；p.2 端子机械图",
+          "caption": "VTO内含6只SCR而VVZ是上3只SCR与下3只D；F、A是直流端，I/L/N为交流端，门极按图区分。资料标为Preliminary data。"
+        },
+        {
+          "title": "2026整流桥结构分类与具体型号",
+          "url": "https://www.littelfuse.com/assetdocs/power-semiconductor-selection-guide-2026-edition?assetguid=09ab0fa7-ee68-4903-a97c-1c596867b6f2",
+          "locator": "p.108，Three-Phase Half- & Full-Controlled Rectifier Bridges",
+          "caption": "厂家选型指南确认VVZ对应B6HK、VTO对应B6C和ECO-PAC 1封装，不把三相交流控制器误作整流桥。"
+        }
+      ],
+      "models": [
+        {
+          "part": "VHF 28-16io5",
+          "manufacturer": "IXYS / Littelfuse",
+          "source": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vhf28-datasheet?assetguid=5d9048a0-5255-499e-b5ec-d6bf0eb5dce9",
+          "revision": "20191217a，2019",
+          "locator": "pp.1–4；p.1真实内部接线；p.2电气表、p.3封装表",
+          "structureStatus": "原厂确认2SCR+2D+1独立续流D、DCB和planar passivated chips；原厂p.2 IH行单位印为ns而非电流单位，原数值不录，需原厂订正/核对。内部具体芯片微结构未公开。"
+        },
+        {
+          "part": "VTO 39-12ho7",
+          "manufacturer": "IXYS / Littelfuse",
+          "source": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vto39-vvz39-datasheet?assetguid=5151f6b1-dc79-42d9-a4a7-a42f5d92c566",
+          "revision": "20200117b，2020（Preliminary data）",
+          "locator": "p.1 VTO39实际全控桥接线和极限表；p.2特性值/机械图；2026选型指南p.108",
+          "structureStatus": "原厂p.1实际电路确认6SCR全控桥；DCB基板和平面钝化芯片有原厂文字，真实芯片截面未公开。初步资料限值未被标成正式量产保证。"
+        },
+        {
+          "part": "VVZ 39-12ho7",
+          "manufacturer": "IXYS / Littelfuse",
+          "source": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vto39-vvz39-datasheet?assetguid=5151f6b1-dc79-42d9-a4a7-a42f5d92c566",
+          "revision": "20200117b，2020（Preliminary data）",
+          "locator": "p.1 VVZ39实际半控桥接线和极限表；p.2特性值/机械图；2026选型指南p.108",
+          "structureStatus": "原厂p.1确认三相上组SCR、下组D，并无额外独立续流D；初步额定值按原表状态保留，D具体微观结构与独立恢复参数未公开。"
+        }
+      ],
+      "gaps": [
+        "未获得可复用的实物照片、模块内部3D/剖面源文件，保留官方实际电路和外观图链接。",
+        "VHF28原厂IH行单位印为ns，与维持电流定义不一致；未擅自把100改成100 mA，需订正版确认。",
+        "VTO/VVZ对应原厂手册标Preliminary data，未取得最终量产版；相关条目规格均明确标注初步数据。",
+        "三相桥没有新增实际波形测量、计算、控制工具或数字化特性曲线。"
+      ]
+    },
+    {
+      "id": "R01",
+      "name": "单相整流桥",
+      "references": [
+        {
+          "title": "Glass Passivated Single-Phase Bridge Rectifier",
+          "url": "https://www.vishay.com/docs/88612/gbpc12.pdf",
+          "manufacturer": "Vishay",
+          "revision": "2021-11-30",
+          "locator": "p.1–4; Fig.1–8",
+          "scope": "内部符号、型号、降额和参数；仅原厂链接。"
+        }
+      ],
+      "figures": [
+        {
+          "title": "桥堆实物与四端符号",
+          "url": "https://www.vishay.com/docs/88612/gbpc12.pdf#page=1",
+          "locator": "p.1",
+          "caption": "GBPC/GBPC-W 外形与全波桥式连接，按端子标记识别 +、− 与 ~。"
+        },
+        {
+          "title": "实际封装图",
+          "url": "https://www.vishay.com/docs/88612/gbpc12.pdf#page=4",
+          "locator": "p.4",
+          "caption": "底部安装孔、快接片和导线式轮廓；不代表内部芯片真实剖面。"
+        }
+      ],
+      "models": [
+        {
+          "part": "GBPC3506-E4/51",
+          "manufacturer": "Vishay",
+          "source": "https://www.vishay.com/docs/88612/gbpc12.pdf",
+          "revision": "2021-11-30",
+          "locator": "p.1–4",
+          "structureStatus": "确认四二极管桥及封装；未披露芯片剖面、焊接细节。"
+        }
+      ],
+      "gaps": [
+        "无可确认公开许可的真实内部拆解图/芯片截面；以原厂功能接线图代替。",
+        "GBPC 型号动态恢复数据、内部芯片数与互连材料未披露，不填写。"
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "三相整流桥",
+      "references": [
+        {
+          "title": "VS-26MT, VS-36MT series",
+          "url": "https://www.vishay.com/docs/93565/vs-36mtseries.pdf",
+          "manufacturer": "Vishay",
+          "revision": "2019-01-15",
+          "locator": "p.1–3，Fig.1–2",
+          "scope": "六二极管产品、降额与电流额定"
+        }
+      ],
+      "figures": [
+        {
+          "title": "三相桥堆外观与结构",
+          "url": "https://www.vishay.com/docs/93565/vs-36mtseries.pdf#page=1",
+          "locator": "p.1",
+          "caption": "D-63 封装及原厂三相桥产品说明。"
+        },
+        {
+          "title": "实际六二极管接线与端子",
+          "url": "https://www.vishay.com/docs/93565/vs-36mtseries.pdf#page=3",
+          "locator": "p.3 Fig.1/2",
+          "caption": "降额曲线上的三相桥电路小图，标注三相输入与正负母线；物理芯片排布未公开。"
+        }
+      ],
+      "models": [
+        {
+          "part": "VS-36MT120",
+          "manufacturer": "Vishay",
+          "source": "https://www.vishay.com/docs/93565/vs-36mtseries.pdf",
+          "revision": "2019-01-15",
+          "locator": "p.1–3",
+          "structureStatus": "已确认三相桥和D-63封装；未披露具体芯片截面/连接金属。"
+        }
+      ],
+      "gaps": [
+        "未取得允许直接转载的三相桥内部真实剖面；提供官方资料链接。",
+        "无该型号Qrr或三相缺相动态恢复曲线，不编造。"
+      ]
+    },
+    {
+      "id": "R03",
+      "name": "双二极管模块",
+      "references": [
+        {
+          "title": "VS-VSKD91, VS-VSKC91, VS-VSKJ91, VS-VSKE91 series",
+          "url": "https://www.vishay.com/docs/94627/vs-vsk91.pdf",
+          "manufacturer": "Vishay",
+          "revision": "2018-09-18",
+          "locator": "p.1–2, Fig.11, p.7",
+          "scope": "产品结构、订购代码、各支路额定、热特性"
+        }
+      ],
+      "figures": [
+        {
+          "title": "原厂四种接线代码",
+          "url": "https://www.vishay.com/docs/94627/vs-vsk91.pdf#page=7",
+          "locator": "p.7 Circuit Configuration",
+          "caption": "D 倍压/串联、C 共阴、J 共阳、E 单二极管；按图识别端子。"
+        },
+        {
+          "title": "双管模块实物及封装",
+          "url": "https://www.vishay.com/docs/94627/vs-vsk91.pdf#page=1",
+          "locator": "p.1",
+          "caption": "ADD-A-PAK 外观、三颗主端接点与安装结构。"
+        }
+      ],
+      "models": [
+        {
+          "part": "VS-VSKC91/12",
+          "manufacturer": "Vishay",
+          "source": "https://www.vishay.com/docs/94627/vs-vsk91.pdf",
+          "revision": "2018-09-18",
+          "locator": "p.1–2, p.7",
+          "structureStatus": "型号按原厂 C/12 订购代码确认共阴；公开连接图，不代表实际芯片结构。"
+        }
+      ],
+      "gaps": [
+        "原厂未披露各型号晶圆截面及实际芯片间互连细节；真实内部图缺失。",
+        "VSK91 未给足高频 Qrr/ trr 数据；不能将中心抽头开关电源应用当成该具体料号推荐。"
+      ]
+    },
+    {
+      "id": "P01",
+      "name": "单开关 IGBT 模块",
+      "references": [
+        {
+          "title": "FZ400R12KE4 数据表",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fz400r12ke4-datasheet-cn.pdf",
+          "manufacturer": "Infineon",
+          "revision": "2.2 2013-11-04（初步数据）",
+          "locator": "p.1–7",
+          "scope": "内部接线、额定与输出/开关特性"
+        },
+        {
+          "title": "62mm 功率模块安装资料",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2012-05-mounting-instructions-62mm-applicationnotes-en.pdf",
+          "manufacturer": "Infineon",
+          "revision": "AN2012-05 V2.0, 2013-02",
+          "locator": "模块安装及散热接触章节",
+          "scope": "真实安装结构参考；不作本型号无证据压力值"
+        }
+      ],
+      "figures": [
+        {
+          "title": "单开关与反并联二极管",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fz400r12ke4-datasheet-cn.pdf#page=1",
+          "locator": "p.1 Typical Appearance / symbol",
+          "caption": "主电流C→E、反向E→C；模块实物与功能电路图。"
+        },
+        {
+          "title": "端子和安装尺寸",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fz400r12ke4-datasheet-cn.pdf#page=7",
+          "locator": "p.7 Circuit diagram / package outline",
+          "caption": "以编号区分主端、独立栅极及控制回流。"
+        }
+      ],
+      "models": [
+        {
+          "part": "FZ400R12KE4",
+          "manufacturer": "Infineon",
+          "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fz400r12ke4-datasheet-cn.pdf",
+          "revision": "2.2, 2013-11-04（原文标 Preliminary Data）",
+          "locator": "p.1–4, p.7",
+          "structureStatus": "确认IGBT4单开关及EC4反并联二极管，实际芯片剖面和数量未披露。"
+        }
+      ],
+      "gaps": [
+        "无原厂可复用本型号实物拆解或芯片外观剖面，提供数据表端子图。",
+        "精确并联芯片数、每个内部栅电阻、芯片互连位置未公开；公开数据含 preliminary 标记，量产设计再核最新版。"
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "半桥 IGBT 模块",
+      "references": [
+        {
+          "title": "FF300R12KT4 technical data",
+          "url": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf",
+          "manufacturer": "Infineon",
+          "revision": "2.1 2013-11-04（初步数据）",
+          "locator": "p.1–7",
+          "scope": "接线、参数、典型输出和恢复曲线"
+        },
+        {
+          "title": "62 mm module mounting instructions",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2012-05-mounting-instructions-62mm-applicationnotes-en.pdf",
+          "manufacturer": "Infineon",
+          "revision": "AN2012-05 V2.0, 2013-02",
+          "locator": "安装说明",
+          "scope": "共用底板和散热界面"
+        }
+      ],
+      "figures": [
+        {
+          "title": "半桥原厂电路与端子",
+          "url": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf#page=7",
+          "locator": "p.7",
+          "caption": "三个主电气节点、两组控制回流和反并联结构。"
+        },
+        {
+          "title": "典型模块外形与安装",
+          "url": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf#page=7",
+          "locator": "p.7 Package outlines",
+          "caption": "62mm实际线端布置；另见原厂安装应用手册。"
+        }
+      ],
+      "models": [
+        {
+          "part": "FF300R12KT4",
+          "manufacturer": "Infineon",
+          "source": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf",
+          "revision": "2.1, 2013-11-04（原文 Preliminary Data）",
+          "locator": "p.1–3,7",
+          "structureStatus": "确认半桥IGBT4/反并联续流二极管。芯片细节未公开。"
+        }
+      ],
+      "gaps": [
+        "精确晶粒排列、辅助发射极内部铜箔拓扑未披露。",
+        "该版为初步数据，具体工况需最新版。"
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "全桥 IGBT 模块",
+      "references": [
+        {
+          "title": "F4-150R17ME4_B11 datasheet",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-f4-150r17me4-b11-datasheet-en.pdf",
+          "manufacturer": "Infineon",
+          "revision": "1.20 2025-07-31",
+          "locator": "§1–6",
+          "scope": "隔离、开关参数、真实内接线/机械图"
+        },
+        {
+          "title": "Industrial IGBT modules technical information",
+          "url": "https://www.infineon.com/assets/row/public/documents/60/42/infineon-an2011-05-igbt-modules-explanation-applicationnotes-en.pdf",
+          "manufacturer": "Infineon",
+          "revision": "AN2011-05 V1.2, 2015-11",
+          "locator": "p.7 nomenclature",
+          "scope": "F4、FF、FS的区别及模块额定读法"
+        }
+      ],
+      "figures": [
+        {
+          "title": "原厂 H 桥电路图",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-f4-150r17me4-b11-datasheet-en.pdf#page=10",
+          "locator": "§5, p.10",
+          "caption": "四个受控开关、反并联二极管、A/B节点与端子。"
+        },
+        {
+          "title": "实际封装及端子轮廓",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-f4-150r17me4-b11-datasheet-en.pdf#page=11",
+          "locator": "§6, p.11",
+          "caption": "EconoDUAL 3 实物规格；不根据壳体印字判断连接。"
+        }
+      ],
+      "models": [
+        {
+          "part": "F4-150R17ME4_B11",
+          "manufacturer": "Infineon",
+          "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-f4-150r17me4-b11-datasheet-en.pdf",
+          "revision": "Rev 1.20, 2025-07-31",
+          "locator": "§1–2, §5–6",
+          "structureStatus": "确认H桥、场截止沟槽IGBT4及EC二极管；确切裸片结构未公开。"
+        }
+      ],
+      "gaps": [
+        "缺少可合法转载的型号真实裸片及爆炸图；使用原厂电路图和机械图。",
+        "实际热耦合矩阵、对角管动态均流与外部母线参数未公开。"
+      ]
+    },
+    {
+      "id": "P04",
+      "name": "三相桥 IGBT 模块",
+      "references": [
+        {
+          "title": "FS75R12KT4_B11 datasheet",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf",
+          "manufacturer": "Infineon",
+          "revision": "3.0 2013-11-04",
+          "locator": "p.1–8",
+          "scope": "额定参数、三相桥和NTC端子"
+        },
+        {
+          "title": "Industrial IGBT modules technical information",
+          "url": "https://www.infineon.com/assets/row/public/documents/60/42/infineon-an2011-05-igbt-modules-explanation-applicationnotes-en.pdf",
+          "manufacturer": "Infineon",
+          "revision": "AN2011-05 V1.2, 2015-11",
+          "locator": "p.7模块命名",
+          "scope": "半桥、全桥、六管配置"
+        }
+      ],
+      "figures": [
+        {
+          "title": "六开关与温度传感器图",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf#page=8",
+          "locator": "p.8 Circuit diagram",
+          "caption": "三相半桥、中点、重复主端及NTC独立端子。"
+        },
+        {
+          "title": "产品外观与机械连接",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf#page=1",
+          "locator": "p.1",
+          "caption": "原厂 EconoPACK 2 实物、六管模块说明。"
+        }
+      ],
+      "models": [
+        {
+          "part": "FS75R12KT4_B11",
+          "manufacturer": "Infineon",
+          "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf",
+          "revision": "3.0, 2013-11-04",
+          "locator": "p.1–2,8",
+          "structureStatus": "确认六开关反并联二极管与NTC，未修改具体模型剖面。"
+        }
+      ],
+      "gaps": [
+        "真实裸片排布与NTC相对每芯片的位置未披露。",
+        "本版没有与具体应用对应的三相相电流热耦合保证；不能由每管75A直接推系统。"
+      ]
+    },
+    {
+      "id": "P05",
+      "name": "压接式 IGBT 模块",
+      "references": [
+        {
+          "title": "Press-pack IGBT and diode modules",
+          "url": "https://www.hitachienergy.com/products-and-solutions/semiconductors/stakpak",
+          "manufacturer": "Hitachi Energy",
+          "revision": "网页无版次",
+          "locator": "产品说明、型号表",
+          "scope": "验证StakPak均力、冗余应用、具体型号与125℃typ数据"
+        },
+        {
+          "title": "Power Semiconductors",
+          "url": "https://www.hitachienergy.com/products-and-solutions/semiconductors",
+          "manufacturer": "Hitachi Energy",
+          "revision": "网页无版次",
+          "locator": "StakPak 产品段",
+          "scope": "说明串联应用及故障模式边界"
+        },
+        {
+          "title": "5SNA2000K450300 技术文件入口",
+          "url": "https://publisher.hitachienergy.com/preview?Action=Launch&DocumentID=5SYA1431&DocumentPartId=&LanguageCode=en",
+          "manufacturer": "Hitachi Energy",
+          "revision": "未取得",
+          "locator": "原厂型号下载入口",
+          "scope": "当前页面未返回可读数据表正文，不据此填写数值。"
+        }
+      ],
+      "figures": [
+        {
+          "title": "StakPak 原厂实物与模块化原理",
+          "url": "https://www.hitachienergy.com/products-and-solutions/semiconductors/stakpak",
+          "locator": "Press-pack IGBT and diode modules；产品图和说明",
+          "caption": "原厂实物图及弹簧/框架设计说明；没有将厂商外观伪装成芯片截面。"
+        },
+        {
+          "title": "5SNA 2000K450300 原厂资料入口",
+          "url": "https://publisher.hitachienergy.com/preview?Action=Launch&DocumentID=5SYA1431&DocumentPartId=&LanguageCode=en",
+          "locator": "产品表第一列文档链接（当前PDF未可直接读取）",
+          "caption": "具体针脚、堆叠尺寸、力值待原厂完整数据表确认。"
+        }
+      ],
+      "models": [
+        {
+          "part": "5SNA 2000K450300",
+          "manufacturer": "Hitachi Energy",
+          "source": "https://www.hitachienergy.com/products-and-solutions/semiconductors/stakpak",
+          "revision": "网页未列版次（2026-12-26核查；详细5SYA1431未读取）",
+          "locator": "型号表",
+          "structureStatus": "确认压接产品家族及电压、电流、比例；精确原厂压装图、力值和完整测试条件未取得。"
+        }
+      ],
+      "gaps": [
+        "未取得原厂详细数据表PDF（发布器入口仅能打开预览壳）；夹紧力、压力-接触曲线、热阻、切换能量和精确端子图留待核实。",
+        "没有可直接复用的实际压接内部图/爆炸图，不以示意冒充。"
+      ]
+    },
+    {
+      "id": "P06",
+      "name": "硅 MOSFET 模块",
+      "references": [
+        {
+          "title": "APTM10AM02FG Phase leg MOSFET datasheet",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf",
+          "manufacturer": "Microchip/Microsemi",
+          "revision": "Rev2 2012-10",
+          "locator": "p.1–2及封装尺寸",
+          "scope": "真实电路、低压大电流额定和门电荷"
+        }
+      ],
+      "figures": [
+        {
+          "title": "相腿完整内接图与引脚",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf#page=1",
+          "locator": "p.1 Schematic / pin configuration",
+          "caption": "VBUS、0/VBUS、OUT及G1/S1、G2/S2，双MOSFET相腿。"
+        },
+        {
+          "title": "原厂封装外形尺寸",
+          "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf",
+          "locator": "SP6 Package outline, p.3",
+          "caption": "以真实SP6C轮廓区分主端与信号端。"
+        }
+      ],
+      "models": [
+        {
+          "part": "APTM10AM02FG",
+          "manufacturer": "Microchip / Microsemi",
+          "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf",
+          "revision": "Rev 2, 2012-10",
+          "locator": "p.1–2",
+          "structureStatus": "原厂确认相腿Si FREDFET、Kelvin源；内部芯片数和剖面未披露。"
+        }
+      ],
+      "gaps": [
+        "无原厂公开的并联晶粒片数、热与电分布图，不能从2.25mΩ逆推。",
+        "单支路动态实测及互连截面缺失；现有模型不代替实际均流。"
+      ]
+    },
+    {
+      "id": "P07",
+      "name": "全碳化硅功率模块",
+      "references": [
+        {
+          "title": "FF6MR12W2M1H_B11 datasheet",
+          "url": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-ff6mr12w2m1h-b11-datasheet-en.pdf?fileId=8ac78c8c8b6555fe018b728b3af87c7a",
+          "manufacturer": "Infineon",
+          "revision": "1.10 2025-03-14",
+          "locator": "§1–7",
+          "scope": "实际模块参数、体二极管、封装与电路"
+        },
+        {
+          "title": "CoolSiC MOSFET M1H for modules",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-coolsic-mosfet-m1h-for-modules-applicationnotes-en.pdf",
+          "manufacturer": "Infineon",
+          "revision": "AN2017-4613 Rev 2.0, 2024-11-20",
+          "locator": "§1 M1H沟槽结构 p.3；§2 门源电压 p.4–",
+          "scope": "仅示意同技术平台，精确晶粒以型号原厂披露为准"
+        }
+      ],
+      "figures": [
+        {
+          "title": "CoolSiC 半桥内接图及引脚",
+          "url": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-ff6mr12w2m1h-b11-datasheet-en.pdf?fileId=8ac78c8c8b6555fe018b728b3af87c7a#page=14",
+          "locator": "§6 p.14",
+          "caption": "原厂实际半桥/温度传感器内接图；反向路径按关断状态读取。"
+        },
+        {
+          "title": "模块外观与封装",
+          "url": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-ff6mr12w2m1h-b11-datasheet-en.pdf?fileId=8ac78c8c8b6555fe018b728b3af87c7a#page=15",
+          "locator": "§7 p.15",
+          "caption": "EasyDUAL针脚轮廓与安装外形。"
+        }
+      ],
+      "models": [
+        {
+          "part": "FF6MR12W2M1H_B11",
+          "manufacturer": "Infineon",
+          "source": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-ff6mr12w2m1h-b11-datasheet-en.pdf?fileId=8ac78c8c8b6555fe018b728b3af87c7a",
+          "revision": "1.10, 2025-03-14",
+          "locator": "§1–3 p.3–6，§6 p.14",
+          "structureStatus": "确认CoolSiC沟槽MOSFET、半桥/体二极管与NTC。未披露晶圆截面，也不假设额外SiC肖特基。"
+        }
+      ],
+      "gaps": [
+        "没有本型号裸片/真实内部线焊拆解公开可复用图，采用原厂端子图。",
+        "精确芯片配置和体二极管外额外器件未独立公开，需按具体SKU核验。"
+      ]
+    },
+    {
+      "id": "P08",
+      "name": "混合碳化硅功率模块",
+      "references": [
+        {
+          "title": "DF80R07W1H5FP_B11 datasheet",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-df80r07w1h5fp-b11-datasheet-cn.pdf",
+          "manufacturer": "Infineon",
+          "revision": "V3.0 2018-10-05",
+          "locator": "p.1–3,p.10",
+          "scope": "独立IGBT/逆变二极管/Boost二极管规格及连接"
+        },
+        {
+          "title": "Advantages of the 1200V SiC Schottky diode with MPS design",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/54/infineon-article-advantages-of-the-1200v-sic-schottky-diode-with-mps-design-article-en.pdf",
+          "manufacturer": "Infineon",
+          "revision": "网页版次未明确",
+          "locator": "p.1起",
+          "scope": "混合IGBT/SiC整流器换流机理、与硅PN比较"
+        }
+      ],
+      "figures": [
+        {
+          "title": "两Boost单元接线",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-df80r07w1h5fp-b11-datasheet-cn.pdf#page=10",
+          "locator": "p.10 Circuit diagram",
+          "caption": "原厂分别标L1/L2、DC+1/2、DC−1/2、G/E及NTC，不是普通半桥。"
+        },
+        {
+          "title": "SiC MPS结构技术资料",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/54/infineon-article-advantages-of-the-1200v-sic-schottky-diode-with-mps-design-article-en.pdf",
+          "locator": "p.1–后续技术说明",
+          "caption": "结合原厂文章理解混合硅开关/SiC肖特基换流改善；并非该模块的晶圆实拍。"
+        }
+      ],
+      "models": [
+        {
+          "part": "DF80R07W1H5FP_B11",
+          "manufacturer": "Infineon",
+          "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-df80r07w1h5fp-b11-datasheet-cn.pdf",
+          "revision": "V3.0, 2018-10-05",
+          "locator": "p.2–3,p.10",
+          "structureStatus": "原厂明确H5 IGBT和CoolSiC Schottky、双Boost图；未擅自将反并联支路标成同一种材料。"
+        }
+      ],
+      "gaps": [
+        "具体反并联二极管裸片工艺与真实内部剖面未逐芯片公开。",
+        "原厂网页摘要额定与详细数据表每位置额定口径不同，本页以datasheet每支路条件为准。"
+      ]
+    },
+    {
+      "id": "P09",
+      "name": "氮化镓半桥模块",
+      "references": [
+        {
+          "title": "LMG5200 80-V 10-A GaN half-bridge power stage datasheet",
+          "url": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf",
+          "manufacturer": "Texas Instruments",
+          "revision": "SNOSCY4E Rev.E, 2018-10",
+          "locator": "p.1,3–7, §7",
+          "scope": "真实内部电路、引脚、反向通路、静态及动态规格与SOA"
+        },
+        {
+          "title": "GaN third-quadrant conduction",
+          "url": "https://www.ti.com/lit/an/snoaa36/snoaa36.pdf",
+          "manufacturer": "Texas Instruments",
+          "revision": "SNOAA36, 2019-02",
+          "locator": "§2–3 p.2–3",
+          "scope": "原生GaN反向沟道与死区；不替代本型号数据。"
+        }
+      ],
+      "figures": [
+        {
+          "title": "原厂功能框图、功率与控制端",
+          "url": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf#page=1",
+          "locator": "p.1 Simplified Block Diagram",
+          "caption": "两增强GaN FET与集成驱动，VIN/SW/PGND、HB/HS等端口。"
+        },
+        {
+          "title": "芯片封装引脚图",
+          "url": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf#page=3",
+          "locator": "p.3 Pin configuration",
+          "caption": "QFM-9顶部视图与实际编号。"
+        }
+      ],
+      "models": [
+        {
+          "part": "LMG5200MOFR",
+          "manufacturer": "Texas Instruments",
+          "source": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf",
+          "revision": "SNOSCY4E Rev.E, 2018-10",
+          "locator": "p.1,3–7",
+          "structureStatus": "确认两个增强GaN FET与高频驱动共封装，未确认具体p-GaN门结构，未假称单片集成。"
+        }
+      ],
+      "gaps": [
+        "无本产品真实裸片剖面或内部物理互连尺寸、芯片数以外的门工艺细节。",
+        "动态RDS(on)在不同阻断应力和频率下的完整实测曲线未披露；实际热边界取决于用户PCB。"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "id": "TO220",
+      "name": "TO-220",
+      "references": [
+        {
+          "title": "Infineon PG-TO220-3-1 封装页",
+          "url": "https://www.infineon.com/package/PG-TO220-3-1",
+          "locator": "Package outline / THT、FullPAK说明"
+        },
+        {
+          "title": "Vishay IRF540 原厂规格书",
+          "url": "https://www.vishay.com/docs/91021/irf540.pdf#page=1",
+          "locator": "首页封装与端口示例"
+        }
+      ]
+    },
+    {
+      "id": "TO2473",
+      "name": "TO-247-3",
+      "references": [
+        {
+          "title": "Infineon PG-TO247 封装家族",
+          "url": "https://www.infineon.com/package-family/PG-TO247",
+          "locator": "封装家族与机械装配说明"
+        },
+        {
+          "title": "Infineon IKW40N65H5 产品页",
+          "url": "https://www.infineon.com/part/IKW40N65H5",
+          "locator": "Package Type TO-247-3；完整规格书链接"
+        },
+        {
+          "title": "Infineon IPW65R041CFD7 规格书",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+          "locator": "首页 TO-247 封装/端口图；封装附图"
+        }
+      ]
+    },
+    {
+      "id": "TO2474",
+      "name": "TO-247-4",
+      "references": [
+        {
+          "title": "Infineon PG-TO247 封装家族",
+          "url": "https://www.infineon.com/package-family/PG-TO247",
+          "locator": "封装家族与机械装配说明"
+        },
+        {
+          "title": "Infineon Evaluation Board TRENCHSTOP 5 TO-247 4pin",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-evaluationboard-trenchstop5-to-247-4pin-applicationnotes-en.pdf#page=4",
+          "locator": "Rev.1.0（2014-10-16），p4 Fig.3：功率端/驱动端"
+        },
+        {
+          "title": "Infineon TO-247 4pin：MOSFET Kelvin source",
+          "url": "https://www.infineon.com/products/power/mosfet/n-channel/500v-950v/coolmos-latest-packages/to-247-4pin-package",
+          "locator": "Kelvin connection / shared source inductance"
+        }
+      ]
+    },
+    {
+      "id": "D2PAK",
+      "name": "D²PAK",
+      "references": [
+        {
+          "title": "onsemi AND90333：SiC JFET Surface Mount Technology Devices",
+          "url": "https://www.onsemi.com/download/application-notes/pdf/and90333-d.pdf#page=1",
+          "locator": "p1 Fig.1，D2PAK-3L/7L 与 TOLL；底部漏极焊盘示例"
+        },
+        {
+          "title": "onsemi FDB0165N807L 规格书",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/fdb0165n807l-d.pdf",
+          "locator": "首页 D2PAK（TO263）引脚图；tab 与 D"
+        }
+      ]
+    },
+    {
+      "id": "TOLL",
+      "name": "TOLL",
+      "references": [
+        {
+          "title": "Infineon TO-Leadless (TOLL) 封装页",
+          "url": "https://www.infineon.com/package-technology/to-leadless-package-toll",
+          "locator": "名称、低高度及电流/装配用途"
+        },
+        {
+          "title": "Infineon PG-HSOF 封装家族",
+          "url": "https://www.infineon.com/package-family/PG-HSOF",
+          "locator": "HSOF-7、HSOF-8 TOLL 变体及封装图"
+        },
+        {
+          "title": "Infineon IPT015N10N5 规格书",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+          "locator": "p1 Pin configuration；p10 封装图 Fig.1"
+        }
+      ]
+    },
+    {
+      "id": "TOLT",
+      "name": "TOLT",
+      "references": [
+        {
+          "title": "Infineon TO-Leaded Top-Side Cooling (TOLT) application note",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-power-mosfet-to-leaded-top-side-cooling-tolt-package-applicationnotes-en.pdf#page=2",
+          "locator": "V1.1（2022-12-06）§1.2、Fig.2–4、Fig.6–9"
+        },
+        {
+          "title": "Infineon PG-HDSOP 封装家族",
+          "url": "https://www.infineon.com/package-family/PG-HDSOP",
+          "locator": "HDSOP-16/22、BSC/TSC、QDPAK Dual 变体"
+        }
+      ]
+    },
+    {
+      "id": "QDPAK",
+      "name": "QDPAK / Q-DPAK",
+      "references": [
+        {
+          "title": "Infineon PG-HDSOP 封装家族",
+          "url": "https://www.infineon.com/package-family/PG-HDSOP",
+          "locator": "HDSOP-16/22、BSC/TSC、QDPAK Dual 变体"
+        },
+        {
+          "title": "Infineon CoolSiC IMCQ120R005M2H 规格书",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-imcq120r005m2h-datasheet-en.pdf#page=1",
+          "locator": "Rev.1.20（2026-10-02），p1 Pin definition，PG-HDSOP-22-U03 单管示例"
+        },
+        {
+          "title": "Infineon 高压 Q-DPAK 顶部散热技术说明",
+          "url": "https://documentation.infineon.com/atv-high-power/docs/mhd1762749828600",
+          "locator": "Fig.5 高压 Q-DPAK PG-HDSOP-22-3：顶露金属为漏极"
+        }
+      ]
+    },
+    {
+      "id": "DFN",
+      "name": "功率 DFN / SON",
+      "references": [
+        {
+          "title": "Infineon PG-TDSON 封装家族",
+          "url": "https://www.infineon.com/package-family/PG-TDSON",
+          "locator": "无引脚、底端接触、SuperSO8 等商品封装名"
+        },
+        {
+          "title": "TI CSD18540Q5B 规格书",
+          "url": "https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf#page=1",
+          "locator": "SLPS488B Rev.B（2017-04），p1 Top View SON 5×6 示例"
+        },
+        {
+          "title": "TI SMD 功率器件底部散热资料",
+          "url": "https://www.ti.com/document-viewer/lit/html/ssztct5",
+          "locator": "Fig.1 PCB、底部热路径示意；仅引用结构"
+        },
+        {
+          "title": "onsemi NTMFSCHT1D5N06C DFN8 Dual Cool 规格书",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/ntmfscht1d5n06c-d.pdf#page=1",
+          "locator": "Rev.0（2026-10），p1 Top/Bottom pin and pad 图；此双面版本裸露面为 S"
+        }
+      ]
+    },
+    {
+      "id": "MODULE_BASE",
+      "name": "带底板绝缘功率模块",
+      "references": [
+        {
+          "title": "ROHM 功率模块散热器装配资料",
+          "url": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/power_module/sic_module_installing_an-e.pdf#page=1",
+          "locator": "p1 模块分层及 TIM/基板结构；不引用装配数值"
+        },
+        {
+          "title": "Infineon 62 mm 模块应用与装配资料 AN2012-05",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2012-05-mounting-instructions-62mm-applicationnotes-en.pdf#page=18",
+          "locator": "模块底板、热界面材料及装配说明"
+        },
+        {
+          "title": "Infineon 功率模块封装家族",
+          "url": "https://www.infineon.com/product-information/power/igbt/overview-igbt-module-packages",
+          "locator": "Easy 无底板 / Econo 底板型 / 模块端子与集成变体"
+        }
+      ]
+    },
+    {
+      "id": "MODULE_NOB",
+      "name": "无底板绝缘功率模块",
+      "references": [
+        {
+          "title": "Infineon Easy-PressFIT 模块装配资料 AN2023-07",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2023-07-assembly-instructions-for-the-easy-modules-applicationnotes-en.pdf#page=4",
+          "locator": "p4 Fig.1 Easy baseplate-less 系列"
+        },
+        {
+          "title": "Infineon 功率模块封装家族",
+          "url": "https://www.infineon.com/product-information/power/igbt/overview-igbt-module-packages",
+          "locator": "Easy 无底板 / Econo 底板型 / 模块端子与集成变体"
+        },
+        {
+          "title": "ROHM 功率模块散热器装配资料",
+          "url": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/power_module/sic_module_installing_an-e.pdf#page=1",
+          "locator": "p1 模块分层及 TIM/基板结构；不引用装配数值"
+        }
+      ]
+    },
+    {
+      "id": "PRESS",
+      "name": "压接式模块",
+      "references": [
+        {
+          "title": "Hitachi Energy StakPak 压接 IGBT/二极管模块",
+          "url": "https://www.hitachienergy.com/us/en/products-and-solutions/semiconductors/stakpak",
+          "locator": "Press-pack IGBT and diode modules：家族构造、均匀芯片压力及串联场合"
+        },
+        {
+          "title": "Infineon 功率模块封装家族",
+          "url": "https://www.infineon.com/product-information/power/igbt/overview-igbt-module-packages",
+          "locator": "Easy 无底板 / Econo 底板型 / 模块端子与集成变体"
+        }
+      ]
+    }
+  ],
+  "packageGaps": [
+    "本轮不搬运原厂照片、封装实测尺寸/STEP、原厂剖面截图或许可未明的图纸；各型号的精确焊盘、电位及引脚随原厂链接核对。",
+    "静态层图为抽象说明，不是特定模块芯片工艺或真实爆炸文件；不提供通用压紧力、扭矩、绝缘、散热能力保证。"
+  ]
+}

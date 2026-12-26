@@ -78,5 +78,509 @@
     "I01",
     "I02",
     "I03"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "双向可控硅",
+      "双向晶闸管",
+      "三端双向可控硅",
+      "TRIAC",
+      "Triode for Alternating Current",
+      "AC switch",
+      "Snubberless",
+      "三象限",
+      "四象限",
+      "换流dv/dt",
+      "MT1",
+      "MT2"
+    ],
+    "applications": [
+      "交流电阻加热器或温控器的调功支路：按周期或相位改变加热通电时间。",
+      "传统灯具调光器：调节触发相位控制交流负载的通态区间。",
+      "家电单相交流电机/风机的启停或相控调速：注意感性负载换流。",
+      "交流固态继电器/混合继电器：无机械触点的双向电流通路。"
+    ],
+    "summary": "TRIAC是在同一硅结构中形成两个方向的再生通路的交流功率开关，功能上近似两只反并联SCR，但其共用门极、共享芯片与双向换流特性并不等同于两颗独立SCR。",
+    "appearance": {
+      "pins": "MT1/A1（主端1）、MT2/A2（主端2）、G（Gate）。门极驱动参考MT1；MT2对MT1的极性和流入G的电流极性共同定义触发象限，不能任意交换主端。BTA16系列p.1标示A1、A2、G。",
+      "packages": "TO-220AB绝缘/非绝缘、D²PAK、TO-92及其他SMT封装；BTA与BTB同系列可能外形近似但散热片绝缘不同。",
+      "notes": "符号表现相反方向的两个主路通道及共用门极。BTA16采用绝缘散热片结构；BTB16裸露金属片对应A2，实际端子以具体型号图为准。TO-220外形本身不能证明电气绝缘等级。"
+    },
+    "structure": [
+      {
+        "region": "双向再生路径",
+        "description": "典型硅片由交错P、N区组成，借助共享区域形成相反方向的晶闸管作用，主路可在任一方向触发后自保持。"
+      },
+      {
+        "region": "门极注入和辅助再生区",
+        "description": "G邻近与A1共面的扩散区。不同主压/门极电流极性采用不同的内部注入及再生路径，灵敏度温漂与象限差异和结构相关。"
+      },
+      {
+        "region": "A2侧掺杂结构",
+        "description": "ST的AN5649 Fig.7–8描述改变A2侧N+扩散区可改善负极性触发灵敏度，但可能影响瞬变免疫；这是厂家通用工艺机理而不是全部TRIAC或该型号截面。"
+      },
+      {
+        "region": "共享硅片和封装",
+        "description": "正反导通共用基片，上一方向残余少子可能耦合到反向路径导致换流误导通；绝缘型封装可能增加陶瓷隔离层及热阻。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "通用TRIAC剖面、等效和符号",
+        "url": "https://www.st.com/resource/en/application_note/an4363-how-to-select-the-triac-acs-or-acst-that-fits-your-application-stmicroelectronics.pdf",
+        "locator": "p.9 Fig.10–11",
+        "caption": "图示共享耗尽/注入区域、A1/A2及G端；对照ACS和ACST符号差异。"
+      },
+      {
+        "title": "四象限触发定义",
+        "url": "https://www.st.com/resource/en/application_note/an4363-how-to-select-the-triac-acs-or-acst-that-fits-your-application-stmicroelectronics.pdf",
+        "locator": "p.10 Fig.12、Table 2",
+        "caption": "纵轴是A2相对A1电压，横轴是流入G的电流；正负号不是负载功率方向。"
+      },
+      {
+        "title": "负主压触发及N+区影响",
+        "url": "https://www.st.com/resource/en/application_note/an5649-how-to-evaluate-and-improve-triacs-immunity-to-eft-bursts-stmicroelectronics.pdf",
+        "locator": "pp.7–8 Fig.7–8",
+        "caption": "厂家说明了门极敏感度和瞬变抗扰的结构取舍，不是BTA16真实芯片工艺照片。"
+      },
+      {
+        "title": "BTA16系列封装、主端及G",
+        "url": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+        "locator": "p.1；p.8 Fig.13",
+        "caption": "识别A1与A2、绝缘片和通态主路；门极回流参考A1。"
+      }
+    ],
+    "working": [
+      {
+        "state": "断态",
+        "description": "主端任一极性下未触发时对应结阻断，只有漏电；静态耐压和静态dv/dt都有限。"
+      },
+      {
+        "state": "Q I / Q II触发",
+        "description": "MT2相对MT1为正：IG为正是第I象限，为负是第II象限。达到所用象限的触发条件后，传统主电流MT2→MT1。"
+      },
+      {
+        "state": "Q III / Q IV触发",
+        "description": "MT2相对MT1为负：IG为负是第III象限，为正是第IV象限。触发后传统主电流MT1→MT2。常见三象限产品不额定支持Q IV，但依然可双向通流。"
+      },
+      {
+        "state": "锁定与稳定导通",
+        "description": "在当前方向，主电流达到IL后撤掉门极仍自保持。主路降到IH以下才失去再生；电流方向改变时符合条件的另一路可再次被触发。"
+      },
+      {
+        "state": "感性负载换流",
+        "description": "电流过零可能落后于电压过零，此时相反极性的主端电压已很高。正在消散的载流子和再加电压产生的位移电流可能令另一方向错开门极信号而触发。"
+      },
+      {
+        "state": "恢复双向阻断",
+        "description": "在规定关断电流斜率、再加电压斜率和温度下完成换流才能可靠阻断下一半周。停止门极信号本身并不能中断已锁定的半周电流。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VDRM",
+        "zh": "重复峰值正向断态电压",
+        "en": "Repetitive peak off-state voltage",
+        "unit": "V",
+        "meaning": "器件未触发时可重复承受的正向峰值，在SCR是A相对K为正；TRIAC要分别关注MT2对MT1的两种极性。",
+        "factors": "漂移区掺杂、厚度、边缘终端、结温、阻断条件。",
+        "read": "与规定结温、漏电流、门极状态配合查看；区分VDSM非重复峰值和正常阻断。",
+        "misconception": "不是交流有效值、触发电压或可长期依赖的雪崩钳位电压。"
+      },
+      {
+        "symbol": "VRRM",
+        "zh": "重复峰值反向电压",
+        "en": "Repetitive peak reverse voltage",
+        "unit": "V",
+        "meaning": "SCR/整流二极管能重复承受的反向峰值；对TRIAC对应另一极性断态能力。",
+        "factors": "反向结、边缘终端、结温；对称SCR与不对称SCR差异。",
+        "read": "读取对应器件的额定值与反向漏电；区分VRSM非重复额定。",
+        "misconception": "不能假定所有SCR的VRRM等于VDRM；模块端口耐压也不是任意两端的简单相加。"
+      },
+      {
+        "symbol": "IT(RMS)",
+        "zh": "通态电流有效值",
+        "en": "RMS on-state current",
+        "unit": "A",
+        "meaning": "反映电流平方平均热效应的主路电流，限制结温和互连电流。",
+        "factors": "波形、导通角、封装、壳温、散热条件。",
+        "read": "读取额定有效值所对应的全波/半波及壳温；模块注意每臂或端子。",
+        "misconception": "不能将正弦峰值、整机直流平均电流或短时浪涌与它混用。"
+      },
+      {
+        "symbol": "ITSM",
+        "zh": "非重复浪涌峰值通态电流",
+        "en": "Non-repetitive surge peak on-state current",
+        "unit": "A",
+        "meaning": "在定义的短时浪涌条件下允许承受的SCR峰值主电流。",
+        "factors": "初始结温、脉冲宽度、波形、反向再加电压、散热扩散。",
+        "read": "看半正弦或全周期说明、10/8.3/20 ms的区别、重复性及I²t额定。",
+        "misconception": "单次浪涌额定值不是连续工作电流，也不是任意波形的重复能力。"
+      },
+      {
+        "symbol": "VT/VTM",
+        "zh": "通态电压及峰值通态压降",
+        "en": "On-state voltage",
+        "unit": "V",
+        "meaning": "SCR载流时A-K的压降，双载流子注入及串联电阻决定。",
+        "factors": "主电流、结温、脉冲长度、漂移区电导调制。",
+        "read": "核对指定IT、Tj和脉宽的最大值；单独辨认VTO与动态电阻。",
+        "misconception": "不是MOSFET的RDS(on)，也不能把峰值压降读成固定常数。"
+      },
+      {
+        "symbol": "IGT",
+        "zh": "门极触发电流",
+        "en": "Gate trigger current",
+        "unit": "mA",
+        "meaning": "在规定主端偏置和温度下，从门极注入触发再生的电流阈值。",
+        "factors": "门极结构、器件灵敏度、温度、负载；TRIAC还取决于象限。",
+        "read": "按相应器件的最大值及温度条件读；同时识别VGT、门极脉冲能力和最小触发规定。",
+        "misconception": "IGT不是门极长期额定电流，也不等于锁定所需主电流。"
+      },
+      {
+        "symbol": "VGT",
+        "zh": "门极触发电压",
+        "en": "Gate trigger voltage",
+        "unit": "V",
+        "meaning": "达到指定触发条件时门极相对阴极或MT1的电压。",
+        "factors": "结温、电流、门极PN结及象限。",
+        "read": "与IGT的相同主端试验条件阅读，驱动还受峰值门极电流和功耗限制。",
+        "misconception": "不是绝缘栅MOS的阈值，也不是仅施加固定电压就保证触发。"
+      },
+      {
+        "symbol": "IL",
+        "zh": "锁定电流",
+        "en": "Latching current",
+        "unit": "mA",
+        "meaning": "触发后撤去门极脉冲的一刻，能让正反馈维持的最小主电流。",
+        "factors": "门极电流及宽度、结温、负载电流建立速度；TRIAC象限。",
+        "read": "查看规定IG/BJT再生条件及最大IL；注意在电流刚爬升时的定义。",
+        "misconception": "与IH不同；即便达到IGT，主电流未建立到IL时撤掉门极仍可能关闭。"
+      },
+      {
+        "symbol": "IH",
+        "zh": "维持电流",
+        "en": "Holding current",
+        "unit": "mA",
+        "meaning": "在器件已锁定且无门极驱动时，自维持通态所需的最小主电流。",
+        "factors": "温度、工艺、门极回路和TRIAC主电流方向。",
+        "read": "查看规定起始通态电流、门极开路或回路条件和结温，典型温漂不可作保证。",
+        "misconception": "不是门极电流或触发电流，电流降到该范围不代表已完整恢复耐压。"
+      },
+      {
+        "symbol": "Q I–IV",
+        "zh": "门极触发象限",
+        "en": "Triggering quadrants",
+        "unit": "—",
+        "meaning": "用MT2对MT1电压正负与流入门极电流正负描述触发组合。",
+        "factors": "芯片门极注入机制、内部再生路径、厂家产品工艺。",
+        "read": "Q I为正主压正IG，II正主压负IG，III负主压负IG，IV负主压正IG。逐象限核对IGT和支持性。",
+        "misconception": "四象限指触发极性，不是四象限功率转换能力；三象限TRIAC仍双向导通。"
+      },
+      {
+        "symbol": "(dv/dt)cr",
+        "zh": "临界断态电压上升率",
+        "en": "Critical rate of rise of off-state voltage",
+        "unit": "V/µs",
+        "meaning": "关断器件不发生电容电流误触发时可承受的断态电压上升斜率。",
+        "factors": "结电容、温度、门极终端、所加电压、电流增益。",
+        "read": "按门极状态、试验电压和温度读取；TRIAC的静态dv/dt与换流(dv/dt)c须分开。",
+        "misconception": "耐压足够不等于斜率免疫，不能用静态值替代换流值。"
+      },
+      {
+        "symbol": "(di/dt)cr",
+        "zh": "临界通态电流上升率",
+        "en": "Critical rate of rise of on-state current",
+        "unit": "A/µs",
+        "meaning": "触发初期导电区域尚未扩展至全芯片时，允许的主电流上升斜率。",
+        "factors": "门极脉冲幅度/速度、开通区域、重复频率、结温、主端电压。",
+        "read": "核对IG、门极电流斜率及频率等原厂条件；区分重复和非重复限制。",
+        "misconception": "它不是换流电流下降率；即使平均电流低也可造成局部过热。"
+      },
+      {
+        "symbol": "(dV/dt)c",
+        "zh": "换流临界电压上升率",
+        "en": "Critical rate of rise of commutating voltage",
+        "unit": "V/µs",
+        "meaning": "上一方向主电流消退、另一极性电压重新施加时，TRIAC保持关断的换流能力。",
+        "factors": "关断时主电流下降率、结温、载流子残留、检测象限。",
+        "read": "和原厂指定(dI/dt)c条件成对阅读，查看温度修正和动态边界。",
+        "misconception": "与稳态断态dv/dt不同，不代表独立可任意组合的最大值。"
+      },
+      {
+        "symbol": "(dI/dt)c",
+        "zh": "换流临界电流下降率",
+        "en": "Critical rate of decrease of commutating on-state current",
+        "unit": "A/ms",
+        "meaning": "主电流趋零时TRIAC能可靠完成换流关断的下降速度界限。",
+        "factors": "负载电感、关断相位、残余载流子、再加电压斜率、结温。",
+        "read": "与换流dv/dt、温度以及是否有缓冲网络等条件联合查看。",
+        "misconception": "单位常为A/ms，不能和开通di/dt的A/µs混用。"
+      },
+      {
+        "symbol": "RthJC",
+        "zh": "结壳热阻",
+        "en": "Thermal resistance, junction to case",
+        "unit": "K/W",
+        "meaning": "从结到规定壳温参考位置的稳态热阻，模块常分别给单臂及整模块。",
+        "factors": "压接或焊接、陶瓷基板、导通角、芯片共享热路。",
+        "read": "确认每臂/模块、直流/正弦、壳温参考，短脉冲另看Zth。",
+        "misconception": "不能把整模块热阻直接用于一颗芯片的局部热负荷，也不是结到环境热阻。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "通态压降随负载电流",
+        "description": "Fig.6横轴峰值通态电压VTM、纵轴主电流ITM；不同结温的极限通态曲线不同，并非固定电阻。",
+        "source": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+        "locator": "p.5 Fig.6"
+      },
+      {
+        "title": "触发/维持电流温度趋势",
+        "description": "Fig.9横轴Tj、纵轴相对25°C的IGT、IH与IL；在该系列典型特性中低温所需电流较大，高温所需电流减小。",
+        "source": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+        "locator": "p.5 Fig.9"
+      },
+      {
+        "title": "换流条件的联合边界",
+        "description": "Fig.10横轴(dV/dt)c、纵轴归一化的临界电流下降率，不同产品曲线反映可接受的配对边界；Fig.11在高Tj时允许下降率趋低。不能把典型曲线转成独立极限。",
+        "source": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+        "locator": "p.5 Fig.10–11"
+      }
+    ],
+    "strengths": [
+      "一个三端器件即可双向控制交流主电流，结构紧凑。",
+      "自然电流换流、自保持使工频交流启停和相控用途简化。",
+      "针对感性负载优化的三象限型号可具有更好的换流性能，前提是驱动不用Q IV。"
+    ],
+    "limitations": [
+      "不能像MOSFET那样由门极主动关断，也不适合直流常通后的直接门极断开。",
+      "主端与驱动参考相连，不能因BTA绝缘封装就认为逻辑输入与功率电路已经隔离。",
+      "共享芯片在换流期间易受主路残余电荷与再加电压的影响；Snubberless是厂商系列，不代表全部工况不需瞬变或EMI治理。"
+    ],
+    "failures": [
+      {
+        "symptom": "感性负载断开时另一半周异常导通",
+        "cause": "换流(dI/dt)c或(dV/dt)c条件被违背，或尚有残余载流子激发另一再生路径。",
+        "sensitive": "共享基片及耗尽区。"
+      },
+      {
+        "symptom": "部分半周期失控、负载抖动",
+        "cause": "选用了不支持Q IV的器件但驱动依靠正IG配合负MT2，或低温触发电流不足。",
+        "sensitive": "门极注入区及相位驱动极性。"
+      },
+      {
+        "symptom": "关闭状态受干扰误导通",
+        "cause": "结电容位移电流、快速瞬变或门极耦合信号超过断态免疫。",
+        "sensitive": "内部N+区、门极参考、主端寄生电感。"
+      },
+      {
+        "symptom": "轻载闪烁、通态间断",
+        "cause": "负载电流未达到IL或跌破IH，导致未锁定或过早关断。",
+        "sensitive": "再生通路与负载电流方向。"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "比较维度",
+        "SCR",
+        "TRIAC",
+        "反并联双SCR"
+      ],
+      "rows": [
+        [
+          "结构与载流",
+          "PNPN四层三结、电导调制",
+          "共享硅片的双向再生结构",
+          "两颗独立PNPN芯片、相反方向连接"
+        ],
+        [
+          "控制方式",
+          "正向偏置下正IG触发，撤脉冲后锁定",
+          "主压与IG组合触发，按型号支持3/4象限",
+          "两方向分别触发，每颗门极参考自己的K"
+        ],
+        [
+          "反向行为",
+          "普通对称SCR反向阻断，非受控反向导通",
+          "反向随对应象限触发后双向主路导通",
+          "每一方向由相应SCR导通"
+        ],
+        [
+          "关断与换流",
+          "电流跌至IH以下并恢复阻断能力，关注tq",
+          "过零与再加反向电压的动态斜率共同决定",
+          "各SCR独立恢复，仍受电路换流影响"
+        ],
+        [
+          "应用位置",
+          "可控整流、DC端旁路、单向锁定保护",
+          "交流加热、灯具调光、感性负载开关",
+          "大电流交流软启动/静态继电器"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "STMicroelectronics",
+        "part": "BTA16-600CRG",
+        "package": "TO-220AB Ins.",
+        "specs": [
+          {
+            "parameter": "VDRM/VRRM",
+            "value": "600 V",
+            "kind": "绝对最大额定",
+            "conditions": "600 V等级，重复峰值"
+          },
+          {
+            "parameter": "IT(RMS)",
+            "value": "16 A",
+            "kind": "绝对最大额定",
+            "conditions": "全波正弦，Tc=86°C，绝缘TO-220AB"
+          },
+          {
+            "parameter": "ITSM",
+            "value": "160 A",
+            "kind": "绝对最大额定",
+            "conditions": "初始Tj=25°C，50 Hz全周期20 ms，非重复"
+          },
+          {
+            "parameter": "IGT",
+            "value": "25 mA（I/II/III）；50 mA（IV）",
+            "kind": "保证最大值",
+            "conditions": "Tj=25°C，VD=12 V，RL=33 Ω"
+          },
+          {
+            "parameter": "IL",
+            "value": "40 mA（I/III/IV）；80 mA（II）",
+            "kind": "保证最大值",
+            "conditions": "Tj=25°C，IG=1.2 IGT"
+          },
+          {
+            "parameter": "IH",
+            "value": "25 mA",
+            "kind": "保证最大值",
+            "conditions": "Tj=25°C，IT=500 mA，两种主端极性"
+          },
+          {
+            "parameter": "(dV/dt)c",
+            "value": "5 V/µs",
+            "kind": "保证最小值",
+            "conditions": "Tj=125°C，(dI/dt)c=7 A/ms"
+          }
+        ],
+        "source": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+        "revision": "DS2114 Rev 11，2018-05",
+        "locator": "pp.1–3，Tables 1–3；p.13 型号编码",
+        "structureStatus": "原厂确认BTA绝缘TO-220AB及C标准四象限类别，实际扩散剖面未公开。"
+      },
+      {
+        "manufacturer": "STMicroelectronics",
+        "part": "BTA16-600CWRG",
+        "package": "TO-220AB Ins.",
+        "specs": [
+          {
+            "parameter": "VDRM/VRRM",
+            "value": "600 V",
+            "kind": "绝对最大额定",
+            "conditions": "600 V等级，重复峰值"
+          },
+          {
+            "parameter": "IT(RMS)",
+            "value": "16 A",
+            "kind": "绝对最大额定",
+            "conditions": "全波正弦，Tc=86°C"
+          },
+          {
+            "parameter": "IGT",
+            "value": "35 mA（I/II/III）",
+            "kind": "保证最大值",
+            "conditions": "Tj=25°C，VD=12 V，RL=30 Ω；无Q IV额定"
+          },
+          {
+            "parameter": "IL",
+            "value": "50 mA（I/III）；60 mA（II）",
+            "kind": "保证最大值",
+            "conditions": "Tj=25°C，IG=1.2 IGT"
+          },
+          {
+            "parameter": "IH",
+            "value": "35 mA",
+            "kind": "保证最大值",
+            "conditions": "Tj=25°C，IT=500 mA"
+          },
+          {
+            "parameter": "dV/dt",
+            "value": "500 V/µs",
+            "kind": "保证最小值",
+            "conditions": "Tj=125°C，VD=67% VDRM，门极开路"
+          },
+          {
+            "parameter": "(dI/dt)c",
+            "value": "8.5 A/ms",
+            "kind": "保证最小值",
+            "conditions": "无吸收电路，Tj=125°C；Table 4指定条件"
+          }
+        ],
+        "source": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+        "revision": "DS2114 Rev 11，2018-05",
+        "locator": "pp.1–3，Table 4；p.13 型号编码",
+        "structureStatus": "原厂确认CW为Snubberless三象限类别，未公开具体芯片扩散/共享区域尺寸。"
+      }
+    ],
+    "references": [
+      {
+        "title": "BTA16/BTB16/T1610/T1635/T1650规格书",
+        "url": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+        "manufacturer": "STMicroelectronics",
+        "revision": "DS2114 Rev 11，2018-05",
+        "locator": "pp.1–5 Tables 1–5，Fig.6–11；p.13",
+        "scope": "主端、封装、3/4象限参数、换流曲线"
+      },
+      {
+        "title": "AN4363：TRIAC、ACS和ACST选型",
+        "url": "https://www.st.com/resource/en/application_note/an4363-how-to-select-the-triac-acs-or-acst-that-fits-your-application-stmicroelectronics.pdf",
+        "manufacturer": "STMicroelectronics",
+        "revision": "Rev 3，2024-01",
+        "locator": "pp.9–10 Fig.10–12、Table 2",
+        "scope": "通用TRIAC结构、符号及四象限支持差异"
+      },
+      {
+        "title": "AN5649：TRIAC快速瞬变免疫机理",
+        "url": "https://www.st.com/resource/en/application_note/an5649-how-to-evaluate-and-improve-triacs-immunity-to-eft-bursts-stmicroelectronics.pdf",
+        "manufacturer": "STMicroelectronics",
+        "revision": "Rev 1",
+        "locator": "pp.7–8 Fig.7–8",
+        "scope": "负主端电压时门极结构、灵敏度与噪声免疫取舍"
+      },
+      {
+        "title": "AN303：晶闸管和TRIAC锁定电流",
+        "url": "https://www.st.com/resource/en/application_note/an303-thyristors-and-triacs-latching-current-stmicroelectronics.pdf",
+        "manufacturer": "STMicroelectronics",
+        "revision": "Rev 3，2009-04",
+        "locator": "p.1 Fig.1；pp.2–3 Fig.2–3",
+        "scope": "锁定定义、主电流建立与门极脉冲关系"
+      },
+      {
+        "title": "AN302：晶闸管和TRIAC维持电流",
+        "url": "https://www.st.com/resource/en/application_note/cd00003853-thyristors-and-triacs-holding-current--an-important-parameter-stmicroelectronics.pdf",
+        "manufacturer": "STMicroelectronics",
+        "revision": "Rev 3，2008-03",
+        "locator": "p.1 Fig.1；pp.3–4",
+        "scope": "维持电流定义、温度和正负方向差异"
+      }
+    ],
+    "gaps": [
+      "已有TO-220通用3D外形，不是BTA16真实内部模型；真实器件照片及实际芯片剖面未取得可复用许可。",
+      "未制作/数字化曲线；原厂曲线和结构图通过链接查看。",
+      "Q IV不受支持的型号明确标示，不填造该象限数值。"
+    ],
+    "related": [
+      "EX14",
+      "R04",
+      "R05",
+      "R06",
+      "D01"
+    ]
+  }
 }

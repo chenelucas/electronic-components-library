@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
-  "contentHash": "77a352082039f6a425875b64a1ac5b8366e050a75b244f778feee705b860529d",
+  "version": "1.2.0",
+  "contentHash": "4329d071238233dbc54e58badea9530229e678b419ffc116bbd76160ab0e120b",
   "contentHashMethod": "SHA256 sorted relative paths + file SHA256 (text CRLF normalized); excludes version.json, tests, docs and development tooling"
 }

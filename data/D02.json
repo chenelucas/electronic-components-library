@@ -96,5 +96,339 @@
     "D06",
     "D01",
     "D04"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "快恢复整流二极管",
+      "Fast-recovery rectifier",
+      "FRD"
+    ],
+    "applications": [
+      "较低到中等开关频率的开关电源整流",
+      "感性开关续流",
+      "DC/DC原副边辅助箝位",
+      "要求缩短反向恢复的整流与反接应用"
+    ],
+    "summary": "快恢复硅整流器保留PN/PIN结构的耐压能力，通过控制少数载流子寿命与分布等工艺减小恢复时间。相比普通整流器更适于受迫换流，但恢复电流仍存在，需要核对测试条件及正向压降的折衷。",
+    "appearance": {
+      "pins": "A阳极、K阴极，色环为阴极；一般无门极。",
+      "packages": "DO-41式轴向、SMA/SMB/SMC贴片、TO-220AC与大电流模块。",
+      "notes": "不同恢复等级可能具有相同封装；不能由封装判定恢复速度。"
+    },
+    "structure": [
+      {
+        "region": "阳极注入结",
+        "description": "P/N结在正偏时注入少数载流子，反偏时建立耗尽区。"
+      },
+      {
+        "region": "漂移层",
+        "description": "设置耐压与导通效率；其储存电荷决定换流过程的重要部分。"
+      },
+      {
+        "region": "寿命管理",
+        "description": "不同厂家可以通过复合中心引入、辐照或注入控制等工艺缩短储存；具体掺杂/寿命工艺并不能从商品名称确定。"
+      },
+      {
+        "region": "阴极、终端及封装",
+        "description": "背面接触、边缘终端与玻璃钝化或其他封装方案用于阻断及环境可靠性。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "快恢复轴向封装和电气表",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/1n4933-d.pdf#page=2",
+        "locator": "p.1–2",
+        "caption": "原厂确认玻璃钝化结、阴极标志及快恢复条件；未公布剖面。"
+      },
+      {
+        "title": "正向、反向、结电容及降额曲线",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/1n4933-d.pdf#page=2",
+        "locator": "p.2–3图1–4",
+        "caption": "曲线是在原厂各自温度、反偏、散热条件下的典型行为。"
+      }
+    ],
+    "working": [
+      {
+        "state": "正向",
+        "description": "低正向电势降低PN势垒，并向漂移层注入电子/空穴；寿命优化使注入电荷的保留时间降低。"
+      },
+      {
+        "state": "反向恢复",
+        "description": "外部换流抽取储存电荷，等恢复电流达到定义终点后才能宣称恢复结束；峰值受电流变化斜率影响。"
+      },
+      {
+        "state": "稳态反偏",
+        "description": "耗尽区支持反向电压，漏电存在并随温度变化。"
+      },
+      {
+        "state": "热态换流",
+        "description": "温度变化导致储存电荷、峰值反向恢复和VF变化；需使用匹配工况的数据。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VRRM",
+        "zh": "重复峰值反向电压",
+        "en": "Repetitive peak reverse voltage",
+        "unit": "V",
+        "meaning": "反复反向偏置时允许承受的峰值电压。",
+        "factors": "反向偏置、温度、终端电场及瞬态过冲",
+        "read": "p.2：1N4937的VRRM为600 V，勿混用同系列更低电压型号。",
+        "misconception": "标称耐压不是可反复工作的雪崩电压；不等于一次性耐压。"
+      },
+      {
+        "symbol": "IF(AV)",
+        "zh": "平均正向电流",
+        "en": "Average forward current",
+        "unit": "A",
+        "meaning": "规定热条件和波形下的长期平均正向电流能力。",
+        "factors": "脉冲占空、波形、热阻、壳温或环境温度",
+        "read": "p.2在75°C单相阻性负载；容性负载另有20%降额说明。",
+        "misconception": "同额定平均电流并不意味着相同峰值、RMS或封装散热条件。"
+      },
+      {
+        "symbol": "IFSM",
+        "zh": "非重复峰值浪涌正向电流",
+        "en": "Non-repetitive surge forward current",
+        "unit": "A",
+        "meaning": "规定单次浪涌波形与持续时间下的承受能力。",
+        "factors": "初始结温、脉宽、波形、热容、重复间隔",
+        "read": "p.2为叠加额定负载的非重复浪涌；该表未明确脉冲时长，不补充未经核实的时长。",
+        "misconception": "不是长期或每周期重复的峰值电流额定值。"
+      },
+      {
+        "symbol": "VF",
+        "zh": "正向压降",
+        "en": "Forward voltage",
+        "unit": "V",
+        "meaning": "指定电流和温度时的端子导通压降，与损耗和热有关。",
+        "factors": "载流机制、温度、正向电流、串联电阻",
+        "read": "p.2在IF=1 A、TA=25°C，typ与max不同。",
+        "misconception": "不能把摘要中某个小电流典型值当成满负载保证值。"
+      },
+      {
+        "symbol": "IR",
+        "zh": "反向漏电流",
+        "en": "Reverse leakage current",
+        "unit": "µA / mA",
+        "meaning": "反向阻断下非理想漏电流，影响静态损耗与热稳定性。",
+        "factors": "反向电压、结温、势垒、表面和边缘工艺",
+        "read": "p.2为额定直流反压、25°C与100°C的保证上限。",
+        "misconception": "高温漏电可能远高于常温；不能取常温典型值代表最坏工况。"
+      },
+      {
+        "symbol": "trr",
+        "zh": "反向恢复时间",
+        "en": "Reverse recovery time",
+        "unit": "ns",
+        "meaning": "指定正向导通换至反偏后，电流达到规定恢复终点的时间。",
+        "factors": "换流斜率、电流、电压、温度、测试终点和器件工艺",
+        "read": "p.2两种测试：IF=1 A、VR=30 V与另一组IFM=15 A、di/dt=10 A/µs；两组不可混用。",
+        "misconception": "不同起始和终点、不同温度的纳秒值不可直接排序。"
+      },
+      {
+        "symbol": "Irrm",
+        "zh": "峰值反向恢复电流",
+        "en": "Peak reverse recovery current",
+        "unit": "A",
+        "meaning": "强迫换流时反向恢复电流的峰值，影响主开关应力与EMI。",
+        "factors": "正向初始电流、温度、di/dt、回路寄生",
+        "read": "p.2恢复峰值I_RM(REC)在IF=1 A换至30 V条件；不可当作反向漏电。",
+        "misconception": "不是静态反向漏电IR，不是器件可长期承受的反向电流。"
+      },
+      {
+        "symbol": "Qrr",
+        "zh": "反向恢复电荷",
+        "en": "Reverse recovery charge",
+        "unit": "nC / µC",
+        "meaning": "规定反向恢复电流波形所对应的电荷；结电容分量与少数载流子分量可能同时存在。",
+        "factors": "先前正向电流、二极管结温、换流速度及测试定义",
+        "read": "此型号原厂表未列Qrr，不以trr直接替代。",
+        "misconception": "不能只看trr判断实际换流应力；若电容电荷已含在测量定义，不可重复计入。"
+      },
+      {
+        "symbol": "Cj",
+        "zh": "结电容",
+        "en": "Junction capacitance",
+        "unit": "pF",
+        "meaning": "结区或势垒储存电场电荷造成的电压相关电容。",
+        "factors": "反偏、测试频率和扰动幅度、芯片面积",
+        "read": "p.3图3典型曲线读作25°C下Cj对反压变化。",
+        "misconception": "它是依偏置变化的微分电容，不能用单点值代替整个换流过程。"
+      },
+      {
+        "symbol": "Tj",
+        "zh": "结温",
+        "en": "Junction temperature",
+        "unit": "°C",
+        "meaning": "半导体有源区内部温度，影响允许电流与电气参数。",
+        "factors": "环境、冷却、导通与换流损耗、互连热路径",
+        "read": "结温绝对最大范围见p.2；图4另以环境温度及指定热阻降额。",
+        "misconception": "封装表面温度、环境温度与芯片结温不相同。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "温度对导通与漏电",
+        "description": "图1、2分别给出正向I–V和反向特性，含多个温度；仅为典型曲线，不能替代最大值。",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/1n4933-d.pdf#page=2",
+        "locator": "p.2图1–2"
+      },
+      {
+        "title": "反偏与结电容",
+        "description": "横轴反向电压，纵轴典型结电容，Tj=25°C；高反偏时耗尽区增宽。",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/1n4933-d.pdf#page=2",
+        "locator": "p.3图3"
+      },
+      {
+        "title": "环境温度降额",
+        "description": "横轴环境温度、纵轴平均正向电流；RθJA=65°C/W对应规定安装条件。",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/1n4933-d.pdf#page=2",
+        "locator": "p.3图4"
+      },
+      {
+        "title": "不同恢复测试",
+        "description": "表列IF=1 A→30 V的typ 150ns、max 200ns；IFM=15 A、di/dt=10A/µs的另一组为typ175、max300ns，必须保留测试条件。",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/1n4933-d.pdf#page=2",
+        "locator": "p.2 动态参数"
+      }
+    ],
+    "strengths": [
+      "比普通整流PN器件减少恢复时间",
+      "高耐压与非重复浪涌能力可兼顾",
+      "两端无驱动，封装系列成熟"
+    ],
+    "limitations": [
+      "仍有少数载流子存储、反向恢复电流及损耗",
+      "快速恢复有可能提高正向压降，且恢复软硬不能由trr判断",
+      "动态数据空缺时不能保证高频工作应力"
+    ],
+    "failures": [
+      {
+        "symptom": "过压尖峰和开关过热",
+        "cause": "恢复电流叠加主开关开通，加剧寄生电感过冲",
+        "sensitive": "trr、Irrm、Qrr、VRRM"
+      },
+      {
+        "symptom": "正向热损伤",
+        "cause": "热设计未匹配平均电流和环境温度",
+        "sensitive": "VF、IF(AV)、Tj"
+      },
+      {
+        "symptom": "浪涌后参数漂移或短路",
+        "cause": "重复浪涌或过高结温超出非重复额定",
+        "sensitive": "IFSM、Tj"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "器件类型",
+        "内部载流机制",
+        "主要优势",
+        "选型限制"
+      ],
+      "rows": [
+        [
+          "普通整流PN/PIN",
+          "通常保留较多储存电荷",
+          "工频低成本",
+          "高频换流能力弱"
+        ],
+        [
+          "快恢复FRD",
+          "工程化少子寿命",
+          "较低恢复时间",
+          "Qrr/VF/软度需要权衡"
+        ],
+        [
+          "超快恢复UFRD",
+          "进一步针对高速换流优化",
+          "有更丰富恢复测试的产品",
+          "没有跨厂家统一时间分界"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "onsemi",
+        "part": "1N4937",
+        "package": "轴向，Case 59-10，Style 1",
+        "specs": [
+          {
+            "parameter": "VRRM",
+            "value": "600 V",
+            "kind": "额定最大",
+            "conditions": "额定值表；TA=25°C，除注明"
+          },
+          {
+            "parameter": "IF(AV)",
+            "value": "1 A",
+            "kind": "额定最大",
+            "conditions": "TA=75°C单相阻性负载；容性负载降额20%"
+          },
+          {
+            "parameter": "IFSM",
+            "value": "30 A",
+            "kind": "额定最大",
+            "conditions": "非重复、叠加额定负载；表未列脉宽"
+          },
+          {
+            "parameter": "VF",
+            "value": "1.05 / 1.2 V",
+            "kind": "典型 / 最大",
+            "conditions": "IF=1 A，TA=25°C"
+          },
+          {
+            "parameter": "IR",
+            "value": "5 / 100 µA",
+            "kind": "最大保证",
+            "conditions": "额定直流反压，TA=25/100°C"
+          },
+          {
+            "parameter": "trr",
+            "value": "150 / 200 ns",
+            "kind": "典型 / 最大",
+            "conditions": "IF=1 A→VR=30 Vdc"
+          },
+          {
+            "parameter": "I_RM(REC)",
+            "value": "1 / 2 A",
+            "kind": "典型 / 最大",
+            "conditions": "IF=1 A→VR=30 Vdc"
+          },
+          {
+            "parameter": "Tj",
+            "value": "−65…150°C",
+            "kind": "额定范围",
+            "conditions": "额定值表"
+          }
+        ],
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/1n4933-d.pdf#page=2",
+        "revision": "1N4933/D Rev.14，Nov.2023",
+        "locator": "p.2 电气、绝对额定；p.3曲线与订购",
+        "structureStatus": "玻璃钝化快恢复；具体寿命控制配方和芯片截面未公开。"
+      }
+    ],
+    "references": [
+      {
+        "title": "1N4933–1N4937 Fast Recovery Rectifiers",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/1n4933-d.pdf#page=2",
+        "manufacturer": "onsemi",
+        "revision": "Rev.14，Nov.2023",
+        "locator": "p.1–3",
+        "scope": "动态测试、温度曲线、封装与订货。"
+      }
+    ],
+    "gaps": [
+      "未获该型号内部结构3D及芯片截面",
+      "没有Qrr和软度保证值",
+      "单次浪涌表未给明确脉宽；找原厂补充资料再作比较"
+    ],
+    "related": [
+      "D01",
+      "D03",
+      "D04",
+      "D05"
+    ]
+  }
 }

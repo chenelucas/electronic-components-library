@@ -80,5 +80,402 @@
     "I04",
     "I05",
     "P01"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "NPT-IGBT",
+      "Non-Punch-Through IGBT",
+      "Non Punch Through Insulated Gate Bipolar Transistor",
+      "非穿通 IGBT",
+      "非穿透型 IGBT",
+      "NPT 硅 IGBT"
+    ],
+    "applications": [
+      "额定中高压的老一代工业三相变频器，在适中开关频率下作 C→E 主开关。",
+      "UPS 高压逆变桥和太阳能逆变器传统设计的功率管，适合替代/维修时比对原工况。",
+      "交流及直流电机调速开关、斩波器；若需要感性负载续流须配有相应二极管。",
+      "高电压等级的电源及接触器、螺线管驱动功率级，按具体绝缘、短路能力和封装限制。"
+    ],
+    "summary": "非穿通型 IGBT（Non-Punch-Through Insulated Gate Bipolar Transistor, NPT-IGBT）以经典 n− 漂移区内部衰减到近零的正向阻断电场为核心特征。相较传统 PT，它不依赖 n+ 后侧缓冲层支撑额定正向耐压，常采用可控薄 p 型集电极注入；较厚的漂移区、剩余少子与工艺设计共同决定导通和关断损耗。",
+    "appearance": {
+      "pins": "G 门极、C 集电极、E 发射极。带续流二极管型号在电路符号旁显示二极管，阳极接 E、阴极接 C；二极管常为共封装的独立芯片。",
+      "packages": "分立 TO-247、TO-263/D2PAK 和不同工业模块；HGTG11N120CND 原厂表为 TO-247-3LD / Case 340CK。",
+      "notes": "NPT 与栅极形态是不同维度。经典平面 NPT 并不是唯一实现；原厂 onsemi NGTG15N60S1（已停产，仅作结构资料）明确为沟槽 NPT。具体针脚与背板电位按型号图。"
+    },
+    "structure": [
+      {
+        "region": "MOS 栅与 p 基区",
+        "description": "电场控制形成或关闭反型沟道，平面栅沟道在表面，沟槽栅沟道在槽侧壁；二者均可与 NPT 纵向结构组合。"
+      },
+      {
+        "region": "n+ 发射区 / p 体区",
+        "description": "向漂移区提供电子，发射极与 p 体区电接触用于抑制寄生结构闩锁。"
+      },
+      {
+        "region": "n− 漂移区（经典 NPT 常使用较厚基片）",
+        "description": "需要自身承担额定正向阻断电场，使耗尽区不达到后侧集电极结；较厚区域代表潜在导通压降和载流子存储代价。"
+      },
+      {
+        "region": "p 型背面集电极（薄注入层）",
+        "description": "向漂移区注入空穴，低/可控注入的工艺可减少少子存储；不等于所有 NPT 的载流子寿命相同。"
+      },
+      {
+        "region": "边缘终端",
+        "description": "正向阻断时控制主结边缘电场。普通 NPT 未必有后侧反向结终端和隔离层，即使漂移区较厚也不保证高反向额定。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "NPT 与 PT、FS 典型剖面及阻断电场",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+        "locator": "p.5，Construction 中列",
+        "caption": "NPT 电场在 n− 漂移区内衰减，而 PT/FS 的电场可达到后侧层。"
+      },
+      {
+        "title": "NPT 关断残余载流子",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+        "locator": "p.6，Switching Speed 中列",
+        "caption": "场外区域残余少子扩散、复合及被扫出，可形成幅值较低但延续的尾电流。"
+      },
+      {
+        "title": "具体产品外观及反并二极管符号",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/hgtg11n120cnd-d.pdf",
+        "locator": "p.1 Circuit Symbol / Package",
+        "caption": "HGTG11N120CND 带独立反并快恢复芯片，原厂注明 NPT。"
+      }
+    ],
+    "working": [
+      {
+        "state": "正向阻断",
+        "description": "VGE 为关断偏置、C 相对 E 为正时，主要结反偏、漂移区耗尽；经典 NPT 的额定工作电场在 n− 区内收至近零，不延伸到背后 PN 结。"
+      },
+      {
+        "state": "开通",
+        "description": "栅极充电形成 n 型沟道，电子由 E 进入漂移区且后侧 p 集电极注入空穴，电导调制建立；若从反并联二极管换流，恢复电流会改变 IGBT 开通曲线。"
+      },
+      {
+        "state": "正向导通",
+        "description": "传统电流 C→E，漂移区内电子与空穴共同导电；弱/可调后侧注入能减少存储少子，却也可能提高 VCE(sat)。"
+      },
+      {
+        "state": "关断",
+        "description": "栅极撤去沟道后电场恢复，部分残余少子仍留在电场未覆盖的漂移区，扩散、复合和扫出使尾电流持续。NPT 不是无拖尾器件。"
+      },
+      {
+        "state": "反向",
+        "description": "普通 NPT 反向耐压不一定有规格保证，经典 NPT 纵向结构也不是 RB-IGBT 的充分条件；共封装/外反并二极管承担 E→C 续流。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VCES / V(BR)CES",
+        "zh": "集电极-发射极阻断/击穿电压",
+        "en": "Collector-emitter voltage / breakdown voltage",
+        "unit": "V",
+        "meaning": "关断且栅极按规定偏置时，C 相对 E 为正的阻断能力；击穿电压为规定微小集电极电流时的最低值。",
+        "factors": "漂移区厚度与掺杂、缓冲或场截止层、边缘终端、结温。",
+        "read": "额定极限与击穿试验条件分读，核对 VGE、IC、Tj，观察低温特性及开关尖峰。",
+        "misconception": "正向耐压不代表 E 对 C 的反向耐压，也不是可长期运行的母线建议值。"
+      },
+      {
+        "symbol": "IC / ICM",
+        "zh": "连续/脉冲集电极电流",
+        "en": "Continuous / pulsed collector current",
+        "unit": "A",
+        "meaning": "在指定壳温和最大结温下的电流边界，脉冲值另受脉宽、热阻和安全工作区限制。",
+        "factors": "芯片面积、导通压降、热路径、封装互连与环境。",
+        "read": "同时查看 TC、TJmax 及脉冲脚注；注意额定电流等级与 25℃ 理想壳温极限不同。",
+        "misconception": "不是恒流保护设定值，也不能把 IC 和 ICM 或模块全电流互换。"
+      },
+      {
+        "symbol": "VGE / VGES",
+        "zh": "栅极-发射极电压",
+        "en": "Gate-emitter voltage",
+        "unit": "V",
+        "meaning": "栅极相对发射极的电压控制 MOS 沟道，绝缘栅限制其最大电场。",
+        "factors": "栅氧厚度、驱动源阻抗、封装共发射极电感、Miller 耦合。",
+        "read": "区分推荐驱动偏置、稳态绝对最大值和限时脉冲值；以器件 E 或指定辅助 E 为基准。",
+        "misconception": "不能把绝对最大 VGE 当推荐常用驱动电压。"
+      },
+      {
+        "symbol": "VGE(th)",
+        "zh": "栅极阈值电压",
+        "en": "Gate-emitter threshold voltage",
+        "unit": "V",
+        "meaning": "达到手册中指定微小 IC 时的 VGE；只说明沟道开始形成。",
+        "factors": "温度、阈值工艺、栅氧和偏置老化。",
+        "read": "看 VCE=VGE 等测试接线及 IC 定义；比较三温最小、典型、最大值。",
+        "misconception": "达到阈值不等于额定电流下已充分导通。"
+      },
+      {
+        "symbol": "VCE(sat)",
+        "zh": "集电极-发射极饱和压降",
+        "en": "Collector-emitter saturation voltage",
+        "unit": "V",
+        "meaning": "在门极充足驱动和规定集电极电流时的通态压降，包含结压降、沟道及电导调制后的漂移区压降。",
+        "factors": "n− 区厚度、背面 p 注入、栅压、工作电流、结温；某些 NPT 在高电流呈正温度系数。",
+        "read": "看静态表及 IC-VCE、VCE(sat)-Tj 曲线，区分芯片与封装端子测值。",
+        "misconception": "NPT 并非在所有电流与温度范围均保证正温度系数，也不能据此直接保证并联。"
+      },
+      {
+        "symbol": "Qg / Qgc",
+        "zh": "总栅电荷 / 栅-集电极电荷",
+        "en": "Total / gate-collector gate charge",
+        "unit": "nC 或 µC",
+        "meaning": "为改变栅电位及集电极电压需送入或移出的电荷，Qgc 对应主要 Miller 阶段。",
+        "factors": "栅面积、栅结构、栅-集电极电容、电压摆幅、测试 VCE/IC。",
+        "read": "读门电荷曲线与相同栅压摆幅的 Qg；Qgc 不是所有驱动电荷。",
+        "misconception": "仅看输入电容或 VGE(th) 不能确定完整动态驱动能力。"
+      },
+      {
+        "symbol": "Eon / Eoff",
+        "zh": "开通/关断损耗能量",
+        "en": "Turn-on / turn-off switching energy",
+        "unit": "µJ 或 mJ",
+        "meaning": "开关事件中 C-E 电压与电流同时存在所形成的耗散能量；Eoff 可含关断尾电流。",
+        "factors": "母线电压、电流、结温、载流子存储、门极电阻、杂散电感以及换流二极管。",
+        "read": "核对动态测试电路、VCC、IC、Rg、VGE、Tj 和积分口径，尤其确认 Eon 是否包含对侧二极管恢复电流引起的 IGBT 耗散。",
+        "misconception": "不同测试条件的典型能量不能直接排优劣；不要简单重复计入已包含的恢复分量。"
+      },
+      {
+        "symbol": "RBSOA",
+        "zh": "反偏安全工作区",
+        "en": "Reverse-biased safe operating area",
+        "unit": "V / A",
+        "meaning": "关断时芯片承受 C-E 正电压及尚未消失的正向集电极电流的允许区域。",
+        "factors": "关断栅压、Rg、杂散电感、芯片终端、电流集中、Tj。",
+        "read": "查 RBSOA/SSOA 图及脚注，注意脉冲限制和工作温度。",
+        "misconception": "Reverse-biased 指关断时栅结/控制状态；不代表器件具有反向 C-E 耐压。"
+      },
+      {
+        "symbol": "SCSOA / tSC",
+        "zh": "短路安全工作区/耐受时间",
+        "en": "Short-circuit safe operating area / withstand time",
+        "unit": "V / A / µs",
+        "meaning": "指定高压短路条件下受器件自身电流及瞬态温升限制的耐受能力。",
+        "factors": "VGE、短路电流、直流母线/峰值电压、初始 Tj 与局部热容量。",
+        "read": "仅使用指定母线、栅压、Tj 和短路类型的正式额定/保证值；未列出时视为未保证。",
+        "misconception": "不是正常重复工作的时间，也不能从 RBSOA 或额定电流推算。"
+      },
+      {
+        "symbol": "Rth(j-c) / Zth(j-c)",
+        "zh": "结-壳热阻/瞬态热阻抗",
+        "en": "Junction-to-case thermal resistance / transient thermal impedance",
+        "unit": "K/W",
+        "meaning": "稳态及随脉冲时间变化的热传递指标，温差基准位于器件结与规定壳面。",
+        "factors": "芯片厚度面积、焊层、底板、热路径、热耦合、封装。",
+        "read": "分辨 IGBT 芯片与二极管的各自热阻，辨认 Zth 的单次/重复脉冲条件。",
+        "misconception": "绝不能把 Rth(j-c) 等同于装到散热器后的完整结-环境热阻。"
+      },
+      {
+        "symbol": "ICES / IGES",
+        "zh": "集电极截止/栅极漏电流",
+        "en": "Collector cut-off / gate-emitter leakage current",
+        "unit": "µA / nA",
+        "meaning": "集电极阻断时的泄漏与栅氧相关漏电是两种不同电流。",
+        "factors": "结温、阻断电压、边缘终端、栅氧完整性和污染。",
+        "read": "分别查看对应偏置条件和保证最大值，注意温度尤其影响 ICES。",
+        "misconception": "不能用 ICES 推断驱动的稳态输出能力，也不能把反向漏电误作续流电流。"
+      },
+      {
+        "symbol": "VF / IF",
+        "zh": "续流二极管正向压降/电流",
+        "en": "Freewheeling diode forward voltage/current",
+        "unit": "V / A",
+        "meaning": "反并联二极管在 E→C 的传统电流方向导通，VF 是该路径压降；IF 边界不一定等于 IGBT 的 IC。",
+        "factors": "二极管芯片面积、温度、载流子注入、漂移区和器件散热。",
+        "read": "查二极管独立额定表、正向曲线及条件，核实是否实物另有二极管芯片。",
+        "misconception": "普通 IGBT 自身不是 MOSFET 那样的可逆沟道与体二极管；反并联二极管参数不能套用 IGBT 参数。"
+      },
+      {
+        "symbol": "trr / Qrr / Irrm",
+        "zh": "续流反向恢复时间/电荷/峰值电流",
+        "en": "Reverse recovery time/charge/peak current",
+        "unit": "ns / nC / A",
+        "meaning": "二极管从正向导通到反向阻断的载流子清除动态，与开关关断拖尾不是同一件事。",
+        "factors": "先前 IF、反向电压、换流 di/dt、Tj、二极管技术、回路寄生。",
+        "read": "检查 IF、VR、di/dt、Tj 及电流方向、积分和恢复终点定义。",
+        "misconception": "trr 很短并不自动表示 Qrr 小或软恢复；有二极管符号也不代表具备硬换流能力。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "通态压降的温度与并联含义",
+        "description": "代表型号在 VGE=15V、IC=11A 下，TC25℃时典型 VCE(sat)=2.1V、TC150℃时为 2.9V；该工况体现压降随温度升高。工程意义是同工况热支路的压降趋增，但仍须考虑实际阈值与动态均流。",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/hgtg11n120cnd-d.pdf",
+        "locator": "p.3 Electrical Specifications，VCE(sat) 两温"
+      },
+      {
+        "title": "开通/关断能量与集电极电流",
+        "description": "Figure 7/8 横轴 IC、纵轴 Eon/Eoff。在 L=2mH、VCE=960V、Rg=10Ω 的测试条件下，图示能量随电流增加，高温曲线高于低温；曲线仅限特定 VGE、温度和感性负载。",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/hgtg11n120cnd-d.pdf",
+        "locator": "Figure 7、8，Turn-on / turn-off energy loss"
+      },
+      {
+        "title": "短路耐受对门压的影响",
+        "description": "手册同一短路条件 VCE(pk)=840V、TJ=125℃、Rg=10Ω：VGE=15V 的 tSC 额定 8µs，12V 的 tSC 额定15µs。降低栅压可限制短路能量，但不能在正常工作随意降低门压而忽略通态损耗。",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/hgtg11n120cnd-d.pdf",
+        "locator": "p.2 Absolute Maximum Ratings，Note 2"
+      },
+      {
+        "title": "历史 NPT 的通态与关断取舍",
+        "description": "APT 原厂技术图展示典型 PT、NPT、FS VCE(on)/Eoff 与温度的相对变化；NPT 较温稳是该工艺比较的定性示意，现代型号不可据此直接排序。",
+        "source": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+        "locator": "p.6–8 Switching Speed / Conduction versus Switching Loss / VCE(on) and Eoff versus Temperature"
+      }
+    ],
+    "strengths": [
+      "经典 NPT 以较可控的背面注入实现通态与关断动态的折中。",
+      "部分 NPT 型号的额定导通工况呈正温度系数，有利于静态均流；条件和动态应分别确认。",
+      "特定工业 NPT 型号提供明确短路及开关 SOA 数据，可用于要求相应能力的适中频率电机驱动。"
+    ],
+    "limitations": [
+      "较厚漂移区可能提高 VCE(sat)，低幅长尾仍消耗关断能量；不能直接作为高频替代 FS 或宽禁带器件。",
+      "NPT 名称不是短路耐受性、栅形或反向阻断保证，需独立验证。",
+      "较老型号、共封装快恢复二极管与驱动条件存在差异，不能只由耐压和额定电流替代。"
+    ],
+    "failures": [
+      {
+        "symptom": "高温通态损耗和温升超出预期",
+        "cause": "实际 VCE(sat) 随 Tj、IC 与 VGE 变化，且漂移区电导有限；按常温典型值估计会低估高温热负担。",
+        "sensitive": "漂移区、封装导热路径、芯片焊层"
+      },
+      {
+        "symptom": "关断时尾电流加重或过压损坏",
+        "cause": "残余少子延长关断过程，回路杂散使尖峰及击穿风险上升。",
+        "sensitive": "漂移区、边缘终端、寄生电感回路"
+      },
+      {
+        "symptom": "短路后集电极漏电或失效",
+        "cause": "门压决定短路电流，错误的耐受时间、Tj 或判据可能使局部温升/电场超出极限。",
+        "sensitive": "元胞、栅氧、接触互连"
+      },
+      {
+        "symptom": "反向偏置漏电损坏",
+        "cause": "普通 NPT 不具备指定 RB 型后侧高压终端；以 NPT 结构误当逆阻额定会在边缘产生漏电和局部击穿。",
+        "sensitive": "集电极-漂移区背面结、切割边缘"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "纵向结构维度",
+        "典型漂移区与集电极",
+        "阻断电场",
+        "导通与关断取舍",
+        "常见应用"
+      ],
+      "rows": [
+        [
+          "PT（穿通）",
+          "传统外延 n− 漂移区、n+ 缓冲层、p+ 集电极",
+          "高正向阻断电压时电场达到缓冲层，在层内衰减",
+          "强注入可降低通态压降；寿命控制有助清除存储载流子，温度系数依实际设计",
+          "传统中高压开关、部分高速度 PT 软/硬开关"
+        ],
+        [
+          "NPT（非穿通）",
+          "通常较厚 n− 基片、薄 p 集电极，经典结构无 n+ 缓冲层",
+          "电场在漂移区内降至近零，未延伸至后侧 PN 结",
+          "较低/可控背面注入；在部分设计余留低幅拖尾，通态压降可较高",
+          "适当频率的工业驱动与传统高压逆变"
+        ],
+        [
+          "FS（场截止）",
+          "薄 n− 漂移区、适当掺杂的 n 型场截止层、薄 p 集电极",
+          "利用 FS 层加速电场衰减，漂移区可以更薄",
+          "可联合优化 VCE(sat) 与 Eoff，仍有少子存储和关断拖尾",
+          "光伏、储能 PCS、UPS、工业变频等"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "onsemi",
+        "part": "HGTG11N120CND",
+        "package": "TO-247-3LD（Case 340CK）",
+        "specs": [
+          {
+            "parameter": "VCES / IC",
+            "value": "1200 V / 43 A、22 A",
+            "kind": "绝对最大额定",
+            "conditions": "p.2；TC=25℃/110℃连续电流；不可用于反向阻断"
+          },
+          {
+            "parameter": "VCE(sat)",
+            "value": "2.1 / 2.4 V",
+            "kind": "典型 / 最大保证",
+            "conditions": "p.3；IC=11A，VGE=15V，TC=25℃（原厂表）"
+          },
+          {
+            "parameter": "VCE(sat)",
+            "value": "2.9 / 3.5 V",
+            "kind": "典型 / 最大保证",
+            "conditions": "p.3；IC=11A，VGE=15V，TC=150℃"
+          },
+          {
+            "parameter": "Qg(on)",
+            "value": "100 / 120 nC",
+            "kind": "典型 / 最大保证",
+            "conditions": "p.3；IC=11A，VCE=600V，VGE=15V，默认 TJ=25℃"
+          },
+          {
+            "parameter": "tSC",
+            "value": "8 / 15 µs",
+            "kind": "原厂额定（有限条件）",
+            "conditions": "p.2；VGE 15/12V；VCE(pk)=840V，TJ=125℃，RG=10Ω（Note2）"
+          },
+          {
+            "parameter": "SSOA",
+            "value": "55 A @ 1200 V",
+            "kind": "开关 SOA 额定",
+            "conditions": "p.2–3；TJ=150℃，RG=10Ω，VGE=15V，L=400µH"
+          }
+        ],
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/hgtg11n120cnd-d.pdf",
+        "revision": "HGTG11N120CND/D，Rev.3，2026-04",
+        "locator": "p.1–3；Figs.7/8",
+        "structureStatus": "原厂明确 NPT，且说明 IGBT 与 Hyperfast 反并二极管为两个不同 development type；该料号的精确栅极与截面未公开。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IGBT Technical Overview (APT0408)",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+        "manufacturer": "APT（现 Microchip）",
+        "revision": "2004-11-29",
+        "locator": "p.2、p.4–6",
+        "scope": "MOS 控制 PNP 的基本模型、典型 PT/NPT/FS 纵向结构、阻断电场和拖尾对比。历史技术资料，不是任何新产品的参数保证。"
+      },
+      {
+        "title": "HGTG11N120CND 原厂规格书",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/hgtg11n120cnd-d.pdf",
+        "manufacturer": "onsemi",
+        "revision": "Rev.3，2026-04",
+        "locator": "p.1–3、Figures 7–8",
+        "scope": "真实 NPT 结构声明、封装、开关能量及短路边界。"
+      },
+      {
+        "title": "NGTG15N60S1 原厂产品页",
+        "url": "https://www.onsemi.com/products/discrete-power-modules/igbts/ngtg15n60s1",
+        "manufacturer": "onsemi",
+        "revision": "在线产品页（版次未列）",
+        "locator": "Description / Features",
+        "scope": "原厂明确 NPT trench construction，证明 NPT 和沟槽栅可组合；不从产品页补填无测试条件参数。 官方产品页标明 Obsolete，不推荐据此选取新设计。"
+      }
+    ],
+    "gaps": [
+      "无可确认许可的型号真实芯片剖面/内部三维照片；本页仅提供原厂静态图及图号链接。",
+      "具体元胞掺杂、寿命控制参数、热循环失效阈值等为工艺细节，原厂未在引用手册披露。",
+      "代表型号 HGTG11N120CND 的具体平面/沟槽栅结构未公开；保留原厂仅明确 NPT 的结论。",
+      "原厂动态图、反向阻断额定不在本页填写。"
+    ],
+    "related": [
+      "I01",
+      "I03",
+      "I04",
+      "I05",
+      "P01",
+      "P02"
+    ]
+  }
 }

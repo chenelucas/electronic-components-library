@@ -96,5 +96,444 @@
     "I04",
     "I05",
     "P01"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "FS-IGBT",
+      "Field-Stop IGBT",
+      "Field Stop Insulated Gate Bipolar Transistor",
+      "场截止 IGBT",
+      "场终止 IGBT",
+      "TGFS（Trench Gate Field Stop；栅形加纵向组合）"
+    ],
+    "applications": [
+      "光伏组串式或集中式逆变器的高压逆变桥臂，追求适当的 VCE(sat)/Eoff 折中。",
+      "储能 PCS 的逆变、整流和双向功率级高压开关；桥臂/双向续流通路须按二极管配置。",
+      "工业电机变频器、伺服和 UPS 中高压桥臂，利用较高电流密度和适中开关损耗。",
+      "高压 PFC、焊接设备或特定频率的变换器；需选择对应快/低压降系列。",
+      "部分中高频高压谐振设备的功率开关，软开关并不能自动消除所有拖尾。"
+    ],
+    "summary": "场截止型 IGBT（Field-Stop Insulated Gate Bipolar Transistor, FS-IGBT）在 n− 漂移区靠集电极的一端引入场截止层，使正向阻断电场在后侧受控衰减，可减少漂移区所需厚度；配合薄晶圆及可调 p 型集电极注入，同时改善导通压降与关断损耗。FS 不要求特定栅形，常见沟槽栅 FS 仍是少子器件，不是 MOSFET。",
+    "appearance": {
+      "pins": "G 门极、C 集电极、E 发射极；STGW40H120DF2 的 TO-247 1=G、2/TAB=C、3=E，符号上的反并二极管与 IGBT 有不同电气、热额定。",
+      "packages": "TO-247、TO-247 长脚等分立器件，以及半桥、三相桥等模块；模块可能附辅助 E、温度传感器或绝缘底板。",
+      "notes": "FS 表示纵向场截止结构；平面/沟槽表示 MOS 栅几何形态。TRENCHSTOP™、TGFS 等厂商技术商品名不可作为任意型号内部尺寸证据。"
+    },
+    "structure": [
+      {
+        "region": "平面或沟槽绝缘栅",
+        "description": "栅控 p 体区中 n 型沟道。沟槽栅可通过垂直侧壁排列更多元胞并减少平面收窄区域，但栅电容和沟槽底部电场由具体设计决定；FS 是独立维度。"
+      },
+      {
+        "region": "n+ 发射极和 p 基区",
+        "description": "提供 MOS 沟道电子，抑制寄生 PNPN 所需的体区接触和发射极短接是关键。"
+      },
+      {
+        "region": "较薄 n− 漂移区",
+        "description": "受场截止层的电场约束能够薄型化；导通时电子和空穴注入使其电导增加，关断时依然存在存储少子。"
+      },
+      {
+        "region": "n 型场截止层（FS 层）",
+        "description": "背面较高掺杂层令阻断电场迅速衰减，避免电场延伸到 p 型后侧结；与历史 PT 缓冲层工艺及注入设计不同，但功能有相似之处。"
+      },
+      {
+        "region": "可控 p 型集电极",
+        "description": "注入效率可与薄漂移区和寿命优化联合设计，在 VCE(sat)、Eoff 与鲁棒性间折中。"
+      },
+      {
+        "region": "硅薄片及边缘终端",
+        "description": "晶圆减薄和背面工艺有助降低载流子存储和热路径，但边缘终端、沟槽栅氧及可靠性要求仍严格；精确厚度、掺杂不由耐压推断。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "PT/NPT/Trench+Field-stop 对照",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon---an2003-03---switching-behaviour-and-optimal-driving-of-igbt3-modules.pdf",
+        "locator": "p.1 Figure 1.1",
+        "caption": "右列示意沟槽栅与背面 FS 层的独立组合；图不是代表型号的显微实拍。"
+      },
+      {
+        "title": "Field-stop 技术说明",
+        "url": "https://www.st.com/content/st_com/en/about/innovation-and-technology/trench-gate-field-stop.html",
+        "locator": "网页：Trench gate field-stop",
+        "caption": "原厂技术路线，说明均匀电场与通态/动态的折中；仅作家族说明。"
+      },
+      {
+        "title": "1200 V 40 A TGFS 代表型号外观与符号",
+        "url": "https://www.st.com/resource/en/datasheet/stgw40h120df2.pdf",
+        "locator": "p.1 产品外观、符号；p.11–14 封装部分",
+        "caption": "TO-247 实际端子及反并续流二极管。"
+      }
+    ],
+    "working": [
+      {
+        "state": "阻断",
+        "description": "VGE 采用关断偏置，C-E 为正电压时，漂移区耗尽；电场在后侧 FS 层加速衰减而非持续延伸至集电极。设计上可比某些经典 NPT 更薄。"
+      },
+      {
+        "state": "开通",
+        "description": "门电荷经栅达到沟道建立条件，电流上升、集电极电压转移；换流 FWD 的恢复电流和 Miller 过程影响 Eon 以及电流尖峰。"
+      },
+      {
+        "state": "正向导通",
+        "description": "电子从 E 注入，空穴从 C 注入；电导调制使 n− 漂移区电阻降低。薄漂移区和注入优化能改善集电极压降。"
+      },
+      {
+        "state": "关断",
+        "description": "沟道关闭后仍需扫出和复合存储载流子；薄漂移层与 FS/注入优化可缩小拖尾，但 Eoff 随器件和温度、工况变化，ZVS 不代表关断无尾流。"
+      },
+      {
+        "state": "反向与续流",
+        "description": "普通 FS-IGBT 裸芯片无额定可控反向导通路径；带反并二极管的具体型号由 E→C 二极管续流。RC 可以基于 FS，但必须原厂明确同片二极管才算 RC。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VCES / V(BR)CES",
+        "zh": "集电极-发射极阻断/击穿电压",
+        "en": "Collector-emitter voltage / breakdown voltage",
+        "unit": "V",
+        "meaning": "关断且栅极按规定偏置时，C 相对 E 为正的阻断能力；击穿电压为规定微小集电极电流时的最低值。",
+        "factors": "漂移区厚度与掺杂、缓冲或场截止层、边缘终端、结温。",
+        "read": "额定极限与击穿试验条件分读，核对 VGE、IC、Tj，观察低温特性及开关尖峰。",
+        "misconception": "正向耐压不代表 E 对 C 的反向耐压，也不是可长期运行的母线建议值。"
+      },
+      {
+        "symbol": "IC / ICM",
+        "zh": "连续/脉冲集电极电流",
+        "en": "Continuous / pulsed collector current",
+        "unit": "A",
+        "meaning": "在指定壳温和最大结温下的电流边界，脉冲值另受脉宽、热阻和安全工作区限制。",
+        "factors": "芯片面积、导通压降、热路径、封装互连与环境。",
+        "read": "同时查看 TC、TJmax 及脉冲脚注；注意额定电流等级与 25℃ 理想壳温极限不同。",
+        "misconception": "不是恒流保护设定值，也不能把 IC 和 ICM 或模块全电流互换。"
+      },
+      {
+        "symbol": "VGE / VGES",
+        "zh": "栅极-发射极电压",
+        "en": "Gate-emitter voltage",
+        "unit": "V",
+        "meaning": "栅极相对发射极的电压控制 MOS 沟道，绝缘栅限制其最大电场。",
+        "factors": "栅氧厚度、驱动源阻抗、封装共发射极电感、Miller 耦合。",
+        "read": "区分推荐驱动偏置、稳态绝对最大值和限时脉冲值；以器件 E 或指定辅助 E 为基准。",
+        "misconception": "不能把绝对最大 VGE 当推荐常用驱动电压。"
+      },
+      {
+        "symbol": "VGE(th)",
+        "zh": "栅极阈值电压",
+        "en": "Gate-emitter threshold voltage",
+        "unit": "V",
+        "meaning": "达到手册中指定微小 IC 时的 VGE；只说明沟道开始形成。",
+        "factors": "温度、阈值工艺、栅氧和偏置老化。",
+        "read": "看 VCE=VGE 等测试接线及 IC 定义；比较三温最小、典型、最大值。",
+        "misconception": "达到阈值不等于额定电流下已充分导通。"
+      },
+      {
+        "symbol": "VCE(sat)",
+        "zh": "集电极-发射极饱和压降",
+        "en": "Collector-emitter saturation voltage",
+        "unit": "V",
+        "meaning": "在门极充足驱动和规定集电极电流时的通态压降，包含结压降、沟道及电导调制后的漂移区压降。",
+        "factors": "注入效率、载流子寿命、漂移区厚度、栅压、结温和电流密度。",
+        "read": "看静态表及 IC-VCE、VCE(sat)-Tj 曲线，区分芯片与封装端子测值。",
+        "misconception": "不是一个与电流无关的固定电压，也不能直接套 MOSFET 的 RDS(on) 模型。"
+      },
+      {
+        "symbol": "Qg / Qgc",
+        "zh": "总栅电荷 / 栅-集电极电荷",
+        "en": "Total / gate-collector gate charge",
+        "unit": "nC 或 µC",
+        "meaning": "为改变栅电位及集电极电压需送入或移出的电荷，Qgc 对应主要 Miller 阶段。",
+        "factors": "栅面积、栅结构、栅-集电极电容、电压摆幅、测试 VCE/IC。",
+        "read": "读门电荷曲线与相同栅压摆幅的 Qg；Qgc 不是所有驱动电荷。",
+        "misconception": "仅看输入电容或 VGE(th) 不能确定完整动态驱动能力。"
+      },
+      {
+        "symbol": "Eon / Eoff",
+        "zh": "开通/关断损耗能量",
+        "en": "Turn-on / turn-off switching energy",
+        "unit": "µJ 或 mJ",
+        "meaning": "开关事件中 C-E 电压与电流同时存在所形成的耗散能量；Eoff 可含关断尾电流。",
+        "factors": "母线电压、电流、结温、载流子存储、门极电阻、杂散电感以及换流二极管。",
+        "read": "核对动态测试电路、VCC、IC、Rg、VGE、Tj 和积分口径，尤其确认 Eon 是否包含对侧二极管恢复电流引起的 IGBT 耗散。",
+        "misconception": "不同测试条件的典型能量不能直接排优劣；不要简单重复计入已包含的恢复分量。"
+      },
+      {
+        "symbol": "RBSOA",
+        "zh": "反偏安全工作区",
+        "en": "Reverse-biased safe operating area",
+        "unit": "V / A",
+        "meaning": "关断时芯片承受 C-E 正电压及尚未消失的正向集电极电流的允许区域。",
+        "factors": "关断栅压、Rg、杂散电感、芯片终端、电流集中、Tj。",
+        "read": "查 RBSOA/SSOA 图及脚注，注意脉冲限制和工作温度。",
+        "misconception": "Reverse-biased 指关断时栅结/控制状态；不代表器件具有反向 C-E 耐压。"
+      },
+      {
+        "symbol": "SCSOA / tSC",
+        "zh": "短路安全工作区/耐受时间",
+        "en": "Short-circuit safe operating area / withstand time",
+        "unit": "V / A / µs",
+        "meaning": "指定高压短路条件下受器件自身电流及瞬态温升限制的耐受能力。",
+        "factors": "VGE、短路电流、直流母线/峰值电压、初始 Tj 与局部热容量。",
+        "read": "仅使用指定母线、栅压、Tj 和短路类型的正式额定/保证值；未列出时视为未保证。",
+        "misconception": "不是正常重复工作的时间，也不能从 RBSOA 或额定电流推算。"
+      },
+      {
+        "symbol": "Rth(j-c) / Zth(j-c)",
+        "zh": "结-壳热阻/瞬态热阻抗",
+        "en": "Junction-to-case thermal resistance / transient thermal impedance",
+        "unit": "K/W",
+        "meaning": "稳态及随脉冲时间变化的热传递指标，温差基准位于器件结与规定壳面。",
+        "factors": "芯片厚度面积、焊层、底板、热路径、热耦合、封装。",
+        "read": "分辨 IGBT 芯片与二极管的各自热阻，辨认 Zth 的单次/重复脉冲条件。",
+        "misconception": "绝不能把 Rth(j-c) 等同于装到散热器后的完整结-环境热阻。"
+      },
+      {
+        "symbol": "ICES / IGES",
+        "zh": "集电极截止/栅极漏电流",
+        "en": "Collector cut-off / gate-emitter leakage current",
+        "unit": "µA / nA",
+        "meaning": "集电极阻断时的泄漏与栅氧相关漏电是两种不同电流。",
+        "factors": "结温、阻断电压、边缘终端、栅氧完整性和污染。",
+        "read": "分别查看对应偏置条件和保证最大值，注意温度尤其影响 ICES。",
+        "misconception": "不能用 ICES 推断驱动的稳态输出能力，也不能把反向漏电误作续流电流。"
+      },
+      {
+        "symbol": "VF / IF",
+        "zh": "续流二极管正向压降/电流",
+        "en": "Freewheeling diode forward voltage/current",
+        "unit": "V / A",
+        "meaning": "反并联二极管在 E→C 的传统电流方向导通，VF 是该路径压降；IF 边界不一定等于 IGBT 的 IC。",
+        "factors": "二极管芯片面积、温度、载流子注入、漂移区和器件散热。",
+        "read": "查二极管独立额定表、正向曲线及条件，核实是否实物另有二极管芯片。",
+        "misconception": "普通 IGBT 自身不是 MOSFET 那样的可逆沟道与体二极管；反并联二极管参数不能套用 IGBT 参数。"
+      },
+      {
+        "symbol": "trr / Qrr / Irrm",
+        "zh": "续流反向恢复时间/电荷/峰值电流",
+        "en": "Reverse recovery time/charge/peak current",
+        "unit": "ns / nC / A",
+        "meaning": "二极管从正向导通到反向阻断的载流子清除动态，与开关关断拖尾不是同一件事。",
+        "factors": "先前 IF、反向电压、换流 di/dt、Tj、二极管技术、回路寄生。",
+        "read": "检查 IF、VR、di/dt、Tj 及电流方向、积分和恢复终点定义。",
+        "misconception": "trr 很短并不自动表示 Qrr 小或软恢复；有二极管符号也不代表具备硬换流能力。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "VCE(sat) 对温度与电流",
+        "description": "Figure 5 横轴 TJ、纵轴 VCE(sat)，VGE=15V，不同 IC 的曲线体现典型压降随温度升高；Figure 6 横轴 IC 则显示各温度的曲线差异。通态系数有利于工作点静态均流不代表全域保证。",
+        "source": "https://www.st.com/resource/en/datasheet/stgw40h120df2.pdf",
+        "locator": "p.5 Figure 5、6"
+      },
+      {
+        "title": "开通关断能量曲线",
+        "description": "Figure 15/16/17 分别以 IC、RG、TJ 为横轴、Eon/Eoff 为纵轴，通常开关能量随电流、温度上升而增加；驱动调整也改变能量和尖峰。该系列 40A、600V、10Ω、15V 的能量表按 25/175℃给出典型结果。",
+        "source": "https://www.st.com/resource/en/datasheet/stgw40h120df2.pdf",
+        "locator": "p.4 Table 5、p.7 Figure 15–17"
+      },
+      {
+        "title": "门极电荷与非线性电容",
+        "description": "Figure 13 电容随 VCE 改变，Cies/Coes/Cres 值不能视为全电压常数；Figure 14 为 VGE 对 Qg 曲线，平台对应主要电压变化。",
+        "source": "https://www.st.com/resource/en/datasheet/stgw40h120df2.pdf",
+        "locator": "p.7 Figure 13、14"
+      },
+      {
+        "title": "短路栅压取舍",
+        "description": "Figure 19 横轴 VGE、纵轴 tSC 和 ISC；在所示 600V 以内、TJ≤150℃ 的趋势下，较高门压使短路电流增加而短路耐受时间下降。典型曲线不替代 Table5 的保证值。",
+        "source": "https://www.st.com/resource/en/datasheet/stgw40h120df2.pdf",
+        "locator": "p.8 Figure 19；p.4 Table 5"
+      }
+    ],
+    "strengths": [
+      "场截止层允许针对电场设计减薄漂移区，改善导通压降与开关损耗折中。",
+      "与沟槽栅组合可实现高单元密度，适于高电压、大电流的集中和组串逆变、PCS 等功率级。",
+      "明确给出温度曲线和动态特性的产品可按实际工况选择偏导通/偏开关性能版本。"
+    ],
+    "limitations": [
+      "少子存储、尾电流和反并二极管恢复仍存在；不能按纯多数载流子 MOSFET 的规律分析所有瞬态。",
+      "高密度、薄型化与门极电荷、栅氧应力、短路耐受时间可能存在权衡；不依据 FS 名称猜耐受条件。",
+      "同为 FS 的系列可以针对不同频率；实际最高开关频率须结合温升、换流、EMI 和官方条件判断。"
+    ],
+    "failures": [
+      {
+        "symptom": "关断尾流温升或击穿",
+        "cause": "高温延长存储载流子清除，且杂散 L 引起关断过压。",
+        "sensitive": "漂移区、FS 层附近和边缘终端"
+      },
+      {
+        "symptom": "栅极漏电/误导通",
+        "cause": "过宽门压摆幅、Miller 耦合及共发射极电感使栅氧和驱动回路承受瞬态。",
+        "sensitive": "栅氧、沟槽角部（如采用沟槽）、辅助 E"
+      },
+      {
+        "symptom": "短路时 C-E 永久失效",
+        "cause": "高门压使短路电流增大，薄型高密度芯片局部温升迅速，超过保证的 tSC/SCSOA。",
+        "sensitive": "芯片元胞、金属化、终端"
+      },
+      {
+        "symptom": "循环工作后导通压降/热阻增大",
+        "cause": "芯片、键合线及基板焊层在温度循环中产生机械疲劳。",
+        "sensitive": "芯片互连、焊层、封装热路径"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "结构维度",
+        "类型",
+        "截面/电场特征",
+        "工程影响/辨识"
+      ],
+      "rows": [
+        [
+          "纵向",
+          "传统 PT",
+          "n− 外延、n+ 缓冲、p+ 集电极",
+          "电场到缓冲；强注入和寿命控制的历史取舍"
+        ],
+        [
+          "纵向",
+          "NPT",
+          "较厚 n− 区、经典无 n+ 缓冲",
+          "电场在漂移区耗尽；后侧注入与少子拖尾"
+        ],
+        [
+          "纵向",
+          "FS",
+          "薄 n− 与 n 型场截止层",
+          "使电场在背面衰减；导通和关断折中仍按规格"
+        ],
+        [
+          "栅形",
+          "平面栅",
+          "表面沟道",
+          "与纵向类型独立，不能由 FS 名称推断沟槽"
+        ],
+        [
+          "栅形",
+          "沟槽栅",
+          "槽侧壁沟道",
+          "可能提高通道密度；与纵向类型、反向能力独立"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "STMicroelectronics",
+        "part": "STGW40H120DF2",
+        "package": "TO-247",
+        "specs": [
+          {
+            "parameter": "VCES",
+            "value": "1200 V",
+            "kind": "绝对最大额定",
+            "conditions": "p.2；VGE=0V"
+          },
+          {
+            "parameter": "IC",
+            "value": "80 A / 40 A",
+            "kind": "绝对最大额定",
+            "conditions": "p.2；连续，TC=25℃/100℃"
+          },
+          {
+            "parameter": "VGE",
+            "value": "±20 V",
+            "kind": "绝对最大额定",
+            "conditions": "p.2；另有规定低占空瞬态 ±30V，不是推荐持续驱动"
+          },
+          {
+            "parameter": "VCE(sat)",
+            "value": "2.1 / 2.6 V",
+            "kind": "典型 / 最大保证",
+            "conditions": "p.3；VGE=15V，IC=40A，TJ=25℃"
+          },
+          {
+            "parameter": "Qg",
+            "value": "158 nC",
+            "kind": "典型",
+            "conditions": "p.3；VCC=960V，IC=40A，VGE=0→15V，TJ=25℃"
+          },
+          {
+            "parameter": "Eon / Eoff",
+            "value": "1.00 / 1.32 mJ",
+            "kind": "典型",
+            "conditions": "p.4；VCE=600V，IC=40A，Rg=10Ω，VGE=15V，TJ=25℃"
+          },
+          {
+            "parameter": "Eon / Eoff",
+            "value": "1.81 / 2.46 mJ",
+            "kind": "典型",
+            "conditions": "p.4；相同电压、电流和门极条件，TJ=175℃"
+          },
+          {
+            "parameter": "tSC",
+            "value": "5 µs",
+            "kind": "最小保证",
+            "conditions": "p.4；VCE=600V，VGE=15V，TJ=150℃；遵守脚注条件"
+          },
+          {
+            "parameter": "RthJC",
+            "value": "0.32 / 1.3 °C/W",
+            "kind": "原厂热数据",
+            "conditions": "p.2；IGBT/二极管各自结壳热阻"
+          }
+        ],
+        "source": "https://www.st.com/resource/en/datasheet/stgw40h120df2.pdf",
+        "revision": "DS9298 Rev.6，2025-02",
+        "locator": "p.1–4；p.5–8 Figs.5/6/13–19",
+        "structureStatus": "原厂明确 trench gate field-stop 及反并快速二极管；不是 RC-IGBT 声明；精确工艺、芯片终端和厚度未公开。"
+      }
+    ],
+    "references": [
+      {
+        "title": "IGBT Technical Overview (APT0408)",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+        "manufacturer": "APT（现 Microchip）",
+        "revision": "2004-11-29",
+        "locator": "p.2、p.4–6",
+        "scope": "MOS 控制 PNP 的基本模型、典型 PT/NPT/FS 纵向结构、阻断电场和拖尾对比。历史技术资料，不是任何新产品的参数保证。"
+      },
+      {
+        "title": "Switching behavior and optimal driving of IGBT³ modules",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon---an2003-03---switching-behaviour-and-optimal-driving-of-igbt3-modules.pdf",
+        "manufacturer": "eupec / Infineon",
+        "revision": "AN2003-03，2003-04-08",
+        "locator": "p.1 Figure 1.1，p.2–3",
+        "scope": "比较三种结构及驱动相关过渡行为。"
+      },
+      {
+        "title": "Trench gate field-stop",
+        "url": "https://www.st.com/content/st_com/en/about/innovation-and-technology/trench-gate-field-stop.html",
+        "manufacturer": "STMicroelectronics",
+        "revision": "在线技术页（版次未列）",
+        "locator": "Technology description",
+        "scope": "沟槽栅 FS 技术特点及通态、开关损耗折中。"
+      },
+      {
+        "title": "STGW40H120DF2 / STGWA40H120DF2 原厂规格书",
+        "url": "https://www.st.com/resource/en/datasheet/stgw40h120df2.pdf",
+        "manufacturer": "STMicroelectronics",
+        "revision": "DS9298 Rev.6，2025-02",
+        "locator": "p.1–8，p.11–14 封装图",
+        "scope": "确认结构、引脚、功率级用例、静态/动态和保证边界。"
+      }
+    ],
+    "gaps": [
+      "无可确认许可的型号真实芯片剖面/内部三维照片；本页仅提供原厂静态图及图号链接。",
+      "具体元胞掺杂、寿命控制参数、热循环失效阈值等为工艺细节，原厂未在引用手册披露。",
+      "代表型号的硅片真实厚度、FS 层掺杂值、栅氧应力分布未公开；不使用厂商命名代替结构参数。",
+      "光储 PCS 只是选型应用位置，不含具体硬件测试或仿真。"
+    ],
+    "related": [
+      "I01",
+      "I02",
+      "I04",
+      "I05",
+      "P02",
+      "P04",
+      "P08",
+      "S01",
+      "S02"
+    ]
+  }
 }

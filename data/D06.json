@@ -76,5 +76,414 @@
     "D05",
     "D01",
     "D04"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "场效应整流二极管",
+      "场效应整流器",
+      "Field-effect rectifier diode",
+      "FERD"
+    ],
+    "applications": [
+      "隔离型DC/DC低压次级二极管整流",
+      "低压高频电源续流",
+      "低压充电器与适配器输出整流",
+      "LED低压驱动与辅助电源整流",
+      "低压直流电源的方向隔离"
+    ],
+    "summary": "FERD是ST等厂家开发的两端场效应整流器件，目标是改善低压整流器件的正向压降和反向漏电折衷。原厂公开专利揭示一种可自偏置的场效应整流单元，但商业型号的精确芯片布局没有公开确认。它不是有独立门极的同步整流MOSFET，也不应被简化为普通肖特基或无条件零恢复器件。",
+    "appearance": {
+      "pins": "两个独立电气端子A（阳极）、K（阴极）；FERD20H100STS的TO-220AB有三个物理引脚，两侧A内部短接，中间K；见原厂p.1连接图。",
+      "packages": "TO-220AB、TO-220FPAB、TO-220AC/D2PAK等取决原厂订货系列。",
+      "notes": "A的两个物理引脚不是两只独立二极管或独立G极；散热片电气连接须按具体原厂封装图。"
+    },
+    "structure": [
+      {
+        "region": "原厂公开结构的证据边界",
+        "description": "ST原始公开专利EP4102545A1描述自偏置场效应二极管的实施例。它是公开的结构示意依据，不证明FERD20H100STS采用同样的单元几何或材料比例。"
+      },
+      {
+        "region": "n型衬底与阴极",
+        "description": "专利图1/2展示n型半导体下层及背面阴极金属，承担纵向电流和反向阻断。"
+      },
+      {
+        "region": "P型体区、N+源区、P+体接触",
+        "description": "专利实施例中相关区域构成内部沟道与整流电场控制结构；从公开专利可确认区域相对位置。"
+      },
+      {
+        "region": "绝缘沟槽内的场效应导体",
+        "description": "图2为上部门极与下部场板，图16展示相应的单导体变型；二者与N+源区/P+体接触连至外部阳极，不是独立外部门极。"
+      },
+      {
+        "region": "实际商业FERD",
+        "description": "原厂数据手册确认专有整流技术、两端功能与电气性能；实际产品精确剖面、各区域掺杂及载流子分量未在该手册披露。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "ST原始公开专利：场效应二极管的典型结构",
+        "url": "https://patents.google.com/patent/EP4102545A1/en",
+        "locator": "EP4102545A1，Fig.1–2、16–17及相邻详细说明（published 2022-12-14）",
+        "caption": "专利实施例示意，不作为FERD20H100STS实际芯片剖面。"
+      },
+      {
+        "title": "FERD20H100STS封装及内部端子连接",
+        "url": "https://www.st.com/resource/en/datasheet/ferd20h100s.pdf",
+        "locator": "p.1产品图；p.14订货",
+        "caption": "两A引脚与K引脚、金属封装图，避免误认G/D/S。"
+      },
+      {
+        "title": "温度、反偏与电容曲线",
+        "url": "https://www.st.com/resource/en/datasheet/ferd20h100s.pdf",
+        "locator": "p.3图4、p.4图5–7",
+        "caption": "显示实际商用产品的漏电、Cj及VF；不等同专利曲线。"
+      }
+    ],
+    "working": [
+      {
+        "state": "自偏置正向导通",
+        "description": "A高于K时，内部体区和绝缘沟槽附近的局部电势及场分布允许低势垒电流通道；内部阳极连接决定电场，无额外外部栅极驱动。厂商未披露本型号精确通道阈值和各载流子贡献。"
+      },
+      {
+        "state": "反向阻断",
+        "description": "K高于A时，局部耗尽区与场分布建立阻断；专利实施例中的场效应结构用于调控电势，实际商业单元细节仍未证实。"
+      },
+      {
+        "state": "端子换向",
+        "description": "外部端子电压变化会引起内部电场变化及结/结构电容充放电；不能仅凭FERD名称判定无反向恢复电荷。"
+      },
+      {
+        "state": "与SR MOSFET的区别",
+        "description": "同步整流MOSFET依赖外部G极驱动和时序控制形成低阻沟道，FERD是自动响应A/K端电势的两端整流器件，不需另接G极，也不能应用普通MOSFET VGS阈值启动描述。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VRRM",
+        "zh": "重复峰值反向电压",
+        "en": "Repetitive peak reverse voltage",
+        "unit": "V",
+        "meaning": "反复反向偏置时允许承受的峰值电压。",
+        "factors": "反向偏置、温度、终端电场及瞬态过冲",
+        "read": "p.2：100 V绝对额定，不能由低压降推断耐压。",
+        "misconception": "标称耐压不是可反复工作的雪崩电压；不等于一次性耐压。"
+      },
+      {
+        "symbol": "IF(AV)",
+        "zh": "平均正向电流",
+        "en": "Average forward current",
+        "unit": "A",
+        "meaning": "规定热条件和波形下的长期平均正向电流能力。",
+        "factors": "脉冲占空、波形、热阻、壳温或环境温度",
+        "read": "p.2 20 A对应TO-220AB、Tc155°C方波δ0.5。",
+        "misconception": "同额定平均电流并不意味着相同峰值、RMS或封装散热条件。"
+      },
+      {
+        "symbol": "IF(RMS)",
+        "zh": "均方根正向电流",
+        "en": "RMS forward current",
+        "unit": "A",
+        "meaning": "与封装导体电阻损耗和发热相关的有效电流限制。",
+        "factors": "占空比、脉冲峰值、互连能力和热条件",
+        "read": "p.2 40A RMS限制；芯片电流与封装热限制须同时考虑。",
+        "misconception": "不能用IF(AV)替代；缺数据也不代表不限制。"
+      },
+      {
+        "symbol": "IFSM",
+        "zh": "非重复峰值浪涌正向电流",
+        "en": "Non-repetitive surge forward current",
+        "unit": "A",
+        "meaning": "规定单次浪涌波形与持续时间下的承受能力。",
+        "factors": "初始结温、脉宽、波形、热容、重复间隔",
+        "read": "p.2 TO-220AB为250 A、10ms正弦非重复浪涌。",
+        "misconception": "不是长期或每周期重复的峰值电流额定值。"
+      },
+      {
+        "symbol": "VF",
+        "zh": "正向压降",
+        "en": "Forward voltage",
+        "unit": "V",
+        "meaning": "指定电流和温度时的端子导通压降，与损耗和热有关。",
+        "factors": "载流机制、温度、正向电流、串联电阻",
+        "read": "p.2：2A时0.415V最大、20A时125°C的最大0.705V；不同电流不能混写成20A时0.415V。",
+        "misconception": "不能把摘要中某个小电流典型值当成满负载保证值。"
+      },
+      {
+        "symbol": "IR",
+        "zh": "反向漏电流",
+        "en": "Reverse leakage current",
+        "unit": "µA / mA",
+        "meaning": "反向阻断下非理想漏电流，影响静态损耗与热稳定性。",
+        "factors": "反向电压、结温、势垒、表面和边缘工艺",
+        "read": "p.2 VR100V、25/125°C的漏电不同；热态高反偏仍会有明显静态损耗。",
+        "misconception": "高温漏电可能远高于常温；不能取常温典型值代表最坏工况。"
+      },
+      {
+        "symbol": "Cj",
+        "zh": "结电容",
+        "en": "Junction capacitance",
+        "unit": "pF",
+        "meaning": "结区或势垒储存电场电荷造成的电压相关电容。",
+        "factors": "反偏、测试频率和扰动幅度、芯片面积",
+        "read": "p.4图5为Tj25°C、1MHz、30mVrms的典型Cj–VR。",
+        "misconception": "它是依偏置变化的微分电容，不能用单点值代替整个换流过程。"
+      },
+      {
+        "symbol": "trr",
+        "zh": "反向恢复时间",
+        "en": "Reverse recovery time",
+        "unit": "ns",
+        "meaning": "指定正向导通换至反偏后，电流达到规定恢复终点的时间。",
+        "factors": "换流斜率、电流、电压、温度、测试终点和器件工艺",
+        "read": "此型号原厂规格未给trr保证；不能把自偏置场效应名称转换成零恢复承诺。",
+        "misconception": "不同起始和终点、不同温度的纳秒值不可直接排序。"
+      },
+      {
+        "symbol": "Qrr",
+        "zh": "反向恢复电荷",
+        "en": "Reverse recovery charge",
+        "unit": "nC / µC",
+        "meaning": "规定反向恢复电流波形所对应的电荷；结电容分量与少数载流子分量可能同时存在。",
+        "factors": "先前正向电流、二极管结温、换流速度及测试定义",
+        "read": "未列动态恢复电荷；测量条件及各分量须向原厂获取，不与PN或SiC数据无条件作定量比较。",
+        "misconception": "不能只看trr判断实际换流应力；若电容电荷已含在测量定义，不可重复计入。"
+      },
+      {
+        "symbol": "Qc / Qcj",
+        "zh": "结电容换流电荷",
+        "en": "Capacitive / junction charge",
+        "unit": "nC",
+        "meaning": "结电压变化导致的储电场电荷改变量；对多数载流子器件的快速换流尤其重要。",
+        "factors": "换流电压范围、非线性结电容、芯片面积",
+        "read": "该型号仅给Cj曲线，未给Qc保证；不等于零换流电荷。",
+        "misconception": "无显著少子恢复不意味着零反向电流、零换流电荷或零损耗。"
+      },
+      {
+        "symbol": "Tj",
+        "zh": "结温",
+        "en": "Junction temperature",
+        "unit": "°C",
+        "meaning": "半导体有源区内部温度，影响允许电流与电气参数。",
+        "factors": "环境、冷却、导通与换流损耗、互连热路径",
+        "read": "p.2 Tj最大175°C，热条件及电流持续时间须分别审查。",
+        "misconception": "封装表面温度、环境温度与芯片结温不相同。"
+      },
+      {
+        "symbol": "RθJC",
+        "zh": "结到壳热阻",
+        "en": "Junction-to-case thermal resistance",
+        "unit": "°C/W",
+        "meaning": "规定壳温参考下芯片到封装壳体的热阻。",
+        "factors": "封装、芯片安装、热路径",
+        "read": "p.2 TO-220AB最大1°C/W；全封塑型热阻不同，不能套用。",
+        "misconception": "不等于结到环境热阻，不能忽略界面、散热器与PCB。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "低电流与高电流VF不同",
+        "description": "图6、7给出多温度I–V，p.2的2A、10A、20A分别列值；摘要低VF不是满额定负载保证。",
+        "source": "https://www.st.com/resource/en/datasheet/ferd20h100s.pdf",
+        "locator": "p.2静态参数、p.4图6–7"
+      },
+      {
+        "title": "反向电压与热态漏电",
+        "description": "图4以VR为横轴、IR为纵轴，多个温度曲线显示高温漏电明显增大；该器件仍需检查热稳定性。",
+        "source": "https://www.st.com/resource/en/datasheet/ferd20h100s.pdf",
+        "locator": "p.3图4"
+      },
+      {
+        "title": "非线性结电容",
+        "description": "图5在Tj25°C、1MHz、30mVrms测量不同VR下Cj；有电容就有换流位移电流。",
+        "source": "https://www.st.com/resource/en/datasheet/ferd20h100s.pdf",
+        "locator": "p.4图5"
+      },
+      {
+        "title": "终端偏置结构",
+        "description": "原厂专利区分内部导体连接及不同实施例。它提供工作原理依据而非商用型号的动态曲线或VF保证依据。",
+        "source": "https://patents.google.com/patent/EP4102545A1/en",
+        "locator": "Fig.1–2、16–17；详细说明"
+      }
+    ],
+    "strengths": [
+      "无需外部门极驱动即可实现整流",
+      "特定产品可优化低压正向压降、反向漏电与热额定组合",
+      "可用于需要两端器件的低压电源整流"
+    ],
+    "limitations": [
+      "结构与技术为厂商特定；不能从通用名称猜测内部单元及保证性能",
+      "高温漏电、额定耐压及浪涌仍受限制",
+      "不具备外部同步整流MOSFET的时序可控性；动态Qrr/Qc空缺必须另行核查"
+    ],
+    "failures": [
+      {
+        "symptom": "过温或反向静态耗散异常",
+        "cause": "热态漏电与导通功耗使散热设计失效",
+        "sensitive": "IR、VF、RθJC、Tj"
+      },
+      {
+        "symptom": "反向击穿",
+        "cause": "寄生换流过冲超过反向额定",
+        "sensitive": "VRRM、Cj"
+      },
+      {
+        "symptom": "端子接错、焊盘过流",
+        "cause": "把双A引脚误认独立开关/门极，或未按并联引脚热/通流要求布置",
+        "sensitive": "封装图、IF(RMS)"
+      },
+      {
+        "symptom": "高频换流异常",
+        "cause": "将未公开恢复特性误作为零动态电流，忽略回路寄生",
+        "sensitive": "Qrr、Qc、Irrm、Cj"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "器件类型",
+        "内部载流机制",
+        "主要优势",
+        "选型限制"
+      ],
+      "rows": [
+        [
+          "FERD",
+          "两端内场自偏置；厂商专有",
+          "低压整流VF/IR折衷、无需驱动",
+          "具体结构和动态规格依型号"
+        ],
+        [
+          "Si肖特基",
+          "金属/硅势垒，多数载流子",
+          "低压低VF和快速换流",
+          "高温漏电及耐压限制"
+        ],
+        [
+          "硅快恢复PN",
+          "注入型受控少子寿命",
+          "高压、额定动态数据",
+          "Qrr和VF折衷"
+        ],
+        [
+          "同步整流MOSFET",
+          "G/D/S外部驱动，沟道整流",
+          "低阻导电，时序可控",
+          "需驱动与死区，反向导通及体二极管风险"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "STMicroelectronics",
+        "part": "FERD20H100STS",
+        "package": "TO-220AB，2个A端内部连接",
+        "specs": [
+          {
+            "parameter": "VRRM",
+            "value": "100 V",
+            "kind": "额定最大",
+            "conditions": "p.2绝对最大表"
+          },
+          {
+            "parameter": "IF(AV)",
+            "value": "20 A",
+            "kind": "额定最大",
+            "conditions": "TO-220AB，Tc155°C，方波δ0.5"
+          },
+          {
+            "parameter": "IF(RMS)",
+            "value": "40 A",
+            "kind": "额定最大",
+            "conditions": "TO-220AB"
+          },
+          {
+            "parameter": "IFSM",
+            "value": "250 A",
+            "kind": "额定最大",
+            "conditions": "10ms正弦，TO-220AB"
+          },
+          {
+            "parameter": "VF",
+            "value": "0.370 / 0.415 V",
+            "kind": "典型 / 最大",
+            "conditions": "IF2A，Tj25°C，380µs，δ<2%"
+          },
+          {
+            "parameter": "VF",
+            "value": "0.580 / 0.655 V",
+            "kind": "典型 / 最大",
+            "conditions": "IF10A，Tj25°C，380µs，δ<2%"
+          },
+          {
+            "parameter": "VF",
+            "value": "0.550 / 0.605 V",
+            "kind": "典型 / 最大",
+            "conditions": "IF10A，Tj125°C，380µs，δ<2%"
+          },
+          {
+            "parameter": "VF",
+            "value": "0.640 / 0.705 V",
+            "kind": "典型 / 最大",
+            "conditions": "IF20A，Tj125°C，380µs，δ<2%"
+          },
+          {
+            "parameter": "IR",
+            "value": "140 µA",
+            "kind": "最大保证",
+            "conditions": "VR100V，Tj25°C，5ms，δ<2%"
+          },
+          {
+            "parameter": "IR",
+            "value": "8 / 16 mA",
+            "kind": "典型 / 最大",
+            "conditions": "VR100V，Tj125°C，5ms，δ<2%"
+          },
+          {
+            "parameter": "RθJC",
+            "value": "1°C/W",
+            "kind": "最大",
+            "conditions": "TO-220AB"
+          },
+          {
+            "parameter": "Tj",
+            "value": "175°C",
+            "kind": "额定最大",
+            "conditions": "p.2绝对最大表"
+          }
+        ],
+        "source": "https://www.st.com/resource/en/datasheet/ferd20h100s.pdf",
+        "revision": "DS11526 Rev.4，June 2020",
+        "locator": "p.1端子、p.2绝对额定/静态数据、p.3–4曲线、p.14订货",
+        "structureStatus": "原厂确认FERD技术及实际封装；EP4102545A1仅提供厂商公开实施例，商业产品内部结构未确认。"
+      }
+    ],
+    "references": [
+      {
+        "title": "FERD20H100S field-effect rectifier diode",
+        "url": "https://www.st.com/resource/en/datasheet/ferd20h100s.pdf",
+        "manufacturer": "STMicroelectronics",
+        "revision": "DS11526 Rev.4，June 2020",
+        "locator": "p.1–4，p.14",
+        "scope": "实物封装、端子、额定、静态参数与曲线。"
+      },
+      {
+        "title": "EP4102545A1，Field-effect diode（原始公开专利）",
+        "url": "https://patents.google.com/patent/EP4102545A1/en",
+        "manufacturer": "STMicroelectronics（原始申请人）",
+        "revision": "EP4102545A1，公开2022-12-14",
+        "locator": "Fig.1–2、16–17，详细说明",
+        "scope": "原厂申请公开的自偏置场效应结构；不要视为特定型号真实剖面或保证参数。"
+      }
+    ],
+    "gaps": [
+      "未获得FERD20H100STS具体芯片截面、内部3D和几何/掺杂数据",
+      "专利实施例与型号量产芯片的直接关联未被原厂确认",
+      "未公布该型号trr/Qrr/Irrm/Qc保证值；若要求高速量化必须获取进一步数据"
+    ],
+    "related": [
+      "D02",
+      "D03",
+      "D04",
+      "D05"
+    ]
+  }
 }

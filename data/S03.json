@@ -74,5 +74,386 @@
     "S04",
     "EX14",
     "EX15"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "碳化硅结型场效应管",
+      "SiC JFET",
+      "SiC junction FET",
+      "原生常开JFET"
+    ],
+    "applications": [
+      "固态断路器与过流限制的高压开关级",
+      "指定负栅关断的专用功率变换器",
+      "SiC Cascode内部的高压常开级",
+      "需考虑故障掉电栅偏置的工业直流开关"
+    ],
+    "summary": "SiC JFET利用反偏PN结的耗尽层改变n型沟道有效截面，不是MOS绝缘栅。常开结构在VGS=0可导通，足够负栅压方可关断；若几何使零偏内建耗尽层已封住通道，也可实现常关，但须按明确的原生器件结构/门槛辨别，不把级联外部常关等同原生常关。",
+    "appearance": {
+      "pins": "G、D、S；UJ3N120070K3S 1G、2D、3S，端口与普通三端MOS相似但栅不等效。",
+      "packages": "TO-247-3、四端封装及集成级联内部裸片",
+      "notes": "关断栅压通常要求负电源，具体门极极限和引脚按该型号。"
+    },
+    "structure": [
+      {
+        "region": "n+源",
+        "description": "源端注入电子进入n型沟道。"
+      },
+      {
+        "region": "p+栅区及PN结",
+        "description": "p型栅区对邻近n型通道形成整流结；负栅偏扩大耗尽层，正向过高则可能产生栅结电流。"
+      },
+      {
+        "region": "n型导电窄通道",
+        "description": "有效截面由空间电荷区决定；常开通道在零偏尚有截面。"
+      },
+      {
+        "region": "n−漂移外延",
+        "description": "关断时耗尽区扩展至高压漂移层承压；导通与沟道串联。"
+      },
+      {
+        "region": "n+衬底/背面D",
+        "description": "纵向功率结构从背面漏极接出。"
+      },
+      {
+        "region": "裸JFET反向路径",
+        "description": "不存在传统硅功率MOS的S–D体二极管结构，仍有栅PN结及反向沟道，门偏和连接电位决定路径。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "SiC JFET剖面",
+        "url": "https://www.onsemi.com/download/application-notes/pdf/and90329-d.pdf",
+        "locator": "p1 Fig.1",
+        "caption": "原厂纵向PN栅、n型通道和漂移区示意。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+      },
+      {
+        "title": "栅压与耗尽层调节",
+        "url": "https://www.onsemi.com/download/application-notes/pdf/and90329-d.pdf",
+        "locator": "p1 Fig.2",
+        "caption": "更负门压压缩导电截面，正门偏可能正偏栅结；不将图当实际型号尺寸。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+      },
+      {
+        "title": "UJ3N120070K3S封装端口",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/uj3n120070k3s-d.pdf",
+        "locator": "p1 及尺寸图",
+        "caption": "3引脚原生常开JFET。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+      }
+    ],
+    "working": [
+      {
+        "state": "零栅偏常开",
+        "description": "常开n沟道的零偏耗尽层未封闭通道，适当VDS让传统电流D→S、电子S→D。常关原生设计则可在0V阻断。"
+      },
+      {
+        "state": "门极关断",
+        "description": "对n沟道施加足够负VGS使PN结反偏、空间电荷层扩展并堵住沟道；仍有漏电。"
+      },
+      {
+        "state": "漏端夹断/饱和",
+        "description": "高VDS可使漏端沟道夹断、出现电流饱和；这不是整个器件被栅压关断。"
+      },
+      {
+        "state": "正向增强",
+        "description": "从负关断回至0V打开常开沟道；正门压须受PN结正向电流限制，非MOS纯电容门。"
+      },
+      {
+        "state": "反向端电流",
+        "description": "在沟道开放时可反向导电；栅与内部节点的PN结偏置影响实际路径。不能断言单裸片双向高压阻断。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "V_{DS,max}",
+        "zh": "漏源耐压",
+        "en": "Drain-source voltage",
+        "unit": "V",
+        "meaning": "关断状态下的漏源耐压上限。",
+        "factors": "结温、端电场结构及实际过冲。",
+        "read": "查看绝对最大额定值、击穿的测试电流与栅偏置、推荐母线裕量。",
+        "misconception": "不能把绝对最大值作为推荐连续工作母线或雪崩允许值。"
+      },
+      {
+        "symbol": "I_D / I_{DM}",
+        "zh": "连续/脉冲漏极电流",
+        "en": "Continuous/pulsed drain current",
+        "unit": "A",
+        "meaning": "指定热边界和脉宽下的额定端电流。",
+        "factors": "热阻、壳温、封装载流、占空比、SOA。",
+        "read": "在额定表中核对Tc/Tj、脉宽、SOA和实际动态应力。",
+        "misconception": "封装额定或理论电流均不等于可长期工作峰值。"
+      },
+      {
+        "symbol": "V_{GS(off)} / V_{G(th)}",
+        "zh": "栅关断阈值",
+        "en": "Gate cutoff/threshold voltage",
+        "unit": "V",
+        "meaning": "按规定小漏电流定义耗尽控制的门槛；常开n沟道通常为负。",
+        "factors": "通道宽度、掺杂、温度、漏极偏置、门槛电流定义。",
+        "read": "阅读负门压范围及VDS、ID；保证高温/分布均能关断。",
+        "misconception": "输出曲线漏端夹断不是门极关断；零偏一般不能关断常开器件。"
+      },
+      {
+        "symbol": "V_{GS} / I_G",
+        "zh": "栅结电压与电流",
+        "en": "Gate junction voltage/current",
+        "unit": "V / mA",
+        "meaning": "PN栅反偏和正偏极限；正偏时可能导通。",
+        "factors": "门偏、温度、PN结漏电及回路尖峰。",
+        "read": "检查绝对最大、推荐负关断门压、门极泄漏和正向驱动条件。",
+        "misconception": "不套正18V SiC MOSFET栅驱动。"
+      },
+      {
+        "symbol": "R_{DS(on)}",
+        "zh": "导通电阻",
+        "en": "On-state drain-source resistance",
+        "unit": "mΩ",
+        "meaning": "指定门压及电流下的端子电阻。",
+        "factors": "沟道、JFET区、漂移层、接触、温度与封装。",
+        "read": "核实典型/最大值和指定VGS、ID、结温，再看温度曲线。",
+        "misconception": "低温或典型值不是全部运行场景的保证。"
+      },
+      {
+        "symbol": "Q_g / Q_{gd}",
+        "zh": "总栅电荷/米勒电荷",
+        "en": "Total gate charge / gate-drain charge",
+        "unit": "nC",
+        "meaning": "指定开关轨迹中驱动器须搬运的电荷及其中的米勒段。",
+        "factors": "母线、负载、门压、寄生与门漏电容。",
+        "read": "以Qg曲线和相应VDS、ID、目标驱动电压为条件；比较同工况。",
+        "misconception": "总Qg不是电容常数，也不等于全部开关损耗。"
+      },
+      {
+        "symbol": "C_{oss}, Q_{oss}, E_{oss}",
+        "zh": "输出电容、输出电荷、储能",
+        "en": "Output capacitance, output charge, stored energy",
+        "unit": "pF / nC / µJ",
+        "meaning": "输出端非线性电容、电荷/储能的不同描述；数据随端电压变化。",
+        "factors": "耗尽区、电压、结构、温度、测量法。",
+        "read": "分别寻找C-V、Q-V、E-V曲线及栅状态；三者不能用一点的Coss直接替代。",
+        "misconception": "不能因为Qrr为零就把Qoss或换流损耗视作零。"
+      },
+      {
+        "symbol": "I_{DSS}",
+        "zh": "零栅偏电流/漏电定义",
+        "en": "Zero-gate drain current",
+        "unit": "A 或 µA",
+        "meaning": "符号在JFET可能指0 V栅偏的导通电流，仍须区分指定截止条件漏电。",
+        "factors": "VDS、Tj、沟道结构及具体参数定义。",
+        "read": "看参数名与测试条件；不可跨型号仅同比I_DSS符号。",
+        "misconception": "不能把常开JFET的零偏导通电流当普通MOS关断漏电。"
+      },
+      {
+        "symbol": "V_{SD}",
+        "zh": "反向压降",
+        "en": "Source-drain conduction voltage",
+        "unit": "V",
+        "meaning": "逆向端电压与沟道/门结电位决定的反向导电。",
+        "factors": "门源电压、结温、反向电流、内部连接。",
+        "read": "看原厂第三象限I-V及允许的栅结电流。",
+        "misconception": "无硅式MOS体二极管不保证全偏置下零恢复或双向阻断。"
+      },
+      {
+        "symbol": "E_{on}, E_{off}",
+        "zh": "开通/关断能量",
+        "en": "Turn-on / turn-off energy",
+        "unit": "µJ",
+        "meaning": "指定双脉冲条件下一次开关过渡的能量。",
+        "factors": "母线、负载、电感、温度、门阻、共源电感、对管与死区。",
+        "read": "按原厂E-I/E-Rg曲线及测试条件阅读，软开关不能直接套用硬开关图。",
+        "misconception": "不是恒定损耗，也不是Eoss或Qg的同义词。"
+      },
+      {
+        "symbol": "t_{SC} / SOA",
+        "zh": "短路耐受与安全工作区",
+        "en": "Short-circuit withstand / safe operating area",
+        "unit": "µs / A,V",
+        "meaning": "指定母线、栅压、温度等条件的故障耐受范围。",
+        "factors": "沟道电流密度、温度、保护速度、封装。",
+        "read": "仅采用原厂明确给出的实验条件/保证值，未给出时视为未验证。",
+        "misconception": "SiC/GaN宽禁带材料不意味着通用短路耐量。"
+      },
+      {
+        "symbol": "T_j / R_{θJC}",
+        "zh": "结温/结壳热阻",
+        "en": "Junction temperature / junction-to-case thermal resistance",
+        "unit": "°C / K/W",
+        "meaning": "芯片允许结温与规定热流路径的温差关系。",
+        "factors": "封装、界面热阻、散热路径、瞬态热容。",
+        "read": "同时看绝对最大Tj、RθJC/瞬态Zθ、实际壳温定义和降额条件。",
+        "misconception": "不是环境温度，也不能直接把任意RθJA套到不同PCB。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "转移特性",
+        "description": "用负门压的转移曲线和额定关断条件确定零偏模式；阈值随温度变化。",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/uj3n120070k3s-d.pdf",
+        "locator": "Fig.6 Transfer characteristics"
+      },
+      {
+        "title": "导通电阻温度及电流依赖",
+        "description": "Rds在0V门压定义，热态不能沿用室温。",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/uj3n120070k3s-d.pdf",
+        "locator": "Fig.7–8"
+      },
+      {
+        "title": "PN栅物理",
+        "description": "栅结耗尽与正门偏电流说明直接驱动的边界。",
+        "source": "https://www.onsemi.com/download/application-notes/pdf/and90329-d.pdf",
+        "locator": "p1 Fig.1–2"
+      }
+    ],
+    "strengths": [
+      "PN结控制不依赖高压器件MOS栅氧。",
+      "纵向漂移层可适配高耐压、单极性功率通道。",
+      "常开结构无需正栅压即可导通，可作特定故障限流或级联内部高压开关。"
+    ],
+    "limitations": [
+      "零偏常开型号掉电默认仍可能导通，启动/故障安全需要独立电源与时序策略。",
+      "负关断裕量与正向栅结电流必须核实。",
+      "导通/饱和、门极关断不能混为一谈；体二极管等效图不可直接照搬。",
+      "原生常关SiC JFET并非所有高压JFET产品的默认模式。"
+    ],
+    "failures": [
+      {
+        "symptom": "驱动失电时误导通",
+        "cause": "常开通路在VGS≈0仍存在，负压不足导致无法关断",
+        "sensitive": "负栅电源、VGS(off)、UVLO、上电时序"
+      },
+      {
+        "symptom": "门极异常发热/漏电",
+        "cause": "栅结过正偏或反向击穿",
+        "sensitive": "VGSS、IG、尖峰"
+      },
+      {
+        "symptom": "关不断或损耗超预期",
+        "cause": "仅根据典型曲线选择负关断值/零偏Rds",
+        "sensitive": "VGS(th)散布、温度、工况"
+      },
+      {
+        "symptom": "反向应力异常",
+        "cause": "误按MOS体二极管模型理解裸JFET",
+        "sensitive": "栅结电位、反向I-V、内部连接"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "器件",
+        "结构和载流",
+        "栅控与零偏",
+        "反向路径",
+        "特点与用途"
+      ],
+      "rows": [
+        [
+          "原生常开SiC JFET",
+          "PN栅和耗尽沟道",
+          "零偏开，负门压关",
+          "反向沟道，注意PN栅",
+          "专用限流/级联内部级"
+        ],
+        [
+          "原生常关JFET",
+          "零偏耗尽完全的窄通道",
+          "门槛/门流须原厂明确",
+          "依实际栅结和结构",
+          "不以级联产品替代原生型号"
+        ],
+        [
+          "SiC Cascode",
+          "HV常开JFET+LV常关Si MOS",
+          "外门零偏关",
+          "LV硅体二极管+JFET",
+          "常用单一门极外接口"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "onsemi",
+        "part": "UJ3N120070K3S",
+        "package": "TO247-3 Case 340AK",
+        "specs": [
+          {
+            "parameter": "VDS",
+            "value": "1200 V",
+            "kind": "绝对最大值",
+            "conditions": "额定表"
+          },
+          {
+            "parameter": "VGSS",
+            "value": "−20～+3 V",
+            "kind": "绝对最大值",
+            "conditions": "直流栅极，非推荐工作值"
+          },
+          {
+            "parameter": "RDS(on)",
+            "value": "70 mΩ typ；90 mΩ max",
+            "kind": "典型/最大值",
+            "conditions": "VGS=0 V，ID=10 A，Tj=25°C"
+          },
+          {
+            "parameter": "VG(th)",
+            "value": "−14～−6 V；−11.5 V typ",
+            "kind": "最小/最大/典型",
+            "conditions": "VDS=5 V，ID=35 mA"
+          },
+          {
+            "parameter": "Qg",
+            "value": "116 nC",
+            "kind": "典型值",
+            "conditions": "VDS=800 V，ID=25 A，VGS −18→0 V"
+          },
+          {
+            "parameter": "Qgd",
+            "value": "63 nC",
+            "kind": "典型值",
+            "conditions": "同Qg条件"
+          }
+        ],
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/uj3n120070k3s-d.pdf",
+        "revision": "Rev.3，2025-06",
+        "locator": "pp1–3 电气/绝对最大值",
+        "structureStatus": "原厂常开JFET；AND90329为技术示意，不是该裸片真实显微图。"
+      }
+    ],
+    "references": [
+      {
+        "title": "UJ3N120070K3S datasheet",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/uj3n120070k3s-d.pdf",
+        "manufacturer": "onsemi",
+        "revision": "Rev.3，2025-06",
+        "locator": "pp1–3及Fig.6–8",
+        "scope": "器件端口数据/模式"
+      },
+      {
+        "title": "SiC JFET技术说明",
+        "url": "https://www.onsemi.com/download/application-notes/pdf/and90329-d.pdf",
+        "manufacturer": "onsemi",
+        "revision": "AND90329/D Rev.1，2025-02",
+        "locator": "p1 Fig.1–2",
+        "scope": "栅结与耗尽层"
+      },
+      {
+        "title": "Cascode结构",
+        "url": "https://www.onsemi.com/download/application-notes/pdf/and90328-d.pdf",
+        "manufacturer": "onsemi",
+        "revision": "AND90328/D Rev.2，2025-05",
+        "locator": "p1 Fig.1–2",
+        "scope": "区分原生常开和外部常关"
+      }
+    ],
+    "gaps": [
+      "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。",
+      "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。",
+      "本轮未核得公开且明确为单片原生常关SiC JFET的量产型号及规格书，不以Cascode或MOSFET伪作案例。"
+    ],
+    "related": [
+      "S01",
+      "S02",
+      "S04",
+      "N02"
+    ]
+  }
 }

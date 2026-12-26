@@ -60,5 +60,451 @@
     "I03",
     "I04",
     "P01"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "RB-IGBT",
+      "Reverse-Blocking IGBT",
+      "Reverse Blocking Insulated Gate Bipolar Transistor",
+      "逆阻 IGBT",
+      "反向阻断 IGBT",
+      "双极性电压阻断 IGBT",
+      "逆耐压 IGBT"
+    ],
+    "applications": [
+      "光伏逆变器的 T 型三电平中点钳位开关：两只 RB 反向并联构成双向可控 AC 开关。",
+      "储能 PCS 和 UPS 的 T 型三电平桥臂中点路径；降低传统 IGBT 与串联阻断二极管组合的额外通态压降。",
+      "矩阵变换器的双向开关单元：由正反向各自具有阻断能力的器件组合实现电压/电流象限要求。",
+      "工业变频、风电变换的多电平逆变级中性点钳位位置；选型需同时考察正负阻断和换流。"
+    ],
+    "summary": "逆阻型 IGBT（Reverse-Blocking Insulated Gate Bipolar Transistor, RB-IGBT）除通常的正向关断电压外，还具有原厂明确额定的反向阻断能力。典型富士电机 RB-IGBT 在非穿通纵向结构基础上增加后侧结周边 p+ 隔离区域，抑制芯片切割边缘反向漏电。RB≠RC：单个 RB 的导通方向仍为 C→E；两只方向相反的 RB 可组成双向可控开关。",
+    "appearance": {
+      "pins": "单片 G、C、E。C→E 为门控开关的传统电流正向；反向电压为 E 相对 C 为正。富士 4MBI300VG-120R-50 为 M403 三电平单桥臂模块，具有 P/N 直流母线、M 中性点、U 输出及各芯片 G/E 辅助端。内部 RB T3/T4 的编号按该 PDF Figure/内部原理图，不能套用其他版本产品页面编号。",
+      "packages": "分立 IGBT 可采用常见功率封装，多个 RB 和主开关可集成专用 T 型三电平模块，例如 M403（110×80 mm）。",
+      "notes": "不能仅看普通 IGBT、反并二极管或双向箭头的符号认定 RB，需要原厂 VPRM/反向阻断数据与内部接线。模块型号是多个独立开关的组合而非单片 RB 的商品名。"
+    },
+    "structure": [
+      {
+        "region": "正向 IGBT 元胞的 G、n+ 发射区与 p 体区",
+        "description": "门极依旧通过绝缘栅控制 n 沟道，正向 C→E 同时受电子/空穴电导调制。"
+      },
+      {
+        "region": "n− 漂移区和后侧 p 型集电极 PN 结",
+        "description": "正向关断时以相应主结承担阻断；反向偏置时需要后侧 PN 结承担反向电场，对漂移区厚度和反向终端都有要求。"
+      },
+      {
+        "region": "p+ 隔离区",
+        "description": "富士原厂截面示意的关键：靠芯片侧缘布置 p+ 隔离，使阻断电场与锯切产生的晶体缺陷边缘分离，抑制高反向漏电。此为特定技术示例，其他原厂实际边缘路线可能不同。"
+      },
+      {
+        "region": "边缘终端与钝化",
+        "description": "正、反两个电压极性都需受控的边缘场分布；普通 NPT 虽有后侧结，却未必特别设计侧面隔离。"
+      },
+      {
+        "region": "无反并钳位二极管的 RB 芯片端口",
+        "description": "为了保留反向阻断能力，不将普通反并二极管跨接在单个 RB 元件的 C、E 两端；特定混合模块中主开关另有其自由轮二极管，不表示 RB 芯片也有。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "逆阻型芯片与普通芯片截面比较",
+        "url": "https://www.fujielectric.com/products/semiconductor/cn/model/power_modules/igbt/application/box/doc/pdf/MT5F30875/MT5F30875_C.pdf",
+        "locator": "p.6 Figure 3.1（以原图面板标题为准）",
+        "caption": "原厂用 p+ 隔离区域抑制侧边缺陷导致的反向漏电；图中的结构针对富士技术路线。"
+      },
+      {
+        "title": "RB 漏电载流子路径及栅偏置影响",
+        "url": "https://www.fujielectric.com/products/semiconductor/cn/model/power_modules/igbt/application/box/doc/pdf/MT5F30875/MT5F30875_C.pdf",
+        "locator": "p.8–9 Figures 4.1–4.3",
+        "caption": "施加反向电压时的载流子生成、偏置对泄漏的影响，注意反向泄漏不等价于主导通。"
+      },
+      {
+        "title": "M403 模块外观与内部接线",
+        "url": "https://www.fujielectric.com/products/semiconductor/cn/model/power_modules/igbt/application/box/doc/pdf/MT5F30875/MT5F30875_C.pdf",
+        "locator": "p.4–5 Figure 2.1、2.2",
+        "caption": "P/N/M/U 端口及两个中点钳位 RB 反向并联的实际连接。"
+      },
+      {
+        "title": "代表模块封装与回路图",
+        "url": "https://americas.fujielectric.com/files/4MBI300VG-120R-50.pdf",
+        "locator": "p.10 Outline Drawings / Equivalent Circuit Schematic",
+        "caption": "特定 T 型单桥臂模块；T3、T4 为逆阻单元，不能将其额定与主开关 T1、T2 混用。"
+      }
+    ],
+    "working": [
+      {
+        "state": "正向阻断 C 对 E 为正",
+        "description": "门极关断、正向结耗尽，仍由 IGBT 纵向结构承担通常 VCES 正向阻断电压。"
+      },
+      {
+        "state": "开通与正向通态 C→E",
+        "description": "门极充电形成沟道；电子由 E 注入，空穴从 C 注入，漂移区建立电导调制。通态压降和关断损耗仍是 IGBT 关键指标。"
+      },
+      {
+        "state": "关断",
+        "description": "撤去门驱动后沟道关闭，少子扫出/复合形成拖尾；不因存在反向阻断能力而消除。"
+      },
+      {
+        "state": "反向阻断 E 对 C 为正",
+        "description": "后侧 PN 结及特殊终端承受反向电场，反向支路只剩泄漏或瞬态恢复。富士特定 RB 即使正门偏置也可降低反向漏电，但并非建立任意 E→C 门控反向导通。"
+      },
+      {
+        "state": "反向恢复及双向组合",
+        "description": "正向导通后若转入反向阻断，漂移区少子清除可产生类似二极管恢复的反向电流；双向开关由两只 RB 反向并联，向哪个方向导电由相应正向偏置的 RB 及其栅控制。"
+      },
+      {
+        "state": "T 型中点路径",
+        "description": "专用四开关模块的主开关把输出连接到正/负母线，两个反并 RB 构成中点支路实现 U 与 M 间两种电流方向的钳位/断开。不同产品号的 T 单元编号可能不同，读取原厂内部接线。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VCES / V(BR)CES",
+        "zh": "集电极-发射极阻断/击穿电压",
+        "en": "Collector-emitter voltage / breakdown voltage",
+        "unit": "V",
+        "meaning": "关断且栅极按规定偏置时，C 相对 E 为正的阻断能力；击穿电压为规定微小集电极电流时的最低值。",
+        "factors": "漂移区厚度与掺杂、缓冲或场截止层、边缘终端、结温。",
+        "read": "额定极限与击穿试验条件分读，核对 VGE、IC、Tj，观察低温特性及开关尖峰。",
+        "misconception": "正向耐压不代表 E 对 C 的反向耐压，也不是可长期运行的母线建议值。"
+      },
+      {
+        "symbol": "IC / ICM",
+        "zh": "连续/脉冲集电极电流",
+        "en": "Continuous / pulsed collector current",
+        "unit": "A",
+        "meaning": "在指定壳温和最大结温下的电流边界，脉冲值另受脉宽、热阻和安全工作区限制。",
+        "factors": "芯片面积、导通压降、热路径、封装互连与环境。",
+        "read": "同时查看 TC、TJmax 及脉冲脚注；注意额定电流等级与 25℃ 理想壳温极限不同。",
+        "misconception": "不是恒流保护设定值，也不能把 IC 和 ICM 或模块全电流互换。"
+      },
+      {
+        "symbol": "VGE / VGES",
+        "zh": "栅极-发射极电压",
+        "en": "Gate-emitter voltage",
+        "unit": "V",
+        "meaning": "栅极相对发射极的电压控制 MOS 沟道，绝缘栅限制其最大电场。",
+        "factors": "栅氧厚度、驱动源阻抗、封装共发射极电感、Miller 耦合。",
+        "read": "区分推荐驱动偏置、稳态绝对最大值和限时脉冲值；以器件 E 或指定辅助 E 为基准。",
+        "misconception": "不能把绝对最大 VGE 当推荐常用驱动电压。"
+      },
+      {
+        "symbol": "VGE(th)",
+        "zh": "栅极阈值电压",
+        "en": "Gate-emitter threshold voltage",
+        "unit": "V",
+        "meaning": "达到手册中指定微小 IC 时的 VGE；只说明沟道开始形成。",
+        "factors": "温度、阈值工艺、栅氧和偏置老化。",
+        "read": "看 VCE=VGE 等测试接线及 IC 定义；比较三温最小、典型、最大值。",
+        "misconception": "达到阈值不等于额定电流下已充分导通。"
+      },
+      {
+        "symbol": "VCE(sat)",
+        "zh": "集电极-发射极饱和压降",
+        "en": "Collector-emitter saturation voltage",
+        "unit": "V",
+        "meaning": "在门极充足驱动和规定集电极电流时的通态压降，包含结压降、沟道及电导调制后的漂移区压降。",
+        "factors": "注入效率、载流子寿命、漂移区厚度、栅压、结温和电流密度。",
+        "read": "看静态表及 IC-VCE、VCE(sat)-Tj 曲线，区分芯片与封装端子测值。",
+        "misconception": "不是一个与电流无关的固定电压，也不能直接套 MOSFET 的 RDS(on) 模型。"
+      },
+      {
+        "symbol": "Qg / Qgc",
+        "zh": "总栅电荷 / 栅-集电极电荷",
+        "en": "Total / gate-collector gate charge",
+        "unit": "nC 或 µC",
+        "meaning": "为改变栅电位及集电极电压需送入或移出的电荷，Qgc 对应主要 Miller 阶段。",
+        "factors": "栅面积、栅结构、栅-集电极电容、电压摆幅、测试 VCE/IC。",
+        "read": "读门电荷曲线与相同栅压摆幅的 Qg；Qgc 不是所有驱动电荷。",
+        "misconception": "仅看输入电容或 VGE(th) 不能确定完整动态驱动能力。"
+      },
+      {
+        "symbol": "Eon / Eoff",
+        "zh": "开通/关断损耗能量",
+        "en": "Turn-on / turn-off switching energy",
+        "unit": "µJ 或 mJ",
+        "meaning": "开关事件中 C-E 电压与电流同时存在所形成的耗散能量；Eoff 可含关断尾电流。",
+        "factors": "母线电压、电流、结温、载流子存储、门极电阻、杂散电感以及换流二极管。",
+        "read": "核对动态测试电路、VCC、IC、Rg、VGE、Tj 和积分口径，尤其确认 Eon 是否包含对侧二极管恢复电流引起的 IGBT 耗散。",
+        "misconception": "不同测试条件的典型能量不能直接排优劣；不要简单重复计入已包含的恢复分量。"
+      },
+      {
+        "symbol": "RBSOA",
+        "zh": "反偏安全工作区",
+        "en": "Reverse-biased safe operating area",
+        "unit": "V / A",
+        "meaning": "关断时芯片承受 C-E 正电压及尚未消失的正向集电极电流的允许区域。",
+        "factors": "关断栅压、Rg、杂散电感、芯片终端、电流集中、Tj。",
+        "read": "查 RBSOA/SSOA 图及脚注，注意脉冲限制和工作温度。",
+        "misconception": "Reverse-biased 指关断时栅结/控制状态；不代表器件具有反向 C-E 耐压。"
+      },
+      {
+        "symbol": "SCSOA / tSC",
+        "zh": "短路安全工作区/耐受时间",
+        "en": "Short-circuit safe operating area / withstand time",
+        "unit": "V / A / µs",
+        "meaning": "指定高压短路条件下受器件自身电流及瞬态温升限制的耐受能力。",
+        "factors": "VGE、短路电流、直流母线/峰值电压、初始 Tj 与局部热容量。",
+        "read": "仅使用指定母线、栅压、Tj 和短路类型的正式额定/保证值；未列出时视为未保证。",
+        "misconception": "不是正常重复工作的时间，也不能从 RBSOA 或额定电流推算。"
+      },
+      {
+        "symbol": "Rth(j-c) / Zth(j-c)",
+        "zh": "结-壳热阻/瞬态热阻抗",
+        "en": "Junction-to-case thermal resistance / transient thermal impedance",
+        "unit": "K/W",
+        "meaning": "稳态及随脉冲时间变化的热传递指标，温差基准位于器件结与规定壳面。",
+        "factors": "芯片厚度面积、焊层、底板、热路径、热耦合、封装。",
+        "read": "分辨 IGBT 芯片与二极管的各自热阻，辨认 Zth 的单次/重复脉冲条件。",
+        "misconception": "绝不能把 Rth(j-c) 等同于装到散热器后的完整结-环境热阻。"
+      },
+      {
+        "symbol": "ICES / IGES",
+        "zh": "集电极截止/栅极漏电流",
+        "en": "Collector cut-off / gate-emitter leakage current",
+        "unit": "µA / nA",
+        "meaning": "集电极阻断时的泄漏与栅氧相关漏电是两种不同电流。",
+        "factors": "结温、阻断电压、边缘终端、栅氧完整性和污染。",
+        "read": "分别查看对应偏置条件和保证最大值，注意温度尤其影响 ICES。",
+        "misconception": "不能用 ICES 推断驱动的稳态输出能力，也不能把反向漏电误作续流电流。"
+      },
+      {
+        "symbol": "VPRM / VEC",
+        "zh": "重复峰值反向阻断电压",
+        "en": "Repetitive peak reverse voltage",
+        "unit": "V",
+        "meaning": "器件发射极为正、集电极为负时允许运行规定的外部反向电压。",
+        "factors": "集电极 PN 结、侧边隔离工艺、电场、温度、栅偏置。",
+        "read": "RB 产品必须有正式反向额定表及反向 I-V 证据；富士例用 VPRM，不能从 VCES 数值推导。",
+        "misconception": "RBSOA 中的‘反偏’不是这项电气额定值；没有明确 VPRM/反向耐压规格的普通IGBT不能按此使用。"
+      },
+      {
+        "symbol": "IREV / IECS",
+        "zh": "反向阻断漏电流",
+        "en": "Reverse blocking leakage current",
+        "unit": "µA 或 mA",
+        "meaning": "E 为正、C 为负时未击穿的漏电流；不同原厂的符号可能不同。",
+        "factors": "后侧结和边缘缺陷、结温、反向偏置、栅电位。",
+        "read": "必须核对符号及电压极性；部分资料仅给曲线，未知最大值不可编造。",
+        "misconception": "反向阻断力强不等于漏电恒为零，也不代表具有可控反向导通通路。"
+      },
+      {
+        "symbol": "trr / Err",
+        "zh": "反向恢复时间/能量",
+        "en": "Reverse recovery time/energy in RB-IGBT recovery mode",
+        "unit": "ns 或 µs / mJ",
+        "meaning": "某些 RB 芯片经正向载流子注入后承受反向电压时，清除存储电荷产生的反向恢复。",
+        "factors": "先前 IC、换流方向、Tj、栅偏置、di/dt、杂散电感。",
+        "read": "读 RF/Recovery 模式的原厂电路和波形，区分同模块单独 FWD 的 trr 与 RB 自身恢复模式。",
+        "misconception": "RB没有反并续流二极管不代表零恢复或任意换流安全。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "正反向阻断 I-V 特性",
+        "description": "横轴 VCE、纵轴集电极电流/泄漏。原厂 Figure 3.2 对比普通 NPT 与 RB 芯片，后者可在所示条件中同时阻断正负电压，普通 NPT 无充分反向耐压。RB 某些门偏置状态下的漏电有变化，不能把一个条件推广为所有温度额定。",
+        "source": "https://www.fujielectric.com/products/semiconductor/cn/model/power_modules/igbt/application/box/doc/pdf/MT5F30875/MT5F30875_C.pdf",
+        "locator": "p.7 Figure 3.2"
+      },
+      {
+        "title": "导通、关断与串联二极管的取舍",
+        "description": "Figure 3.3 的横纵轴为通态压降与 Eoff 技术取舍，比较 RB 芯片和 IGBT 串联阻断二极管的组合；未串入额外二极管有减少通态压降的可能，但仍需 RB 自身的反向规格及动态。",
+        "source": "https://www.fujielectric.com/products/semiconductor/cn/model/power_modules/igbt/application/box/doc/pdf/MT5F30875/MT5F30875_C.pdf",
+        "locator": "p.7 Figure 3.3"
+      },
+      {
+        "title": "反向泄漏和门偏置",
+        "description": "原厂在反向场下分别展示门极无偏和正门压的区域载流子分布及 I-V，其特定 RB 的正栅偏可降低反向漏电。关注 VCE 极性与曲线门极条件，不将图上的反向漏电作导通额定。",
+        "source": "https://www.fujielectric.com/products/semiconductor/cn/model/power_modules/igbt/application/box/doc/pdf/MT5F30875/MT5F30875_C.pdf",
+        "locator": "p.8–9 Figure 4.1–4.3"
+      },
+      {
+        "title": "换流和安全区",
+        "description": "Figure 13.3、13.4 显示特定 RB 发生反向恢复的波形，说明反向阻断与零恢复不是同一特性。模块规格书另给出 RB 的关断 RBSOA 和反向恢复耐受图，须核对 T3/T4 的对应范围。",
+        "source": "https://www.fujielectric.com/products/semiconductor/cn/model/power_modules/igbt/application/box/doc/pdf/MT5F30875/MT5F30875_C.pdf",
+        "locator": "p.24 Figure 13.3、13.4"
+      },
+      {
+        "title": "RB 与 FWD 恢复能力的区别",
+        "description": "具体模块原厂数据表中的 Figure/曲线以峰值反向恢复电压和电流表示允许边界，主开关 FWD 与中点 RB 的允许范围不同。另有 RBSOA 图，不代表反向阻断额定本身。",
+        "source": "https://americas.fujielectric.com/files/4MBI300VG-120R-50.pdf",
+        "locator": "p.9 RBSOA / Reverse recovery withstand capability for FWD, RB-IGBT"
+      }
+    ],
+    "strengths": [
+      "单个 RB 可在原厂规定的正负端电压范围内关断阻断，且保有绝缘栅控制的正向开关。",
+      "两只 RB 反向并联可构成双向可控功率开关，T 型中点钳位可少用串联反向阻断二极管，降低附加导通路径压降。",
+      "专门的边缘隔离工艺增强反向耐压，有利于多电平和直接 AC 变换等需要反向阻断的场景。"
+    ],
+    "limitations": [
+      "一个 RB 元件并不是双向受控导通；需要相反方向的第二元件才能形成两方向可控的路径。",
+      "逆阻功能不是零漏电、零尾流或零恢复；VPRM、正向额定、栅偏置与实际换流 SOA 均要分读。",
+      "专用后侧及边缘终端有结构成本，器件与模块选择范围不同于普通 FS/RC。",
+      "把普通反并二极管跨接在单个 RB 两端将钳位其反向电压并破坏所需反向阻断功能。"
+    ],
+    "failures": [
+      {
+        "symptom": "反压下泄漏增大或芯片边缘击穿",
+        "cause": "反压、结温、门偏置或器件终端超出规定条件，切割边缘缺陷和电场集中引起漏电与局部失效。",
+        "sensitive": "p+ 隔离结构、反向结、边缘终端"
+      },
+      {
+        "symptom": "三电平中点钳位换流尖峰或母线贯通",
+        "cause": "两方向开关及主桥的状态交错、反向恢复、杂散电感使电流与电压超出允许范围。",
+        "sensitive": "RB 单元、主开关、模块换流环路"
+      },
+      {
+        "symptom": "假定反向开通而选错器件导致电路不导通",
+        "cause": "将 RB 当 RC，用单个 RB 承载 E→C 续流；它实际需要反向阻断而非大电流反向通道。",
+        "sensitive": "反向功率路径、模块内部连接"
+      },
+      {
+        "symptom": "正向短路或驱动损坏",
+        "cause": "RB 仍为 IGBT，短路瞬态热集中、Miller 耦合、栅氧过应力仍会造成失效。",
+        "sensitive": "栅氧、元胞、引出电极"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "反向能力（独立于纵向/栅极结构）",
+        "正向控制路径",
+        "反向 E→C",
+        "反向阻断",
+        "用途"
+      ],
+      "rows": [
+        [
+          "普通 IGBT（裸开关）",
+          "G 控制 MOS 沟道并调制双极注入",
+          "无本征可控反向导电路径",
+          "通常没有额定的高反向阻断，须看手册",
+          "单向功率开关"
+        ],
+        [
+          "普通 IGBT + 反并 FWD",
+          "同上，二极管为单独芯片或外部件",
+          "二极管受正向偏置自行导通",
+          "外端受反并二极管钳位，不能作高压双向阻断",
+          "PWM 半桥/全桥续流"
+        ],
+        [
+          "RC-IGBT",
+          "G 控制 IGBT 正向路径；部分产品有门偏置影响二极管特性",
+          "同一硅芯片的集成反向二极管自行导通",
+          "不具有 RB 功能",
+          "体积受限驱动、谐振功率开关"
+        ],
+        [
+          "RB-IGBT",
+          "G 控制 C→E；带反向阻断结和特殊终端",
+          "不将 E→C 当额定导电方向，反向只有漏电及瞬态恢复",
+          "在明确的 VPRM/反向额定范围内能够阻断",
+          "双向开关组合、T型三电平中点钳位"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "Fuji Electric（富士电机）",
+        "part": "4MBI300VG-120R-50",
+        "package": "M403（110×80 mm），T 型单桥臂 4-in-1 模块",
+        "specs": [
+          {
+            "parameter": "RB 单元 VCES",
+            "value": "600 V",
+            "kind": "绝对最大额定",
+            "conditions": "p.1；数据表 T3/T4，各 RB 正向阻断额定"
+          },
+          {
+            "parameter": "RB 单元 VPRM",
+            "value": "600 V",
+            "kind": "绝对最大额定",
+            "conditions": "p.1；数据表 T3/T4，重复峰值反向阻断电压"
+          },
+          {
+            "parameter": "RB 单元 IC",
+            "value": "300 A",
+            "kind": "绝对最大额定",
+            "conditions": "p.1；数据表 T3/T4，连续 TC=80℃"
+          },
+          {
+            "parameter": "RB 单元 VGES",
+            "value": "±20 V",
+            "kind": "绝对最大额定",
+            "conditions": "p.1；数据表 T3/T4 栅极-发射极"
+          },
+          {
+            "parameter": "RB 单元 VCE(sat)（芯片）",
+            "value": "2.45 / 2.80 V",
+            "kind": "典型 / 最大保证",
+            "conditions": "p.2；T3/T4，IC=300A，VGE=15V，Tj=25℃"
+          },
+          {
+            "parameter": "RB 单元 VCE(sat)（端子）",
+            "value": "2.55 / 2.95 V",
+            "kind": "典型 / 最大保证",
+            "conditions": "p.2；T3/T4，同 IC/VGE/Tj，端子数据含内部互连压降"
+          },
+          {
+            "parameter": "主 IGBT VCES / IC",
+            "value": "1200 V / 300 A",
+            "kind": "绝对最大额定",
+            "conditions": "p.1；T1/T2，IC 连续 TC=80℃。仅用于辨别模块其他部分，绝不能套作 RB 反向额定。"
+          },
+          {
+            "parameter": "模块 Viso",
+            "value": "2500 VAC",
+            "kind": "绝对最大额定",
+            "conditions": "p.1；1min，端子短接对铜底板，非半导体 C-E 耐压"
+          }
+        ],
+        "source": "https://americas.fujielectric.com/files/4MBI300VG-120R-50.pdf",
+        "revision": "7769d，2014-03",
+        "locator": "p.1–2（绝对额定、静态参数），p.9–10 曲线及接线；配套应用手册 p.4–9",
+        "structureStatus": "原厂数据手册明确同封装的普通 IGBT 为 T1/T2，RB 芯片为 T3/T4；富士 MT5F30875 说明 NPT 基础和 p+ 隔离技术。确切元胞、栅形、掺杂未披露。"
+      }
+    ],
+    "references": [
+      {
+        "title": "RB-IGBT 三电平模块应用手册",
+        "url": "https://www.fujielectric.com/products/semiconductor/cn/model/power_modules/igbt/application/box/doc/pdf/MT5F30875/MT5F30875_C.pdf",
+        "manufacturer": "富士电机 Fuji Electric",
+        "revision": "MT5F30875，版本1.3，2015-08",
+        "locator": "p.4–9、p.23–24",
+        "scope": "实际模块、中点支路、反向阻断边缘结构、门压影响和反向恢复波形。"
+      },
+      {
+        "title": "4MBI300VG-120R-50 原厂规格书",
+        "url": "https://americas.fujielectric.com/files/4MBI300VG-120R-50.pdf",
+        "manufacturer": "Fuji Electric",
+        "revision": "7769d，2014-03",
+        "locator": "p.1–2、p.9–10",
+        "scope": "RB 与普通 IGBT 的分区额定、端子/芯片压降、封装及接线。"
+      },
+      {
+        "title": "IGBT Technical Overview (APT0408)",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+        "manufacturer": "APT（现 Microchip）",
+        "revision": "2004-11-29",
+        "locator": "p.2、p.5",
+        "scope": "普通 IGBT 电导调制及经典 NPT 纵向结构理解；不可作为 RB 反向额定依据。"
+      }
+    ],
+    "gaps": [
+      "无可确认许可的型号真实芯片剖面/内部三维照片；本页仅提供原厂静态图及图号链接。",
+      "具体元胞掺杂、寿命控制参数、热循环失效阈值等为工艺细节，原厂未在引用手册披露。",
+      "代表型号为包含两个 RB 芯片的实际模块，未得到经查证的单片分立 RB 料号，不编造独立芯片编号。",
+      "未将富士官网其他版本编号与2014年 PDF 混用；不同版本图纸可能不同，引用页内按此手册编号。",
+      "原厂反向泄漏/恢复曲线未转录为数值数据库；其值与具体门偏置、温度、换流条件关联。"
+    ],
+    "related": [
+      "I01",
+      "I02",
+      "I03",
+      "I04",
+      "P01",
+      "P02",
+      "P04"
+    ]
+  }
 }

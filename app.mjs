@@ -45,7 +45,7 @@ theme();
 async function get(path){const r=await fetch(path);if(!r.ok)throw Error('读取失败：'+path);return r.json()}
 function row(id){return catalog.items.find(x=>x.id===id)}
 function withApplications(d){
- const uses=applications[d.id]||d.profile?.applications||d.example?.use||'';
+ const uses=!isMosfet(d.id)&&Array.isArray(d.powerKnowledge?.applications)&&d.powerKnowledge.applications.length?d.powerKnowledge.applications.join('、'):applications[d.id]||d.profile?.applications||d.example?.use||'';
  return {...d,applications:uses,profile:d.profile?{...d.profile,applications:uses}:d.profile};
 }
 function getDetail(i){if(!loaded.has(i))loaded.set(i,get('./data/'+i+'.json').then(withPart).then(withCap).then(withApplications).catch(e=>{loaded.delete(i);throw e}));return loaded.get(i);}
@@ -154,6 +154,10 @@ async function deviceHtml(d){
  if(isMosfet(d.id)){
   const {devicePage}=await import('./mosfet/page.mjs?v=1.1.0');
   return devicePage(d,{photo,favorite:settings.stars.includes(d.id),compared:settings.compare.includes(d.id),legacyDetails:details,ps,models,anim,ap,selection,sources,related});
+ }
+ if(d.powerKnowledge&&!isMosfet(d.id)){
+  const {devicePage}=await import('./power-knowledge/page.mjs?v=1.2.0');
+  return devicePage(d,{E,foreign,section,entry:id=>row(id)?entry(id):'',photoHTML,favorite:settings.stars.includes(d.id),compared:settings.compare.includes(d.id),legacyDetails:details,ps,models,anim,ap,selection,sources});
  }
  if(parts[d.id]||caps[d.id])return componentPage(d,{intro,ps,models,anim,ap,selection,sources,related,hasApp:rr.some(r=>['应用手册','参考设计'].includes(r.type)),profile:profileHtml(d,E,photoHTML)});
  return intro+details+ps+models+anim+ap+selection+sources+related;

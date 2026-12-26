@@ -110,5 +110,421 @@
     "D02",
     "D03",
     "D06"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "碳化硅肖特基二极管",
+      "SiC Schottky barrier diode",
+      "SiC SBD",
+      "Junction barrier Schottky（JBS）",
+      "Merged PiN Schottky（MPS）"
+    ],
+    "applications": [
+      "光伏逆变器高压Boost快速整流",
+      "PFC Boost主续流二极管",
+      "高频隔离电源高压整流",
+      "PCS与工业高压DC/DC钳位、续流",
+      "高压电感型变换器受迫换流"
+    ],
+    "summary": "SiC肖特基利用碳化硅较高的临界击穿电场和多数载流子整流机制，适于高压快速换流。纯SBD、JBS、MPS结构不可完全等同：引入的PN区域在反偏时可屏蔽肖特基势垒，在强注入条件下可能承担电流并出现少子恢复。以下型号与JBS结构有原厂应用笔记明确对应。",
+    "appearance": {
+      "pins": "A阳极和K阴极；外壳金属与端子连接以封装图为准。",
+      "packages": "TO-220AC、TO-247、DPAK/D2PAK、SMA/SMB、功率模块。",
+      "notes": "本条已覆盖SiC整流元件；与SiC MOSFET、SiC场效应晶体管关联，但不可把晶体管的体二极管数据直接套入。"
+    },
+    "structure": [
+      {
+        "region": "肖特基接触",
+        "description": "金属与n型SiC表面形成势垒，普通导通以多数电子输运为主。"
+      },
+      {
+        "region": "4H-SiC漂移区与衬底",
+        "description": "较高临界电场允许相对薄、较高掺杂的耐压漂移区域；具体耐压与导通电阻仍依器件设计。"
+      },
+      {
+        "region": "JBS的P型屏蔽区域",
+        "description": "原厂AN4242图9展示纯肖特基与JBS，栅格型P区在反偏时形成PN耗尽区以屏蔽肖特基势垒。"
+      },
+      {
+        "region": "MPS的PN分流",
+        "description": "合并PIN和肖特基路径的设计利用大正向电流时的PN注入改善浪涌承受；部分JBS也会发生这种注入，名称不是完全互斥分类。"
+      },
+      {
+        "region": "终端与热互连",
+        "description": "芯片边缘电场限制、焊接或烧结、引线与散热结构决定实际可靠性；本型号的精确单元尺寸未公开。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "纯肖特基与JBS剖面原厂示意",
+        "url": "https://www.st.com/resource/en/application_note/an4242-new-generation-of-650-v-sic-diodes-stmicroelectronics.pdf",
+        "locator": "p.10 §3.1图9",
+        "caption": "官方结构示意，非实物截面；清楚区分P区屏蔽作用。"
+      },
+      {
+        "title": "JBS肖特基与PN路径在大电流的分担",
+        "url": "https://www.st.com/resource/en/application_note/an4242-new-generation-of-650-v-sic-diodes-stmicroelectronics.pdf",
+        "locator": "p.11图10–11；p.14–15图16",
+        "caption": "原厂说明高注入及恢复边界，不把无少子储存扩大到全部浪涌工况。"
+      },
+      {
+        "title": "STPSC6H065D电气特性曲线",
+        "url": "https://www.st.com/resource/en/datasheet/stpsc6h065.pdf",
+        "locator": "p.4图1–3，p.5图6",
+        "caption": "实际产品正向、漏电和电容典型曲线。"
+      }
+    ],
+    "working": [
+      {
+        "state": "常规正向导通",
+        "description": "肖特基通道多数电子传输；常规额定范围通常没有像硅PIN一样的显著少数载流子储存。"
+      },
+      {
+        "state": "反向阻断",
+        "description": "纯势垒的耗尽区承压；JBS的P区耗尽横向扩展，屏蔽势垒附近高场并改善漏电。"
+      },
+      {
+        "state": "正常高速换流",
+        "description": "电流过零及反偏建立仍需对非线性结电容充电，测到的反向峰值含电容位移电流，并受寄生和dv/dt影响。"
+      },
+      {
+        "state": "大电流、高温正向导通",
+        "description": "JBS/MPS内部PN路径可以进入注入；平均或浪涌状态达到具体边界后可能增加恢复电荷。原厂AN4242用此系列说明此现象。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VRRM",
+        "zh": "重复峰值反向电压",
+        "en": "Repetitive peak reverse voltage",
+        "unit": "V",
+        "meaning": "反复反向偏置时允许承受的峰值电压。",
+        "factors": "反向偏置、温度、终端电场及瞬态过冲",
+        "read": "原厂p.2 Table1：650 V绝对额定；高压系统过冲仍应控制。",
+        "misconception": "标称耐压不是可反复工作的雪崩电压；不等于一次性耐压。"
+      },
+      {
+        "symbol": "IF(AV)",
+        "zh": "平均正向电流",
+        "en": "Average forward current",
+        "unit": "A",
+        "meaning": "规定热条件和波形下的长期平均正向电流能力。",
+        "factors": "脉冲占空、波形、热阻、壳温或环境温度",
+        "read": "p.2 DC、壳温135°C的6A对应指定热条件，不能当作任意散热持续电流。",
+        "misconception": "同额定平均电流并不意味着相同峰值、RMS或封装散热条件。"
+      },
+      {
+        "symbol": "IF(RMS)",
+        "zh": "均方根正向电流",
+        "en": "RMS forward current",
+        "unit": "A",
+        "meaning": "与封装导体电阻损耗和发热相关的有效电流限制。",
+        "factors": "占空比、脉冲峰值、互连能力和热条件",
+        "read": "p.2 22A有效电流额定。",
+        "misconception": "不能用IF(AV)替代；缺数据也不代表不限制。"
+      },
+      {
+        "symbol": "IFSM",
+        "zh": "非重复峰值浪涌正向电流",
+        "en": "Non-repetitive surge forward current",
+        "unit": "A",
+        "meaning": "规定单次浪涌波形与持续时间下的承受能力。",
+        "factors": "初始结温、脉宽、波形、热容、重复间隔",
+        "read": "p.2列不同Tc及10ms正弦/10µs方波，不同波形不能相互替代。",
+        "misconception": "不是长期或每周期重复的峰值电流额定值。"
+      },
+      {
+        "symbol": "VF",
+        "zh": "正向压降",
+        "en": "Forward voltage",
+        "unit": "V",
+        "meaning": "指定电流和温度时的端子导通压降，与损耗和热有关。",
+        "factors": "载流机制、温度、正向电流、串联电阻",
+        "read": "p.2 Table3：IF6A、Tj25°C与150°C，typ/max分栏；脉冲测量条件500µs、δ<2%。",
+        "misconception": "不能把摘要中某个小电流典型值当成满负载保证值。"
+      },
+      {
+        "symbol": "IR",
+        "zh": "反向漏电流",
+        "en": "Reverse leakage current",
+        "unit": "µA / mA",
+        "meaning": "反向阻断下非理想漏电流，影响静态损耗与热稳定性。",
+        "factors": "反向电压、结温、势垒、表面和边缘工艺",
+        "read": "p.2在650V反偏、25/150°C，typ和max不同；脉冲10ms、δ<2%。",
+        "misconception": "高温漏电可能远高于常温；不能取常温典型值代表最坏工况。"
+      },
+      {
+        "symbol": "Qc / Qcj",
+        "zh": "结电容换流电荷",
+        "en": "Capacitive / junction charge",
+        "unit": "nC",
+        "meaning": "结电压变化导致的储电场电荷改变量；对多数载流子器件的快速换流尤其重要。",
+        "factors": "换流电压范围、非线性结电容、芯片面积",
+        "read": "p.3 Table4：VR400V典型Qcj18nC；不能外推为全电压或额定最大。",
+        "misconception": "无显著少子恢复不意味着零反向电流、零换流电荷或零损耗。"
+      },
+      {
+        "symbol": "Cj",
+        "zh": "结电容",
+        "en": "Junction capacitance",
+        "unit": "pF",
+        "meaning": "结区或势垒储存电场电荷造成的电压相关电容。",
+        "factors": "反偏、测试频率和扰动幅度、芯片面积",
+        "read": "p.3 Table4，Tc25°C、1MHz，VR0/400V典型300/30pF；p.5图6曲线描述非线性。",
+        "misconception": "它是依偏置变化的微分电容，不能用单点值代替整个换流过程。"
+      },
+      {
+        "symbol": "trr",
+        "zh": "反向恢复时间",
+        "en": "Reverse recovery time",
+        "unit": "ns",
+        "meaning": "指定正向导通换至反偏后，电流达到规定恢复终点的时间。",
+        "factors": "换流斜率、电流、电压、温度、测试终点和器件工艺",
+        "read": "规格书以电容电荷为动态参数，未单列trr保证；AN4242明确高注入可能出现恢复。",
+        "misconception": "不同起始和终点、不同温度的纳秒值不可直接排序。"
+      },
+      {
+        "symbol": "Qrr",
+        "zh": "反向恢复电荷",
+        "en": "Reverse recovery charge",
+        "unit": "nC / µC",
+        "meaning": "规定反向恢复电流波形所对应的电荷；结电容分量与少数载流子分量可能同时存在。",
+        "factors": "先前正向电流、二极管结温、换流速度及测试定义",
+        "read": "常规多数载流子机制不产生硅PIN式主导Qrr，但高注入出现少子储存，必须区分Qcj与额外恢复电荷。",
+        "misconception": "不能只看trr判断实际换流应力；若电容电荷已含在测量定义，不可重复计入。"
+      },
+      {
+        "symbol": "Tj",
+        "zh": "结温",
+        "en": "Junction temperature",
+        "unit": "°C",
+        "meaning": "半导体有源区内部温度，影响允许电流与电气参数。",
+        "factors": "环境、冷却、导通与换流损耗、互连热路径",
+        "read": "p.2规定−40至175°C，不保证所有典型动态曲线成立。",
+        "misconception": "封装表面温度、环境温度与芯片结温不相同。"
+      },
+      {
+        "symbol": "RθJC",
+        "zh": "结到壳热阻",
+        "en": "Junction-to-case thermal resistance",
+        "unit": "°C/W",
+        "meaning": "规定壳温参考下芯片到封装壳体的热阻。",
+        "factors": "封装、芯片安装、热路径",
+        "read": "p.2 Table2典型1.6、最大2.4°C/W，应按保证值与系统热设计。",
+        "misconception": "不等于结到环境热阻，不能忽略界面、散热器与PCB。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "纯SBD与JBS的电场和正向分担",
+        "description": "原厂分别展示肖特基势垒、P区屏蔽和正向高电流下PN贡献；结构图不等于具体芯片几何。",
+        "source": "https://www.st.com/resource/en/application_note/an4242-new-generation-of-650-v-sic-diodes-stmicroelectronics.pdf",
+        "locator": "p.10–11图9–11"
+      },
+      {
+        "title": "正常换流和大注入状态差异",
+        "description": "原厂AN的恢复边界随温度及正向电流变化，不能用正常工作结果覆盖高电流条件。",
+        "source": "https://www.st.com/resource/en/application_note/an4242-new-generation-of-650-v-sic-diodes-stmicroelectronics.pdf",
+        "locator": "p.14–15 §3.3、图16；p.17 Table4"
+      },
+      {
+        "title": "温度相关正向与漏电",
+        "description": "VF为横轴、IF为纵轴的典型正向曲线；IR–VR曲线含多个结温；保证值仍以Table3为准。",
+        "source": "https://www.st.com/resource/en/datasheet/stpsc6h065.pdf",
+        "locator": "p.4图1–3"
+      },
+      {
+        "title": "结电容与电荷",
+        "description": "Cj随反偏降低；VR400V的典型Qcj是指定电压范围的电荷，不能以单一Cj线性外推。",
+        "source": "https://www.st.com/resource/en/datasheet/stpsc6h065.pdf",
+        "locator": "p.3 Table4、p.5图6"
+      }
+    ],
+    "strengths": [
+      "高耐压与高速换流兼顾",
+      "常规工作中少子恢复显著低于普通硅PN整流器",
+      "JBS结构可兼顾势垒漏电及浪涌，需核对型号数据"
+    ],
+    "limitations": [
+      "成本、正向压降和封装热设计仍限制系统选择",
+      "结电容、位移电流与换流振铃不会消失",
+      "高正向注入可能引入PN少子恢复，不能无条件宣称零Qrr"
+    ],
+    "failures": [
+      {
+        "symptom": "正向浪涌损伤",
+        "cause": "大注入发热、互连受力或局部电流集中",
+        "sensitive": "IFSM、Tj、封装"
+      },
+      {
+        "symptom": "反向尖峰击穿",
+        "cause": "寄生电感与位移电流激发过压，超过VRRM",
+        "sensitive": "VRRM、Cj、Qc"
+      },
+      {
+        "symptom": "异常换流电荷",
+        "cause": "高温大电流使PN路径注入、额外出现恢复",
+        "sensitive": "高注入边界、Qrr、Irrm"
+      },
+      {
+        "symptom": "热循环退化",
+        "cause": "封装互连、焊层及实际散热限制",
+        "sensitive": "RθJC、Tj、温度循环"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "器件类型",
+        "内部载流机制",
+        "主要优势",
+        "选型限制"
+      ],
+      "rows": [
+        [
+          "纯SiC SBD",
+          "肖特基多数载流子",
+          "高压快换流",
+          "势垒漏电与浪涌折衷"
+        ],
+        [
+          "SiC JBS",
+          "肖特基＋P区反偏屏蔽",
+          "反偏漏电与换流兼顾",
+          "大注入时PN贡献依具体结构"
+        ],
+        [
+          "SiC MPS",
+          "肖特基＋合并的PN路径",
+          "面向浪涌电流能力",
+          "高注入恢复需核查"
+        ],
+        [
+          "硅超快PN",
+          "少子注入和寿命优化",
+          "高压成熟、成本优势",
+          "Qrr与Irrm影响换流"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "STMicroelectronics",
+        "part": "STPSC6H065D",
+        "package": "TO-220AC",
+        "specs": [
+          {
+            "parameter": "VRRM",
+            "value": "650 V",
+            "kind": "额定最大",
+            "conditions": "Table1"
+          },
+          {
+            "parameter": "IF(AV)",
+            "value": "6 A",
+            "kind": "额定最大",
+            "conditions": "DC、Tc135°C"
+          },
+          {
+            "parameter": "IF(RMS)",
+            "value": "22 A",
+            "kind": "额定最大",
+            "conditions": "Table1"
+          },
+          {
+            "parameter": "IFSM",
+            "value": "60 / 52 A",
+            "kind": "额定最大",
+            "conditions": "10ms正弦，Tc25/125°C"
+          },
+          {
+            "parameter": "IFSM",
+            "value": "400 A",
+            "kind": "额定最大",
+            "conditions": "10µs方波，Tc25°C"
+          },
+          {
+            "parameter": "VF",
+            "value": "1.56 / 1.75 V",
+            "kind": "典型 / 最大",
+            "conditions": "IF6A，Tj25°C；500µs，δ<2%"
+          },
+          {
+            "parameter": "VF",
+            "value": "1.98 / 2.50 V",
+            "kind": "典型 / 最大",
+            "conditions": "IF6A，Tj150°C；500µs，δ<2%"
+          },
+          {
+            "parameter": "IR",
+            "value": "5 / 60 µA",
+            "kind": "典型 / 最大",
+            "conditions": "VR650V，Tj25°C；10ms，δ<2%"
+          },
+          {
+            "parameter": "IR",
+            "value": "50 / 250 µA",
+            "kind": "典型 / 最大",
+            "conditions": "VR650V，Tj150°C；10ms，δ<2%"
+          },
+          {
+            "parameter": "Qcj",
+            "value": "18 nC",
+            "kind": "典型",
+            "conditions": "VR400V"
+          },
+          {
+            "parameter": "Cj",
+            "value": "300 / 30 pF",
+            "kind": "典型",
+            "conditions": "VR0/400V，Tc25°C，1MHz"
+          },
+          {
+            "parameter": "RθJC",
+            "value": "1.6 / 2.4 °C/W",
+            "kind": "典型 / 最大",
+            "conditions": "TO-220AC"
+          },
+          {
+            "parameter": "Tj",
+            "value": "−40…175°C",
+            "kind": "额定范围",
+            "conditions": "Table1"
+          }
+        ],
+        "source": "https://www.st.com/resource/en/datasheet/stpsc6h065.pdf",
+        "revision": "DS9064 Rev.9，Jan.2020",
+        "locator": "p.2 Table1–3；p.3 Table4；p.4–5曲线",
+        "structureStatus": "原厂AN4242 p.17 Table4明确STPSC6H065D为JBS；非虚构结构，未公开单元尺寸。"
+      }
+    ],
+    "references": [
+      {
+        "title": "STPSC6H065 650V power Schottky silicon carbide diode",
+        "url": "https://www.st.com/resource/en/datasheet/stpsc6h065.pdf",
+        "manufacturer": "STMicroelectronics",
+        "revision": "DS9064 Rev.9，Jan.2020",
+        "locator": "p.2–5",
+        "scope": "额定、动态电荷、结电容、温度曲线。"
+      },
+      {
+        "title": "AN4242 New generation of 650 V SiC diodes",
+        "url": "https://www.st.com/resource/en/application_note/an4242-new-generation-of-650-v-sic-diodes-stmicroelectronics.pdf",
+        "manufacturer": "STMicroelectronics",
+        "revision": "Rev.2",
+        "locator": "p.10–11、p.14–15、p.17",
+        "scope": "JBS与纯SBD原厂结构图、正向PN路径、高注入恢复边界以及具体型号的分类。"
+      }
+    ],
+    "gaps": [
+      "没有获许可的型号专用真实3D和芯片实物剖面；保留原厂结构图链接",
+      "MPS与JBS细部工艺不宜按品牌泛化；其他型号须另行核实",
+      "Qcj为典型数据，高注入Qrr未提供全工况保证；实际高频应力仍需测试"
+    ],
+    "related": [
+      "D02",
+      "D03",
+      "D04",
+      "D06"
+    ]
+  }
 }

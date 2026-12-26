@@ -73,5 +73,417 @@
     "N04",
     "P09",
     "S01"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "增强型氮化镓HEMT",
+      "E-mode GaN HEMT",
+      "常关GaN",
+      "p-GaN GIT（属于增强型的一种）"
+    ],
+    "applications": [
+      "高频图腾柱PFC与服务器电源",
+      "光储逆变器辅助高频电源、适合额定电压的主变换级",
+      "LLC/SRC及DAB高频桥",
+      "高密度快充和DC/DC点负载电源"
+    ],
+    "summary": "GaN/AlGaN异质结自发极化及压电极化产生二维电子气（2DEG）；增强型栅结构在零栅偏耗尽栅下通道，正栅偏恢复导电。主流p-GaN有肖特基型与注入型GIT等，也有凹栅MIS等；栅端允许电压/电流并不通用。裸GaN HEMT不具硅功率MOS的PN体二极管，反向时由沟道或输出电容换流。",
+    "appearance": {
+      "pins": "G、D、S；可增加独立Kelvin源。IGT60R070D1 S1–6，KS7，G8，D焊盘。",
+      "packages": "HSOF、DFN/LGA、TOLL/TOLT及集成功率封装",
+      "notes": "栅旁Kelvin源、功率源和散热焊盘须按型号区分；p-GaN栅不能被封装外观识别。"
+    },
+    "structure": [
+      {
+        "region": "衬底/缓冲层",
+        "description": "GaN外延基底及缓冲层负责电场、应力和俘获控制；GaN-on-Si等衬底不把通道变成硅MOS。"
+      },
+      {
+        "region": "GaN/AlGaN异质界面",
+        "description": "极化形成高密度2DEG；高压横向器件的漂移区沿表面展开。"
+      },
+      {
+        "region": "源、漏欧姆接触",
+        "description": "与二维电子气形成进出通道，外端D/S是功率端。"
+      },
+      {
+        "region": "增强型p-GaN栅",
+        "description": "p型帽层使栅下零偏2DEG耗尽；适当正门偏恢复连续通道。"
+      },
+      {
+        "region": "GIT/其他增强型栅",
+        "description": "GIT栅可正向注入并要求门流；肖特基p栅、凹栅MIS工作电流/极限不同。"
+      },
+      {
+        "region": "场板与钝化",
+        "description": "改变表面电场、边缘承压；缓冲/界面俘获可能造成动态Rds改变。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "GaN HEMT结构/工作原理",
+        "url": "https://www.infineon.com/product-information/gan-hemt-structure-architecture-physics-operation",
+        "locator": "器件结构与2DEG章节",
+        "caption": "典型增强型/异质结示意，不代表所有门栅。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+      },
+      {
+        "title": "第三象限与死区",
+        "url": "https://www.ti.com/lit/an/snoaa36/snoaa36.pdf",
+        "locator": "p3 Fig.3–4",
+        "caption": "横向GaN反向沟道、Vgd及关断门偏影响，非硅体二极管。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+      },
+      {
+        "title": "GIT型驱动结构",
+        "url": "https://www.infineon.com/products/power/gate-driver-ics/driver-gan-hemts/driver-gan-git",
+        "locator": "GaN GIT技术/驱动说明",
+        "caption": "厂商明确电流型注入栅；不与MIS或肖特基p栅混用。 仅链接原厂文档，未转载图像（公开访问不等于授权转载）。"
+      }
+    ],
+    "working": [
+      {
+        "state": "零偏关断",
+        "description": "VGS≈0下栅下导电电子气耗尽，正VDS由横向漂移及电场结构承受；存在漏电和位移电流。"
+      },
+      {
+        "state": "正向开通",
+        "description": "正栅偏让栅下2DEG接通；电子S→D，传统电流D→S。GIT特别需要按产品规定门电流。"
+      },
+      {
+        "state": "负VDS第三象限",
+        "description": "外S电位提高后VGD=VGS+VSD；达到有效门槛时，反向沟道可导通，传统电流S→D，无硅式PN体二极管。"
+      },
+      {
+        "state": "同步反向",
+        "description": "门极开通可降低反向压降；负关断栅压使反向沟道导通门槛提高，死区损耗取决实际门偏。"
+      },
+      {
+        "state": "关断后再次开通",
+        "description": "高压关断的陷阱俘获可随时间和工作点引起动态导阻变化；其程度产品相关。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "V_{DS,max}",
+        "zh": "漏源耐压",
+        "en": "Drain-source voltage",
+        "unit": "V",
+        "meaning": "关断状态下的漏源耐压上限。",
+        "factors": "结温、端电场结构及实际过冲。",
+        "read": "查看绝对最大额定值、击穿的测试电流与栅偏置、推荐母线裕量。",
+        "misconception": "不能把绝对最大值作为推荐连续工作母线或雪崩允许值。"
+      },
+      {
+        "symbol": "I_D / I_{DM}",
+        "zh": "连续/脉冲漏极电流",
+        "en": "Continuous/pulsed drain current",
+        "unit": "A",
+        "meaning": "指定热边界和脉宽下的额定端电流。",
+        "factors": "热阻、壳温、封装载流、占空比、SOA。",
+        "read": "在额定表中核对Tc/Tj、脉宽、SOA和实际动态应力。",
+        "misconception": "封装额定或理论电流均不等于可长期工作峰值。"
+      },
+      {
+        "symbol": "V_{GS} / I_G",
+        "zh": "门源电压与栅电流",
+        "en": "Gate-source voltage / gate current",
+        "unit": "V / mA",
+        "meaning": "不同p栅、GIT、MIS栅结构的控制量；导通时GIT可需连续门电流。",
+        "factors": "栅结构、温度、驱动与过冲、串联电阻。",
+        "read": "按具体产品门极电压/电流推荐及最大值核对，GIT尤其查看IG。",
+        "misconception": "不能把全部e-mode GaN都按6V纯电容硅MOS驱动。"
+      },
+      {
+        "symbol": "V_{GS(th)}",
+        "zh": "栅阈值",
+        "en": "Gate threshold voltage",
+        "unit": "V",
+        "meaning": "指定极小漏电流条件下的门槛。",
+        "factors": "温度、体区、界面陷阱、器件分布。",
+        "read": "看测试ID、VDS、温度以及Rds在实际门压的保证值。",
+        "misconception": "门槛不等于完全导通驱动电压。"
+      },
+      {
+        "symbol": "R_{DS(on)}",
+        "zh": "导通电阻",
+        "en": "On-state drain-source resistance",
+        "unit": "mΩ",
+        "meaning": "指定门压及电流下的端子电阻。",
+        "factors": "沟道、JFET区、漂移层、接触、温度与封装。",
+        "read": "核实典型/最大值和指定VGS、ID、结温，再看温度曲线。",
+        "misconception": "低温或典型值不是全部运行场景的保证。"
+      },
+      {
+        "symbol": "R_{DS(on),dyn}",
+        "zh": "动态导通电阻",
+        "en": "Dynamic on-resistance",
+        "unit": "mΩ / 比值",
+        "meaning": "高压关断后重新开通的有效导通电阻，与静态值可能不同。",
+        "factors": "表面/缓冲层陷阱、关断电压与时长、温度、开通历史。",
+        "read": "读取原厂动态测量条件、测量窗口和恢复时间；有数据时再对比。",
+        "misconception": "不能以室温静态Rds代替高压高频动态值，也不代表必定严重。"
+      },
+      {
+        "symbol": "Q_g / Q_{gd}",
+        "zh": "总栅电荷/米勒电荷",
+        "en": "Total gate charge / gate-drain charge",
+        "unit": "nC",
+        "meaning": "指定开关轨迹中驱动器须搬运的电荷及其中的米勒段。",
+        "factors": "母线、负载、门压、寄生与门漏电容。",
+        "read": "以Qg曲线和相应VDS、ID、目标驱动电压为条件；比较同工况。",
+        "misconception": "总Qg不是电容常数，也不等于全部开关损耗。"
+      },
+      {
+        "symbol": "C_{oss}, Q_{oss}, E_{oss}",
+        "zh": "输出电容、输出电荷、储能",
+        "en": "Output capacitance, output charge, stored energy",
+        "unit": "pF / nC / µJ",
+        "meaning": "输出端非线性电容、电荷/储能的不同描述；数据随端电压变化。",
+        "factors": "耗尽区、电压、结构、温度、测量法。",
+        "read": "分别寻找C-V、Q-V、E-V曲线及栅状态；三者不能用一点的Coss直接替代。",
+        "misconception": "不能因为Qrr为零就把Qoss或换流损耗视作零。"
+      },
+      {
+        "symbol": "V_{SD} / Q_{rr}",
+        "zh": "第三象限压降/反向恢复",
+        "en": "Third-quadrant voltage / reverse recovery",
+        "unit": "V / nC",
+        "meaning": "裸横向GaN HEMT反向通过沟道；复合级联端口还可能涉及低压硅MOS体二极管。",
+        "factors": "门源偏置、反向电流、温度、门结构、Qoss。",
+        "read": "核对原厂第三象限曲线及Qg/Qoss、实际反向恢复的测试条件。",
+        "misconception": "无硅式体二极管不等于无反向导通或零换流能量。"
+      },
+      {
+        "symbol": "E_{on}, E_{off}",
+        "zh": "开通/关断能量",
+        "en": "Turn-on / turn-off energy",
+        "unit": "µJ",
+        "meaning": "指定双脉冲条件下一次开关过渡的能量。",
+        "factors": "母线、负载、电感、温度、门阻、共源电感、对管与死区。",
+        "read": "按原厂E-I/E-Rg曲线及测试条件阅读，软开关不能直接套用硬开关图。",
+        "misconception": "不是恒定损耗，也不是Eoss或Qg的同义词。"
+      },
+      {
+        "symbol": "t_{SC} / SOA",
+        "zh": "短路耐受与安全工作区",
+        "en": "Short-circuit withstand / safe operating area",
+        "unit": "µs / A,V",
+        "meaning": "指定母线、栅压、温度等条件的故障耐受范围。",
+        "factors": "沟道电流密度、温度、保护速度、封装。",
+        "read": "仅采用原厂明确给出的实验条件/保证值，未给出时视为未验证。",
+        "misconception": "SiC/GaN宽禁带材料不意味着通用短路耐量。"
+      },
+      {
+        "symbol": "T_j / R_{θJC}",
+        "zh": "结温/结壳热阻",
+        "en": "Junction temperature / junction-to-case thermal resistance",
+        "unit": "°C / K/W",
+        "meaning": "芯片允许结温与规定热流路径的温差关系。",
+        "factors": "封装、界面热阻、散热路径、瞬态热容。",
+        "read": "同时看绝对最大Tj、RθJC/瞬态Zθ、实际壳温定义和降额条件。",
+        "misconception": "不是环境温度，也不能直接把任意RθJA套到不同PCB。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "栅电流/温度",
+        "description": "GIT原厂曲线说明正向栅流与栅偏/温度耦合；不可用普通硅MOS门电荷单独评价该驱动。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-igt60r070d1-datasheet-en.pdf",
+        "locator": "Fig.11；Table 5,7"
+      },
+      {
+        "title": "正/反向电流–电压",
+        "description": "门偏影响第三象限，关断时反向通道不依赖硅式体二极管。",
+        "source": "https://www.ti.com/lit/an/snoaa36/snoaa36.pdf",
+        "locator": "p3 Fig.3–4；IGT60R070D1 Fig.15"
+      },
+      {
+        "title": "输出电荷与米勒",
+        "description": "Qg/Qoss以规定VDS、ID及门电流为条件。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-igt60r070d1-datasheet-en.pdf",
+        "locator": "pp5–7 Table 6–7, Fig.19"
+      },
+      {
+        "title": "俘获与动态导阻",
+        "description": "高压关断后的动态Rds须基于明确原厂测量条件。",
+        "source": "https://www.ti.com/lit/wp/slyy091/slyy091.pdf",
+        "locator": "p15，动态Rds/俘获"
+      }
+    ],
+    "strengths": [
+      "横向高迁移率2DEG和较小寄生电荷可支持高开关频率。",
+      "裸GaN没有硅式PN体二极管少子恢复；仍保留非线性输出电荷。",
+      "常关门控适合多数高频开关接口，多种门栅技术可按驱动条件选取。"
+    ],
+    "limitations": [
+      "门压和门流的安全窗口与结构强相关，不能统一按硅MOS或“6V GaN”处理。",
+      "第三象限关断压降随门偏增大，死区功耗需要关注。",
+      "高压历史引起的动态导阻可能不同于静态规格。",
+      "不可从材料推断通用雪崩和短路耐量；需按原厂实际额定值。"
+    ],
+    "failures": [
+      {
+        "symptom": "门极失效或驱动异常",
+        "cause": "超出p栅/GIT门压或门流，尖峰、反向振铃",
+        "sensitive": "VGSS、IG、Kelvin回路"
+      },
+      {
+        "symptom": "关断期间反向发热",
+        "cause": "负偏置/长死区提高反向沟道压降",
+        "sensitive": "VSD、门偏、死区和Qoss"
+      },
+      {
+        "symptom": "高频功率级损耗超预期",
+        "cause": "动态Rds及共源电感导致开通受影响",
+        "sensitive": "Rds动态测试、VDS历史、驱动"
+      },
+      {
+        "symptom": "误开通与雪崩失效",
+        "cause": "米勒耦合/寄生振铃及超额定电压，产品无相应保证",
+        "sensitive": "dv/dt、过冲、Cgd、VDS限值"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "器件",
+        "结构和载流",
+        "栅控与零偏",
+        "反向路径",
+        "特点与用途"
+      ],
+      "rows": [
+        [
+          "增强型裸GaN HEMT",
+          "p-GaN/MIS等栅、横向2DEG",
+          "零偏关，正栅开；驱动按栅技术",
+          "反向沟道，无硅式PN体二极管",
+          "高频低电荷开关"
+        ],
+        [
+          "耗尽型GaN HEMT",
+          "零偏连续2DEG",
+          "零偏开、负门压关",
+          "反向沟道；栅结偏置相关",
+          "专用直接驱动或级联内级"
+        ],
+        [
+          "GaN Cascode",
+          "HV常开GaN+LV常关Si MOS",
+          "外部零偏关",
+          "LV硅体二极管+HV反向沟道",
+          "外驱动兼容，但端口Qrr非必然零"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "Infineon",
+        "part": "IGT60R070D1（历史GIT例，原厂标EOL）",
+        "package": "PG-HSOF-8-3",
+        "specs": [
+          {
+            "parameter": "VDS",
+            "value": "600 V",
+            "kind": "绝对最大值",
+            "conditions": "额定表"
+          },
+          {
+            "parameter": "RDS(on)",
+            "value": "55 mΩ typ；70 mΩ max",
+            "kind": "典型/最大",
+            "conditions": "IG=26.1 mA、ID=8 A、Tj=25°C；该测试门流不等于连续允许值"
+          },
+          {
+            "parameter": "IG",
+            "value": "20 mA",
+            "kind": "平均绝对最大值",
+            "conditions": "数据表门极额定项；以持续条件为准"
+          },
+          {
+            "parameter": "Qoss",
+            "value": "41 nC",
+            "kind": "典型值",
+            "conditions": "VDS 0→400 V"
+          },
+          {
+            "parameter": "Coss",
+            "value": "72 pF",
+            "kind": "典型值",
+            "conditions": "VGS=0 V、VDS=400 V、1 MHz"
+          },
+          {
+            "parameter": "QG",
+            "value": "5.8 nC",
+            "kind": "典型值",
+            "conditions": "IGS 0→10 mA、VDS=400 V、ID=8 A"
+          }
+        ],
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-igt60r070d1-datasheet-en.pdf",
+        "revision": "Rev.2.14，2021-10-26",
+        "locator": "pp1,3,5–7 Table1/5/6/7",
+        "structureStatus": "GIT资料与原厂型号/驱动族关联；非当前推荐采购型号。"
+      }
+    ],
+    "references": [
+      {
+        "title": "原厂GaN HEMT结构原理",
+        "url": "https://www.infineon.com/product-information/gan-hemt-structure-architecture-physics-operation",
+        "manufacturer": "Infineon",
+        "revision": "网页无版次",
+        "locator": "HEMT structure/operation",
+        "scope": "2DEG和门控技术"
+      },
+      {
+        "title": "IGT60R070D1 datasheet",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-igt60r070d1-datasheet-en.pdf",
+        "manufacturer": "Infineon",
+        "revision": "Rev.2.14 2021-10-26",
+        "locator": "pp1,3,5–7；Fig.11/15/19",
+        "scope": "GIT具体数据"
+      },
+      {
+        "title": "IGT60R070D1产品状态",
+        "url": "https://www.infineon.com/part/IGT60R070D1",
+        "manufacturer": "Infineon",
+        "revision": "网页未标版次",
+        "locator": "Product status",
+        "scope": "历史型号/EOL"
+      },
+      {
+        "title": "GaN GIT驱动",
+        "url": "https://www.infineon.com/products/power/gate-driver-ics/driver-gan-hemts/driver-gan-git",
+        "manufacturer": "Infineon",
+        "revision": "网页未标版次",
+        "locator": "GIT gate driver",
+        "scope": "门电流特点"
+      },
+      {
+        "title": "GaN第三象限",
+        "url": "https://www.ti.com/lit/an/snoaa36/snoaa36.pdf",
+        "manufacturer": "Texas Instruments",
+        "revision": "SNOAA36 2019-02",
+        "locator": "p3 Fig.3–4",
+        "scope": "反向沟道和门偏"
+      },
+      {
+        "title": "GaN宽禁带功率技术",
+        "url": "https://www.ti.com/lit/wp/slyy091/slyy091.pdf",
+        "manufacturer": "Texas Instruments",
+        "revision": "SLYY091（版次见原文）",
+        "locator": "p15",
+        "scope": "动态Rds/俘获"
+      }
+    ],
+    "gaps": [
+      "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。",
+      "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。",
+      "未补可独立转载的p-GaN不同接触结构真实截面；GIT例仅为历史资料，不代表当前采购方案。"
+    ],
+    "related": [
+      "N02",
+      "N03",
+      "N04",
+      "S01",
+      "M01"
+    ]
+  }
 }

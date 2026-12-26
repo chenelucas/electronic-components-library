@@ -66,5 +66,299 @@
     "P04",
     "P05",
     "I01"
-  ]
+  ],
+  "powerKnowledge": {
+    "aliases": [
+      "双单元IGBT模块",
+      "半桥模块",
+      "相腿IGBT模块",
+      "Dual IGBT module",
+      "Half-bridge IGBT module",
+      "Phase leg",
+      "2-pack IGBT"
+    ],
+    "applications": [
+      "三相光储PCS：三个半桥组成U/V/W逆变桥",
+      "双向电池DC/DC：一个半桥调制电感端电压",
+      "DAB隔离电路原/副边：两半桥构成高压全桥",
+      "工业电机变频：每相独立 PWM"
+    ],
+    "summary": "两个独立 IGBT 开关位置串接在直流正负母线，中点为可PWM控制的AC/SW端；各开关的反并联二极管承担反方向负载续流。",
+    "appearance": {
+      "pins": "P/+ 接上管 C，N/− 接下管 E，AC/OUT 接上管E与下管C；G_H/E_H(aux) 与 G_L/E_L(aux) 分别驱动上下管，可能有NTC。",
+      "packages": "62mm双管、EconoDUAL、PrimePACK、EasyPACK等。",
+      "notes": "FF300R12KT4 示范三个粗主端加控制端，p.7正式电子接线与封装图确认具体编号；不能按单管模块想当然接线。"
+    },
+    "structure": [
+      {
+        "region": "正/负直流母线",
+        "description": "两个开关纵向串联，正端连上IGBT集电极、下IGBT发射极连负端。上下管不是并联。"
+      },
+      {
+        "region": "相输出节点",
+        "description": "上晶体管发射极、下晶体管集电极相接形成SW，负载电流可双向穿过节点。"
+      },
+      {
+        "region": "反并联二极管",
+        "description": "上二极管方向SW→P，下二极管方向N→SW。负载电流方向决定关断期间何者导通。"
+      },
+      {
+        "region": "模块互连与热耦合",
+        "description": "三颗大端子引出高电流，同壳两开关有共同隔离板；辅助发射极随各自功率参考节点浮动。每颗IGBT和二极管发热互相影响。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "半桥原厂电路与端子",
+        "url": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf#page=7",
+        "locator": "p.7",
+        "caption": "三个主电气节点、两组控制回流和反并联结构。"
+      },
+      {
+        "title": "典型模块外形与安装",
+        "url": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf#page=7",
+        "locator": "p.7 Package outlines",
+        "caption": "62mm实际线端布置；另见原厂安装应用手册。"
+      }
+    ],
+    "working": [
+      {
+        "state": "输出电流从SW流向负载（定义i>0）",
+        "description": "上IGBT导通时 P→上管→SW；若两管关断，感性负载保持i>0，从N→下续流二极管→SW。"
+      },
+      {
+        "state": "输出电流由负载流入SW（i<0）",
+        "description": "下IGBT导通时 SW→下管→N；两管关断时 SW→上二极管→P，能量可回送DC-link。"
+      },
+      {
+        "state": "对应开通/换流",
+        "description": "互补调制改变SW电压。上管开通接管下二极管电流时，下二极管要反向恢复；反之相同。"
+      },
+      {
+        "state": "禁止直通",
+        "description": "上、下IGBT同时开通会将P与N短接。必须确保死区与驱动参考正确；死区导致电压受电流方向、二极管和电容影响。"
+      }
+    ],
+    "parameters": [
+      {
+        "symbol": "VCES / IC",
+        "zh": "单位置阻断及额定电流",
+        "en": "Blocking voltage / collector current",
+        "unit": "V / A",
+        "meaning": "每个位置额定；IC定义与TC有关。",
+        "factors": "结温、换流过冲及封装。",
+        "read": "看每开关表格、不要把两只串联电压相加。",
+        "misconception": "半桥1200V不是2400V额定。"
+      },
+      {
+        "symbol": "VCE(sat) / VF",
+        "zh": "IGBT压降 / 续流管压降",
+        "en": "Saturation voltage / diode forward voltage",
+        "unit": "V",
+        "meaning": "正反两个路径由不同芯片损耗支配。",
+        "factors": "电流、Tj、门压与二极管注入。",
+        "read": "分别读取IGBT和diode参数。",
+        "misconception": "不能将VF并入VCE重复计数。"
+      },
+      {
+        "symbol": "Eon/Eoff/Erec",
+        "zh": "三类换流能量",
+        "en": "Switching / recovery energy",
+        "unit": "mJ",
+        "meaning": "对侧二极管恢复影响IGBT开通，二极管Erec单独属于关断事件。",
+        "factors": "门电阻、对侧恢复、VDC、L、Tj。",
+        "read": "识别测试拓扑、开关与二极管损耗口径。",
+        "misconception": "Eon不是二极管的独立Erec，禁止简单重复相加。"
+      },
+      {
+        "symbol": "LsCE",
+        "zh": "模块杂散电感",
+        "en": "Module stray inductance",
+        "unit": "nH",
+        "meaning": "回路边沿引起的电压超调与谐振贡献。",
+        "factors": "内部铜排、芯片互连、端子。",
+        "read": "按规格的内部回路口径，另考察外部母线。",
+        "misconception": "低Ls不意味着外部无需去耦。"
+      },
+      {
+        "symbol": "RGint / QG",
+        "zh": "内部栅电阻与门电荷",
+        "en": "Internal gate resistor / gate charge",
+        "unit": "Ω / µC",
+        "meaning": "栅门电流与换流速度的相关参数。",
+        "factors": "芯片并联、VGE摆幅、Miller耦合。",
+        "read": "同工作点读RG内外组合，两驱动参考须分离。",
+        "misconception": "不能用公共地替代上管E_H。"
+      },
+      {
+        "symbol": "VISOL",
+        "zh": "底板隔离",
+        "en": "Isolation test voltage",
+        "unit": "kV RMS",
+        "meaning": "主功率端和底板间的短时绝缘试验。",
+        "factors": "陶瓷、爬电路径、温度。",
+        "read": "核对50Hz/1min与实际绝缘需求。",
+        "misconception": "不证明模块内部上下开关电气隔离。"
+      },
+      {
+        "symbol": "RthJC / E_aux",
+        "zh": "热阻 / 辅助发射极",
+        "en": "Junction-case thermal resistance / auxiliary emitter",
+        "unit": "K/W / —",
+        "meaning": "热参数属于各芯片；E_aux提供栅驱独立回路。",
+        "factors": "共同底板与发射极寄生。",
+        "read": "查单IGBT、单二极管和辅助端图。",
+        "misconception": "不能将辅助端充当功率发射极。"
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "VCE/IC与温度",
+        "description": "固定15V门压，输出曲线在高电流区表现出压降温度依赖；单管条件与模块内热耦合应区别。",
+        "source": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf",
+        "locator": "p.4 Output characteristic"
+      },
+      {
+        "title": "二极管开关损耗与热阻抗",
+        "description": "恢复损耗随电流、温度与换流速率而变；瞬态热阻随时间升到稳态。",
+        "source": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf",
+        "locator": "p.6 Diode switching losses / ZthJC"
+      }
+    ],
+    "strengths": [
+      "两开关、中点和续流支路预连接，构成标准一相桥臂",
+      "与独立单管拼接相比内部换流路径常更短",
+      "可分别控制正/负输出电压并支持感性负载双向电流"
+    ],
+    "limitations": [
+      "两只开关共享壳体热路，不能按单开关条件无限同时耗散",
+      "高边驱动参考浮动、死区与误导通必须考虑",
+      "模块电路固定，不能不看引脚直接当单管/共源开关"
+    ],
+    "failures": [
+      {
+        "symptom": "母线尖峰并保护动作",
+        "cause": "上下栅误导通或死区不满足，发生直通",
+        "sensitive": "两IGBT与母线金属"
+      },
+      {
+        "symptom": "只有一方向正常，反向损耗异常",
+        "cause": "反并联二极管损坏或辅助发射极悬空",
+        "sensitive": "二极管结、G/E辅助回路"
+      },
+      {
+        "symptom": "一个桥臂发热显著",
+        "cause": "局部散热不良、键合疲劳或异常门压",
+        "sensitive": "单开关连接层及底板"
+      }
+    ],
+    "comparisons": {
+      "headers": [
+        "器件",
+        "独立开关",
+        "主节点",
+        "实现能力"
+      ],
+      "rows": [
+        [
+          "单管P01",
+          "1",
+          "C/E",
+          "需组合"
+        ],
+        [
+          "半桥P02",
+          "2",
+          "P/N/SW",
+          "单相腿"
+        ],
+        [
+          "全桥P03",
+          "4",
+          "P/N/A/B",
+          "正反电压与零状态"
+        ],
+        [
+          "三相桥P04",
+          "6",
+          "P/N/U/V/W",
+          "三相调制"
+        ]
+      ]
+    },
+    "models": [
+      {
+        "manufacturer": "Infineon",
+        "part": "FF300R12KT4",
+        "package": "62mm C-series",
+        "specs": [
+          {
+            "parameter": "VCES",
+            "value": "1200 V",
+            "kind": "最大额定",
+            "conditions": "Tvj=25℃"
+          },
+          {
+            "parameter": "ICnom",
+            "value": "300 A",
+            "kind": "额定",
+            "conditions": "TC=100℃, Tvjmax=175℃"
+          },
+          {
+            "parameter": "VCE(sat)",
+            "value": "1.75 V / 2.15 V",
+            "kind": "典型 / 最大",
+            "conditions": "IC=300A,VGE=15V,Tvj=25℃"
+          },
+          {
+            "parameter": "LsCE",
+            "value": "20 nH",
+            "kind": "典型值",
+            "conditions": "模块内部"
+          },
+          {
+            "parameter": "VISOL",
+            "value": "4 kV RMS",
+            "kind": "试验值",
+            "conditions": "50Hz/1min"
+          }
+        ],
+        "source": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf",
+        "revision": "2.1, 2013-11-04（原文 Preliminary Data）",
+        "locator": "p.1–3,7",
+        "structureStatus": "确认半桥IGBT4/反并联续流二极管。芯片细节未公开。"
+      }
+    ],
+    "references": [
+      {
+        "title": "FF300R12KT4 technical data",
+        "url": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf",
+        "manufacturer": "Infineon",
+        "revision": "2.1 2013-11-04（初步数据）",
+        "locator": "p.1–7",
+        "scope": "接线、参数、典型输出和恢复曲线"
+      },
+      {
+        "title": "62 mm module mounting instructions",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2012-05-mounting-instructions-62mm-applicationnotes-en.pdf",
+        "manufacturer": "Infineon",
+        "revision": "AN2012-05 V2.0, 2013-02",
+        "locator": "安装说明",
+        "scope": "共用底板和散热界面"
+      }
+    ],
+    "gaps": [
+      "精确晶粒排列、辅助发射极内部铜箔拓扑未披露。",
+      "该版为初步数据，具体工况需最新版。"
+    ],
+    "related": [
+      "I03",
+      "P01",
+      "P03",
+      "P04",
+      "P07",
+      "A02",
+      "A03"
+    ]
+  }
 }

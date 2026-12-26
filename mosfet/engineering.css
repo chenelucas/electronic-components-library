@@ -1,0 +1,37 @@
+/* MOSFET scoped engineering panels; inherited original theme tokens */
+.mos-eng,.mos-calc,.mos-curve{min-width:0;max-width:100%;line-height:1.5}
+.mos-eng-controls,.mos-eng-two{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.mos-eng-controls select,.mos-eng-two select,.mos-eng-field select,.mos-eng-field input{min-width:0;max-width:100%;border:1px solid var(--line,#cedce9);background:var(--panel,#fff);color:var(--ink,#142d46);border-radius:6px;padding:6px;min-height:38px}
+.mos-eng-controls button,.mos-eng-controls select,.mos-eng-two select{min-height:38px}
+.mos-eng-note{padding:8px;background:var(--surface,#f3f7fb);border-left:3px solid var(--blue,#165fb6);margin:6px 0;font-size:13px;overflow-wrap:anywhere}
+.mos-eng-error{color:var(--warn,#8c4600);padding:8px;border:1px solid currentColor;border-radius:7px}
+.mos-eng-table{overflow:auto;max-width:100%;overscroll-behavior-inline:contain;margin:8px 0}
+.mos-eng-table table{width:100%;min-width:680px;font-size:13px}
+.mos-eng-table td{overflow-wrap:anywhere}
+.mos-eng-table th:nth-child(6){min-width:160px}
+.mos-eng-table td small,.mos-eng-field small,.mos-curve-legend small,.mos-calc-row small{display:block;line-height:1.35;word-break:normal;overflow-wrap:anywhere;margin-top:3px;color:var(--muted,#4f6883)}
+.mos-eng-defs details{border-top:1px solid var(--line,#cedce9);padding:5px}
+.mos-eng-defs summary{font-size:14px}
+.mos-eng-defs dl{display:grid;grid-template-columns:minmax(70px,17%) 1fr;font-size:13px;margin:4px 0}
+.mos-eng-defs dt,.mos-eng-defs dd{margin:0;padding:4px 2px;overflow-wrap:anywhere}
+.mos-eng-defs dt{font-weight:650}.mos-eng-hit{outline:2px solid var(--blue,#165fb6);outline-offset:-2px;background:var(--bluebg,#e6f0fe)}
+.mos-curve-stage{position:relative;min-width:0;background:var(--panel,#fff);border:1px solid var(--line,#cedce9);border-radius:7px;overflow:hidden}
+.mos-curve-stage svg{display:block;width:100%;height:auto;max-height:510px;touch-action:pan-y}
+.mos-curve-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:5px}
+.mos-curve-legend-item{padding:5px;border-bottom:1px solid var(--line,#cedce9);font-size:13px;max-height:180px;overflow:auto}
+.mos-curve-legend-item label{display:flex;gap:5px;align-items:center;min-height:32px}
+.mos-eng-reading{display:flex;flex-wrap:wrap;gap:4px 12px;padding:8px;font-variant-numeric:tabular-nums;font-size:13px;background:var(--surface,#f3f7fb);border-radius:7px;margin:7px 0}
+.mos-eng-reading strong{flex-basis:100%}
+.mos-curve .mos-eng-controls label{flex:1 1 160px;min-width:0;font-size:13px;display:grid;grid-template-columns:auto minmax(70px,1fr);gap:5px}
+.mos-curve input[type=range]{width:100%;touch-action:pan-x;}
+.mos-curve-full{position:fixed;inset:0;z-index:10000;background:var(--panel,#fff);padding:12px;overflow:auto}
+.mos-curve-full .mos-curve-stage svg{max-height:64vh}
+.mos-calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+.mos-calc-case{min-width:0;border:1px solid var(--line,#cedce9);border-radius:8px;padding:8px;background:var(--panel,#fff)}
+.mos-calc-case h4{margin:2px 0 7px}
+.mos-eng-field{display:flex;flex-direction:column;min-width:0;margin:5px 0;gap:2px;font-size:13px}
+.mos-calc-fields{display:grid;gap:3px}
+.mos-calc-result{border-top:1px solid var(--line,#cedce9);margin-top:7px;padding-top:7px}
+.mos-calc-row{background:var(--surface,#f3f7fb);border-radius:5px;padding:6px;margin:5px 0;overflow-wrap:anywhere;font-size:13px}
+.mos-calc-row strong{color:var(--blue,#165fb6)}
+@media(max-width:680px){.mos-eng-controls button,.mos-eng-controls select,.mos-eng-two select,.mos-eng-field input,.mos-eng-field select{min-height:44px}.mos-eng-controls>select{flex:1 1 140px}.mos-calc-grid{grid-template-columns:1fr}.mos-curve-stage svg{min-height:170px}.mos-eng-table table{min-width:630px}}

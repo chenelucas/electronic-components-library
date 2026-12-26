@@ -1,0 +1,9 @@
+
+.mosfet-page{min-width:0}.mosfet-page .panel{min-width:0}
+.mos-quick{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0}.mos-quick button{padding:6px 9px}
+.mos-model-select{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);padding:10px;border:1px solid var(--line);border-radius:7px;margin-top:8px}
+.mos-model-select select{max-width:100%;min-width:0}.mos-feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:8px 0}.mos-feature-grid>div{border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0}
+.mosfet-page .mos-symbol{width:100%;max-width:240px;display:block;margin:auto;color:var(--ink)}.mosfet-page .mos-module{min-width:0;overflow-wrap:anywhere}.mosfet-page .mos-module table,.mosfet-page .table table{min-width:max-content}.mosfet-page .mos-module .table{overflow-x:auto;max-width:100%}
+.mosfet-page details{margin:8px 0}.mosfet-page .warn,.mosfet-page .callout{overflow-wrap:anywhere}
+@media(max-width:680px){.mos-quick button,.mosfet-page button,.mosfet-page select{min-height:38px}.mos-model-select{display:grid;grid-template-columns:1fr}.mos-model-select label{font-weight:600}.mosfet-page .panel{padding:10px}.mosfet-page .mos-feature-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.mosfet-page *{scroll-behavior:auto!important}}

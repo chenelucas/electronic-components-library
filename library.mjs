@@ -1,4 +1,5 @@
 /** Read-only access for hardware tools. All catalogue paths are relative to this module. */
+import {enrichPowerCatalog} from './mosfet/index.mjs';
 const resources=new Map()
 function resource(path){
  if(!resources.has(path)){
@@ -8,7 +9,7 @@ function resource(path){
  return resources.get(path)
 }
 const copy=x=>JSON.parse(JSON.stringify(x))
-export const catalog=async()=>copy(await resource('./catalog.json'))
+export const catalog=async()=>enrichPowerCatalog(copy(await resource('./catalog.json')))
 export const sources=async()=>copy(await resource('./reference.json'))
 export const version=async()=>copy(await resource('./version.json'))
 export async function device(id){
@@ -23,4 +24,6 @@ export async function match({category,model,parameter,experiment}={}){
   (!parameter||r.terms.some(n=>n.toLowerCase()===parameter.toLowerCase()))&&
   (!experiment||r.labs.includes(experiment)))
 }
-export {CALC,calculate,defaults} from './calc.mjs'
+export {CALC,calculate,defaults} from './calc.mjs';
+export const semiconductorData=()=>import('./mosfet/data.mjs');
+export const semiconductorCalculators=()=>import('./mosfet/calculators.mjs');

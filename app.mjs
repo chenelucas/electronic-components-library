@@ -1,4 +1,5 @@
 import {applications} from './applications.mjs';
+import {powerCategory,powerGroups,isMosfet,enrichPowerCatalog,newQualityLabels,mosComparePresets} from './mosfet/index.mjs?v=1.1.0';
 import {caps,groups,indexCaps,withCap,capSpecs} from './cap-parts.mjs';
 import {resistorSpecs} from './res-parts.mjs';
 import {parts,withPart,indexResistors,componentPage,bindComponent} from './res-ui.mjs?v=1.0.3';
@@ -79,7 +80,20 @@ function drawTree(){
  if(!hit.length){tree.innerHTML=hint('没有匹配器件。');return}
  if(mode==='history'&&!query){tree.innerHTML=hit.map(x=>entry(x.id)).join('');nav.scrollTop=scroll;return}
  let html='';
- for(const cat of catalog.categories){
+ for(const cat of [powerCategory,...catalog.categories.filter(x=>x!==powerCategory)]){
+   if(cat===powerCategory){
+    const unique=hit.filter(x=>x.also?.includes(powerCategory)||x.category===powerCategory);
+    if(!unique.length)continue;
+    html+='<details class="cat" data-cat="'+E(cat)+'" '+(query||open.has(cat)?'open':'')+'><summary>'+E(cat)+' · '+unique.length+'</summary>';
+    for(const [sub,ids] of Object.entries(powerGroups)){
+     const linked=unique.filter(x=>ids.includes(x.id)||x.category===cat&&x.sub===sub);
+     if(!linked.length)continue;
+     const a=cat+'|'+sub;html+='<details class="sub" data-sub="'+E(a)+'" '+(query||subopen.has(a)?'open':'')+'><summary>'+E(sub)+'</summary>'+linked.map(x=>entry(x.id)).join('')+'</details>';
+    }
+    const drafts=unique.filter(x=>x.category===cat&&!Object.hasOwn(powerGroups,x.sub));
+    if(drafts.length)html+='<details class="sub" open><summary>本地草稿</summary>'+drafts.map(x=>entry(x.id)).join('')+'</details>';
+    html+='</details>';continue;
+   }
   const hits=hit.filter(x=>x.category===cat),links=hit.filter(x=>x.also?.includes(cat));if(!hits.length&&!links.length)continue;
   html+='<details class="cat" data-cat="'+E(cat)+'" '+(query||open.has(cat)?'open':'')+'><summary>'+E(cat)+' · '+hits.length+'</summary>';
   const subs=new Set(hits.filter(x=>x.id!=='CC09').map(x=>x.sub));
@@ -117,7 +131,7 @@ function photo(a){const path=local(a.path);if(!path)return '';return '<figure cl
 function credit(a){return '<small class="caption">'+E(a.author||a.attribution||'')+' · '+(foreign(a.licenseUrl)?'<a target="_blank" rel="noreferrer" href="'+foreign(a.licenseUrl)+'">'+E(a.license)+'</a>':E(a.license))+' · '+E(a.changes||'')+' '+(foreign(a.source)?'<a target="_blank" rel="noreferrer" href="'+foreign(a.source)+'">出处与许可</a>':'')+'</small>'}
 function refList(d){return d.references.map(id=>refs[id]).filter(Boolean);}
 function refLink(r){return '<a target="_blank" rel="noreferrer" href="'+foreign(r.url)+'">'+E(r.title)+'</a> <small>'+E(r.author)+' · '+E(r.type)+'</small>'}
-function deviceHtml(d){
+async function deviceHtml(d){
  const photoHTML=d.assets.photos.map(photo).join('');
  const uses=d.applications?'<div class="uses"><strong>应用场景：</strong><span>'+d.applications.split('、').map((v,i,all)=>'<span class="useItem">'+E(v)+(i+1<all.length?'、':'')+'</span>').join('')+'</span></div>':'';
  const intro='<section class="panel" id="intro"><p class="muted">'+E(d.category+' / '+d.sub+' / '+d.id)+'</p><h1>'+E(d.name)+'</h1><p>'+E(d.en)+'</p>'+uses+(d.origin==='本地导入，未审核'?missing('本地导入条目，未审核，不进入正式数据库。'):'')+'<div class="row actions"><button id="favorite">'+(settings.stars.includes(d.id)?'★ 已收藏':'☆ 收藏')+'</button><button id="compareAdd">'+(settings.compare.includes(d.id)?'已加入对比':'加入对比')+'</button></div><div class="quick">'+[['detail','详细'],['parameters','参数'],['models','3D'],['motion','动画'],['application','应用'],['design','选型与计算'],['references','来源']].map(([a,b])=>'<button data-jump="'+a+'">'+b+'</button>').join('')+'</div>'+profileHtml(d,E,photoHTML)+'</section>';
@@ -137,17 +151,21 @@ function deviceHtml(d){
   (d.calc.length?'<h3>设计计算</h3>'+d.calc.map(key=>'<details class="calcBlock" data-calc="'+key+'"><summary>'+E(CALC[key].name)+'</summary><div class="calcHost"></div></details>').join(''):parts[d.id]?'<button data-jump="rCalc">打开特性计算</button>':hint('无已验证的专属计算器。')));
  const sources=section('references','参考资料',rr.length?rr.map(r=>'<p>'+refLink(r)+'<br>'+E(r.rights)+'</p>').join(''):missing('该条目尚未逐项核对原厂规格书、SPICE 和参考设计。'));
  const related=section('related','关联器件',d.related.map(i=>entry(i)).join('')||hint('暂无关联条目。'));
+ if(isMosfet(d.id)){
+  const {devicePage}=await import('./mosfet/page.mjs?v=1.1.0');
+  return devicePage(d,{photo,favorite:settings.stars.includes(d.id),compared:settings.compare.includes(d.id),legacyDetails:details,ps,models,anim,ap,selection,sources,related});
+ }
  if(parts[d.id]||caps[d.id])return componentPage(d,{intro,ps,models,anim,ap,selection,sources,related,hasApp:rr.some(r=>['应用手册','参考设计'].includes(r.type)),profile:profileHtml(d,E,photoHTML)});
  return intro+details+ps+models+anim+ap+selection+sources+related;
 }
 function press(id,status){const b=$(id);if(b)b.setAttribute('aria-pressed',String(status));}
 async function openDevice(id,opts={}){
  if(!row(id))return;if(!ranked().hit.some(x=>x.id===id)){$('query').value='';$('availability').value='';mode='all';}const token=++request;cleanup();selected=id;page='device';active=null;
- const r=row(id);open.add(r.category);subopen.add(r.category+'|'+r.sub);
+ const r=row(id);open.add(r.category);subopen.add(r.category+'|'+r.sub);if(isMosfet(id)){open.add(powerCategory);subopen.add(powerCategory+'|Si MOSFET');}
  settings.recent=[id,...settings.recent.filter(s=>s!==id)].slice(0,30);save();if(!opts.noHash)history[location.hash&&location.hash!=='#'+id?'pushState':'replaceState'](null,'','#'+id);
  drawTree();main.innerHTML=section('wait','正在载入',hint(r.name));main.scrollTop=0;
  showDrawer(false);
- try{const d=await getDetail(id);if(token!==request)return;active=d;main.innerHTML=deviceHtml(d);bind(d,token);}
+ try{const d=await getDetail(id);if(token!==request)return;const markup=await deviceHtml(d);if(token!==request)return;active=d;main.innerHTML=markup;bind(d,token);if(isMosfet(id)){const {bindPage}=await import('./mosfet/page.mjs?v=1.1.0');if(token===request)cleanups.push(bindPage(main.querySelector('.mosfet-page'),id,main));}}
  catch(e){if(token===request)main.innerHTML=section('wait','器件载入失败',missing(e.message)+'<button data-id="'+E(id)+'">重试</button>');}
 }
 function bind(d,token){
@@ -169,7 +187,7 @@ function bind(d,token){
 
  $('favorite').onclick=()=>{const i=settings.stars.indexOf(d.id);if(i<0)settings.stars.push(d.id);else settings.stars.splice(i,1);save();$('favorite').textContent=settings.stars.includes(d.id)?'★ 已收藏':'☆ 收藏';drawTree();};
  $('compareAdd').onclick=()=>{const i=settings.compare.indexOf(d.id);if(i<0){if(settings.compare.length>=4){$('compareAdd').textContent='已选满 4 项';return}settings.compare.push(d.id)}else settings.compare.splice(i,1);save();$('compareAdd').textContent=settings.compare.includes(d.id)?'已加入对比':'加入对比'};
- for(const b of main.querySelectorAll('[data-jump]'))b.onclick=()=>{const x=$(b.dataset.jump);main.scrollTop+=x.getBoundingClientRect().top-main.getBoundingClientRect().top;};
+ for(const b of main.querySelectorAll('[data-jump]'))b.onclick=()=>{const x=$(b.dataset.jump);if(x)main.scrollTop+=x.getBoundingClientRect().top-main.getBoundingClientRect().top;};
  for(const p of main.querySelectorAll('.calcBlock'))p.ontoggle=()=>{if(p.open&&!p.dataset.ready){p.dataset.ready='yes';mountCalc(p.querySelector('.calcHost'),p.dataset.calc)}};
  for(const b of main.querySelectorAll('[data-motion]'))b.onclick=async()=>{const n=Number(b.dataset.motion),host=$('anim'+n),a=d.assets.animations[n];if(!a||!local(a.path))return;if(b.dataset.open){b.dispose?.();b.dataset.open='';host.replaceChildren();b.textContent='载入原始动画';return}sweepAssets();b.disabled=true;try{const m=await import('./gif.mjs');if(token!==request)return;b.dispose=m.mountGif(host,a);b.dataset.open='yes';b.textContent='关闭动画';}finally{b.disabled=false}};
  for(const b of main.querySelectorAll('[data-model]'))b.onclick=async()=>{const n=Number(b.dataset.model),host=$('mod'+n),a=d.assets.package[n];if(!a||!local(a.path))return;if(b.dataset.open){b.dispose?.();b.dataset.open='';host.replaceChildren();b.textContent='加载外观模型';return;}sweepAssets();b.disabled=true;try{const m=await import('./model.mjs');if(token!==request)return;const fn=await m.mountModel(host,a);if(token!==request){if(typeof fn==='function')fn();return;}b.dispose=typeof fn==='function'?fn:null;b.dataset.open='yes';b.textContent='关闭外观模型';}catch(e){if(token===request)host.innerHTML=missing('模型载入失败：'+e.message)}finally{b.disabled=false}};
@@ -204,18 +222,19 @@ async function comparisons(){
   [['内部结构','intro'],['工作原理','principle'],['简化等效','equivalent'],['选型边界','engineering'],...(active.some(d=>d.resistorGuide)?[['参考系列','resSeries']]:[])].map(([label,k])=>'<tr><th>'+label+'</th>'+active.map(d=>'<td>'+E(k==='resSeries'?d.resistorGuide?.brand||'—':d[k]||'暂无已核具体建议')+'</td>').join('')+'</tr>').join('')+
   [['常见封装','packages'],['应用场景','applications'],['工艺与限制','process'],['排查方法','check']].map(([label,k])=>'<tr><th>'+label+'</th>'+active.map(d=>'<td>'+E((k==='applications'?d.applications:d.profile?.[k])||'待核')+'</td>').join('')+'</tr>').join('')+'<tr><th>关键参数</th>'+active.map(d=>'<td>'+d.params.map(p=>E(p.name)).join('、')+'</td>').join('')+'</tr>'+
   '<tr><th>原厂资料</th>'+active.map(d=>'<td>'+refList(d).map(refLink).join('<br>')+'</td>').join('')+'</tr></tbody></table></div>';}
- main.innerHTML=section('comparison','器件对比','<p>点器件详情的「加入对比」，最多 4 项，也可选预设。</p><div class="row">'+buttons+'</div>'+details+comparePlot(active)+hint('定量对比必须使用相同温度、电压、电流、驱动及测试条件。本页不对缺失成本、曲线或可靠性数据排名。'));
+ main.innerHTML=section('comparison','器件对比','<p>点器件详情的「加入对比」，最多 4 项，也可选预设。</p><div class="row">'+buttons+'</div>'+details+comparePlot(active)+hint('定量对比必须使用相同温度、电压、电流、驱动及测试条件。本页不对缺失成本、曲线或可靠性数据排名。'))+section('mosCompare','MOSFET 专项对比','<button id="openMosCompare">加载专项结构与型号对比</button><div id="mosCompareHost"></div>');
+ $('openMosCompare').onclick=async()=>{const b=$('openMosCompare'),h=$('mosCompareHost');b.disabled=true;try{const {mountCompare}=await import('./mosfet/data.mjs');if(token!==request)return;if(!document.querySelector('link[data-mos-eng]')){const style=document.createElement('link');style.rel='stylesheet';style.href='./mosfet/engineering.css?v=1.1.0';style.dataset.mosEng='true';document.head.append(style);}const fn=mountCompare(h,{id:active.find(r=>isMosfet(r.id))?.id||'M01',model:null});if(typeof fn==='function')cleanups.push(fn);b.hidden=true;}catch(e){if(token===request){h.textContent='专项对比读取失败：'+e.message;b.disabled=false;}}};
  }catch(e){if(token===request)main.innerHTML=section('comparison','对比读取失败',missing(e.message))}
 }
 function download(name,value){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function quality(){
  if(location.hash!=='#quality')history.pushState(null,'','#quality');
- ++request;cleanup();page='quality';active=null;drawTree();showDrawer(false);const fs={...labels,calculator:'含计算工具',section:'结构图（含教学图）'};const n=catalog.items.length;
- main.innerHTML=section('quality','内容完整度与资源缺口','<p><strong>'+n+' 项</strong>器件（含本地草稿时亦计入）具备独立简介、原理与简化等效内容；下面按证据覆盖统计。</p><div class="table"><table><thead><tr><th>内容</th><th>已覆盖</th><th>待补</th></tr></thead><tbody>'+Object.entries(fs).map(([k,v])=>{const a=catalog.items.filter(r=>r.coverage[k]).length;return '<tr><td>'+v+'</td><td>'+a+'</td><td>'+(n-a)+'</td></tr>'}).join('')+'</tbody></table></div>'+
- '<div class="row"><button id="exportSettings">导出收藏与偏好</button><button id="importSettings">导入收藏与偏好</button><button id="exportIndex">导出器件索引</button><button id="exportDb">导出完整器件数据</button><button id="exportDrafts">导出本地器件</button><button id="importDrafts">导入本地器件</button><input id="draftFile" type="file" accept=".json,application/json" hidden><input id="prefFile" type="file" accept=".json,application/json" hidden></div><p id="prefState" role="status" class="muted"></p><details><summary>按器件查看缺失项目</summary><div class="table"><table><tbody>'+catalog.items.map(r=>'<tr><td>'+entry(r.id)+'</td><td>'+Object.keys(fs).filter(k=>!r.coverage[k]).map(k=>fs[k]).join('、')+'</td></tr>').join('')+'</tbody></table></div></details>');
+ ++request;cleanup();page='quality';active=null;drawTree();showDrawer(false);const fs={...labels,calculator:'含计算工具',section:'结构图（含教学图）',...newQualityLabels};const n=catalog.items.length;
+ main.innerHTML=section('quality','内容完整度与资源缺口','<p><strong>'+n+' 项</strong>器件（含本地草稿时亦计入）具备独立简介、原理与简化等效内容；下面按证据覆盖统计。MOSFET 当前核查了5个具体型号，12种曲线模式/型号，共60个组合。其中15种有 B 类原厂曲线人工取点，23种另有 A 类离散原始表数据（合计38/60有 A 或 B）；实测 C 类 0，新真实内部3D 0。教学曲线不计作实测/原厂数据。</p><div class="table"><table><thead><tr><th>内容</th><th>已覆盖</th><th>待补 / 适用范围</th></tr></thead><tbody>'+Object.entries(fs).map(([k,v])=>{const mos=k.startsWith('mos'),a=catalog.items.filter(r=>r.coverage[k]).length;return '<tr><td>'+v+'</td><td>'+a+(mos?'/7（'+(a/7*100).toFixed(1)+'%）':'')+'</td><td>'+((mos?7:n)-a)+(mos?'（本轮仅7种 Si MOSFET）':'')+'</td></tr>'}).join('')+'</tbody></table></div>'+
+ '<div class="row"><button id="exportSettings">导出收藏与偏好</button><button id="importSettings">导入收藏与偏好</button><button id="exportIndex">导出器件索引</button><button id="exportDb">导出完整器件数据</button><button id="exportDrafts">导出本地器件</button><button id="importDrafts">导入本地器件</button><input id="draftFile" type="file" accept=".json,application/json" hidden><input id="prefFile" type="file" accept=".json,application/json" hidden></div><p id="prefState" role="status" class="muted"></p><details><summary>按器件查看缺失项目</summary><div class="table"><table><tbody>'+catalog.items.map(r=>'<tr><td>'+entry(r.id)+'</td><td>'+Object.keys(fs).filter(k=>!r.coverage[k]&&(!k.startsWith('mos')||isMosfet(r.id))).map(k=>fs[k]).join('、')+'</td></tr>').join('')+'</tbody></table></div></details>');
  $('exportSettings').onclick=()=>download('器件库偏好.json',{schemaVersion:1,settings});
  $('exportIndex').onclick=()=>download('电子器件索引.json',catalog);
- $('exportDb').onclick=async()=>{try{const devices=await Promise.all(catalog.items.map(r=>getDetail(r.id)));download('电子器件数据库.json',{schemaVersion:1,devices,references:refs});}catch(e){$('prefState').textContent='数据库导出失败：'+e.message}};
+ $('exportDb').onclick=async()=>{try{const devices=await Promise.all(catalog.items.map(r=>getDetail(r.id)));const pm=await import('./mosfet/data.mjs');download('电子器件数据库.json',{schemaVersion:1,devices,references:refs,semiconductor:{schemaVersion:1,definitions:pm.parameterDefinitions,models:pm.deviceModels,sources:pm.engineeringReferences}});}catch(e){$('prefState').textContent='数据库导出失败：'+e.message}};
  $('exportDrafts').onclick=()=>download('本地器件草稿.json',{schemaVersion:1,devices:localDrafts});
  $('importDrafts').onclick=()=>$('draftFile').click();
  $('draftFile').onchange=async()=>{const f=$('draftFile').files[0];if(!f)return;try{if(f.size>500000)throw Error('文件超过 500 KB');const rows=mergeDrafts(JSON.parse(await f.text()),new Set(catalog.items.filter(c=>c.origin!=='本地导入，未审核').map(c=>c.id)));
@@ -240,9 +259,14 @@ async function experiments(){
   const {mountLab}=await import('./lab.mjs');
   if(token!==request)return;
   const keys=['dab','buck','boost','tank','llc','cllc','gate','rc','rl','rect','ntc','amp'];
-  main.innerHTML=section('labPage','工程实验室',hint('调节滑杆查看计算波形。所有初始数字均为可修改的工程假设。')+'<div id="lab"></div><h3>关联器件</h3><div id="labDevices" class="row"></div>');
+  main.innerHTML=section('labPage','工程实验室',hint('调节滑杆查看计算波形。所有初始数字均为可修改的工程假设。')+'<div id="lab"></div><h3>关联器件</h3><div id="labDevices" class="row"></div>')+section('mosSwitchLab','MOSFET 感性负载双脉冲实验','<button id="openMosSwitching">加载双脉冲交互实验</button><div id="mosSwitchHost"></div>');
   const host=$('lab');
-  cleanups.push(mountLab(host,keys));
+   cleanups.push(mountLab(host,keys));
+   $('openMosSwitching').onclick=async()=>{
+    const button=$('openMosSwitching'),node=$('mosSwitchHost');button.disabled=true;
+    try{const {mountSwitching}=await import('./mosfet/switching.mjs?v=1.1.0');if(token!==request)return;const fn=mountSwitching(node,{id:'M01',model:null});if(typeof fn==='function')cleanups.push(fn);button.hidden=true;}
+    catch(e){if(token===request){node.textContent='实验载入失败：'+e.message;button.disabled=false;}}
+   };
   function links(){
    const current=host.querySelector('[data-key][aria-pressed=true]').dataset.key;
    $('labDevices').innerHTML=catalog.items.filter(x=>x.labs?.includes(current)).map(x=>entry(x.id)).join('');
@@ -258,7 +282,9 @@ window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(!ca
 (async()=>{try{
  [catalog,refs]=await Promise.all([get('./catalog.json'),get('./reference.json')]);
  indexResistors(catalog,refs);
- indexCaps(catalog,refs);
+   indexCaps(catalog,refs);
+  enrichPowerCatalog(catalog);
+  COMP.push(...mosComparePresets);
  COMP.push({label:'Ⅰ 类 / Ⅱ 类陶瓷',ids:['CC02','CC03']},{label:'PET / PP / PPS 薄膜',ids:['CF01','CF02','CF03']},{label:'安规 X / Y',ids:['CF05','CF06']},{label:'二氧化锰钽 / 聚合物钽',ids:['CC07','CC08']});
  try{const d=localStorage.getItem(DRAFT);if(d)applyDrafts(mergeDrafts(JSON.parse(d),new Set(catalog.items.map(c=>c.id))));}catch{}
  const v=await get('./version.json').catch(()=>({version:'1.0.0'}));$('version').textContent='v'+v.version;

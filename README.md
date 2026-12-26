@@ -1,6 +1,8 @@
-# 电子器件知识库 V1.0.4
+# 电子器件知识库 V1.1.0（本地开发候选；公开网站仍以已发布版本为准）
 
-[打开器件库](https://chenelucas.github.io/electronic-components-library/) · [工程实验室](https://chenelucas.github.io/electronic-components-library/#labs)
+增量升级：功率半导体目录、M01–M07 Si MOSFET 专项交互详情，含结构、等效、参数、曲线、双脉冲与10组工程计算。[升级说明](docs/V1.1-升级说明.md) · [缺失数据清单](docs/缺失数据说明.md) · [原厂资料核验](docs/V1.1-资料核验.md) · [测试记录](docs/V1.1-验收记录.md)。
+
+[打开已发布器件库](https://chenelucas.github.io/electronic-components-library/) · [工程实验室](https://chenelucas.github.io/electronic-components-library/#labs)
 
 收录 13 类 180 项器件，标题下列出应用场景，支持按用途搜索与对比。提供 12 个交互实验和 14 个设计计算器。封装外观模型可旋转和分组查看，内部结构资料与缺口单独列出。仿真和计算初始值为教学假设，具体选型请核对原厂规格书。
 

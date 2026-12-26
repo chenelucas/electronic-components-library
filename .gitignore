@@ -1,0 +1,3 @@
+# Local browser evidence/profile directories (not deployment assets)
+.qa-mosfet-structure/
+tests/.dpt-evidence-*/

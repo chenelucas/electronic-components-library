@@ -1,0 +1,3475 @@
+{
+  "schemaVersion": 1,
+  "sourceNotice": "原厂 PDF 外链、参数和曲线人工读取数据与证据等级；不复制未获许可的图像或厂商模型。教学结构图及等效电路为原创定性示意。",
+  "sources": {
+    "physics": "https://www.infineon.com/technology/mosfets",
+    "loss": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-mosfet-optimos-device-selection-for-synchronous-rectification-applicationnotes-en.pdf",
+    "driver": "https://www.ti.com/lit/eb/slyy169/slyy169.pdf",
+    "voltage": "https://www.infineon.com/product-information/mosfet-voltage-ratings-how-to-read-and-apply-breakdown-voltage-specs",
+    "shield": "https://www.onsemi.com/download/application-notes/pdf/an-4158.pdf",
+    "sj": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-application-note-600v-coolmos-c7-applicationnotes-en.pdf"
+  },
+  "models": {
+    "IRF540": {
+      "id": "IRF540",
+      "label": "IRF540 · Vishay Siliconix",
+      "manufacturer": "Vishay Siliconix",
+      "package": "TO-220AB",
+      "pageId": "M01",
+      "structureEvidence": "规格书已核对型号参数；该版本未披露元胞剖面，不以系列名称证明平面栅结构。作为本页传统 Si MOSFET 数值例子，与结构教学图不绑定。",
+      "parameters": {
+        "VGS": [
+          {
+            "page": 1,
+            "min": -20,
+            "typ": null,
+            "max": 20,
+            "unit": "V",
+            "temperature": "未单列结温",
+            "testConditions": "绝对极限；静态",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 20,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "ID": [
+          {
+            "page": 1,
+            "min": null,
+            "typ": null,
+            "max": 28,
+            "unit": "A",
+            "temperature": "Tc=25°C",
+            "testConditions": "VGS=10 V，Tc=25°C",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 28,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 1,
+            "min": null,
+            "typ": null,
+            "max": 20,
+            "unit": "A",
+            "temperature": "Tc=100°C",
+            "testConditions": "VGS=10 V，Tc=100°C",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 20,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "IDM": [
+          {
+            "page": 1,
+            "min": null,
+            "typ": null,
+            "max": 110,
+            "unit": "A",
+            "temperature": "Tc=25°C",
+            "testConditions": "受脉宽、SOA和最高结温约束",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 110,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Tj": [
+          {
+            "page": 1,
+            "min": -55,
+            "typ": null,
+            "max": 175,
+            "unit": "°C",
+            "temperature": "额定范围",
+            "testConditions": "工作结温范围",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 175,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "VDS": [
+          {
+            "page": 2,
+            "min": 100,
+            "typ": null,
+            "max": null,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，ID=250 µA",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 100,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "VGS(th)": [
+          {
+            "page": 2,
+            "min": 2,
+            "typ": null,
+            "max": 4,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDS=VGS，ID=250 µA",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 4,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "IGSS": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 100,
+            "unit": "nA",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=±20 V，绝对泄漏",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 100,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "IDSS": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 25,
+            "unit": "µA",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDS=100 V，VGS=0 V",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 25,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 250,
+            "unit": "µA",
+            "temperature": "Tj=150°C",
+            "testConditions": "VDS=80 V，VGS=0 V",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 250,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "RDS(on)": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 77,
+            "unit": "mΩ",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=10 V，ID=17 A",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 77,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "gfs": [
+          {
+            "page": 2,
+            "min": 8.7,
+            "typ": null,
+            "max": null,
+            "unit": "S",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDS=50 V，ID=17 A",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 8.7,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Ciss": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 1700,
+            "max": null,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，VDS=25 V，f=1 MHz",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 1700,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Coss": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 560,
+            "max": null,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，VDS=25 V，f=1 MHz",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 560,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Crss": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 120,
+            "max": null,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，VDS=25 V，f=1 MHz",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 120,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qg": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 72,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS 0→10 V，ID=17 A，VDS=80 V",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 72,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qgs": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 11,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS 0→10 V，ID=17 A，VDS=80 V",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 11,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qgd": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 32,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS 0→10 V，ID=17 A，VDS=80 V",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 32,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "td(on)": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 11,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，ID=17 A，外部 Rg=9.1 Ω，RD=2.9 Ω",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 11,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "tr": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 44,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，ID=17 A，外部 Rg=9.1 Ω，RD=2.9 Ω",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 44,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "td(off)": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 53,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，ID=17 A，外部 Rg=9.1 Ω，RD=2.9 Ω",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 53,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "tf": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 43,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，ID=17 A，外部 Rg=9.1 Ω，RD=2.9 Ω",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 43,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Rg": [
+          {
+            "page": 2,
+            "min": 0.5,
+            "typ": null,
+            "max": 3.6,
+            "unit": "Ω",
+            "temperature": "Tj=25°C",
+            "testConditions": "f=1 MHz，漏极开路",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 3.6,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "VSD": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 2.5,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "IS=28 A，VGS=0 V",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 2.5,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "trr": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 180,
+            "max": 360,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "IF=17 A，di/dt=100 A/µs，VGS=0",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 180,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qrr": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 1300,
+            "max": 2800,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "IF=17 A，di/dt=100 A/µs",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 1300,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "EAS": [
+          {
+            "page": 1,
+            "min": null,
+            "typ": null,
+            "max": 230,
+            "unit": "mJ",
+            "temperature": "初始 Tj=25°C",
+            "testConditions": "VDD=25 V，L=440 µH，外部 Rg=25 Ω，IAS=28 A",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 230,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "RθJC": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 1,
+            "unit": "K/W",
+            "temperature": "热阻特性表；未单列结温",
+            "testConditions": "结到漏极壳体",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 1,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "RθJA": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 62,
+            "unit": "K/W",
+            "temperature": "热阻特性表；未单列结温",
+            "testConditions": "规格书自由环境条件，板/散热边界另核",
+            "note": "",
+            "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+            "revision": "S21-0819 Rev.C · 2021-08-02",
+            "value": 62,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ]
+      },
+      "sourceURL": "https://www.vishay.com/docs/91021/irf540.pdf",
+      "revision": "S21-0819 Rev.C · 2021-08-02",
+      "curveRefs": {
+        "output": [
+          3,
+          "图1/2"
+        ],
+        "transfer": [
+          3,
+          "图3"
+        ],
+        "rTemp": [
+          3,
+          "图4"
+        ],
+        "cap": [
+          3,
+          "图5"
+        ],
+        "gateQ": [
+          3,
+          "图6"
+        ],
+        "third": [
+          4,
+          "图7"
+        ],
+        "soa": [
+          4,
+          "图8"
+        ],
+        "thermal": [
+          5,
+          "图11"
+        ]
+      },
+      "sources": [
+        {
+          "title": "IRF540 原厂规格书",
+          "url": "https://www.vishay.com/docs/91021/irf540.pdf",
+          "revision": "S21-0819 Rev.C · 2021-08-02"
+        }
+      ]
+    },
+    "IRF540N": {
+      "id": "IRF540N",
+      "label": "IRF540N · Infineon",
+      "manufacturer": "Infineon",
+      "package": "TO-220",
+      "pageId": "M01",
+      "structureEvidence": "原厂对应型号页面明确说明平面元胞；此为 IRF540NPbF，不与 Vishay IRF540 混用。",
+      "parameters": {
+        "VGS": [
+          {
+            "page": 1,
+            "min": -20,
+            "typ": null,
+            "max": 20,
+            "unit": "V",
+            "temperature": "未单列结温",
+            "testConditions": "绝对极限；静态",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 20,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "ID": [
+          {
+            "page": 1,
+            "min": null,
+            "typ": null,
+            "max": 33,
+            "unit": "A",
+            "temperature": "Tc=25°C",
+            "testConditions": "VGS=10 V，Tc=25°C",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 33,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 1,
+            "min": null,
+            "typ": null,
+            "max": 23,
+            "unit": "A",
+            "temperature": "Tc=100°C",
+            "testConditions": "VGS=10 V，Tc=100°C",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 23,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "IDM": [
+          {
+            "page": 1,
+            "min": null,
+            "typ": null,
+            "max": 110,
+            "unit": "A",
+            "temperature": "Tc=25°C",
+            "testConditions": "受脉宽、SOA和最高结温约束",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 110,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Tj": [
+          {
+            "page": 1,
+            "min": -55,
+            "typ": null,
+            "max": 175,
+            "unit": "°C",
+            "temperature": "额定范围",
+            "testConditions": "工作结温范围",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 175,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "VDS": [
+          {
+            "page": 2,
+            "min": 100,
+            "typ": null,
+            "max": null,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，ID=250 µA",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 100,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "VGS(th)": [
+          {
+            "page": 2,
+            "min": 2,
+            "typ": null,
+            "max": 4,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDS=VGS，ID=250 µA",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 4,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "RDS(on)": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 44,
+            "unit": "mΩ",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=10 V，ID=16 A",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 44,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "gfs": [
+          {
+            "page": 2,
+            "min": 21,
+            "typ": null,
+            "max": null,
+            "unit": "S",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDS=50 V，ID=16 A",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 21,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "IDSS": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 25,
+            "unit": "µA",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDS=100 V，VGS=0 V",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 25,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 250,
+            "unit": "µA",
+            "temperature": "Tj=150°C",
+            "testConditions": "VDS=80 V，VGS=0 V",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 250,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "IGSS": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 100,
+            "unit": "nA",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=±20 V，绝对泄漏",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 100,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qg": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 71,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS 0→10 V，VDS=80 V，ID=16 A",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 71,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qgs": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 14,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS 0→10 V，VDS=80 V，ID=16 A",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 14,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qgd": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 21,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS 0→10 V，VDS=80 V，ID=16 A",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 21,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Ciss": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 1960,
+            "max": null,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，VDS=25 V，f=1 MHz",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 1960,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Coss": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 250,
+            "max": null,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，VDS=25 V，f=1 MHz",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 250,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Crss": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 40,
+            "max": null,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，VDS=25 V，f=1 MHz",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 40,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "td(on)": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 11,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，VGS=10 V，ID=16 A，Rg=5.1 Ω",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 11,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "tr": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 35,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，VGS=10 V，ID=16 A，Rg=5.1 Ω",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 35,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "td(off)": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 39,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，VGS=10 V，ID=16 A，Rg=5.1 Ω",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 39,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "tf": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 35,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，VGS=10 V，ID=16 A，Rg=5.1 Ω",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 35,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "VSD": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 1.2,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，IS=16 A",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 1.2,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "trr": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 115,
+            "max": 170,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "IF=16 A，di/dt=100 A/µs",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 115,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qrr": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": 505,
+            "max": 760,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "IF=16 A，di/dt=100 A/µs",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 505,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "EAS": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 185,
+            "unit": "mJ",
+            "temperature": "初始 Tj=25°C",
+            "testConditions": "IAS=16 A，L=1.5 mH，VGS=10 V，Rg=25 Ω；仅使用限制在 Tj≤175°C 的值，不采用典型破坏能量",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 185,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "RθJC": [
+          {
+            "page": 1,
+            "min": null,
+            "typ": null,
+            "max": 1.15,
+            "unit": "K/W",
+            "temperature": "热阻特性表；未单列结温",
+            "testConditions": "结到壳体",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 1.15,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "RθJA": [
+          {
+            "page": 1,
+            "min": null,
+            "typ": null,
+            "max": 62,
+            "unit": "K/W",
+            "temperature": "热阻特性表；未单列结温",
+            "testConditions": "原厂环境热边界另核",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2026-07-24",
+            "value": 62,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ]
+      },
+      "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+      "revision": "Rev.2.1 · 2026-07-24",
+      "curveRefs": {
+        "output": [
+          3,
+          "图1/2"
+        ],
+        "transfer": [
+          3,
+          "图3"
+        ],
+        "rTemp": [
+          3,
+          "图4"
+        ],
+        "cap": [
+          4,
+          "图5"
+        ],
+        "gateQ": [
+          4,
+          "图6"
+        ],
+        "third": [
+          4,
+          "图7"
+        ],
+        "soa": [
+          4,
+          "图8"
+        ],
+        "thermal": [
+          5,
+          "图11"
+        ]
+      },
+      "sources": [
+        {
+          "title": "IRF540N 原厂规格书",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+          "revision": "Rev.2.1 · 2026-07-24"
+        },
+        {
+          "title": "对应型号原厂平面元胞说明",
+          "url": "https://www.infineon.com/part/IRF540N"
+        }
+      ]
+    },
+    "IPT015N10N5": {
+      "id": "IPT015N10N5",
+      "label": "IPT015N10N5 · Infineon",
+      "manufacturer": "Infineon",
+      "package": "PG-HSOF-8 (TOLL)",
+      "pageId": "M02",
+      "structureEvidence": "原厂 OptiMOS 技术文档说明为沟槽技术；具体单颗元胞屏蔽结构未在此份规格书披露，不据系列商标作屏蔽栅认定。",
+      "parameters": {
+        "VGS": [
+          {
+            "page": 3,
+            "min": -20,
+            "typ": null,
+            "max": 20,
+            "unit": "V",
+            "temperature": "未单列结温",
+            "testConditions": "绝对极限；静态",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 20,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "ID": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": null,
+            "max": 353,
+            "unit": "A",
+            "temperature": "Tc=25°C",
+            "testConditions": "VGS=10 V，Tc=25°C",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 353,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 3,
+            "min": null,
+            "typ": null,
+            "max": 250,
+            "unit": "A",
+            "temperature": "Tc=100°C",
+            "testConditions": "VGS=10 V，Tc=100°C",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 250,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 3,
+            "min": null,
+            "typ": null,
+            "max": 35,
+            "unit": "A",
+            "temperature": "Ta=25°C",
+            "testConditions": "VGS=10 V，RθJA=40 K/W，40×40×1.5 mm FR4，6 cm² 铜层",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 35,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "IDM": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": null,
+            "max": 1412,
+            "unit": "A",
+            "temperature": "Tc=25°C",
+            "testConditions": "受脉宽、SOA和最高结温约束",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 1412,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Tj": [
+          {
+            "page": 3,
+            "min": -55,
+            "typ": null,
+            "max": 175,
+            "unit": "°C",
+            "temperature": "额定范围",
+            "testConditions": "工作结温范围",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 175,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "VDS": [
+          {
+            "page": 4,
+            "min": 100,
+            "typ": null,
+            "max": null,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，ID=1 mA",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 100,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "VGS(th)": [
+          {
+            "page": 4,
+            "min": 2.2,
+            "typ": 3,
+            "max": 3.8,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDS=VGS，ID=280 µA",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 3,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "IDSS": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 0.1,
+            "max": 5,
+            "unit": "µA",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDS=100 V，VGS=0 V",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 0.1,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 4,
+            "min": null,
+            "typ": 10,
+            "max": 100,
+            "unit": "µA",
+            "temperature": "Tj=125°C",
+            "testConditions": "VDS=100 V，VGS=0 V",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 10,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "IGSS": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 10,
+            "max": 100,
+            "unit": "nA",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=20 V，VDS=0 V",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 10,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "RDS(on)": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 1.3,
+            "max": 1.5,
+            "unit": "mΩ",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=10 V，ID=150 A",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 1.3,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 4,
+            "min": null,
+            "typ": 1.6,
+            "max": 2,
+            "unit": "mΩ",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=6 V，ID=75 A",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 1.6,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "gfs": [
+          {
+            "page": 4,
+            "min": 140,
+            "typ": 280,
+            "max": null,
+            "unit": "S",
+            "temperature": "Tj=25°C",
+            "testConditions": "ID=100 A，|VDS|>2|ID|RDS(on),max",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 280,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Rg": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 1.4,
+            "max": 2.1,
+            "unit": "Ω",
+            "temperature": "Tj=25°C",
+            "testConditions": "原厂静态参数表，设计定义",
+            "note": "原厂表下注1：设计定义，非逐颗生产测试",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 1.4,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Ciss": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 12000,
+            "max": 16000,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，VDS=50 V，f=1 MHz",
+            "note": "原厂表下注1：设计定义，非逐颗生产测试",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 12000,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Coss": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 1800,
+            "max": 2300,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，VDS=50 V，f=1 MHz",
+            "note": "原厂表下注1：设计定义，非逐颗生产测试",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 1800,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Crss": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 80,
+            "max": 140,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，VDS=50 V，f=1 MHz",
+            "note": "原厂表下注1：设计定义，非逐颗生产测试",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 80,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "td(on)": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 36,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，VGS=10 V，ID=100 A，Rg,ext=1.8 Ω",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 36,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "tr": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 30,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，VGS=10 V，ID=100 A，Rg,ext=1.8 Ω",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 30,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "td(off)": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 85,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，VGS=10 V，ID=100 A，Rg,ext=1.8 Ω",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 85,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "tf": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 30,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，VGS=10 V，ID=100 A，Rg,ext=1.8 Ω",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 30,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qg": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 169,
+            "max": 211,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，ID=100 A，VGS 0→10 V",
+            "note": "原厂表下注1：设计定义，非逐颗生产测试",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 169,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qgs": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 53,
+            "max": null,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，ID=100 A，VGS 0→10 V",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 53,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qgd": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 34,
+            "max": 51,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，ID=100 A，VGS 0→10 V",
+            "note": "原厂表下注1：设计定义，非逐颗生产测试",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 34,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Vplateau": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 4.4,
+            "max": null,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，ID=100 A，VGS 0→10 V",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 4.4,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qoss": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": 213,
+            "max": 284,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，VGS=0 V；设计定义，非逐颗生产测试",
+            "note": "原厂表下注1：设计定义，非逐颗生产测试",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 213,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "VSD": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 0.85,
+            "max": 1.2,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，IF=100 A",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 0.85,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "trr": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 103,
+            "max": 206,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VR=50 V，IF=100 A，di/dt=100 A/µs；设计定义",
+            "note": "原厂表下注1：设计定义，非逐颗生产测试",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 103,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qrr": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 316,
+            "max": 632,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VR=50 V，IF=100 A，di/dt=100 A/µs；设计定义",
+            "note": "原厂表下注1：设计定义，非逐颗生产测试",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 316,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "EAS": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": null,
+            "max": 775,
+            "unit": "mJ",
+            "temperature": "Ta=25°C",
+            "testConditions": "ID=150 A，RGS=25 Ω；见图13",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 775,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "RθJC": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 0.2,
+            "max": 0.4,
+            "unit": "K/W",
+            "temperature": "热阻特性表；未单列结温",
+            "testConditions": "结到壳",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 0.2,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "RθJA": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": null,
+            "max": 62,
+            "unit": "K/W",
+            "temperature": "热阻特性表；未单列结温",
+            "testConditions": "最小PCB焊盘",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 62,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 3,
+            "min": null,
+            "typ": null,
+            "max": 40,
+            "unit": "K/W",
+            "temperature": "热阻特性表；未单列结温",
+            "testConditions": "40×40×1.5 mm FR4，6 cm²散热铜皮、竖直静止空气",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+            "revision": "Rev.2.4 · 2023-05-04",
+            "value": 40,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ]
+      },
+      "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+      "revision": "Rev.2.4 · 2023-05-04",
+      "curveRefs": {
+        "output": [
+          7,
+          "图5"
+        ],
+        "transfer": [
+          7,
+          "图7"
+        ],
+        "rTemp": [
+          8,
+          "图9"
+        ],
+        "thTemp": [
+          8,
+          "图10"
+        ],
+        "cap": [
+          8,
+          "图11"
+        ],
+        "third": [
+          8,
+          "图12"
+        ],
+        "gateQ": [
+          9,
+          "图14"
+        ],
+        "soa": [
+          6,
+          "图3"
+        ],
+        "thermal": [
+          6,
+          "图4"
+        ]
+      },
+      "sources": [
+        {
+          "title": "IPT015N10N5 原厂规格书",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+          "revision": "Rev.2.4 · 2023-05-04"
+        },
+        {
+          "title": "OptiMOS 原厂沟槽技术架构",
+          "url": "https://www.infineon.com/product-information/optimos-infineons-power-mosfet-family-architecture-explained"
+        }
+      ]
+    },
+    "FDP2D3N10C": {
+      "id": "FDP2D3N10C",
+      "label": "FDP2D3N10C · onsemi",
+      "manufacturer": "onsemi",
+      "package": "TO-220 (非 Fullpack)",
+      "pageId": "M03",
+      "structureEvidence": "对应 datasheet 第1页明确标注屏蔽栅；原厂 AN-4158 PDF第6页图9示意源极相连的屏蔽电极位于栅电极之下，减弱漏栅耦合。示意不是此型号实物剖面图。",
+      "parameters": {
+        "VGS": [
+          {
+            "page": 2,
+            "min": -20,
+            "typ": null,
+            "max": 20,
+            "unit": "V",
+            "temperature": "未单列结温",
+            "testConditions": "绝对极限；静态",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 20,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "ID": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 222,
+            "unit": "A",
+            "temperature": "Tc=25°C",
+            "testConditions": "此行未单列VGS，Tc=25°C",
+            "note": "仅计算芯片热上限；封装电流上限 120 A，实际还受应用板和散热限制",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 222,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 157,
+            "unit": "A",
+            "temperature": "Tc=100°C",
+            "testConditions": "此行未单列VGS，Tc=100°C",
+            "note": "仅计算芯片热上限；封装电流上限 120 A，实际还受应用板和散热限制",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 157,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "IDM": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 888,
+            "unit": "A",
+            "temperature": "Tc=25°C",
+            "testConditions": "受脉宽、SOA和最高结温约束",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 888,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Tj": [
+          {
+            "page": 2,
+            "min": -55,
+            "typ": null,
+            "max": 175,
+            "unit": "°C",
+            "temperature": "额定范围",
+            "testConditions": "工作结温范围",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 175,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "VDS": [
+          {
+            "page": 3,
+            "min": 100,
+            "typ": null,
+            "max": null,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "ID=250 µA，VGS=0 V",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 100,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "VGS(th)": [
+          {
+            "page": 3,
+            "min": 2,
+            "typ": 3,
+            "max": 4,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDS=VGS，ID=700 µA",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 3,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "IDSS": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": null,
+            "max": 1,
+            "unit": "µA",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDS=80 V，VGS=0 V",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 1,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 3,
+            "min": null,
+            "typ": null,
+            "max": 500,
+            "unit": "µA",
+            "temperature": "Tj=150°C",
+            "testConditions": "VDS=80 V，VGS=0 V",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 500,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "IGSS": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": null,
+            "max": 100,
+            "unit": "nA",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=±20 V，VDS=0 V，绝对泄漏",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 100,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "RDS(on)": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 2.1,
+            "max": 2.3,
+            "unit": "mΩ",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=10 V，ID=100 A",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 2.1,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "gfs": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 222,
+            "max": null,
+            "unit": "S",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDS=5 V，ID=100 A",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 222,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Ciss": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 7980,
+            "max": 11180,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，VDS=50 V，f=1 MHz",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 7980,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Coss": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 4490,
+            "max": 6290,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，VDS=50 V，f=1 MHz",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 4490,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Crss": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 40,
+            "max": 75,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，VDS=50 V，f=1 MHz",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 40,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Rg": [
+          {
+            "page": 3,
+            "min": 0.1,
+            "typ": 0.8,
+            "max": 1.8,
+            "unit": "Ω",
+            "temperature": "Tj=25°C",
+            "testConditions": "内栅电阻，动态特性表",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 0.8,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "td(on)": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 42,
+            "max": 67,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，ID=100 A，VGS=10 V，RGEN=6 Ω",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 42,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "tr": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 35,
+            "max": 56,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，ID=100 A，VGS=10 V，RGEN=6 Ω",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 35,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "td(off)": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 74,
+            "max": 118,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，ID=100 A，VGS=10 V，RGEN=6 Ω",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 74,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "tf": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 32,
+            "max": 57,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，ID=100 A，VGS=10 V，RGEN=6 Ω",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 32,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qg": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 108,
+            "max": 152,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，ID=100 A，VGS 0→10 V",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 108,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qgs": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 36,
+            "max": null,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，ID=100 A，VGS 0→10 V",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 36,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qgd": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 22,
+            "max": null,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，ID=100 A，VGS 0→10 V",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 22,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qoss": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 297,
+            "max": null,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=50 V，VGS=0 V",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 297,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "VSD": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 0.9,
+            "max": 1.3,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，ISD=100 A",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 0.9,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "trr": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 107,
+            "max": 172,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VR=50 V，IF=100 A，VGS=0 V，di/dt=100 A/µs",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 107,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 3,
+            "min": null,
+            "typ": 97,
+            "max": 155,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VR=50 V，IF=100 A，VGS=0 V，di/dt=300 A/µs",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 97,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qrr": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": 191,
+            "max": 306,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VR=50 V，IF=100 A，VGS=0 V，di/dt=100 A/µs",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 191,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 3,
+            "min": null,
+            "typ": 492,
+            "max": 788,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VR=50 V，IF=100 A，VGS=0 V，di/dt=300 A/µs",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 492,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "EAS": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 1176,
+            "unit": "mJ",
+            "temperature": "初始 Tj=25°C",
+            "testConditions": "L=3 mH，IAS=28 A，VDD=90 V，VGS=10 V；不是全数验收同工况",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 1176,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "RθJC": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 0.7,
+            "unit": "K/W",
+            "temperature": "热阻特性表；未单列结温",
+            "testConditions": "对应 TO-220 FDP（勿采用 FDPF 全包壳值）",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 0.7,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "RθJA": [
+          {
+            "page": 2,
+            "min": null,
+            "typ": null,
+            "max": 62.5,
+            "unit": "K/W",
+            "temperature": "热阻特性表；未单列结温",
+            "testConditions": "对应 TO-220 额定条件",
+            "note": "",
+            "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+            "revision": "Rev.4 · 2025-03",
+            "value": 62.5,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ]
+      },
+      "sourceURL": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+      "revision": "Rev.4 · 2025-03",
+      "curveRefs": {
+        "output": [
+          4,
+          "图1"
+        ],
+        "rTemp": [
+          4,
+          "图3"
+        ],
+        "rGate": [
+          4,
+          "图4"
+        ],
+        "transfer": [
+          4,
+          "图5"
+        ],
+        "third": [
+          4,
+          "图6"
+        ],
+        "gateQ": [
+          5,
+          "图7"
+        ],
+        "cap": [
+          5,
+          "图8"
+        ],
+        "soa": [
+          5,
+          "图11"
+        ],
+        "thermal": [
+          6,
+          "图15"
+        ]
+      },
+      "sources": [
+        {
+          "title": "FDP2D3N10C 原厂规格书",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+          "revision": "Rev.4 · 2025-03"
+        },
+        {
+          "title": "AN-4158 屏蔽栅实际技术资料（PDF第6页图9）",
+          "url": "https://www.onsemi.com/download/application-notes/pdf/an-4158.pdf",
+          "revision": "Rev.1.0.0 · 2013-05-14"
+        }
+      ]
+    },
+    "IPW65R041CFD7": {
+      "id": "IPW65R041CFD7",
+      "label": "IPW65R041CFD7 · Infineon",
+      "manufacturer": "Infineon",
+      "package": "PG-TO247-3",
+      "pageId": "M04",
+      "structureEvidence": "此型号规格书明确为650V 超结(SJ)。原厂 CoolMOS C7 技术资料对比平面与超结 P/N 柱结构，非此型号剖片。",
+      "parameters": {
+        "VGS": [
+          {
+            "page": 3,
+            "min": -20,
+            "typ": null,
+            "max": 20,
+            "unit": "V",
+            "temperature": "未单列结温",
+            "testConditions": "绝对极限；静态",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 20,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "ID": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": null,
+            "max": 50,
+            "unit": "A",
+            "temperature": "Tc=25°C",
+            "testConditions": "此行未单列VGS，Tc=25°C",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 50,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 3,
+            "min": null,
+            "typ": null,
+            "max": 32,
+            "unit": "A",
+            "temperature": "Tc=100°C",
+            "testConditions": "此行未单列VGS，Tc=100°C",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 32,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "IDM": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": null,
+            "max": 211,
+            "unit": "A",
+            "temperature": "Tc=25°C",
+            "testConditions": "受脉宽、SOA和最高结温约束",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 211,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Tj": [
+          {
+            "page": 3,
+            "min": -55,
+            "typ": null,
+            "max": 150,
+            "unit": "°C",
+            "temperature": "额定范围",
+            "testConditions": "工作结温范围",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 150,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "VDS": [
+          {
+            "page": 5,
+            "min": 650,
+            "typ": null,
+            "max": null,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，ID=1 mA，25°C耐压；不用最高温的700 V代替",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 650,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "VGS(th)": [
+          {
+            "page": 5,
+            "min": 3.5,
+            "typ": 4,
+            "max": 4.5,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDS=VGS，ID=1.24 mA",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 4,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "IDSS": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": null,
+            "max": 1,
+            "unit": "µA",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDS=650 V，VGS=0 V；最大值由统计上界定义",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 1,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 5,
+            "min": null,
+            "typ": 19,
+            "max": 38,
+            "unit": "µA",
+            "temperature": "Tj=125°C",
+            "testConditions": "VDS=650 V，VGS=0 V；最大值由统计上界定义",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 19,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "IGSS": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": null,
+            "max": 100,
+            "unit": "nA",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=20 V，VDS=0 V",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 100,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "RDS(on)": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 34,
+            "max": 41,
+            "unit": "mΩ",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=10 V，ID=24.8 A",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 34,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          },
+          {
+            "page": 5,
+            "min": null,
+            "typ": 76,
+            "max": null,
+            "unit": "mΩ",
+            "temperature": "Tj=150°C",
+            "testConditions": "VGS=10 V，ID=24.8 A",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 76,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Rg": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 3.8,
+            "max": null,
+            "unit": "Ω",
+            "temperature": "Tj=25°C",
+            "testConditions": "f=1 MHz，漏极开路",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 3.8,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Ciss": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 4975,
+            "max": null,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，VDS=400 V，f=250 kHz",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 4975,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Coss": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 75,
+            "max": null,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，VDS=400 V，f=250 kHz",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 75,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Co(er)": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 175,
+            "max": null,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，VDS区间0→400 V",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 175,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Co(tr)": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 1825,
+            "max": null,
+            "unit": "pF",
+            "temperature": "Tj=25°C",
+            "testConditions": "恒电流，VGS=0 V，VDS区间0→400 V",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 1825,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "td(on)": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 34,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=400 V，ID=24.8 A，VGS=13 V，Rg=3.3 Ω",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 34,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "tr": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 12,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=400 V，ID=24.8 A，VGS=13 V，Rg=3.3 Ω",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 12,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "td(off)": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 115,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=400 V，ID=24.8 A，VGS=13 V，Rg=3.3 Ω",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 115,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "tf": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 3,
+            "max": null,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=400 V，ID=24.8 A，VGS=13 V，Rg=3.3 Ω",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 3,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qg": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 102,
+            "max": null,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=400 V，ID=24.8 A，VGS 0→10 V",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 102,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qgs": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 28,
+            "max": null,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=400 V，ID=24.8 A，VGS 0→10 V",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 28,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qgd": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 31,
+            "max": null,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=400 V，ID=24.8 A，VGS 0→10 V",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 31,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Vplateau": [
+          {
+            "page": 5,
+            "min": null,
+            "typ": 5.7,
+            "max": null,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDD=400 V，ID=24.8 A，VGS 0→10 V",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 5.7,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Eoss": [
+          {
+            "page": 1,
+            "min": null,
+            "typ": 14,
+            "max": null,
+            "unit": "µJ",
+            "temperature": "Tj=25°C",
+            "testConditions": "VDS=400 V，首页性能参数",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 14,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "VSD": [
+          {
+            "page": 6,
+            "min": null,
+            "typ": 1,
+            "max": null,
+            "unit": "V",
+            "temperature": "Tj=25°C",
+            "testConditions": "VGS=0 V，IF=24.8 A",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 1,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "trr": [
+          {
+            "page": 6,
+            "min": null,
+            "typ": 177,
+            "max": 265.5,
+            "unit": "ns",
+            "temperature": "Tj=25°C",
+            "testConditions": "VR=400 V，IF=24.8 A，di/dt=100 A/µs",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 177,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Qrr": [
+          {
+            "page": 6,
+            "min": null,
+            "typ": 1200,
+            "max": 2400,
+            "unit": "nC",
+            "temperature": "Tj=25°C",
+            "testConditions": "VR=400 V，IF=24.8 A，di/dt=100 A/µs",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 1200,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "Irrm": [
+          {
+            "page": 6,
+            "min": null,
+            "typ": 11.8,
+            "max": null,
+            "unit": "A",
+            "temperature": "Tj=25°C",
+            "testConditions": "VR=400 V，IF=24.8 A，di/dt=100 A/µs",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 11.8,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "EAS": [
+          {
+            "page": 3,
+            "min": null,
+            "typ": null,
+            "max": 248,
+            "unit": "mJ",
+            "temperature": "Tj=25°C",
+            "testConditions": "ID=6.4 A，VDD=50 V；见表10",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 248,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "RθJC": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": null,
+            "max": 0.55,
+            "unit": "K/W",
+            "temperature": "热阻特性表；未单列结温",
+            "testConditions": "结到壳",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 0.55,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ],
+        "RθJA": [
+          {
+            "page": 4,
+            "min": null,
+            "typ": null,
+            "max": 62,
+            "unit": "K/W",
+            "temperature": "热阻特性表；未单列结温",
+            "testConditions": "有引脚封装、原厂参考条件",
+            "note": "",
+            "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+            "revision": "Rev.2.1 · 2020-08-12",
+            "value": 62,
+            "dataType": "A",
+            "verificationStatus": "已核对原厂表格"
+          }
+        ]
+      },
+      "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+      "revision": "Rev.2.1 · 2020-08-12",
+      "curveRefs": {
+        "output": [
+          8,
+          "图5/6"
+        ],
+        "rTemp": [
+          8,
+          "图8"
+        ],
+        "transfer": [
+          9,
+          "图9"
+        ],
+        "cap": [
+          10,
+          "图14"
+        ],
+        "third": [
+          9,
+          "图11"
+        ],
+        "gateQ": [
+          9,
+          "图10"
+        ],
+        "soa": [
+          7,
+          "SOA"
+        ],
+        "thermal": [
+          7,
+          "图4"
+        ],
+        "eoss": [
+          10,
+          "图15"
+        ]
+      },
+      "sources": [
+        {
+          "title": "IPW65R041CFD7 原厂规格书",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+          "revision": "Rev.2.1 · 2020-08-12"
+        },
+        {
+          "title": "原厂 CoolMOS 平面/SJ结构原理资料",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-application-note-600v-coolmos-c7-applicationnotes-en.pdf"
+        }
+      ]
+    }
+  },
+  "definitions": [
+    {
+      "symbol": "VDS",
+      "label": "漏源耐压",
+      "english": "Drain–source breakdown voltage",
+      "unit": "V",
+      "meaning": "截止时 PN 结及漂移区承受反向电压的能力。",
+      "test": "VGS=0、指定漏电流，须核对最低温。",
+      "method": "读取 V(BR)DSS 最小保证值。Vpk=Vbus,max+过冲。",
+      "temperature": "硅击穿电压通常随温度升高；最低温可能更低。",
+      "bias": "雪崩电压与电流、脉冲条件有关。",
+      "design": "额定耐压需留寄生过冲、温度、浪涌裕量。",
+      "pitfalls": "不能用热态更高的典型耐压代替额定耐压。",
+      "sourceURL": "https://www.infineon.com/product-information/mosfet-voltage-ratings-how-to-read-and-apply-breakdown-voltage-specs"
+    },
+    {
+      "symbol": "ID",
+      "label": "连续漏极电流",
+      "english": "Continuous drain current",
+      "unit": "A",
+      "meaning": "规定热边界下可连续通流的上限。",
+      "test": "指定 Tc 或 Ta、VGS，区分芯片和封装限制。",
+      "method": "读取额定条件；用热模型、封装限流与 SOA 复核。",
+      "temperature": "高温允许电流通常下降。",
+      "bias": "器件结温、导通电阻、封装端子共同限制。",
+      "design": "根据实际 RMS、电流峰值、连接方式筛选。",
+      "pitfalls": "数据手册 Tc=25°C 电流不是常温板可直接使用的电流。",
+      "sourceURL": "https://www.infineon.com/technology/mosfets"
+    },
+    {
+      "symbol": "IDM",
+      "label": "脉冲漏极电流",
+      "english": "Pulsed drain current",
+      "unit": "A",
+      "meaning": "给定脉宽及热约束下的脉冲上限。",
+      "test": "指定壳温；核查 SOA 和脉宽、重复占空比。",
+      "method": "结合脉冲能量、SOA 与 ZθJC。",
+      "temperature": "初始结温升高压缩裕量。",
+      "bias": "受电压、脉宽、重复频率限制。",
+      "design": "短时过流、浪涌及短路核对。",
+      "pitfalls": "不可将 IDM 作为连续或单独短路耐受值。",
+      "sourceURL": "https://www.infineon.com/technology/mosfets"
+    },
+    {
+      "symbol": "VGS",
+      "label": "栅源绝对电压",
+      "english": "Gate–source voltage rating",
+      "unit": "V",
+      "meaning": "栅氧允许的电压范围。",
+      "test": "静态及瞬态分别核对，正负极性由型号定义。",
+      "method": "比较驱动峰值与两端限值。",
+      "temperature": "温度和老化影响栅氧可靠性。",
+      "bias": "寄生 L·di/dt、米勒耦合会抬升/拉低实际 VGS。",
+      "design": "驱动幅值和钳位设计。",
+      "pitfalls": "绝对最大值不是推荐驱动值。",
+      "sourceURL": "https://www.infineon.com/technology/mosfets"
+    },
+    {
+      "symbol": "VGS(th)",
+      "label": "栅源阈值电压",
+      "english": "Gate threshold voltage",
+      "unit": "V",
+      "meaning": "沟道在指定微小电流下开始出现，不代表充分导通。",
+      "test": "VDS=VGS、指定微小 ID。",
+      "method": "读 min/typ/max，按测试条件比较。",
+      "temperature": "硅增强型典型阈值随温度升高降低。",
+      "bias": "阈值测量电流、体偏置和工艺有影响。",
+      "design": "误导通、驱动幅值及过零分析。",
+      "pitfalls": "不能以阈值作为低 RDS(on) 的驱动电压。",
+      "sourceURL": "https://www.infineon.com/product-information/mosfet-voltage-ratings-how-to-read-and-apply-breakdown-voltage-specs"
+    },
+    {
+      "symbol": "RDS(on)",
+      "label": "漏源导通电阻",
+      "english": "Drain–source on-state resistance",
+      "unit": "mΩ",
+      "meaning": "充分导通的沟道、漂移区、接触/封装等综合阻抗。",
+      "test": "指定 VGS、ID、Tj，常用低占空比脉冲。",
+      "method": "R=VDS/ID；P=Irms²·R(T,VGS)。",
+      "temperature": "充分增强时通常正温度系数，低过驱条件需单独核对。",
+      "bias": "VGS 低、接触电阻、较大电流时会变化。",
+      "design": "导通损耗、并联和热迭代。",
+      "pitfalls": "最大值只适用于原测试条件；全周期 RMS 不再乘占空比。",
+      "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-mosfet-optimos-device-selection-for-synchronous-rectification-applicationnotes-en.pdf"
+    },
+    {
+      "symbol": "gfs",
+      "label": "正向跨导",
+      "english": "Forward transconductance",
+      "unit": "S",
+      "meaning": "固定 VDS 对 VGS 的小信号漏电流变化率。",
+      "test": "指定 ID、VDS、Tj。",
+      "method": "gfs=∂ID/∂VGS，读取线性化工作点。",
+      "temperature": "迁移率及阈值随温度变化。",
+      "bias": "电流和栅压改变局部斜率。",
+      "design": "米勒平台估计、线性模式和动态均流。",
+      "pitfalls": "不应将单一 gfs 外推至整个工作区。",
+      "sourceURL": "https://www.infineon.com/technology/mosfets"
+    },
+    {
+      "symbol": "IGSS",
+      "label": "栅极漏电流",
+      "english": "Gate–source leakage current",
+      "unit": "nA",
+      "meaning": "栅氧/界面等产生的直流漏电。",
+      "test": "规定 VGS 正负值和 VDS，指定结温。",
+      "method": "读绝对最大漏电；驱动输出不能用其替代 Qg。",
+      "temperature": "漏电及栅氧缺陷敏感于温度和老化。",
+      "bias": "随栅偏置、异常尖峰、损伤而变。",
+      "design": "关断保持、栅氧失效和静态驱动电流。",
+      "pitfalls": "IGSS 很小不意味着开关驱动电流小。",
+      "sourceURL": "https://www.infineon.com/technology/mosfets"
+    },
+    {
+      "symbol": "IDSS",
+      "label": "零栅压漏电流",
+      "english": "Zero-gate drain leakage",
+      "unit": "µA",
+      "meaning": "增强型截止时漏源残余电流。",
+      "test": "VGS=0，规定 VDS 和温度；耗尽型不能套用。",
+      "method": "读最大漏电，P≈VDS·IDSS。",
+      "temperature": "高温漏电通常增长明显。",
+      "bias": "强电场及缺陷影响漏电。",
+      "design": "高温待机与漏电筛选。",
+      "pitfalls": "耗尽型 IDSS 常指 VGS=0 的饱和通道电流，不等同漏电。",
+      "sourceURL": "https://www.infineon.com/technology/mosfets"
+    },
+    {
+      "symbol": "Ciss",
+      "label": "输入电容",
+      "english": "Input capacitance",
+      "unit": "pF",
+      "meaning": "小信号 Cgs+Cgd，影响栅压变化。",
+      "test": "VGS=0、指定 VDS/频率；读曲线。",
+      "method": "交流小信号测量，不能当固定电容替代 Qg。",
+      "temperature": "受温度、偏置影响。",
+      "bias": "Cgd 的电压依赖使输入电容变化。",
+      "design": "驱动与高频寄生分析。",
+      "pitfalls": "不能按 Ciss×VGS 代替全栅电荷。",
+      "sourceURL": "https://www.ti.com/lit/eb/slyy169/slyy169.pdf"
+    },
+    {
+      "symbol": "Coss",
+      "label": "输出电容",
+      "english": "Output capacitance",
+      "unit": "pF",
+      "meaning": "小信号 Cds+Cgd，随阻断电压显著变化。",
+      "test": "零栅压、指定漏源电压和交流频率。",
+      "method": "Coss=dQoss/dVDS；能量为 ∫V·C(V)dV。",
+      "temperature": "温度影响器件内部结及动态损耗。",
+      "bias": "低 VDS 时尤其非线性；超结会急变。",
+      "design": "谐振、换流、ZVS 及硬开通。",
+      "pitfalls": "不能以单点 Coss×V 代 Qoss 或 ½CossV² 代 Eoss。",
+      "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-mosfet-optimos-device-selection-for-synchronous-rectification-applicationnotes-en.pdf"
+    },
+    {
+      "symbol": "Crss",
+      "label": "反向传输电容",
+      "english": "Reverse transfer capacitance",
+      "unit": "pF",
+      "meaning": "漏栅耦合 Cgd。",
+      "test": "规定 VDS、VGS=0、测试频率。",
+      "method": "小信号电容曲线；大信号由 Qgd 表征。",
+      "temperature": "工艺、温度共同影响。",
+      "bias": "VDS 越低往往越大；屏蔽栅可削弱。",
+      "design": "Miller 耦合、dv/dt 误导通。",
+      "pitfalls": "Crss 并不直接等于某个完整开关循环的电荷。",
+      "sourceURL": "https://www.ti.com/lit/eb/slyy169/slyy169.pdf"
+    },
+    {
+      "symbol": "Co(er)",
+      "label": "能量等效输出电容",
+      "english": "Energy-related effective output capacitance",
+      "unit": "pF",
+      "meaning": "在明确电压区间内产生等效储能的常数电容。",
+      "test": "指定从 0 V 到 V 的区间。",
+      "method": "Co(er)=2Eoss(V)/V²。",
+      "temperature": "温度影响输出电容，必须注明工况。",
+      "bias": "与电压区间相关。",
+      "design": "硬开通储能估算。",
+      "pitfalls": "不能直接用于充放电时间。",
+      "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-mosfet-optimos-device-selection-for-synchronous-rectification-applicationnotes-en.pdf"
+    },
+    {
+      "symbol": "Co(tr)",
+      "label": "时间等效输出电容",
+      "english": "Time-related effective output capacitance",
+      "unit": "pF",
+      "meaning": "恒流下产生同等电压变化时间的等效电容。",
+      "test": "指定起止 VDS 和恒流条件。",
+      "method": "Co(tr)=Qoss(V)/V；Δt=Q/I。",
+      "temperature": "需核对温度和动态恢复。",
+      "bias": "随目标电压区间而改变。",
+      "design": "ZVS 时间和电荷预算。",
+      "pitfalls": "与能量等效电容通常不相等。",
+      "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-mosfet-optimos-device-selection-for-synchronous-rectification-applicationnotes-en.pdf"
+    },
+    {
+      "symbol": "Qg",
+      "label": "总栅电荷",
+      "english": "Total gate charge",
+      "unit": "nC",
+      "meaning": "从规定关断栅压升到指定导通栅压所需的电荷。",
+      "test": "规定 VDD、ID、VGS 终点。",
+      "method": "Qg=∫Igdt；0V驱动 P≈Qg·Vdrive·fs。",
+      "temperature": "温度通过跨导、平台和寄生影响。",
+      "bias": "负载、漏压、驱动幅值改变电荷。",
+      "design": "驱动电源功耗预算。",
+      "pitfalls": "同次开、关循环不能把 Qg 乘 2；负压驱动需完整跨幅 Qg。",
+      "sourceURL": "https://www.ti.com/lit/eb/slyy169/slyy169.pdf"
+    },
+    {
+      "symbol": "Qgs",
+      "label": "栅源电荷",
+      "english": "Gate–source charge",
+      "unit": "nC",
+      "meaning": "建立沟道、到达米勒阶段相关的电荷。",
+      "test": "指定 ID 和 VDD，定义见各厂栅电荷图。",
+      "method": "读图/表，不同厂定义须核对。",
+      "temperature": "阈值与载流子迁移率变化。",
+      "bias": "平台之前的电荷随电流变化。",
+      "design": "开通延迟和电流上升估算。",
+      "pitfalls": "Qgs 不是固定 Cgs×VGS 的普适值。",
+      "sourceURL": "https://www.ti.com/lit/eb/slyy169/slyy169.pdf"
+    },
+    {
+      "symbol": "Qgd",
+      "label": "栅漏米勒电荷",
+      "english": "Gate–drain charge",
+      "unit": "nC",
+      "meaning": "漏源电压转换阶段相关栅电荷。",
+      "test": "规定漏压、漏电流、栅驱动终点。",
+      "method": "tMiller≈Qgd/Ig(plateau)。",
+      "temperature": "平台及器件电容随温度变化。",
+      "bias": "换流电压区间影响 Qgd。",
+      "design": "驱动电阻、开关电压变化率。",
+      "pitfalls": "平台电荷不等于总 Qg。",
+      "sourceURL": "https://www.ti.com/lit/eb/slyy169/slyy169.pdf"
+    },
+    {
+      "symbol": "Qoss",
+      "label": "输出电荷",
+      "english": "Output charge",
+      "unit": "nC",
+      "meaning": "从规定初始电压充到指定电压的漏源电荷。",
+      "test": "VGS=0，明确 VDS 起止。",
+      "method": "Qoss=∫Coss(V)dV。",
+      "temperature": "温差及历史效应需校核。",
+      "bias": "随 VDS 非线性变化。",
+      "design": "半桥 ZVS 需要同时换流上下管电荷。",
+      "pitfalls": "不能用 Coss 单点乘 V；电荷条件不同不能直接比较。",
+      "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-mosfet-optimos-device-selection-for-synchronous-rectification-applicationnotes-en.pdf"
+    },
+    {
+      "symbol": "Eoss",
+      "label": "输出电容储能",
+      "english": "Output capacitance stored energy",
+      "unit": "µJ",
+      "meaning": "电容充到指定漏压时储存的静电能量。",
+      "test": "零栅压，规定漏压起止。",
+      "method": "Eoss=∫ V Coss(V)dV。",
+      "temperature": "耗散成分随器件和温度变化。",
+      "bias": "与电压区间强相关。",
+      "design": "硬开通损耗预算；软开关时能量去向依拓扑。",
+      "pitfalls": "储能不等于每次必然耗散；Eon已含时勿追加。",
+      "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-mosfet-optimos-device-selection-for-synchronous-rectification-applicationnotes-en.pdf"
+    },
+    {
+      "symbol": "VSD",
+      "label": "体二极管正向压降",
+      "english": "Source–drain diode forward voltage",
+      "unit": "V",
+      "meaning": "反向电流经寄生 PN 结时的压降。",
+      "test": "VGS=0，规定 IF、Tj；反向沟道另算。",
+      "method": "P≈VSD·|I|·t·fs；由 I-V 图获取。",
+      "temperature": "低电流下通常负温度系数，高电流串联电阻可改变趋势。",
+      "bias": "电流越大正向压降不一定线性。",
+      "design": "死区体二极管损耗。",
+      "pitfalls": "有栅驱动反向导通时可能由沟道分流。",
+      "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-mosfet-optimos-device-selection-for-synchronous-rectification-applicationnotes-en.pdf"
+    },
+    {
+      "symbol": "Qrr",
+      "label": "反向恢复电荷",
+      "english": "Reverse recovery charge",
+      "unit": "nC",
+      "meaning": "已正向导通的 PN 结被反偏时抽取的电荷。",
+      "test": "规定 IF、VR、di/dt、Tj、测量窗口。",
+      "method": "Qrr=∫|Ireverse|dt（定义按原厂）。",
+      "temperature": "高温往往储存电荷增多，具体结构另核。",
+      "bias": "正向电流、换向速度和电压变化显著。",
+      "design": "开通额外电流、损耗、EMI。",
+      "pitfalls": "不能在已含恢复的 Eon 上重复叠加；V×Qrr 仅估算能量预算。",
+      "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-mosfet-optimos-device-selection-for-synchronous-rectification-applicationnotes-en.pdf"
+    },
+    {
+      "symbol": "trr",
+      "label": "反向恢复时间",
+      "english": "Reverse recovery time",
+      "unit": "ns",
+      "meaning": "反向恢复事件的约定持续时间。",
+      "test": "规定 VR、IF、di/dt 及恢复终点判据。",
+      "method": "从恢复电流曲线读取。",
+      "temperature": "温度和注入载流子影响。",
+      "bias": "随 di/dt、回路条件变化。",
+      "design": "换流时序及器件互选。",
+      "pitfalls": "trr 相同也可能有不同 Qrr 和软硬恢复。",
+      "sourceURL": "https://www.infineon.com/technology/mosfets"
+    },
+    {
+      "symbol": "Irrm",
+      "label": "反向恢复峰值电流",
+      "english": "Peak reverse recovery current",
+      "unit": "A",
+      "meaning": "恢复过程中反向电流的峰值。",
+      "test": "指定 IF、VR、温度、di/dt。",
+      "method": "读取恢复电流波形峰值；不默认三角形。",
+      "temperature": "温度影响存储电荷。",
+      "bias": "di/dt 与回路寄生改变峰值。",
+      "design": "开关峰值应力及 EMI。",
+      "pitfalls": "不可由 trr 单独推算 Irrm。",
+      "sourceURL": "https://www.infineon.com/technology/mosfets"
+    },
+    {
+      "symbol": "td(on)",
+      "label": "开通延迟",
+      "english": "Turn-on delay time",
+      "unit": "ns",
+      "meaning": "驱动变化到规定开通过渡点的时差。",
+      "test": "指定驱动幅值、Rg、负载及百分比判据。",
+      "method": "从测试 VGS/VDS/ID 波形读取，厂商定义可不同。",
+      "temperature": "阈值、跨导随温度影响。",
+      "bias": "不同 Rg、驱动阻抗及负载改变。",
+      "design": "时序和死区。",
+      "pitfalls": "不把整个延迟当作 VI 重叠时间。",
+      "sourceURL": "https://www.ti.com/lit/eb/slyy169/slyy169.pdf"
+    },
+    {
+      "symbol": "tr",
+      "label": "上升时间",
+      "english": "Rise time",
+      "unit": "ns",
+      "meaning": "规定电流上升或电压下降区间的持续时间。",
+      "test": "看测试电路与 10%–90% 等判据。",
+      "method": "用实际 VDS/ID 波形；分段估算重叠能量。",
+      "temperature": "温度改变栅平台、跨导及损耗。",
+      "bias": "驱动、负载和寄生共同影响。",
+      "design": "开通损耗、EMI 和驱动。",
+      "pitfalls": "名称不能说明测试的是电压还是电流。",
+      "sourceURL": "https://www.ti.com/lit/eb/slyy169/slyy169.pdf"
+    },
+    {
+      "symbol": "td(off)",
+      "label": "关断延迟",
+      "english": "Turn-off delay time",
+      "unit": "ns",
+      "meaning": "关断驱动指令至指定切换点的时差。",
+      "test": "规定驱动、Rg、负载和波形阈值。",
+      "method": "由原厂指定百分比点计算。",
+      "temperature": "栅阈、迁移率和驱动变化。",
+      "bias": "外部电阻和漏电压改变。",
+      "design": "同步互锁与死区。",
+      "pitfalls": "不能将延迟时间全部当作损耗时间。",
+      "sourceURL": "https://www.ti.com/lit/eb/slyy169/slyy169.pdf"
+    },
+    {
+      "symbol": "tf",
+      "label": "下降时间",
+      "english": "Fall time",
+      "unit": "ns",
+      "meaning": "指定电流下降或电压上升的过渡区间。",
+      "test": "核实波形定义及测试回路。",
+      "method": "从过渡波形读取，结合另一变量积分。",
+      "temperature": "受阈值和迁移率变化影响。",
+      "bias": "受 Rg、负载和 L·di/dt 影响。",
+      "design": "关断损耗及过冲。",
+      "pitfalls": "tf 不能代替实际半桥双脉冲波形。",
+      "sourceURL": "https://www.ti.com/lit/eb/slyy169/slyy169.pdf"
+    },
+    {
+      "symbol": "Eon",
+      "label": "开通能量",
+      "english": "Turn-on switching energy",
+      "unit": "µJ",
+      "meaning": "指定测试回路中开通事件的瞬时功率积分。",
+      "test": "规定母线、电流、温度、Rg、对管及积分窗。",
+      "method": "Eon=∫event VDS·ID dt。",
+      "temperature": "通常受恢复电荷与 RDS(on) 温漂影响。",
+      "bias": "电压、电流和驱动条件显著影响。",
+      "design": "开通损耗 P=Eon×事件数每秒。",
+      "pitfalls": "避免与 Eoss、Qrr 已计损重复相加。",
+      "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-mosfet-optimos-device-selection-for-synchronous-rectification-applicationnotes-en.pdf"
+    },
+    {
+      "symbol": "Eoff",
+      "label": "关断能量",
+      "english": "Turn-off switching energy",
+      "unit": "µJ",
+      "meaning": "规定关断事件功率积分。",
+      "test": "注明电压、电流、温度、Rg、积分界限。",
+      "method": "Eoff=∫event VDS·ID dt。",
+      "temperature": "跨导、栅平台温度相关。",
+      "bias": "寄生电感及 dv/dt 改变损耗。",
+      "design": "关断热预算。",
+      "pitfalls": "需判断电容储能是损耗还是转移能量。",
+      "sourceURL": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-mosfet-optimos-device-selection-for-synchronous-rectification-applicationnotes-en.pdf"
+    },
+    {
+      "symbol": "SOA",
+      "label": "安全工作区",
+      "english": "Safe operating area",
+      "unit": "V / A",
+      "meaning": "在给定热边界及脉宽下的电压电流联合限制，可能有热失稳。",
+      "test": "指定 Tc、脉宽、单脉冲/重复、VGS。",
+      "method": "沿原厂 SOA 曲线核对，不以额定 V×I 相乘代替。",
+      "temperature": "高结温裕度减小。",
+      "bias": "RDS、芯片局部温升、最大电流、击穿分别约束。",
+      "design": "线性模式、启动、浪涌及脉冲。",
+      "pitfalls": "不允许用教学 SOA 曲线作器件选型。",
+      "sourceURL": "https://www.infineon.com/product-information/mosfet-voltage-ratings-how-to-read-and-apply-breakdown-voltage-specs"
+    },
+    {
+      "symbol": "EAS",
+      "label": "单脉冲雪崩能量",
+      "english": "Single-pulse avalanche energy",
+      "unit": "mJ",
+      "meaning": "特定无钳位感性开关条件允许的单次雪崩能量。",
+      "test": "初始 Tj、L、IAS、VDD、Rg 等。",
+      "method": "储能 L·I²/2；雪崩端口积分也含电源持续供能。",
+      "temperature": "高初温允许量下降。",
+      "bias": "电流、过程及能量分布影响。",
+      "design": "异常尖峰及保护验证。",
+      "pitfalls": "单脉冲指标不能作为周期雪崩额定。",
+      "sourceURL": "https://www.infineon.com/product-information/mosfet-voltage-ratings-how-to-read-and-apply-breakdown-voltage-specs"
+    },
+    {
+      "symbol": "RθJC",
+      "label": "结到壳热阻",
+      "english": "Junction-to-case thermal resistance",
+      "unit": "K/W",
+      "meaning": "稳态结温到指定壳温参考点的热阻。",
+      "test": "指定壳参考点、均匀发热等测试条件。",
+      "method": "ΔT=Pchip·RθJC。",
+      "temperature": "材料热导率可变化。",
+      "bias": "边界散热、热源位置和多芯片影响。",
+      "design": "从测量壳温估算结温。",
+      "pitfalls": "不把结壳热阻与结环境热阻串联。",
+      "sourceURL": "https://www.infineon.com/technology/mosfets"
+    },
+    {
+      "symbol": "RθJA",
+      "label": "结到环境热阻",
+      "english": "Junction-to-ambient thermal resistance",
+      "unit": "K/W",
+      "meaning": "规定自然/强制散热及 PCB 条件下完整热路径。",
+      "test": "必须复核板面积、铜层、风速、姿态。",
+      "method": "Tj=Ta+Pchip·RθJA。",
+      "temperature": "温差与对流环境影响。",
+      "bias": "不同 PCB/散热器不通用。",
+      "design": "整板热估算。",
+      "pitfalls": "RθJA 不等于器件封装固有值。",
+      "sourceURL": "https://www.infineon.com/technology/mosfets"
+    },
+    {
+      "symbol": "ZθJC",
+      "label": "瞬态结壳热阻抗",
+      "english": "Transient thermal impedance",
+      "unit": "K/W",
+      "meaning": "脉冲时长/占空比相关的温升与功耗比。",
+      "test": "指定 Tc、单次/重复脉冲、占空比。",
+      "method": "读 Zθ(t,D)；矩形功率 P·Zθ，任意波形需卷积。",
+      "temperature": "温度影响热参数。",
+      "bias": "重复周期、脉宽、热耦合改变。",
+      "design": "脉冲过载、启动、热循环。",
+      "pitfalls": "禁止用单脉冲曲线代替重复或假定已达稳态。",
+      "sourceURL": "https://www.infineon.com/technology/mosfets"
+    },
+    {
+      "symbol": "Tj",
+      "label": "结温范围",
+      "english": "Junction temperature range",
+      "unit": "°C",
+      "meaning": "芯片结温的工作范围和上限，区别储存温度。",
+      "test": "根据原厂最大功耗和适用温度条件读取。",
+      "method": "稳态 T=参考温度+Pchip·热阻；瞬态按 Zθ。",
+      "temperature": "影响几乎所有电气与热参数。",
+      "bias": "由实际损耗、散热及环境决定。",
+      "design": "三温与热降额。",
+      "pitfalls": "绝对最大结温不能当作寿命目标。",
+      "sourceURL": "https://www.infineon.com/technology/mosfets"
+    },
+    {
+      "symbol": "Rg",
+      "label": "内部栅电阻",
+      "english": "Internal gate resistance",
+      "unit": "Ω",
+      "meaning": "片上分布式栅电阻，属于驱动串联阻抗的一部分。",
+      "test": "规定交流频率及测试端状态。",
+      "method": "Rtotal=Rdriver+Rg,ext+Rg,int。",
+      "temperature": "金属/多晶硅电阻有温漂。",
+      "bias": "频率、多个并联芯片影响。",
+      "design": "米勒栅阻估算和振铃。",
+      "pitfalls": "不是原厂测试使用的外部 Rg。",
+      "sourceURL": "https://www.ti.com/lit/eb/slyy169/slyy169.pdf"
+    },
+    {
+      "symbol": "Vplateau",
+      "label": "米勒平台电压",
+      "english": "Gate plateau voltage",
+      "unit": "V",
+      "meaning": "特定换流条件下漏压变化时的栅压近似。",
+      "test": "指定 VDD、ID 及栅电荷条件。",
+      "method": "读原厂曲线或记录；用 Vth+I/gfs 只做局部估算。",
+      "temperature": "Vth 与 gfs 共同影响。",
+      "bias": "电流、VDS 与驱动寄生改变平台。",
+      "design": "栅阻及驱动裕量。",
+      "pitfalls": "不是 VGS(th)，不可按固定常用值代替。",
+      "sourceURL": "https://www.ti.com/lit/eb/slyy169/slyy169.pdf"
+    }
+  ],
+  "curveCoverage": {
+    "IRF540": [
+      "rTemp",
+      "output"
+    ],
+    "IPT015N10N5": [
+      "rTemp",
+      "thTemp",
+      "cap",
+      "output"
+    ],
+    "FDP2D3N10C": [
+      "rTemp",
+      "rGate",
+      "output"
+    ],
+    "IPW65R041CFD7": [
+      "rTemp",
+      "output",
+      "eoss",
+      "cap"
+    ],
+    "IRF540N": [
+      "rTemp",
+      "output"
+    ]
+  }
+}

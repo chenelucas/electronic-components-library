@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "scope": [
+    {
+      "id": "M01",
+      "name": "平面栅功率 MOSFET",
+      "models": [
+        "IRF540",
+        "IRF540N"
+      ],
+      "mosStructure": true,
+      "mosMotion": true,
+      "mosDataCurve": true,
+      "mosTeachingCurve": true,
+      "mosVerifiedModel": true,
+      "mosCalculator": true
+    },
+    {
+      "id": "M02",
+      "name": "沟槽栅功率 MOSFET",
+      "models": [
+        "IPT015N10N5"
+      ],
+      "mosStructure": true,
+      "mosMotion": true,
+      "mosDataCurve": true,
+      "mosTeachingCurve": true,
+      "mosVerifiedModel": true,
+      "mosCalculator": true
+    },
+    {
+      "id": "M03",
+      "name": "屏蔽栅 MOSFET",
+      "models": [
+        "FDP2D3N10C"
+      ],
+      "mosStructure": true,
+      "mosMotion": true,
+      "mosDataCurve": true,
+      "mosTeachingCurve": true,
+      "mosVerifiedModel": true,
+      "mosCalculator": true
+    },
+    {
+      "id": "M04",
+      "name": "超结 MOSFET",
+      "models": [
+        "IPW65R041CFD7"
+      ],
+      "mosStructure": true,
+      "mosMotion": true,
+      "mosDataCurve": true,
+      "mosTeachingCurve": true,
+      "mosVerifiedModel": true,
+      "mosCalculator": true
+    },
+    {
+      "id": "M05",
+      "name": "P 沟道功率 MOSFET",
+      "models": [],
+      "mosStructure": true,
+      "mosMotion": true,
+      "mosDataCurve": false,
+      "mosTeachingCurve": true,
+      "mosVerifiedModel": false,
+      "mosCalculator": true
+    },
+    {
+      "id": "M06",
+      "name": "耗尽型功率 MOSFET",
+      "models": [],
+      "mosStructure": true,
+      "mosMotion": true,
+      "mosDataCurve": false,
+      "mosTeachingCurve": true,
+      "mosVerifiedModel": false,
+      "mosCalculator": true
+    },
+    {
+      "id": "M07",
+      "name": "横向双扩散 MOSFET",
+      "models": [],
+      "mosStructure": true,
+      "mosMotion": true,
+      "mosDataCurve": false,
+      "mosTeachingCurve": true,
+      "mosVerifiedModel": false,
+      "mosCalculator": true
+    }
+  ],
+  "curveModes": 12,
+  "verifiedCurveKinds": {
+    "IRF540": [
+      "rTemp",
+      "output"
+    ],
+    "IPT015N10N5": [
+      "rTemp",
+      "thTemp",
+      "cap",
+      "output"
+    ],
+    "FDP2D3N10C": [
+      "rTemp",
+      "rGate",
+      "output"
+    ],
+    "IPW65R041CFD7": [
+      "rTemp",
+      "output",
+      "eoss",
+      "cap"
+    ],
+    "IRF540N": [
+      "rTemp",
+      "output"
+    ]
+  },
+  "calculators": 10,
+  "newMeasuredData": 0,
+  "newRealInternal3D": 0,
+  "allExistingIDs": 180
+}

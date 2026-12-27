@@ -1,0 +1,253 @@
+{
+  "id": "EX27",
+  "question": "光敏三极管怎样在受光结上产生内部放大？",
+  "lead": "光照射集电结耗尽区产生光生电流，相当于光生基极驱动；NPN的发射极注入进一步增加集电极电流。内部增益提高灵敏度，但受偏置、饱和电荷、温度和带宽限制。",
+  "confusion": "PIN仅收集光生电流（普通情况下）；光晶体管有内部β增益，无需外部基极驱动或有可选B脚。",
+  "applications": [
+    {
+      "title": "红外反射/遮挡",
+      "role": "获得较高光敏度"
+    },
+    {
+      "title": "工业光位置检测",
+      "role": "输出电流经负载转换"
+    },
+    {
+      "title": "环境光感应",
+      "role": "定性亮度/阈值"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX27-structure.svg",
+      "kind": "structure",
+      "title": "光敏三极管怎样在受光结上产生内部放大？",
+      "caption": "NPN结构光生激励在C-B区域，蓝色为电子收集，橙色为外部传统电流C→E。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/81531/bpw85a.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX27-characteristic.svg",
+      "kind": "characteristic",
+      "title": "光敏三极管分档下光电流对照",
+      "caption": "在相同波长及VCE条件下，光电流随照度上升，BPW85C/B/A不同分档的电流趋势不同；若强光和负载触发饱和，不再按线性比例。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/81531/bpw85a.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "常见C/E两端，部分有B；BPW85C两线NPN，透明窗口。",
+    "packages": "T-1直径3mm透明通孔",
+    "note": "光强/波长/角度及端电压共同决定输出，不能套光耦CTR（无内置配对LED）。"
+  },
+  "principle": [
+    {
+      "title": "受光",
+      "body": "在反偏C-B附近生成电子空穴对；收集产生光生基极电流。"
+    },
+    {
+      "title": "内部放大",
+      "body": "光生基极驱动改变NPN发射极向基区电子注入，集电极收集产生更大电流。"
+    },
+    {
+      "title": "偏置和饱和",
+      "body": "外部VCE及负载限制IC；光太强可能使管进入饱和，输出不再与光成比例。"
+    },
+    {
+      "title": "速度",
+      "body": "少子存储和结电容影响响应，光晶体管通常比无内部放大的PIN速度低，具体型号需核。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "IC(light)",
+      "name": "集电极光电流",
+      "unit": "mA",
+      "meaning": "指定照射和VCE下输出电流",
+      "conditions": "Ee、λ、VCE、温度",
+      "factors": "吸收、β及封装",
+      "reading": "读分档和光照条件",
+      "pitfall": "不是IF或CTR"
+    },
+    {
+      "symbol": "ICEO / IDARK",
+      "name": "暗电流",
+      "unit": "nA",
+      "meaning": "无光输出漏电",
+      "conditions": "VCE、温度",
+      "factors": "结漏电及放大",
+      "reading": "看温度变化和max",
+      "pitfall": "高增益可增加暗电流"
+    },
+    {
+      "symbol": "VCEO",
+      "name": "集射耐压",
+      "unit": "V",
+      "meaning": "输出阻断额定",
+      "conditions": "暗状态及T",
+      "factors": "结结构",
+      "reading": "查最大及持续",
+      "pitfall": "不可视作光功率额定"
+    },
+    {
+      "symbol": "tr / tf",
+      "name": "上下降时间",
+      "unit": "µs",
+      "meaning": "受光变化到输出变化",
+      "conditions": "光强、负载、电压",
+      "factors": "基极存储与RC",
+      "reading": "按偏置和负载阅读",
+      "pitfall": "高灵敏不表示高速"
+    },
+    {
+      "symbol": "λp / 2θ",
+      "name": "峰值波长与视角",
+      "unit": "nm / °",
+      "meaning": "光吸收敏感谱和角分布",
+      "conditions": "器件/封装",
+      "factors": "Si吸收和透镜",
+      "reading": "对照光源和位置",
+      "pitfall": "可见外观非光谱数据"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "光电流随照度",
+      "reading": "Fig.4横轴照度Ee、纵轴IC，分档C/B/A趋势不同。",
+      "limit": "波长950nm和VCE5V适用，饱和区不一定线性。",
+      "source": "https://www.vishay.com/docs/81531/bpw85a.pdf",
+      "locator": "p3 Fig.4"
+    },
+    {
+      "title": "集射电容及电压",
+      "reading": "Fig.8显示结电容随VCE增加下降，负载/存储还决定速度。",
+      "limit": "电容下降不保证全工况速度。",
+      "source": "https://www.vishay.com/docs/81531/bpw85a.pdf",
+      "locator": "p4 Fig.8"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "光敏三极管",
+        "光生基极激励+β",
+        "灵敏度高",
+        "饱和和速度"
+      ],
+      [
+        "PIN光电管",
+        "光生电流收集",
+        "无普通内部β",
+        "速度/跨阻"
+      ],
+      [
+        "光晶体管光耦",
+        "LED和受光管封装配对",
+        "CTR可定义",
+        "隔离和老化"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "漏电误判",
+      "location": "C-B结与内部增益",
+      "cause": "高温暗电流"
+    },
+    {
+      "phenomenon": "光电信号饱和",
+      "location": "C-E/负载",
+      "cause": "光强或负载使VCE不足"
+    },
+    {
+      "phenomenon": "响应落后",
+      "location": "基区/结电容",
+      "cause": "储存电荷及外部负载"
+    }
+  ],
+  "models": [
+    {
+      "part": "BPW85C",
+      "manufacturer": "Vishay",
+      "package": "T-1直径3mm透明通孔",
+      "revision": "Rev.2.1，2014-08-04，Document 81531",
+      "source": "https://www.vishay.com/docs/81531/bpw85a.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "Peak λ",
+          "value": "850 nm",
+          "kind": "典型",
+          "conditions": "Vishay光检测器分类，BPW85C",
+          "locator": "p2 Basic Characteristics"
+        },
+        {
+          "symbol": "类型",
+          "value": "Si NPN phototransistor",
+          "kind": "结构",
+          "conditions": "透明T-1封装",
+          "locator": "p1"
+        },
+        {
+          "symbol": "角半灵敏度",
+          "value": "±25°",
+          "kind": "型号特性",
+          "conditions": "原厂特性",
+          "locator": "p1"
+        },
+        {
+          "symbol": "ICa",
+          "value": "3–8 mA",
+          "kind": "最小/最大",
+          "conditions": "Ee=1mW/cm²，λ=950nm，VCE=5V",
+          "locator": "p2 BPW85C"
+        },
+        {
+          "symbol": "ton / toff",
+          "value": "2.0 / 2.3 µs",
+          "kind": "典型",
+          "conditions": "VS=5V，IC=5mA，RL=100Ω",
+          "locator": "p2"
+        },
+        {
+          "symbol": "V(BR)CEO",
+          "value": "70 V",
+          "kind": "最小击穿",
+          "conditions": "IC=1mA",
+          "locator": "p2"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "BPW85C原厂规格资料",
+      "url": "https://www.vishay.com/docs/81531/bpw85a.pdf",
+      "manufacturer": "Vishay",
+      "revision": "Rev.2.1，2014-08-04，Document 81531",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

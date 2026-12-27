@@ -1,0 +1,248 @@
+{
+  "id": "EX30",
+  "question": "贴片螺母导大电流时，M3和M4到底代表什么？",
+  "lead": "贴片导电螺母的螺纹用于对外连接和压紧，载流同时经过金属壁、压紧端面、底部焊接和PCB铜箔。M3/M4表示公称螺纹规格，不是载流额定；同螺纹也可有不同外径。",
+  "confusion": "不能仅凭螺纹、外径或厂家最大电流给高频系统通流结论。原厂额定还依赖连接件、PCB和导线条件。",
+  "applications": [
+    {
+      "title": "功率板与转接板",
+      "role": "以螺纹结构兼顾机械连接和电流通路。"
+    },
+    {
+      "title": "铜排/OT连接PCB",
+      "role": "在PCB建立可紧固的导电端口。"
+    },
+    {
+      "title": "模块化电源",
+      "role": "提高贴片加工与后续装配兼容性。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX30-structure.svg",
+      "kind": "structure",
+      "title": "贴片螺母导大电流时，M3和M4到底代表什么？",
+      "caption": "受力箭头与通流箭头分离：焊底、压紧端面与本体壁。",
+      "sourceRefs": [
+        "https://www.we-online.com/components/products/datasheet/7466003R.pdf",
+        "https://www.we-online.com/en/components/products/WP-SMBU_THROUGH-HOLE"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX30-detail.svg",
+      "kind": "characteristic",
+      "title": "螺纹、外形与连接热点",
+      "caption": "只表示可能的局部高损耗区；没有热仿真或实测。",
+      "sourceRefs": [
+        "https://www.we-online.com/components/products/datasheet/7466003R.pdf",
+        "https://www.we-online.com/en/components/products/WP-SMBU_THROUGH-HOLE"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "焊底与PCB电气相连；内螺纹机械固定外部接线端子、铜排或配合件。",
+    "packages": "通孔内螺纹、盲孔、有定位针及外螺柱型。",
+    "note": "同一螺纹不等于相同本体外形或推荐焊盘。"
+  },
+  "principle": [
+    {
+      "title": "机械夹持",
+      "body": "螺纹的预紧力令端子与螺母上端面接触；微观接触面积影响接触电阻。"
+    },
+    {
+      "title": "电流路径",
+      "body": "电流从上端接件跨接接触面，通过金属壁和底部焊料进入焊盘。中心空孔本身不导电。"
+    },
+    {
+      "title": "热与高频",
+      "body": "金属及焊盘的阻抗和散热不均可能导致热点；高频集肤和邻近效应与去回布局有关。螺纹尺寸和外径均不能单独决定。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "IR",
+      "name": "额定电流",
+      "unit": "A",
+      "meaning": "在厂家规定的端接、环境及允许温升下给出的电流额定。",
+      "conditions": "配对件、导线/PCB、多极加载和环境温度。",
+      "factors": "接触阻值、导体截面、散热条件。",
+      "reading": "确认原厂电流降额及同时加载数量。",
+      "pitfall": "不是无条件可用电流、高频电流或任意多极相加。"
+    },
+    {
+      "symbol": "Rc",
+      "name": "连接电阻",
+      "unit": "mΩ",
+      "meaning": "接触区及端接路径的电阻，依连接和老化状态变化。",
+      "conditions": "规定量测端点及温度。",
+      "factors": "接触压力、氧化、镀层、焊接/压接质量。",
+      "reading": "确认包括哪部分导体和接触。",
+      "pitfall": "不是仅材料体电阻。"
+    },
+    {
+      "symbol": "Tq",
+      "name": "紧固力矩",
+      "unit": "N·m",
+      "meaning": "厂家为指定螺纹或附件规定的力矩。",
+      "conditions": "规定螺纹、垫圈和连接件状态。",
+      "factors": "摩擦、螺距、材料、长期松弛。",
+      "reading": "按具体配合结构阅读。",
+      "pitfall": "相同螺纹不等于相同紧固力矩。"
+    },
+    {
+      "symbol": "D/d",
+      "name": "外径/螺纹",
+      "unit": "mm/公称",
+      "meaning": "金属本体尺寸与内螺纹类别。",
+      "conditions": "尺寸图、孔型及高度。",
+      "factors": "壁厚、圆形/异形、机械装配。",
+      "reading": "分别核对推荐焊盘和孔径。",
+      "pitfall": "M3不是外径；相同外径也可有不同孔径。"
+    },
+    {
+      "symbol": "Material",
+      "name": "本体与镀层",
+      "unit": "—",
+      "meaning": "主体导电及表面金属。",
+      "conditions": "原厂材料/表面规格。",
+      "factors": "导电率、氧化、可焊性和机械强度。",
+      "reading": "不要把黄铜直接按纯铜处理。",
+      "pitfall": "表面镀锡不代表整个本体为锡或铜。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "几何与额定",
+      "reading": "WE规格书同时给外径、螺纹、力矩和额定电流。",
+      "limit": "额定在20℃；原厂说明工作电流依赖PCB、端子及线材截面积。",
+      "source": "https://www.we-online.com/components/products/datasheet/7466003R.pdf",
+      "locator": "p1 Mechanical and electrical properties"
+    },
+    {
+      "title": "系列型号差异",
+      "reading": "不同螺纹及外形在系列目录中独立列出。",
+      "limit": "不能由某一条额定外推所有配合和频率。",
+      "source": "https://www.we-online.com/en/components/products/WP-SMBU_THROUGH-HOLE",
+      "locator": "产品型号表"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "普通紧固螺母",
+      "贴片导电螺母"
+    ],
+    "rows": [
+      [
+        "接口",
+        "机械螺纹",
+        "螺纹+焊接导电接口"
+      ],
+      [
+        "表面",
+        "按机械材质",
+        "可焊镀层及端接"
+      ],
+      [
+        "额定",
+        "通常没有指定PCB电流",
+        "依厂家电、热、PCB条件"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "螺母顶部发热",
+      "location": "压紧接触面",
+      "cause": "压力不足、接触污染或不平整"
+    },
+    {
+      "phenomenon": "焊底过热/剥离",
+      "location": "焊接界面和焊盘",
+      "cause": "空洞、铜箔缩颈、机械拉力"
+    },
+    {
+      "phenomenon": "多颗并联分流不均",
+      "location": "端接和去回路径",
+      "cause": "阻抗差异或高频邻近效应"
+    }
+  ],
+  "models": [
+    {
+      "part": "7466003R",
+      "manufacturer": "Würth Elektronik",
+      "package": "WP-SMBU REDCUBE SMT M3",
+      "revision": "001.004 / 2023-07-03",
+      "source": "https://www.we-online.com/components/products/datasheet/7466003R.pdf",
+      "locator": "p1",
+      "specs": [
+        {
+          "symbol": "D",
+          "value": "7 mm",
+          "kind": "公称尺寸",
+          "conditions": "外径",
+          "locator": "Dimensions"
+        },
+        {
+          "symbol": "d",
+          "value": "M3",
+          "kind": "螺纹",
+          "conditions": "内螺纹",
+          "locator": "Dimensions"
+        },
+        {
+          "symbol": "Imax",
+          "value": "50 A",
+          "kind": "最大额定",
+          "conditions": "20℃；工作电流依PCB、端子及线材",
+          "locator": "Properties"
+        },
+        {
+          "symbol": "Tq",
+          "value": "0.5 N·m",
+          "kind": "原厂列值",
+          "conditions": "紧固力矩",
+          "locator": "Properties"
+        },
+        {
+          "symbol": "Material",
+          "value": "黄铜、镀锡",
+          "kind": "原厂列值",
+          "conditions": "本体与表面",
+          "locator": "Properties"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "7466003R规格书",
+      "url": "https://www.we-online.com/components/products/datasheet/7466003R.pdf",
+      "manufacturer": "Würth Elektronik",
+      "revision": "001.004",
+      "locator": "p1",
+      "scope": "尺寸、额定、材料和推荐焊盘"
+    },
+    {
+      "title": "WP-SMBU系列",
+      "url": "https://www.we-online.com/en/components/products/WP-SMBU_THROUGH-HOLE",
+      "manufacturer": "Würth Elektronik",
+      "revision": "原厂产品页面",
+      "locator": "型号表",
+      "scope": "结构及系列差异"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "实际系统高频电热数据",
+      "reason": "原厂DC额定不能当成任意40kHz、任意多颗并联的数值保证。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

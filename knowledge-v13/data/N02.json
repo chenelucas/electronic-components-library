@@ -1,0 +1,362 @@
+{
+  "question": "为什么耗尽型 GaN 的 VGS=0 时已有通道？",
+  "lead": "异质层极化产生 2DEG，在原生耗尽型门下零偏仍有导电电子。较负的门源电压可耗尽该沟道，使器件关断。",
+  "confusion": "射频 D-mode 型号的负偏置、额定和功率与逆变器开关不同。直接使用常开器件须有从上电到故障的偏置策略。",
+  "applications": [
+    {
+      "title": "射频功放",
+      "role": "负门偏和漏压的上电顺序非常关键"
+    },
+    {
+      "title": "Cascode 内部高压级",
+      "role": "由低压 Si MOS 形成外部常关开关"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/N02-structure.svg",
+      "kind": "structure",
+      "title": "耗尽型 GaN：原生常开与负偏关断",
+      "caption": "绿色代表 2DEG，橙色是正向 D→S 常规电流示意。示意门为通用耗尽型门，不代表 CGH40010F 的实际接触工艺。",
+      "sourceRefs": [
+        "https://cdn.macom.com/datasheets/CGH40010.pdf",
+        "https://www.qorvo.com/design-hub/technical-articles/how-to-bias-gan-transistors-without-damaging-the-device-video-tutorial",
+        "https://www.infineon.com/product-information/gan-hemt-structure-architecture-physics-operation"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "id": "N02",
+  "appearance": {
+    "pins": "G、D、S、可能有法兰或源参考壳体；CGH40010F端口1 G、2 D、3 S。",
+    "packages": "射频陶瓷法兰、裸片及复合开关封装内部高压芯片",
+    "note": "源端/法兰RF接地和热属性与功率级不同；型号的内部栅接触结构不从外封装推断。"
+  },
+  "principle": [
+    {
+      "title": "零偏开通",
+      "body": "VGS=0下连续2DEG让电子S→D、传统电流D→S；无负栅供电不能默认关闭。"
+    },
+    {
+      "title": "负栅截止",
+      "body": "小于相应负门槛时栅下2DEG被耗尽，端口在允许额定内阻断。"
+    },
+    {
+      "title": "偏置放大",
+      "body": "射频中VGS在特定偏置点控制跨导；负栅静态值与放大工作点均不同于全开开关控制。"
+    },
+    {
+      "title": "反向端电流",
+      "body": "开放2DEG允许反向通路，不是硅式MOS的PN体二极管；VGD和具体门极结构影响路径。"
+    },
+    {
+      "title": "驱动失配",
+      "body": "若未先建立适当负栅偏置便施加漏极电压，常开器件可能出现异常电流；遵照产品给定顺序。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "V_{DS,max}",
+      "name": "漏源耐压",
+      "unit": "V",
+      "meaning": "关断状态下的漏源耐压上限。",
+      "conditions": "查看绝对最大额定值、击穿的测试电流与栅偏置、推荐母线裕量。",
+      "factors": "结温、端电场结构及实际过冲。",
+      "reading": "查看绝对最大额定值、击穿的测试电流与栅偏置、推荐母线裕量。",
+      "pitfall": "不能把绝对最大值作为推荐连续工作母线或雪崩允许值。"
+    },
+    {
+      "symbol": "I_D / I_{DM}",
+      "name": "连续/脉冲漏极电流",
+      "unit": "A",
+      "meaning": "指定热边界和脉宽下的额定端电流。",
+      "conditions": "在额定表中核对Tc/Tj、脉宽、SOA和实际动态应力。",
+      "factors": "热阻、壳温、封装载流、占空比、SOA。",
+      "reading": "在额定表中核对Tc/Tj、脉宽、SOA和实际动态应力。",
+      "pitfall": "封装额定或理论电流均不等于可长期工作峰值。"
+    },
+    {
+      "symbol": "V_{GS(th)} / V_{GS(off)}",
+      "name": "负栅截止门槛",
+      "unit": "V",
+      "meaning": "指定漏电流时开始切断2DEG的负门偏。",
+      "conditions": "检查极端负门槛与推荐关断偏置；按ID/VDS测试条件读取。",
+      "factors": "器件分布、Tj、VDS、门流定义。",
+      "reading": "检查极端负门槛与推荐关断偏置；按ID/VDS测试条件读取。",
+      "pitfall": "VGS=0不是D-mode通用关闭电压。"
+    },
+    {
+      "symbol": "V_{GS(Q)}, I_{DQ}",
+      "name": "静态栅偏与漏电流",
+      "unit": "V / A",
+      "meaning": "RF小信号/大信号静态工作点的门偏及电流。",
+      "conditions": "把厂家RF测试条件与功率开关指标区分；上电次序按原厂。",
+      "factors": "温度、偏置、器件分布、VDD、热状态。",
+      "reading": "把厂家RF测试条件与功率开关指标区分；上电次序按原厂。",
+      "pitfall": "静态功放偏置不是增强型开关的固定正门压。"
+    },
+    {
+      "symbol": "V_{GS}, I_G",
+      "name": "栅偏压及电流限制",
+      "unit": "V / mA",
+      "meaning": "负栅关断和正向栅结极限；不同栅接触/绝缘方式不同。",
+      "conditions": "读取产品VGSS、推荐偏置和IG边界。",
+      "factors": "偏置过冲、温度、驱动、栅界面。",
+      "reading": "读取产品VGSS、推荐偏置和IG边界。",
+      "pitfall": "不可用GaN增强型或Si MOS的正门压直接驱动。"
+    },
+    {
+      "symbol": "R_{DS(on)}",
+      "name": "导通电阻",
+      "unit": "mΩ",
+      "meaning": "指定门压及电流下的端子电阻。",
+      "conditions": "核实典型/最大值和指定VGS、ID、结温，再看温度曲线。",
+      "factors": "沟道、JFET区、漂移层、接触、温度与封装。",
+      "reading": "核实典型/最大值和指定VGS、ID、结温，再看温度曲线。",
+      "pitfall": "低温或典型值不是全部运行场景的保证。"
+    },
+    {
+      "symbol": "R_{DS(on),dyn}",
+      "name": "动态导通电阻",
+      "unit": "mΩ / 比值",
+      "meaning": "高压关断后重新开通的有效导通电阻，与静态值可能不同。",
+      "conditions": "读取原厂动态测量条件、测量窗口和恢复时间；有数据时再对比。",
+      "factors": "表面/缓冲层陷阱、关断电压与时长、温度、开通历史。",
+      "reading": "读取原厂动态测量条件、测量窗口和恢复时间；有数据时再对比。",
+      "pitfall": "不能以室温静态Rds代替高压高频动态值，也不代表必定严重。"
+    },
+    {
+      "symbol": "Q_g / Q_{gd}",
+      "name": "总栅电荷/米勒电荷",
+      "unit": "nC",
+      "meaning": "指定开关轨迹中驱动器须搬运的电荷及其中的米勒段。",
+      "conditions": "以Qg曲线和相应VDS、ID、目标驱动电压为条件；比较同工况。",
+      "factors": "母线、负载、门压、寄生与门漏电容。",
+      "reading": "以Qg曲线和相应VDS、ID、目标驱动电压为条件；比较同工况。",
+      "pitfall": "总Qg不是电容常数，也不等于全部开关损耗。"
+    },
+    {
+      "symbol": "C_{oss}, Q_{oss}, E_{oss}",
+      "name": "输出电容、输出电荷、储能",
+      "unit": "pF / nC / µJ",
+      "meaning": "输出端非线性电容、电荷/储能的不同描述；数据随端电压变化。",
+      "conditions": "分别寻找C-V、Q-V、E-V曲线及栅状态；三者不能用一点的Coss直接替代。",
+      "factors": "耗尽区、电压、结构、温度、测量法。",
+      "reading": "分别寻找C-V、Q-V、E-V曲线及栅状态；三者不能用一点的Coss直接替代。",
+      "pitfall": "不能因为Qrr为零就把Qoss或换流损耗视作零。"
+    },
+    {
+      "symbol": "V_{SD} / Q_{rr}",
+      "name": "第三象限压降/反向恢复",
+      "unit": "V / nC",
+      "meaning": "裸横向GaN HEMT反向通过沟道；复合级联端口还可能涉及低压硅MOS体二极管。",
+      "conditions": "核对原厂第三象限曲线及Qg/Qoss、实际反向恢复的测试条件。",
+      "factors": "门源偏置、反向电流、温度、门结构、Qoss。",
+      "reading": "核对原厂第三象限曲线及Qg/Qoss、实际反向恢复的测试条件。",
+      "pitfall": "无硅式体二极管不等于无反向导通或零换流能量。"
+    },
+    {
+      "symbol": "T_j / R_{θJC}",
+      "name": "结温/结壳热阻",
+      "unit": "°C / K/W",
+      "meaning": "芯片允许结温与规定热流路径的温差关系。",
+      "conditions": "同时看绝对最大Tj、RθJC/瞬态Zθ、实际壳温定义和降额条件。",
+      "factors": "封装、界面热阻、散热路径、瞬态热容。",
+      "reading": "同时看绝对最大Tj、RθJC/瞬态Zθ、实际壳温定义和降额条件。",
+      "pitfall": "不是环境温度，也不能直接把任意RθJA套到不同PCB。"
+    },
+    {
+      "symbol": "G_P / P_{sat}",
+      "name": "功率增益/饱和射频输出",
+      "unit": "dB / W",
+      "meaning": "射频输出与输入功率的增益及给定压缩/饱和点输出能力。",
+      "conditions": "按指定频率、负载和测试电路阅读。",
+      "factors": "频率、匹配网络、VDD、静态偏置、温度。",
+      "reading": "按指定频率、负载和测试电路阅读。",
+      "pitfall": "RF饱和输出功率不等于开关电源能处理的电功率额定。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "门槛与RF静态偏置",
+      "reading": "负门槛和负静态栅偏显示该器件常开；RF电气表与开关模型不可互换。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://cdn.macom.com/datasheets/CGH40010.pdf",
+      "locator": "p2 Electrical characteristics"
+    },
+    {
+      "title": "偏置次序风险",
+      "reading": "Qorvo说明D-mode GaN零门偏常开、负电源应建立适当偏置。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.qorvo.com/design-hub/technical-articles/how-to-bias-gan-transistors-without-damaging-the-device-video-tutorial",
+      "locator": "GaN biasing章节"
+    },
+    {
+      "title": "GaN高压级及级联",
+      "reading": "耗尽型GaN高压级可与LV MOS合成外部常关端口。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://assets.nexperia.com/documents/technical-note/TN90004.pdf",
+      "locator": "p2 构造与技术说明"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "器件",
+      "结构和载流",
+      "栅控与零偏",
+      "反向路径",
+      "特点与用途"
+    ],
+    "rows": [
+      [
+        "D-mode GaN HEMT",
+        "零偏连续2DEG",
+        "常开，负门关",
+        "反向沟道；门偏影响",
+        "RF型号与高压级须区分"
+      ],
+      [
+        "E-mode GaN HEMT",
+        "零偏栅下2DEG耗尽",
+        "常关，正门开启",
+        "反向沟道",
+        "高频电源开关"
+      ],
+      [
+        "GaN Cascode",
+        "高压D-mode+常关LV Si MOS",
+        "外部常关",
+        "LV硅体二极管及GaN沟道",
+        "组合结构端口额定独立"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "上电大电流",
+      "location": "偏置顺序、VGS(off)、失电行为",
+      "cause": "未设置负栅偏便上漏压，常开通道自然导通"
+    },
+    {
+      "phenomenon": "门极缺陷/功放偏置漂移",
+      "location": "VGSS、IG、IDQ、温度",
+      "cause": "门压超限、门栅热/电应力或散布"
+    },
+    {
+      "phenomenon": "RF效率或高频开关损耗不符",
+      "location": "频率、阻抗匹配、Rdyn/Qoss条件",
+      "cause": "混用RF功放数据与开关电源参数"
+    },
+    {
+      "phenomenon": "通道异常发热",
+      "location": "Rdyn、Tj、原厂工作边界",
+      "cause": "缓冲层陷阱及高压历史引发实际导阻变化"
+    }
+  ],
+  "models": [
+    {
+      "part": "CGH40010F（射频GaN例，非高压开关候选）",
+      "manufacturer": "MACOM",
+      "package": "440166法兰封装",
+      "revision": "Rev.4.4，2022-10-28",
+      "source": "https://cdn.macom.com/datasheets/CGH40010.pdf",
+      "locator": "p1–2、p13",
+      "specs": [
+        {
+          "symbol": "VDS",
+          "value": "120 V",
+          "kind": "绝对最大值",
+          "conditions": "Tc=25°C；不是RF建议电源电压",
+          "locator": "p1–2、p13"
+        },
+        {
+          "symbol": "VGS",
+          "value": "−10～+2 V",
+          "kind": "绝对最大值",
+          "conditions": "Tc=25°C",
+          "locator": "p1–2、p13"
+        },
+        {
+          "symbol": "VGS(th)",
+          "value": "−3.8～−2.3 V；−3 V typ",
+          "kind": "最小/最大/典型值",
+          "conditions": "VDS=10 V、ID=3.6 mA、Tc=25°C，晶圆测试",
+          "locator": "p1–2、p13"
+        },
+        {
+          "symbol": "VGS(Q)",
+          "value": "−2.7 V",
+          "kind": "典型值",
+          "conditions": "VDS=28 V、IDQ=200 mA",
+          "locator": "p1–2、p13"
+        },
+        {
+          "symbol": "RF Psat",
+          "value": "12.5 W typ；10 W min",
+          "kind": "典型/最小",
+          "conditions": "VDD=28 V、IDQ=200 mA、Tc=25°C、f=3.7 GHz",
+          "locator": "p1–2、p13"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "CGH40010F Datasheet",
+      "url": "https://cdn.macom.com/datasheets/CGH40010.pdf",
+      "manufacturer": "MACOM",
+      "revision": "Rev.4.4 2022-10-28",
+      "locator": "pp1–2，p13",
+      "scope": "RF原生常开型号，非逆变器开关选型"
+    },
+    {
+      "title": "GaN transistors biasing",
+      "url": "https://www.qorvo.com/design-hub/technical-articles/how-to-bias-gan-transistors-without-damaging-the-device-video-tutorial",
+      "manufacturer": "Qorvo",
+      "revision": "网页未标版次",
+      "locator": "N-channel depletion/Bias sequence",
+      "scope": "原生常开及偏置安全"
+    },
+    {
+      "title": "GaNFET技术说明",
+      "url": "https://assets.nexperia.com/documents/technical-note/TN90004.pdf",
+      "manufacturer": "Nexperia",
+      "revision": "TN90004 Rev.1.0 2020-07-21",
+      "locator": "p2",
+      "scope": "异质结和级联高压级"
+    },
+    {
+      "title": "GaN HEMT结构",
+      "url": "https://www.infineon.com/product-information/gan-hemt-structure-architecture-physics-operation",
+      "manufacturer": "Infineon",
+      "revision": "网页无版次",
+      "locator": "结构/载流",
+      "scope": "原理背景"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "原资料边界",
+      "reason": "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "未提供公开量产的独立高压D-mode开关裸片完整原厂指标；RF型号仅用来证明负门槛和常开模式，不能据此做PV、储能主功率选型。"
+    }
+  ],
+  "preserved": "保留原 ID、关联、原始资料、数据及功能；仅补充 V1.3 图解与阅读入口。",
+  "related": [
+    "N01",
+    "N03",
+    "N04",
+    "S03"
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "id": "MM03",
+  "question": "为什么NAND要先搬一页数据，并处理坏块与ECC？",
+  "lead": "NAND单元串接为存储串，读出依赖整串其他单元导通；行选通后由感放器搬到页缓存，主机再读规定数据范围。擦除以块进行；控制器需要处理ECC与坏块。",
+  "confusion": "ECC、坏块表和地址映射是不同层次；内建ECC不自动等同于完整文件系统、掉电恢复或磨损均衡。",
+  "applications": [
+    {
+      "title": "大容量运行日志",
+      "role": "保存长时记录与离线故障信息"
+    },
+    {
+      "title": "固件资源",
+      "role": "把映像搬至RAM后执行"
+    },
+    {
+      "title": "工业网关",
+      "role": "存储网络数据与配置快照"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/MM03-main.svg",
+      "kind": "structure",
+      "title": "NAND存储串：页读、ECC、缓存",
+      "caption": "串接单元为原理级示意，未画真实栅偏压和ECC电路。",
+      "sourceRefs": [
+        "https://www.winbond.com/hq/product/code-storage-flash/qspi-nand/w25n-kv/?__locale=en&partNo=W25N01KVZEIUG"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "SPI NAND：CS、CLK、IO、多路复用脚、电源；并行NAND常见CLE/ALE、RE/WE、R/B与DQ。",
+    "packages": "WSON、BGA、TSOP等",
+    "note": "串行接口兼容引脚不保证命令、页大小、ECC状态或坏块表兼容。"
+  },
+  "principle": [
+    {
+      "title": "串接阵列",
+      "body": "存储串内部单元共享导通路径。选择目标字线，其余通过通行偏置配合感放读出。"
+    },
+    {
+      "title": "页与块",
+      "body": "阵列页通过内部复制到缓存，读主区和备用区；页编程写入，擦除单位为块。部分型号的连续读模式另有约束。"
+    },
+    {
+      "title": "ECC与管理",
+      "body": "错误纠正能力与数据字数、强度和状态位绑定；厂标坏块正常存在，驱动需跳过/管理，并另作磨损均衡与掉电恢复。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Page/Spare",
+      "name": "页/备用区大小",
+      "unit": "byte",
+      "meaning": "页主区与元数据区域",
+      "conditions": "数据组织章节",
+      "factors": "容量、代际和ECC实现",
+      "reading": "坏块标记和备用区格式以手册为准",
+      "pitfall": "备用区全是用户数据"
+    },
+    {
+      "symbol": "Block",
+      "name": "擦除块",
+      "unit": "page/byte",
+      "meaning": "最小可独立擦除的空间",
+      "conditions": "块组织表",
+      "factors": "每块页数",
+      "reading": "磨损均衡按擦除单元",
+      "pitfall": "擦掉一页即可"
+    },
+    {
+      "symbol": "tRD",
+      "name": "阵列读时长",
+      "unit": "µs",
+      "meaning": "预读一页到缓存所需时间",
+      "conditions": "工作温度及ECC开关",
+      "factors": "感放与校验",
+      "reading": "和SPI缓存读分开",
+      "pitfall": "SPI时钟就是全随机读延迟"
+    },
+    {
+      "symbol": "ECC",
+      "name": "纠错能力",
+      "unit": "bit/规定字数",
+      "meaning": "可纠正的原始位错误",
+      "conditions": "ECC粒度与算法",
+      "factors": "磨损、温度、保存期",
+      "reading": "查纠正状态和不可纠错条件",
+      "pitfall": "4bit可以修整页任意错误"
+    },
+    {
+      "symbol": "Bad block",
+      "name": "坏块管理",
+      "unit": "block",
+      "meaning": "制造及老化出现不可用块",
+      "conditions": "初始及寿命条件",
+      "factors": "厂家筛选、磨损",
+      "reading": "查标记位置及最大数量",
+      "pitfall": "新NAND不应有任何坏块"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "分页读取与连续读",
+      "reading": "页读等待内部就绪，再经缓存输出；连续模式优化连读但不必然支持NOR式直接执行。",
+      "limit": "分开数据表的内部读延迟与接口频率。",
+      "source": "https://www.winbond.com/hq/product/code-storage-flash/qspi-nand/w25n-kv/?__locale=en&partNo=W25N01KVZEIUG",
+      "locator": "Product Spec / Read Mode"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "阵列",
+      "常见接口行为"
+    ],
+    "rows": [
+      [
+        "SLC NAND",
+        "串接且每单元1bit",
+        "高密度、ECC、块管理"
+      ],
+      [
+        "MLC/TLC NAND",
+        "多级阈值",
+        "更高密度，纠错条件更严"
+      ],
+      [
+        "NOR",
+        "并联位线",
+        "直接精细随机读"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "读取不可纠错",
+      "location": "NAND阵列/ECC",
+      "cause": "单元磨损或保持错误"
+    },
+    {
+      "phenomenon": "数据区域跳变",
+      "location": "坏块映射",
+      "cause": "错误覆盖厂标与保留区"
+    },
+    {
+      "phenomenon": "页写局部损坏",
+      "location": "控制器",
+      "cause": "掉电或者超出部分编程限制"
+    }
+  ],
+  "models": [
+    {
+      "part": "W25N01KVZEIUG",
+      "manufacturer": "Winbond",
+      "package": "SON-8",
+      "revision": "官方在线产品表（未标修订）",
+      "source": "https://www.winbond.com/hq/product/code-storage-flash/qspi-nand/w25n-kv/?__locale=en&partNo=W25N01KVZEIUG",
+      "locator": "Product Spec",
+      "specs": [
+        {
+          "symbol": "Page",
+          "value": "2048 B",
+          "kind": "原厂表列值",
+          "conditions": "1Gb型号",
+          "locator": "Product Spec"
+        },
+        {
+          "symbol": "VCC",
+          "value": "2.7–3.6 V",
+          "kind": "规定工作范围",
+          "conditions": "该型号",
+          "locator": "Product Spec"
+        },
+        {
+          "symbol": "ECC",
+          "value": "4 bit",
+          "kind": "产品表列能力",
+          "conditions": "粒度需查数据表，不按每页解释",
+          "locator": "Product Spec"
+        },
+        {
+          "symbol": "Status",
+          "value": "P",
+          "kind": "量产状态",
+          "conditions": "官方当前列示",
+          "locator": "Product Spec"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "W25N01KVZEIUG产品规格",
+      "url": "https://www.winbond.com/hq/product/code-storage-flash/qspi-nand/w25n-kv/?__locale=en&partNo=W25N01KVZEIUG",
+      "manufacturer": "Winbond",
+      "revision": "在线",
+      "locator": "Product Spec",
+      "scope": "页大小、接口、电压、ECC"
+    },
+    {
+      "title": "W25N-KV系列",
+      "url": "https://www.winbond.com/hq/product/code-storage-flash/qspi-nand/w25n-kv/?__locale=en_TW",
+      "manufacturer": "Winbond",
+      "revision": "在线",
+      "locator": "1Gb特征",
+      "scope": "2048+64字节组织与串行读"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "特定料号ECC粒度及块擦除时序",
+      "reason": "在线规格表未给全条件，不填精确纠错字数或寿命数值"
+    }
+  ],
+  "preserved": "沿用原 data/MM03.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

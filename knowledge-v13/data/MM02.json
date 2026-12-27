@@ -1,0 +1,222 @@
+{
+  "id": "MM02",
+  "question": "为什么NOR Flash适合存代码而不是频繁改单字节？",
+  "lead": "NOR的存储晶体管通常以并联位线结构实现高效随机读取；可经串行或并行总线读取程序。扇区擦除使整区回到擦除状态，编程再改变选定位。",
+  "confusion": "XIP是主机控制器和芯片读模式协同；普通SPI读取本身不等于处理器可执行映射。擦除不能任意只恢复一个已编程位。",
+  "applications": [
+    {
+      "title": "逆变器程序",
+      "role": "外置启动或固件区"
+    },
+    {
+      "title": "人机界面",
+      "role": "图标字体及常量"
+    },
+    {
+      "title": "现场升级",
+      "role": "存放新旧双镜像与版本元数据"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/MM02-main.svg",
+      "kind": "structure",
+      "title": "NOR阵列：并联位线的读访问",
+      "caption": "仅用选通晶体管符号说明NOR并联读取，省略真实浮栅、电压生成及擦除外围。",
+      "sourceRefs": [
+        "https://www.winbond.com/hq/product/code-storage-flash/qspi-nor/w25q-jv/?__locale=en&partNo=W25Q128JVBAQG"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "SPI芯片CS、CLK、IO0…IO3、电源；并行NOR另有地址和数据端口。",
+    "packages": "SOP、WSON、BGA等",
+    "note": "不同SPI族的HOLD/WP/IO2/IO3复用；上电模式、地址宽度和电压不可混用。"
+  },
+  "principle": [
+    {
+      "title": "随机读",
+      "body": "独立单元被字线与位线选通后，可直接感测电流；映射读取利于代码执行。"
+    },
+    {
+      "title": "页编程",
+      "body": "写入使未编程位朝编程状态改变；常见串行NOR以页缓冲提交，并以WEL/WIP等状态协调。"
+    },
+    {
+      "title": "扇区擦除",
+      "body": "已被编程的位通常要通过扇区擦除恢复；修改一个字节可能需要保存整扇区内容、擦除再编程。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Density",
+      "name": "存储容量",
+      "unit": "bit",
+      "meaning": "总有效位数",
+      "conditions": "组织规格",
+      "factors": "地址位数、芯片组织",
+      "reading": "分清MB/Mb及地址命令宽度",
+      "pitfall": "128 Mb=128 MB"
+    },
+    {
+      "symbol": "fSCK",
+      "name": "串行读时钟",
+      "unit": "MHz",
+      "meaning": "SPI边沿速率上限",
+      "conditions": "读指令、供电、负载",
+      "factors": "SPI模式/dummy周期",
+      "reading": "时钟和数据线宽、命令开销一起估计",
+      "pitfall": "133MHz就是133MB/s"
+    },
+    {
+      "symbol": "tPP",
+      "name": "页编程耗时",
+      "unit": "µs/ms",
+      "meaning": "内部写完成时长",
+      "conditions": "工作电压温度与字节数",
+      "factors": "写入算法",
+      "reading": "按最大值和状态寄存器处理",
+      "pitfall": "提高SCK能消掉内部写时间"
+    },
+    {
+      "symbol": "tSE",
+      "name": "扇区擦除时间",
+      "unit": "ms/s",
+      "meaning": "整个扇区回到擦除状态",
+      "conditions": "扇区大小及历史磨损",
+      "factors": "温度、电压、磨损",
+      "reading": "结合擦除挂起支持情况",
+      "pitfall": "改1字节只影响其本身"
+    },
+    {
+      "symbol": "XIP",
+      "name": "就地执行能力",
+      "unit": "—",
+      "meaning": "是否可经映射通道取指",
+      "conditions": "主机控制器与读模式",
+      "factors": "dummy/地址模式、缓存",
+      "reading": "查主机memory-mapped协议",
+      "pitfall": "所有Flash都XIP"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "读速率与写速率不对称",
+      "reading": "读由串行时钟、模式及dummy周期决定；擦写由内部高压过程支配。",
+      "limit": "不能把目录吞吐率当持续写入或系统执行速度。",
+      "source": "https://www.winbond.com/hq/product/code-storage-flash/qspi-nor/w25q-jv/?__locale=en&partNo=W25Q128JVBAQG",
+      "locator": "Product Spec / Datasheet入口"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "读取",
+      "擦除"
+    ],
+    "rows": [
+      [
+        "NOR",
+        "细粒度读取，常见可XIP",
+        "扇区"
+      ],
+      [
+        "NAND",
+        "页读到缓存，容量密度高",
+        "块"
+      ],
+      [
+        "EEPROM",
+        "少量字节读写便捷",
+        "内部小粒度擦写"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "升级失败",
+      "location": "扇区保护/写使能",
+      "cause": "WEL未设置或锁区"
+    },
+    {
+      "phenomenon": "改配置破坏相邻字节",
+      "location": "擦除范围",
+      "cause": "未保存同扇区内容"
+    },
+    {
+      "phenomenon": "偶发取指异常",
+      "location": "接口时序",
+      "cause": "高速读dummy与主控配置不同"
+    }
+  ],
+  "models": [
+    {
+      "part": "W25Q128JVBAQG",
+      "manufacturer": "Winbond",
+      "package": "TFBGA-24 (5×5)",
+      "revision": "官方在线产品表（未标修订）",
+      "source": "https://www.winbond.com/hq/product/code-storage-flash/qspi-nor/w25q-jv/?__locale=en&partNo=W25Q128JVBAQG",
+      "locator": "Product Spec；官方目录标Automotive P",
+      "specs": [
+        {
+          "symbol": "Density",
+          "value": "128 Mb",
+          "kind": "原厂表列值",
+          "conditions": "型号专属",
+          "locator": "Product Spec"
+        },
+        {
+          "symbol": "STR",
+          "value": "133 MHz",
+          "kind": "产品表上限",
+          "conditions": "具体命令/工况待数据表核对",
+          "locator": "Product Spec"
+        },
+        {
+          "symbol": "Voltage",
+          "value": "2.7–3.6 V",
+          "kind": "规定工作范围",
+          "conditions": "型号专属",
+          "locator": "Product Spec"
+        },
+        {
+          "symbol": "Temperature",
+          "value": "-40…105 °C",
+          "kind": "产品表列范围",
+          "conditions": "AG2",
+          "locator": "Product Spec"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "W25Q128JVBAQG产品规格",
+      "url": "https://www.winbond.com/hq/product/code-storage-flash/qspi-nor/w25q-jv/?__locale=en&partNo=W25Q128JVBAQG",
+      "manufacturer": "Winbond",
+      "revision": "在线",
+      "locator": "Product Spec",
+      "scope": "具体料号、工作电压与串行模式"
+    },
+    {
+      "title": "W25Q128JV料号目录",
+      "url": "https://www.winbond.com/hq/new-online-purchasing-guide/?__locale=en_TW&pLine=%2Fproduct%2Fcode-storage-flash%2Fqspi-nor%2F&pNo=W25Q128JV",
+      "manufacturer": "Winbond",
+      "revision": "在线",
+      "locator": "汽车产品行",
+      "scope": "核对量产状态"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "完整擦编表",
+      "reason": "当前原厂入口未取得可独立引用页/扇区时序数值，保留一般原理；该料号是汽车AG2目录项，不作为采购建议"
+    }
+  ],
+  "preserved": "沿用原 data/MM02.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

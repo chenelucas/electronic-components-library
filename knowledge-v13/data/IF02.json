@@ -1,0 +1,222 @@
+{
+  "id": "IF02",
+  "question": "RS-485与RS-422差别是什么，为什么要控制DE和终端？",
+  "lead": "二者均用差分线，但RS-422典型单驱动多接收；RS-485允许多驱动器在高阻态配合下共享总线。常见两线RS-485半双工由DE控制驱动器占用时间。",
+  "confusion": "端口名A/B的正负关系不能仅凭字母推断，各厂家逻辑表可能不同；RS-485不定义Modbus报文格式。",
+  "applications": [
+    {
+      "title": "储能设备",
+      "role": "PCS与BMS外部隔离通信"
+    },
+    {
+      "title": "多机互联",
+      "role": "逆变器EMS/电表链路"
+    },
+    {
+      "title": "工业传感",
+      "role": "长线、多节点状态读取"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/IF02-main.svg",
+      "kind": "structure",
+      "title": "两线RS-485：共用差分线与释放总线",
+      "caption": "橙色为总线两端终端，蓝/绿色表示两根差分线；未画偏置和参考回流。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/thvd1450.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "D/DI、R/RO，DE、/RE，A/B，VCC/GND；全双工另设发送差分端。",
+    "packages": "SOIC、VSON、VSSOP等",
+    "note": "两端终端匹配电缆阻抗；共模参考、隔离和浪涌防护按实际环境。"
+  },
+  "principle": [
+    {
+      "title": "差分判决",
+      "body": "接收器比较两根线的电位差，以抑制同时耦合在两线的共模噪声；必须处于接收器共模工作范围。"
+    },
+    {
+      "title": "多点共享",
+      "body": "RS-485关闭DE使驱动变高阻；待发送完整尾位后释放总线，接收端可继续监听。RS-422通常一个驱动分配给多个接收器。"
+    },
+    {
+      "title": "传输线",
+      "body": "快速边沿遇到阻抗不连续会反射；总线两端终端、短支线和适当的空闲偏置有助于可靠判决。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VOD",
+      "name": "驱动差分幅度",
+      "unit": "V",
+      "meaning": "指定负载下两线电位差",
+      "conditions": "终端和节点负载、电源",
+      "factors": "驱动电流",
+      "reading": "按最小幅度、最重负载核对",
+      "pitfall": "拿开路电压判长线性能"
+    },
+    {
+      "symbol": "VCM",
+      "name": "共模工作范围",
+      "unit": "V",
+      "meaning": "收发器允许的线平均电位",
+      "conditions": "工作规格",
+      "factors": "地差、干扰",
+      "reading": "核对共模与故障耐压分别",
+      "pitfall": "差分接口完全不要参考地"
+    },
+    {
+      "symbol": "Data rate",
+      "name": "最高速率",
+      "unit": "bit/s",
+      "meaning": "规定负载下的传输能力",
+      "conditions": "线缆、边沿",
+      "factors": "长度、终端、支线和共模",
+      "reading": "按系统眼图/线缆条件",
+      "pitfall": "速率额定可无限延长线缆"
+    },
+    {
+      "symbol": "Unit load",
+      "name": "节点负载",
+      "unit": "UL",
+      "meaning": "接收端对总线的静态等效负载",
+      "conditions": "输入范围",
+      "factors": "电阻与偏置",
+      "reading": "比较总UL与驱动能力",
+      "pitfall": "节点数只看芯片最大宣传值"
+    },
+    {
+      "symbol": "tEN/tDIS",
+      "name": "使能/释放",
+      "unit": "ns",
+      "meaning": "DE到总线进入驱动或高阻的时间",
+      "conditions": "指定电源负载",
+      "factors": "内部控制、方向切换",
+      "reading": "协议末尾位后再释放",
+      "pitfall": "发送寄存器空即线已空"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "差模/共模",
+      "reading": "同一干扰叠加到两线时理想差值不变；超共模范围仍可能错误。",
+      "limit": "仅理想定性，实际不平衡与电缆会将共模转差模。",
+      "source": "https://www.ti.com/lit/ds/symlink/thvd1450.pdf",
+      "locator": "Features / Driver and Receiver Specifications"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "驱动器",
+      "通道"
+    ],
+    "rows": [
+      [
+        "RS-485半双工",
+        "多驱动、择一",
+        "共享一对线"
+      ],
+      [
+        "RS-485全双工",
+        "收发方向分线",
+        "两对线"
+      ],
+      [
+        "RS-422",
+        "典型单驱动",
+        "单向一对或双向两对"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "报文尾字节错误",
+      "location": "DE",
+      "cause": "释放早于最后停止位"
+    },
+    {
+      "phenomenon": "通信间歇性丢帧",
+      "location": "总线",
+      "cause": "终端缺失/多余、长支线反射"
+    },
+    {
+      "phenomenon": "总线发热或电流异常",
+      "location": "驱动方向",
+      "cause": "多节点同时驱动相反状态"
+    }
+  ],
+  "models": [
+    {
+      "part": "THVD1450DR",
+      "manufacturer": "Texas Instruments",
+      "package": "SOIC-8",
+      "revision": "Rev.E（符号链接可更新）",
+      "source": "https://www.ti.com/lit/ds/symlink/thvd1450.pdf",
+      "locator": "p.1 Features / Recommended Operation",
+      "specs": [
+        {
+          "symbol": "VCC",
+          "value": "3–5.5 V",
+          "kind": "规定工作范围",
+          "conditions": "THVD1450",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Rate",
+          "value": "50 Mbit/s",
+          "kind": "额定最高",
+          "conditions": "接口条件见表",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "VCM",
+          "value": "±15 V",
+          "kind": "规定工作范围",
+          "conditions": "总线共模",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Load",
+          "value": "1/8 UL",
+          "kind": "原厂功能",
+          "conditions": "静态接收负载",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "THVD14xx收发器数据手册",
+      "url": "https://www.ti.com/lit/ds/symlink/thvd1450.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.E",
+      "locator": "p.1, Functional Mode",
+      "scope": "差分、使能、共模"
+    },
+    {
+      "title": "THVD1450DR订货页",
+      "url": "https://www.ti.com/product/THVD1450/part-details/THVD1450DR",
+      "manufacturer": "Texas Instruments",
+      "revision": "在线",
+      "locator": "Package/Features",
+      "scope": "封装与负载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "具体系统线路和电缆",
+      "reason": "无实际项目数据；不填可靠长度上限、不提供假实测曲线"
+    }
+  ],
+  "preserved": "沿用原 data/IF02.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

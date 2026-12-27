@@ -1,0 +1,242 @@
+{
+  "id": "PM05",
+  "question": "四开关Buck-Boost何时切换降压/升压区？",
+  "lead": "单电感两桥臂的非反相升降压结构在VIN高于目标时主要用输入侧Buck动作，VIN低时主要用输出侧Boost动作，接近目标时两桥臂协同过渡。",
+  "confusion": "反相Buck-Boost输出极性相反；SEPIC等拓扑有不同能量通路；不可用反相公式解释四开关。",
+  "applications": [
+    {
+      "title": "电池电压跨3.3/5V目标",
+      "role": "宽输入稳压"
+    },
+    {
+      "title": "车载辅助电源",
+      "role": "输入涨落仍保持输出"
+    },
+    {
+      "title": "便携设备",
+      "role": "合并升降压转换"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/PM05-structure.svg",
+      "kind": "structure",
+      "title": "四开关Buck-Boost何时切换降压/升压区？",
+      "caption": "左桥执行Buck、右桥执行Boost；两端都可接正电源或地，切换由模式控制。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/tps63070.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/PM05-characteristic.svg",
+      "kind": "characteristic",
+      "title": "四开关工作区与控制职责",
+      "caption": "按VIN相对目标VOUT分三个概念工作区，两个桥臂分别控制，交界策略按芯片。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/tps63070.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "VIN、VOUT、L1/L2、FB、EN等；TPS63070为内置四开关，外接L。",
+    "packages": "VQFN-15(RNM)",
+    "note": "非反相输出；TPS63070具关机负载断开功能，不泛化为所有四开关。"
+  },
+  "principle": [
+    {
+      "title": "Buck区",
+      "body": "VIN高于OUT，输出侧上开关持续导通（概念模式），输入侧上下开关交替；电感连接输出。"
+    },
+    {
+      "title": "Boost区",
+      "body": "VIN低于OUT，输入侧上开关持续导通，输出侧上下开关交替；电感储能/释能。"
+    },
+    {
+      "title": "交界区",
+      "body": "两侧开关协调避免不连续控制，具体调制与过渡由控制器决定。"
+    },
+    {
+      "title": "关机与模式",
+      "body": "该型号能断开负载与电池，轻载进入节能模式；其他芯片功能按原厂。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VIN / VOUT",
+      "name": "输入/输出工作范围",
+      "unit": "V",
+      "meaning": "转换器允许输入及可调输出边界",
+      "conditions": "工作、启动、绝对极限分开",
+      "factors": "功率器件耐压及控制器",
+      "reading": "核最低启动与最大推荐",
+      "pitfall": "不以绝对最大作为常用电压"
+    },
+    {
+      "symbol": "I_SW / IOUT",
+      "name": "开关限流及负载电流",
+      "unit": "A",
+      "meaning": "内部峰值开关保护值与输出平均负载不是同一个量",
+      "conditions": "电路拓扑、VIN/VOUT、温度",
+      "factors": "电感纹波/效率/热",
+      "reading": "找转换器效率、限流曲线及模式",
+      "pitfall": "不可等同开关电流和输出额定"
+    },
+    {
+      "symbol": "fSW",
+      "name": "开关频率",
+      "unit": "Hz",
+      "meaning": "每秒功率级开关循环次数",
+      "conditions": "工作模式/同步/负载",
+      "factors": "振荡器、最小脉宽、节能模式",
+      "reading": "查固定频率与PFM条件",
+      "pitfall": "PFM不一定定频"
+    },
+    {
+      "symbol": "VFB",
+      "name": "反馈参考",
+      "unit": "V",
+      "meaning": "误差比较器/调节目标参考值",
+      "conditions": "调节范围与温度",
+      "factors": "参考精度、外部网络",
+      "reading": "读固定或可调模式",
+      "pitfall": "不是直接输出电压"
+    },
+    {
+      "symbol": "Mode / Transition",
+      "name": "升降压工作区",
+      "unit": "状态",
+      "meaning": "Buck、Boost及转换区的控制关系",
+      "conditions": "VIN相对VOUT及负载",
+      "factors": "具体PWM/PFM逻辑",
+      "reading": "查原厂过渡与效率曲线",
+      "pitfall": "不能只按VIN=VOUT瞬时切换"
+    },
+    {
+      "symbol": "IQ / Shutdown",
+      "name": "待机/关断",
+      "unit": "µA",
+      "meaning": "控制电流及关机行为",
+      "conditions": "使能、模式、端压",
+      "factors": "内部电源、断开MOS",
+      "reading": "查反向及关机规格",
+      "pitfall": "省电模式非关断"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "升降压模式及效率",
+      "reading": "p1给出多个输出电压的效率曲线，横轴负载电流，工作区不同。",
+      "limit": "比较相同VIN/VOUT和模式，不能提取通用效率。",
+      "source": "https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+      "locator": "p1 Efficiency/Features"
+    },
+    {
+      "title": "关机行为",
+      "reading": "p1说明shutdown负载与电池断开。",
+      "limit": "仅具体型号，不是四开关一律断开。",
+      "source": "https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+      "locator": "p1 Description"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "四开关非反相",
+        "双桥臂单电感",
+        "输出正向，适应宽输入",
+        "过渡区与开关限流"
+      ],
+      [
+        "反相Buck-Boost",
+        "单开关/整流和L",
+        "输出负极性",
+        "端口参考不同"
+      ],
+      [
+        "SEPIC",
+        "电容耦合与磁件",
+        "非反相",
+        "器件与应力不同"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "跨区抖动",
+      "location": "控制模式",
+      "cause": "转换边界工况与控制延迟"
+    },
+    {
+      "phenomenon": "欠压重启",
+      "location": "输入/电感电流",
+      "cause": "升压输入电流受限"
+    },
+    {
+      "phenomenon": "输出纹波",
+      "location": "控制与COUT",
+      "cause": "PFM负载/容值及布局"
+    }
+  ],
+  "models": [
+    {
+      "part": "TPS63070RNMR",
+      "manufacturer": "Texas Instruments",
+      "package": "VQFN-15(RNM)",
+      "revision": "Rev.B",
+      "source": "https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "VIN",
+          "value": "2.0–16 V",
+          "kind": "工作范围",
+          "conditions": "TPS63070",
+          "locator": "p1"
+        },
+        {
+          "symbol": "Switch current",
+          "value": "3.6 A",
+          "kind": "开关电流指标",
+          "conditions": "不是OUT额定负载",
+          "locator": "p1"
+        },
+        {
+          "symbol": "Shutdown disconnect",
+          "value": "负载与电池断开",
+          "kind": "既有功能",
+          "conditions": "EN shutdown条件",
+          "locator": "p1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "TPS63070RNMR原厂规格资料",
+      "url": "https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.B",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

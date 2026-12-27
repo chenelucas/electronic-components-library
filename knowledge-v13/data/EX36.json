@@ -1,0 +1,224 @@
+{
+  "id": "EX36",
+  "question": "PCB螺钉接线端子为什么有导线规格、扭矩和电压额定？",
+  "lead": "金属压框或张力套由螺钉施力，使导体与金属接触件夹持，接触件一路连接PCB焊脚。塑壳负责定位和绝缘，而不是载流。",
+  "confusion": "螺钉尺寸不是适配导线规格；多个相邻端子的电压与电流额定也来自不同条件。接线端子不一定是热插拔连接器。",
+  "applications": [
+    {
+      "title": "整机电源进出线",
+      "role": "在固定板上建立可维护的导线接口。"
+    },
+    {
+      "title": "控制柜及辅助供电",
+      "role": "连接端子组与信号/供电线束。"
+    },
+    {
+      "title": "逆变器外部接线",
+      "role": "将电缆导体接入PCB端接件。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX36-structure.svg",
+      "kind": "structure",
+      "title": "PCB螺钉接线端子为什么有导线规格、扭矩和电压额定？",
+      "caption": "绝缘壳、夹持体、电流路径和螺钉施力独立标示。",
+      "sourceRefs": [
+        "https://www.phoenixcontact.com/en-pc/products/pcb-terminal-block-mkds-15-2-508-1715721"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX36-detail.svg",
+      "kind": "characteristic",
+      "title": "夹持界面状态对照",
+      "caption": "不代表真实型号尺寸或压框验收。",
+      "sourceRefs": [
+        "https://www.phoenixcontact.com/en-pc/products/pcb-terminal-block-mkds-15-2-508-1715721"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "线材插入口、螺钉、内部压力框，焊接脚；相邻极由绝缘隔开。",
+    "packages": "直插PCB、侧向或垂直进线、固定型与可插拔型。",
+    "note": "端子可能采用不同的夹持框结构。"
+  },
+  "principle": [
+    {
+      "title": "夹持金属体",
+      "body": "螺钉驱动压力框/张力套，固定裸导体并建立接触面。"
+    },
+    {
+      "title": "端子导电路径",
+      "body": "导线经金属体到焊接引脚及铜箔；夹持状态、引脚与PCB焊接均影响整体接触。"
+    },
+    {
+      "title": "绝缘和多极",
+      "body": "绝缘隔板与间距保持相邻极隔离，多极同时通流产生互热。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "IR",
+      "name": "额定电流",
+      "unit": "A",
+      "meaning": "在厂家规定的端接、环境及允许温升下给出的电流额定。",
+      "conditions": "配对件、导线/PCB、多极加载和环境温度。",
+      "factors": "接触阻值、导体截面、散热条件。",
+      "reading": "确认原厂电流降额及同时加载数量。",
+      "pitfall": "不是无条件可用电流、高频电流或任意多极相加。"
+    },
+    {
+      "symbol": "Rc",
+      "name": "连接电阻",
+      "unit": "mΩ",
+      "meaning": "接触区及端接路径的电阻，依连接和老化状态变化。",
+      "conditions": "规定量测端点及温度。",
+      "factors": "接触压力、氧化、镀层、焊接/压接质量。",
+      "reading": "确认包括哪部分导体和接触。",
+      "pitfall": "不是仅材料体电阻。"
+    },
+    {
+      "symbol": "Tq",
+      "name": "紧固力矩",
+      "unit": "N·m",
+      "meaning": "厂家为指定螺纹或附件规定的力矩。",
+      "conditions": "规定螺纹、垫圈和连接件状态。",
+      "factors": "摩擦、螺距、材料、长期松弛。",
+      "reading": "按具体配合结构阅读。",
+      "pitfall": "相同螺纹不等于相同紧固力矩。"
+    },
+    {
+      "symbol": "A",
+      "name": "导线额定截面积",
+      "unit": "mm²",
+      "meaning": "规定实芯/多股导线的截面范围。",
+      "conditions": "导体类型、是否带套管。",
+      "factors": "夹持体尺寸和端接工艺。",
+      "reading": "不同导线形式独立列值。",
+      "pitfall": "额定截面不是全部允许范围。"
+    },
+    {
+      "symbol": "Pitch/Vr",
+      "name": "节距与额定电压",
+      "unit": "mm/V",
+      "meaning": "相邻位置间距及指定标准条件额定电压。",
+      "conditions": "污染等级、过压类别及绝缘环境。",
+      "factors": "壳体材料、爬电、间隙。",
+      "reading": "按标准条件Reading。",
+      "pitfall": "端子节距不能单独决定耐压。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "额定和导线截面",
+      "reading": "原厂列额定、导线连接方式和尺寸，各规格对应具体连接条件。",
+      "limit": "网页额定不能直接延伸到其他安装。",
+      "source": "https://www.phoenixcontact.com/en-pc/products/pcb-terminal-block-mkds-15-2-508-1715721",
+      "locator": "Electrical properties；Connection data；Dimensional drawing"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "固定螺钉端子",
+      "弹簧端子"
+    ],
+    "rows": [
+      [
+        "夹紧",
+        "螺纹和压框",
+        "预制弹簧"
+      ],
+      [
+        "外部动作",
+        "螺钉施力",
+        "弹簧释放/夹持"
+      ],
+      [
+        "限制",
+        "力矩、导线和温升",
+        "弹簧保持力、导线和温升"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "导线松脱",
+      "location": "夹持区",
+      "cause": "压力不足、导体类型或机械应力"
+    },
+    {
+      "phenomenon": "塑壳附近发热",
+      "location": "接触或焊脚",
+      "cause": "接触阻值、端子通流或PCB热"
+    },
+    {
+      "phenomenon": "相邻极绝缘恶化",
+      "location": "壳体及暴露导体",
+      "cause": "间距、污染或导线外露"
+    }
+  ],
+  "models": [
+    {
+      "part": "MKDS 1,5/2-5,08 (1715721)",
+      "manufacturer": "Phoenix Contact",
+      "package": "PCB螺钉端子 2极",
+      "revision": "原厂产品页",
+      "source": "https://www.phoenixcontact.com/en-pc/products/pcb-terminal-block-mkds-15-2-508-1715721",
+      "locator": "Product overview",
+      "specs": [
+        {
+          "symbol": "IN",
+          "value": "17.5 A",
+          "kind": "额定",
+          "conditions": "原厂连接及规范条件",
+          "locator": "Overview"
+        },
+        {
+          "symbol": "Vr",
+          "value": "400 V",
+          "kind": "额定",
+          "conditions": "III/2 环境条件",
+          "locator": "Overview"
+        },
+        {
+          "symbol": "A",
+          "value": "1.5 mm²",
+          "kind": "额定截面",
+          "conditions": "原厂指定线材条件",
+          "locator": "Overview"
+        },
+        {
+          "symbol": "Pitch",
+          "value": "5.08 mm",
+          "kind": "公称",
+          "conditions": "PCB引脚节距",
+          "locator": "Overview"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "MKDS 1715721原厂型号",
+      "url": "https://www.phoenixcontact.com/en-pc/products/pcb-terminal-block-mkds-15-2-508-1715721",
+      "manufacturer": "Phoenix Contact",
+      "revision": "原厂产品页面",
+      "locator": "Electrical/Connection properties",
+      "scope": "产品的实际参数和张力套结构"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "温升资料",
+      "reason": "未取得可合法复制的具体端子多极温升与频响数据。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

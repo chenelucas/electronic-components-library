@@ -1,0 +1,249 @@
+{
+  "id": "FU03",
+  "question": "贴片熔断器的熔体、端头与PCB热路径如何耦合？",
+  "lead": "电流经过焊盘、金属端头与内部熔体；局部狭部较热，热量还通过端头焊接和PCB传出。因此器件额定与PCB安装条件不能割裂。",
+  "confusion": "贴片熔断器是一次性熔断，不是贴片电阻或PPTC。小封装不意味着自动具备高分断能力。",
+  "applications": [
+    {
+      "title": "PCB支路",
+      "role": "电子负载保护"
+    },
+    {
+      "title": "电源接口",
+      "role": "局部过流保护"
+    },
+    {
+      "title": "嵌入式模块",
+      "role": "紧凑封装"
+    }
+  ],
+  "principle": [
+    {
+      "title": "电流路径",
+      "body": "端头把PCB电流引入熔体；熔断部位集中发热。"
+    },
+    {
+      "title": "热路径",
+      "body": "焊料、铜箔、基板和邻近热源影响通流及动作；切换封装不能保持同样性能的假设。"
+    },
+    {
+      "title": "一次性保护",
+      "body": "熔体断裂及电弧熄灭后断路，额定分断必须匹配电压。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/FU03-pcb-heat.svg",
+      "kind": "structure",
+      "title": "贴片熔体及焊盘热流",
+      "caption": "结构示意不代表451精确芯片切面。",
+      "sourceRefs": [
+        "https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1#page=2"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    },
+    {
+      "path": "assets/knowledge-v13/FU03-characteristic.svg",
+      "kind": "characteristic",
+      "title": "贴片熔断器的温度降额",
+      "caption": "高温下连续载流能力一般下降；451原厂曲线有明确坐标，图为无数据刻度趋势，不可量化。",
+      "sourceRefs": [
+        "https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1#page=2"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两个表贴端电极、通常无极性",
+    "packages": "0402等片式，及Nano2方形端帽封装",
+    "note": "具体焊盘尺寸与回流焊条件见对应厂家。"
+  },
+  "parameters": [
+    {
+      "symbol": "In",
+      "name": "额定电流",
+      "unit": "A",
+      "meaning": "规定条件下持续电流额定",
+      "conditions": "环境温度和安装",
+      "factors": "熔体热平衡、端子散热",
+      "reading": "451的0.63A额定；温度降额查p.3。",
+      "pitfall": "不是等于In立即熔断。"
+    },
+    {
+      "symbol": "Un",
+      "name": "额定电压",
+      "unit": "V",
+      "meaning": "分断后须承受的最高规定系统电压",
+      "conditions": "AC/DC、恢复电压、频率或L/R",
+      "factors": "灭弧与绝缘",
+      "reading": "0.63A版本50A@125VAC/VDC、300A@32VDC。",
+      "pitfall": "AC与DC分断不能直接互换。"
+    },
+    {
+      "symbol": "Ibreak",
+      "name": "分断能力",
+      "unit": "A / kA",
+      "meaning": "规定电压下可安全中断的预期故障电流",
+      "conditions": "原厂指定AC/DC、时间常数及认证",
+      "factors": "弧压、熔体、外壳及填料",
+      "reading": "0.63A版本50A@125VAC/VDC、300A@32VDC。",
+      "pitfall": "不是额定工作电流或熔断电流。"
+    },
+    {
+      "symbol": "R / ΔV",
+      "name": "冷态电阻及压降",
+      "unit": "Ω / mV",
+      "meaning": "端到端电阻及通流压降",
+      "conditions": "冷态测试电流或额定电流",
+      "factors": "熔体截面、端子、温升",
+      "reading": "原厂冷阻在25°C、10%额定电流测量。",
+      "pitfall": "冷态电阻不等于热态压降。"
+    },
+    {
+      "symbol": "I²t",
+      "name": "熔化或总分断电流平方时间",
+      "unit": "A²s",
+      "meaning": "熔化阶段或完整分断阶段的电流平方时间量",
+      "conditions": "电流幅值、类型及初始温度",
+      "factors": "熔体与PCB热路径",
+      "reading": "p.2按8ms说明的标称熔化I²t。",
+      "pitfall": "预弧I²t与总I²t不可混用。"
+    },
+    {
+      "symbol": "t-I",
+      "name": "时间电流特性",
+      "unit": "s",
+      "meaning": "在指定电流水平下的熔断时间范围或典型曲线",
+      "conditions": "电流倍数、初温和负载历史",
+      "factors": "熔体质量、热传递、热容",
+      "reading": "p.3平均时间电流与降额曲线",
+      "pitfall": "从典型曲线不可读作绝对保证边界。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "温度降额",
+      "reading": "原厂温度重定额曲线随环境温度升高而降低允许电流百分比。",
+      "limit": "实际板铜和安装不同不能直接外推。",
+      "source": "https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1#page=2",
+      "locator": "p.3 Temperature re-rating"
+    },
+    {
+      "title": "分断额定",
+      "reading": "同电流版本在125V与32V的分断额定不同。",
+      "limit": "DC与AC及认证分别查。",
+      "source": "https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1#page=2",
+      "locator": "p.2"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "机制或结构",
+      "有利条件",
+      "使用限制"
+    ],
+    "rows": [
+      [
+        "贴片一次性熔断器",
+        "熔体＋端头焊盘",
+        "小体积",
+        "PCB热与分断限制"
+      ],
+      [
+        "圆管熔断器",
+        "端帽与插持",
+        "更换方便",
+        "体积与接触热"
+      ],
+      [
+        "PPTC",
+        "热致高阻",
+        "可恢复",
+        "不能保证完全电隔离"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "误熔断或通流温升",
+      "location": "熔体与PCB焊盘",
+      "cause": "散热环境、过载脉冲或焊点不良"
+    },
+    {
+      "phenomenon": "焊点损坏",
+      "location": "金属端头与PCB",
+      "cause": "热循环及装配应力"
+    }
+  ],
+  "models": [
+    {
+      "part": "0451.630MRL",
+      "manufacturer": "Littelfuse",
+      "package": "Nano2表贴",
+      "revision": "451/453 GD.2025-12-01",
+      "source": "https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1#page=2",
+      "locator": "p.2–3",
+      "specs": [
+        {
+          "symbol": "In",
+          "value": "0.630A",
+          "kind": "额定",
+          "conditions": "Very fast-acting",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "Un/Ibreak",
+          "value": "125VAC/VDC / 50A",
+          "kind": "额定",
+          "conditions": "原厂p.2对应电流组",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "Ibreak DC",
+          "value": "300A",
+          "kind": "额定",
+          "conditions": "32VDC",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "R",
+          "value": "0.2022Ω",
+          "kind": "标称冷态",
+          "conditions": "25°C，10%额定电流",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "熔化 I²t",
+          "value": "0.1381 A²s",
+          "kind": "标称",
+          "conditions": "原厂按8ms标注",
+          "locator": "p.2"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "451/453 very fast-acting fuse",
+      "url": "https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1#page=2",
+      "manufacturer": "Littelfuse",
+      "revision": "451/453 GD.2025-12-01",
+      "locator": "p.2–3",
+      "scope": "电气表、I²t、温度降额和曲线"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料边界",
+      "reason": "实际熔体构成欠材料剖面，原厂只公开封装/特性，不作电芯结构推断。"
+    }
+  ],
+  "preserved": "新增独立资料与原创教学图；不覆盖原数据、3D/图片、实验室、计算或目录ID。"
+}

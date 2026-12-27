@@ -1,0 +1,235 @@
+{
+  "id": "H01",
+  "question": "采样端与载流端的位置为何会改变毫欧级测量结果？",
+  "lead": "分流器将大电流转为小压降；载流铜箔和焊点也具有毫欧级阻抗。Kelvin 从定义的阻体两侧独立取压，减少共用载流路径误差，但不能消除全部寄生和温差。",
+  "confusion": "四端分流并非四端都走大电流；I端承载主电流，V端接高阻差分采样。",
+  "applications": [
+    {
+      "title": "PCS 相电流",
+      "role": "检测毫伏级压降"
+    },
+    {
+      "title": "直流母线",
+      "role": "电流反馈与保护"
+    },
+    {
+      "title": "电池低压侧",
+      "role": "大电流测量"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/H01-kelvin-path.svg",
+      "kind": "structure",
+      "title": "四端分流电流与取压路径",
+      "caption": "橙色主电流，蓝色差分边界；Rp 表示不希望计入的铜箔/端接阻抗。不是 WSK具体焊盘尺寸。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/30108/wsk2512.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "I+/I− 载流，V+/V− 独立取压；端名为测量参考，不是电阻器极性。",
+    "packages": "四端SMD、分流片、螺栓式。",
+    "note": "真实取压点坐标和端子连接按料号/布局，不套通用脚号。"
+  },
+  "principle": [
+    {
+      "title": "取样边界",
+      "body": "两个电压端接近规定的合金阻体边界；载流端铜箔、电极/焊缝的压降尽量排除。"
+    },
+    {
+      "title": "热电势",
+      "body": "异种金属与两端温差可能形成微伏级偏置；分流器本身 TCR 与温升改变电阻。"
+    },
+    {
+      "title": "动态寄生",
+      "body": "取压回路电感与主回路耦合使快速边沿出现额外电压；几何和带宽影响波形。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Rsh",
+      "name": "分流阻值",
+      "unit": "mΩ",
+      "meaning": "规定V端定义的电阻值",
+      "conditions": "参考温/低自热",
+      "factors": "合金、接点布局",
+      "reading": "看四端规格",
+      "pitfall": "不能用两线夹到引线替代"
+    },
+    {
+      "symbol": "TCR",
+      "name": "温度系数",
+      "unit": "ppm/K",
+      "meaning": "实际阻值随温度变化",
+      "conditions": "阻值段、测量条件",
+      "factors": "合金及端接",
+      "reading": "原厂分开材料与器件TCR",
+      "pitfall": "<20 ppm/℃的合金不是所有成品保证"
+    },
+    {
+      "symbol": "L",
+      "name": "寄生电感",
+      "unit": "nH",
+      "meaning": "快速电流变化引起的感应电压",
+      "conditions": "装配/测量频率",
+      "factors": "引线焊盘和采样环路",
+      "reading": "WSK 给低电感范围",
+      "pitfall": "不把四端当零寄生"
+    },
+    {
+      "symbol": "P70",
+      "name": "额定功率",
+      "unit": "W",
+      "meaning": "持续耗散能力",
+      "conditions": "70℃及热条件",
+      "factors": "铜箔散热",
+      "reading": "型号曲线",
+      "pitfall": "额定阻值不代表任意电流"
+    },
+    {
+      "symbol": "Thermal EMF",
+      "name": "热电势",
+      "unit": "μV",
+      "meaning": "温差在异种金属处形成偏置",
+      "conditions": "温度梯度",
+      "factors": "端接材料",
+      "reading": "按型号证据或留缺",
+      "pitfall": "微伏级偏置不属于阻体容差"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "低阻范围与TCR",
+      "reading": "WSK2512 p.1 按容差列出阻值范围；材料TCR 与成品参数区分。",
+      "limit": "不得用合金TCR 代替整个组装。",
+      "source": "https://www.vishay.com/docs/30108/wsk2512.pdf",
+      "locator": "p.1"
+    },
+    {
+      "title": "温度降额",
+      "reading": "p.2 及后续温度特性按指定焊盘与耗散。",
+      "limit": "实物四端取样路径含PCB热和电寄生。",
+      "source": "https://www.vishay.com/docs/30108/wsk2512.pdf",
+      "locator": "p.2 functional performance"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "二端",
+      "四端Kelvin",
+      "磁隔离传感"
+    ],
+    "rows": [
+      [
+        "取样边界",
+        "含连接压降",
+        "定义V端",
+        "与载流路径隔离"
+      ],
+      [
+        "优点",
+        "结构简单",
+        "误差可控",
+        "低插入损耗/隔离"
+      ],
+      [
+        "限制",
+        "微欧/毫欧误差",
+        "残余寄生与TCR",
+        "偏置/带宽依器件"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "读数偏高",
+      "location": "采样点含铜箔",
+      "cause": "额外电阻压降"
+    },
+    {
+      "phenomenon": "快速尖峰",
+      "location": "采样回路",
+      "cause": "寄生电感/耦合"
+    },
+    {
+      "phenomenon": "零点漂移",
+      "location": "端接温差",
+      "cause": "热电势"
+    }
+  ],
+  "models": [
+    {
+      "part": "WSK25125L000FTA",
+      "manufacturer": "Vishay Dale",
+      "package": "2512四端",
+      "revision": "30108 Rev11-Dec-2023",
+      "source": "https://www.vishay.com/docs/30108/wsk2512.pdf",
+      "locator": "p.1",
+      "specs": [
+        {
+          "symbol": "R",
+          "value": "5 mΩ",
+          "kind": "订货示例",
+          "conditions": "5L000",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "容差",
+          "value": "±1%",
+          "kind": "档位",
+          "conditions": "F",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "P70",
+          "value": "1 W",
+          "kind": "额定",
+          "conditions": "WSK2512",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "L",
+          "value": "0.5–5 nH",
+          "kind": "系列特性",
+          "conditions": "非单颗保证",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "合金TCR",
+          "value": "<20 ppm/℃",
+          "kind": "材料特性",
+          "conditions": "非完整成品保证",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "WSK2512 四端低阻分流",
+      "url": "https://www.vishay.com/docs/30108/wsk2512.pdf",
+      "manufacturer": "Vishay",
+      "revision": "2023-12-11",
+      "locator": "p.1–2",
+      "scope": "四端结构与料号参数。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "真实布局误差",
+      "reason": "无具体PCB取样坐标与寄生数据，不给装机精度保证。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 四端采样专项图；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 sense/ind/pulse/drift；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

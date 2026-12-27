@@ -1,0 +1,234 @@
+{
+  "id": "H02",
+  "question": "为什么霍尔电流传感器可测直流，闭环又为什么更精准？",
+  "lead": "电流在导体周围形成磁场；Hall 元件可感知稳态磁场，因而能测直流。开环转换磁场，闭环驱动补偿绕组抵消原边磁通并读取补偿量。",
+  "confusion": "不是必须有磁芯，也不是靠变压器感应电压测直流。闭环不代表无限带宽或完全无偏置。",
+  "applications": [
+    {
+      "title": "储能电池电流",
+      "role": "获得双向充放电的电流信号。"
+    },
+    {
+      "title": "光伏和逆变桥电流",
+      "role": "检测直流及交流电流。"
+    },
+    {
+      "title": "电机相电流",
+      "role": "反馈转矩控制相关的电流。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/H02-structure.svg",
+      "kind": "structure",
+      "title": "为什么霍尔电流传感器可测直流，闭环又为什么更精准？",
+      "caption": "同方向原边电流的开环和补偿磁路；只表现功能关系，不是已知型号内部图。",
+      "sourceRefs": [
+        "https://www.lem.com/en/hall-effect-current-sensors",
+        "https://www.allegromicro.com/en/products/sense/current-sensor-ics/integrated-current-sensors/acs712"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/H02-detail.svg",
+      "kind": "characteristic",
+      "title": "双向线性输出的零点与斜率",
+      "caption": "代表常见电压型双向Hall；不是ACS712实测或数字化曲线。",
+      "sourceRefs": [
+        "https://www.lem.com/en/hall-effect-current-sensors",
+        "https://www.allegromicro.com/en/products/sense/current-sensor-ics/integrated-current-sensors/acs712"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "主电流穿孔或IP+/IP−；VCC、GND、模拟输出；闭环还可能有±供电和电流输出。",
+    "packages": "集成导体 SOIC；穿孔磁芯盒式模块；无磁芯差分Hall。",
+    "note": "开环磁芯结构示意不是所有集成传感器内部实物。"
+  },
+  "principle": [
+    {
+      "title": "霍尔效应",
+      "body": "通电半导体受到与电流垂直的磁场时产生横向电压。正负磁场的输出方向相反。"
+    },
+    {
+      "title": "开环",
+      "body": "主电流生成磁通，气隙Hall直接取样并放大；磁芯剩磁、外磁场和温漂会影响零点。"
+    },
+    {
+      "title": "闭环",
+      "body": "Hall只作剩余磁通误差检测，放大器驱动补偿绕组对消原边磁通。补偿量代表原边电流。供电、电流及磁芯工作范围仍有限。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "IP",
+      "name": "额定测量范围",
+      "unit": "A",
+      "meaning": "原边允许信号区间。",
+      "conditions": "额定与瞬态区间分开。",
+      "factors": "热、磁芯、供电、内部导体。",
+      "reading": "区分连续量程与峰值。",
+      "pitfall": "不是导体短路承受能力。"
+    },
+    {
+      "symbol": "S",
+      "name": "灵敏度",
+      "unit": "mV/A 或 A/A",
+      "meaning": "单位电流带来的输出变化。",
+      "conditions": "供电、增益配置及温度。",
+      "factors": "Hall偏置与闭环电流比。",
+      "reading": "校对输出种类和方向。",
+      "pitfall": "电压输出与电流输出不能混用。"
+    },
+    {
+      "symbol": "Voff",
+      "name": "零点偏置",
+      "unit": "mV",
+      "meaning": "零原边电流时输出相对基准差。",
+      "conditions": "规定供电和温度。",
+      "factors": "温漂、外部磁场及剩磁。",
+      "reading": "双向零电流处常有中点基准。",
+      "pitfall": "零点不必为0V。"
+    },
+    {
+      "symbol": "BW",
+      "name": "带宽",
+      "unit": "kHz",
+      "meaning": "输出跟随输入的频率范围。",
+      "conditions": "原厂规定衰减及负载。",
+      "factors": "滤波、磁路和反馈环。",
+      "reading": "同时看相位和响应时间。",
+      "pitfall": "脉冲幅值不等于频率响应。"
+    },
+    {
+      "symbol": "ε",
+      "name": "总误差",
+      "unit": "%",
+      "meaning": "含零点与增益等输入输出误差。",
+      "conditions": "规定电流、温度和供电。",
+      "factors": "线性、偏置、温漂。",
+      "reading": "区分额定电流百分比和读数百分比。",
+      "pitfall": "25℃数据不代表三温全范围。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "开环/闭环磁路",
+      "reading": "原厂对比两种磁路及补偿回路，确认Hall用途。",
+      "limit": "不同磁芯/芯片结构不可直接套用。",
+      "source": "https://www.lem.com/en/hall-effect-current-sensors",
+      "locator": "Open loop; Closed loop Hall effect"
+    },
+    {
+      "title": "输出与带宽",
+      "reading": "ACS712 原厂说明模拟比例输出及带宽；曲线需对应后缀。",
+      "limit": "宣传页的典型误差不可当极限。",
+      "source": "https://www.allegromicro.com/en/products/sense/current-sensor-ics/integrated-current-sensors/acs712",
+      "locator": "Top Features；Part Number"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "开环",
+      "闭环"
+    ],
+    "rows": [
+      [
+        "输出依据",
+        "气隙磁场/直接Hall",
+        "补偿电流"
+      ],
+      [
+        "供电",
+        "较简单",
+        "需要补偿驱动"
+      ],
+      [
+        "磁芯影响",
+        "增益和剩磁更明显",
+        "零磁通反馈可降低影响"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "零点在大电流后改变",
+      "location": "磁芯和Hall",
+      "cause": "剩磁、外磁场或供电变化"
+    },
+    {
+      "phenomenon": "高频测值滞后",
+      "location": "模拟链",
+      "cause": "滤波和反馈相位"
+    },
+    {
+      "phenomenon": "输出削顶",
+      "location": "输出级/磁路",
+      "cause": "量程、驱动或供电裕度不足"
+    }
+  ],
+  "models": [
+    {
+      "part": "ACS712ELCTR-20A-T",
+      "manufacturer": "Allegro",
+      "package": "SOIC8",
+      "revision": "原厂产品页面",
+      "source": "https://www.allegromicro.com/en/products/sense/current-sensor-ics/integrated-current-sensors/acs712",
+      "locator": "型号表与Top Features",
+      "specs": [
+        {
+          "symbol": "I区间",
+          "value": "±20 A",
+          "kind": "型号表",
+          "conditions": "20A后缀",
+          "locator": "Part Number"
+        },
+        {
+          "symbol": "BW",
+          "value": "80 kHz",
+          "kind": "原厂列值",
+          "conditions": "产品表",
+          "locator": "Part Number"
+        },
+        {
+          "symbol": "VCC",
+          "value": "5 V",
+          "kind": "原厂列值",
+          "conditions": "产品表",
+          "locator": "Part Number"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Hall 电流/电压传感器原理",
+      "url": "https://www.lem.com/en/hall-effect-current-sensors",
+      "manufacturer": "LEM",
+      "revision": "原厂技术网页",
+      "locator": "开环与闭环",
+      "scope": "磁路和补偿原理"
+    },
+    {
+      "title": "ACS712 产品资料",
+      "url": "https://www.allegromicro.com/en/products/sense/current-sensor-ics/integrated-current-sensors/acs712",
+      "manufacturer": "Allegro",
+      "revision": "原厂产品页面",
+      "locator": "型号表",
+      "scope": "已核对列值"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "具体后缀曲线",
+      "reason": "各温度误差、灵敏度和响应曲线需对应型号完整条件。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

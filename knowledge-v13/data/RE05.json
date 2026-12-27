@@ -1,0 +1,237 @@
+{
+  "id": "RE05",
+  "question": "薄膜沉积与厚膜印刷如何影响噪声、精度和长期漂移？",
+  "lead": "片式薄膜采用均匀合金沉积并精密图形化，通常有利于低过剩噪声、紧容差与 TCR；厚膜烧结浆料的材料网络和修调几何不同，不能把二者的额定功率或稳定性泛化。",
+  "confusion": "薄膜和厚膜可能相同尺寸、相同阻值和初始容差；区别需看膜材料、TCR、噪声表征和负载寿命。",
+  "applications": [
+    {
+      "title": "精密反馈",
+      "role": "关注低温漂的分压"
+    },
+    {
+      "title": "基准信号",
+      "role": "长期稳定的模拟网络"
+    },
+    {
+      "title": "低噪声放大",
+      "role": "偏置下过剩噪声需查系列"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/RE05-thin-vs-thick.svg",
+      "kind": "structure",
+      "title": "薄膜沉积与厚膜烧结对照",
+      "caption": "相同封装方向展示不同阻层微观示意，层厚、颗粒大小均非真实尺寸。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+        "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "片式双端无极性，端子材料和镀层按后缀。",
+    "packages": "0402–1210 等；精密封装另查。",
+    "note": "原 TNPW 普通手册 31006 为含铅端接型；本轮另核 TNPW e3 无铅系列，参数不能串用。"
+  },
+  "principle": [
+    {
+      "title": "沉积与修调",
+      "body": "薄膜在绝缘基板上形成连续金属层，经微细图形或修调获得目标阻值。"
+    },
+    {
+      "title": "噪声与漂移",
+      "body": "较均匀导电路径一般降低偏置相关的微观涨落；精度仍由初始容差和 TCR 分别规定，长期漂移则与材料、钝化和负载有关。"
+    },
+    {
+      "title": "基板和封装",
+      "body": "焊点、板弯和温度梯度均会引入附加应力；即便薄膜 TCR 小，也需关注膜温、热路与规格指定的寿命漂移。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Tol",
+      "name": "初始容差",
+      "unit": "%",
+      "meaning": "参考条件下阻值允许区间",
+      "conditions": "指定档",
+      "factors": "膜沉积与修调",
+      "reading": "完整订货码",
+      "pitfall": "不等于环境中保持同一容差"
+    },
+    {
+      "symbol": "TCR",
+      "name": "温度系数",
+      "unit": "ppm/K",
+      "meaning": "温度引起的可逆相对偏移",
+      "conditions": "温区与具体阻值档",
+      "factors": "合金组成、基板",
+      "reading": "TNPW e3 TCR 组合表",
+      "pitfall": "不可将另一含铅系列规格移植"
+    },
+    {
+      "symbol": "ΔR/R",
+      "name": "长期负载稳定性",
+      "unit": "%",
+      "meaning": "规定工作后的不可逆阻值变化",
+      "conditions": "原厂功率/温度/时长",
+      "factors": "膜与端接、湿气",
+      "reading": "稳定性表",
+      "pitfall": "不是初始精度或自热漂移"
+    },
+    {
+      "symbol": "A1",
+      "name": "电流过剩噪声",
+      "unit": "μV/V",
+      "meaning": "直流偏置下的附加噪声",
+      "conditions": "偏置、阻值、带宽",
+      "factors": "导电层微结构",
+      "reading": "按同工况原厂图对比",
+      "pitfall": "不代表所有噪声"
+    },
+    {
+      "symbol": "PCR",
+      "name": "功率系数",
+      "unit": "ppm/W或ppm",
+      "meaning": "自热与应力引起的阻值变化",
+      "conditions": "指定功率与冷却",
+      "factors": "膜温/基板应变",
+      "reading": "若无数据则不填数",
+      "pitfall": "不能仅用环境 TCR 推断全部"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "额定耗散与稳定性",
+      "reading": "先匹配 TNPW e3 的订货号、尺寸、TCR和容差组合；看 p.1 P70 与端子温度额定、后续最大阻值变化表。",
+      "limit": "不同额定条件不能互换；旧版 TNPW Pb 与 e3 数值存在差异。",
+      "source": "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+      "locator": "p.1 technical / stability tables"
+    },
+    {
+      "title": "过剩噪声",
+      "reading": "厚膜 CRCW e3 p.7 以阻值为横轴、电流噪声为纵轴。",
+      "limit": "不能把该厚膜曲线当薄膜数据；无同条件薄膜数据不做量化比较。",
+      "source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "locator": "p.7 Current noise"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "薄膜贴片",
+      "厚膜贴片",
+      "金属箔"
+    ],
+    "rows": [
+      [
+        "阻层",
+        "沉积合金连续层",
+        "浆料烧结网络",
+        "独立合金箔粘接图形"
+      ],
+      [
+        "优势",
+        "紧容差/低温漂选择多",
+        "成本与通用性",
+        "超精密与温漂补偿"
+      ],
+      [
+        "代价",
+        "功率/脉冲按系列",
+        "精度、噪声可能不同",
+        "成本、封装差异"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "焊后阻值偏移",
+      "location": "膜/基板",
+      "cause": "热应力和板弯"
+    },
+    {
+      "phenomenon": "稳定性恶化",
+      "location": "阻膜表面",
+      "cause": "湿热、负载老化"
+    },
+    {
+      "phenomenon": "电阻开路",
+      "location": "端头与焊点",
+      "cause": "热循环或机械损伤"
+    }
+  ],
+  "models": [
+    {
+      "part": "TNPW12061K32DEEA",
+      "manufacturer": "Vishay",
+      "package": "1206 e3",
+      "revision": "Doc28758 当前版 2026",
+      "source": "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+      "locator": "p.1,4",
+      "specs": [
+        {
+          "symbol": "R",
+          "value": "1.32 kΩ",
+          "kind": "订货示例",
+          "conditions": "1K32",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "容差",
+          "value": "±0.5%",
+          "kind": "保证等级",
+          "conditions": "D",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "TCR",
+          "value": "±25 ppm/K（T-9）",
+          "kind": "档位",
+          "conditions": "E,T-9 对应原厂编码",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "P70",
+          "value": "0.52 W",
+          "kind": "额定",
+          "conditions": "1206，按 70℃及适用温度条件",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "TNPW e3 无铅薄膜",
+      "url": "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+      "manufacturer": "Vishay",
+      "revision": "Doc28758 2026",
+      "locator": "p.1,4",
+      "scope": "当前独立系列与订货示例。"
+    },
+    {
+      "title": "D/CRCW e3 厚膜",
+      "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "manufacturer": "Vishay",
+      "revision": "2026-04-14",
+      "locator": "p.1,7",
+      "scope": "工艺和过剩噪声对照。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "同工况噪声曲线",
+      "reason": "当前无同料号配对的同偏置/带宽精确读点或可复用曲线，不伪造。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 TNPW原含铅型说明保留，新增e3独立参考；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 drift/noise/dc/pulse；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

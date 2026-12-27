@@ -1,0 +1,198 @@
+{
+  "id": "RY03",
+  "question": "磁保持继电器怎样在断电后保持，并如何复位？",
+  "lead": "磁保持继电器在磁路中利用永久磁体及机械结构使衔铁存在两种稳定状态。施加置位或复位脉冲改变磁通组合，电流消失后仍靠保持力维持触点位置。",
+  "confusion": "断掉线圈供电不代表触点回到初始状态；单线圈用两种极性，双线圈通常用不同绕组，不能把任意线圈反接。",
+  "applications": [
+    {
+      "title": "低待机功耗设备",
+      "role": "状态长期保持而无需持续线圈通电"
+    },
+    {
+      "title": "测量切换",
+      "role": "仅切换时消耗脉冲功率"
+    },
+    {
+      "title": "电源管理",
+      "role": "掉电后保持已定义的开关状态；重启需状态校验"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/RY03-main.svg",
+      "kind": "structure",
+      "title": "磁保持：置位脉冲、复位脉冲与触点保持",
+      "caption": "单线圈两极性脉冲与触点状态示意；时差只定性，不画实际动作时间。",
+      "sourceRefs": [
+        "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "单线圈两端（置位/复位极性相反）；双线圈SET/RESET及共端；触点NO/NC/COM。",
+    "packages": "PCB、SMT、功率用端子型",
+    "note": "按原厂线圈极性图和接点初始条件，必要时读取实际触点确认；双线圈脉冲禁止含糊并发。"
+  },
+  "principle": [
+    {
+      "title": "永久磁体保持",
+      "body": "脉冲产生的磁通与永久磁体共同改变衔铁运动方向，达到另一个稳定位置后无需持续电流。"
+    },
+    {
+      "title": "单/双线圈",
+      "body": "单线圈正反方向励磁实现SET/RESET；双线圈分别励磁指定绕组，驱动电路和极性条件依型号。"
+    },
+    {
+      "title": "可靠状态",
+      "body": "脉冲需满足幅值和最短时间，掉电不自动复位；重新启动时要能确认或明确初始化触点，不能假设上次状态。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Vset/Vreset",
+      "name": "置位与复位电压",
+      "unit": "V/%",
+      "meaning": "达到指定动作的最大门槛",
+      "conditions": "指定温度及线圈",
+      "factors": "磁保持力、绕组",
+      "reading": "按双方向分别保证",
+      "pitfall": "设定相反极性总能动作"
+    },
+    {
+      "symbol": "tPW",
+      "name": "最小脉冲宽",
+      "unit": "ms",
+      "meaning": "保证触点完成切换的脉冲持续时间",
+      "conditions": "额定脉冲幅值/温度",
+      "factors": "电磁能量、机械延迟",
+      "reading": "使用最短规定值及余量",
+      "pitfall": "动作时间即保证脉宽"
+    },
+    {
+      "symbol": "Rcoil",
+      "name": "线圈阻值",
+      "unit": "Ω",
+      "meaning": "脉冲电流随线圈电阻变化",
+      "conditions": "线圈温度、容差",
+      "factors": "绕组温升",
+      "reading": "冷热态分开",
+      "pitfall": "脉冲型可长时间任意过压"
+    },
+    {
+      "symbol": "Retention",
+      "name": "保持状态",
+      "unit": "—",
+      "meaning": "无需线圈电流的触点稳定位置",
+      "conditions": "磁力、冲击振动",
+      "factors": "永久磁体、结构",
+      "reading": "从系统需求判断失电状态",
+      "pitfall": "断电必释放"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "SET/RESET时序",
+      "reading": "两个方向的脉冲触发状态跳变，线圈零电流后接点保持。",
+      "limit": "实际正负极性与触点端号以该料号接线图为准。",
+      "source": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf",
+      "locator": "p.3 Ratings / p.7 single-winding connection"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "方案",
+      "驱动",
+      "失电"
+    ],
+    "rows": [
+      [
+        "单侧稳定继电器",
+        "线圈持续",
+        "复位"
+      ],
+      [
+        "单线圈磁保持",
+        "反向极性脉冲",
+        "保持"
+      ],
+      [
+        "双线圈磁保持",
+        "SET/RESET不同绕组",
+        "保持"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "置位成功复位失败",
+      "location": "线圈极性",
+      "cause": "驱动未反向或复位绕组接错"
+    },
+    {
+      "phenomenon": "高温偶发不吸合",
+      "location": "脉宽/幅值",
+      "cause": "热态电流和有效脉宽不足"
+    },
+    {
+      "phenomenon": "系统重启逻辑错",
+      "location": "状态管理",
+      "cause": "误假设断电恢复而实际触点保持"
+    }
+  ],
+  "models": [
+    {
+      "part": "G6KU-2F-Y DC5",
+      "manufacturer": "Omron",
+      "package": "SMT外L DPDT",
+      "revision": "G6K原厂英文目录",
+      "source": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf",
+      "locator": "p.2–3 / p.7",
+      "specs": [
+        {
+          "symbol": "Vcoil",
+          "value": "5 VDC",
+          "kind": "额定",
+          "conditions": "单线圈磁保持",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "Rcoil",
+          "value": "237 Ω ±10%",
+          "kind": "额定容差",
+          "conditions": "线圈23℃",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "tPW",
+          "value": "10 ms",
+          "kind": "最小值",
+          "conditions": "SET/RESET signal width",
+          "locator": "p.3"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "G6K系列数据手册",
+      "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf",
+      "manufacturer": "Omron",
+      "revision": "原厂英文PDF",
+      "locator": "p.2–3,7",
+      "scope": "单线圈磁保持型号、脉宽、极性"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实磁体结构",
+      "reason": "没有可复用的此型号内部磁路与吸合动态，保留独立状态图"
+    }
+  ],
+  "preserved": "沿用原 data/RY03.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

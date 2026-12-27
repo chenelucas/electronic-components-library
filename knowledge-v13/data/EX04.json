@@ -1,0 +1,238 @@
+{
+  "id": "EX04",
+  "question": "工频叠片变压器为何要分成许多钢薄片？",
+  "lead": "铁磁性钢片形成低磁阻主磁路；原副绕组借交流磁通耦合，叠片间的绝缘层让跨厚度的涡流环路变小，减少工频涡流损耗。",
+  "confusion": "叠片不是电气绕组层；硅钢片的高有效磁导、饱和及频率损耗与高频铁氧体不同。绝缘叠片不能替代原副绕组隔离。",
+  "applications": [
+    {
+      "title": "工频辅助供电",
+      "role": "交流降压及隔离"
+    },
+    {
+      "title": "低频电力装置",
+      "role": "匹配额定交流电压和频率"
+    },
+    {
+      "title": "工频控制回路",
+      "role": "获得所需辅助AC电压"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX04-structure.svg",
+      "kind": "structure",
+      "title": "工频叠片变压器为何要分成许多钢薄片？",
+      "caption": "叠片钢芯、原副绕组及绝缘窗口；概念结构非某厂具体截面。",
+      "sourceRefs": [
+        "https://catalog.triadmagnetics.com/Asset/VPL12-400.pdf",
+        "https://www.triadmagnetics.com/transformer-core-material-considerations/"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX04-detail.svg",
+      "kind": "characteristic",
+      "title": "空载/负载电压（关系示意）",
+      "caption": "独立定性示意；无原厂数值刻度或拟合。查看列出的原厂资料了解适用条件。",
+      "sourceRefs": [
+        "https://catalog.triadmagnetics.com/Asset/VPL12-400.pdf",
+        "https://www.triadmagnetics.com/transformer-core-material-considerations/"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "原边和副边各绕组引线；双原边/双副边可按原厂同名端串并联。",
+    "packages": "EI叠片、UI、分裂绕组机壳安装等。",
+    "note": "图为EI型概念截面，不声称VPL12-400完整内部工艺。"
+  },
+  "principle": [
+    {
+      "title": "叠片磁芯",
+      "body": "每层电工钢片有薄绝缘，磁通沿片面通过；若整块导电钢不分片，交变磁场产生较大导体涡流。"
+    },
+    {
+      "title": "原副绕组",
+      "body": "线圈在骨架上，通过绝缘层分隔；公共磁通感应另一侧电压并传能。"
+    },
+    {
+      "title": "工频结构边界",
+      "body": "磁芯截面积、匝数和电压频率决定磁通；漏感、绕组阻抗与温升让负载电压下降。高频下涡流和磁损通常限制叠片应用。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Np:Ns",
+      "name": "绕组匝比",
+      "unit": "—",
+      "meaning": "原副绕组匝数比，表示磁耦合下的电压/电流转换关系。",
+      "conditions": "定义原副绕组、串并联接法及同名端。",
+      "factors": "匝数及配置。",
+      "reading": "查看具体内部接线与各绕组标识。",
+      "pitfall": "不是任意负载下固定输出电压。"
+    },
+    {
+      "symbol": "VA",
+      "name": "额定视在功率",
+      "unit": "VA",
+      "meaning": "特定输入和负载额定下的交流输出能力。",
+      "conditions": "额定频率/电压、温升、负载。",
+      "factors": "导体热与铁损。",
+      "reading": "额定VA、输出电压及电流同时核对。",
+      "pitfall": "不是整流滤波后的可用DC瓦数。"
+    },
+    {
+      "symbol": "f",
+      "name": "工作/传输频率",
+      "unit": "Hz/kHz",
+      "meaning": "器件在给定波形、材料与散热下的工作频率边界。",
+      "conditions": "频率需与磁通、幅度、温度和负载一起读。",
+      "factors": "磁损、绕组AC损耗、寄生。",
+      "reading": "查厂家频带/推荐应用，不超出给定条件。",
+      "pitfall": "最高频率并非任意伏秒与功率下都适用。"
+    },
+    {
+      "symbol": "DCR",
+      "name": "绕组直流电阻",
+      "unit": "Ω",
+      "meaning": "导体及端接直流阻值，在热态一般升高。",
+      "conditions": "指定绕组和温度。",
+      "factors": "线径、长度、温度、过孔/端焊。",
+      "reading": "按每个绕组和温度核对。",
+      "pitfall": "不包含高频集肤、邻近效应及磁芯损耗。"
+    },
+    {
+      "symbol": "Visol",
+      "name": "绕组绝缘试验电压",
+      "unit": "V RMS/DC",
+      "meaning": "指定绕组间耐压试验值。",
+      "conditions": "规定交流/直流、试验时长和连接。",
+      "factors": "绝缘材料、层间间距、爬电距离。",
+      "reading": "核对完整绝缘标准及实际系统工作要求。",
+      "pitfall": "检测耐压不等于连续工作或加强绝缘等级。"
+    },
+    {
+      "symbol": "Regulation",
+      "name": "电压调整率",
+      "unit": "%",
+      "meaning": "空载与规定负载间的副边电压变化程度。",
+      "conditions": "具体厂家规定负载/输入条件。",
+      "factors": "绕组阻抗、漏感、负载功率因素。",
+      "reading": "区分典型与保证；正确定义基准。",
+      "pitfall": "标定输出电压不保证空载电压一样。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "空载/负载电压",
+      "reading": "原厂VPL12-400给20%典型调整率（满载到空载），说明绕组及漏磁使输出随负载变化。",
+      "limit": "指定输入及额定负载, 非连续曲线或所有类似器件保证。",
+      "source": "https://catalog.triadmagnetics.com/Asset/VPL12-400.pdf",
+      "locator": "Electrical Specifications"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "工频叠片",
+      "高频铁氧体"
+    ],
+    "rows": [
+      [
+        "材料",
+        "电工钢叠片",
+        "高电阻率铁氧体"
+      ],
+      [
+        "优势",
+        "工频磁通及功率",
+        "较高频率下磁损低"
+      ],
+      [
+        "限制",
+        "重量和高频损耗",
+        "磁材频率与B/T限制"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "发热及嗡鸣",
+      "location": "叠片磁芯",
+      "cause": "磁通偏大、层间短接或机械松动"
+    },
+    {
+      "phenomenon": "匝间短路",
+      "location": "绕组绝缘",
+      "cause": "热老化或过压破坏绝缘"
+    }
+  ],
+  "models": [
+    {
+      "part": "VPL12-400",
+      "manufacturer": "Triad Magnetics",
+      "package": "International Series机壳安装",
+      "revision": "原厂公开规格表",
+      "source": "https://catalog.triadmagnetics.com/Asset/VPL12-400.pdf",
+      "locator": "p.1",
+      "specs": [
+        {
+          "symbol": "VA",
+          "value": "5.0 VA",
+          "kind": "最大",
+          "conditions": "@25°C",
+          "locator": "Electrical Specifications"
+        },
+        {
+          "symbol": "Vin",
+          "value": "115/230 VAC",
+          "kind": "额定",
+          "conditions": "并联/串联原边，50/60 Hz",
+          "locator": "同上"
+        },
+        {
+          "symbol": "Vout",
+          "value": "12.6 V CT @0.390 A",
+          "kind": "额定",
+          "conditions": "副边串联；并联6.3 V@0.780 A",
+          "locator": "同上"
+        },
+        {
+          "symbol": "Regulation",
+          "value": "20%",
+          "kind": "典型",
+          "conditions": "满载至空载",
+          "locator": "同上"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "VPL12-400原厂规格",
+      "url": "https://catalog.triadmagnetics.com/Asset/VPL12-400.pdf",
+      "manufacturer": "Triad Magnetics",
+      "revision": "原厂公开PDF",
+      "locator": "p.1",
+      "scope": "原副端子、载荷与外观示例；实际硅钢牌号未公开"
+    },
+    {
+      "title": "Transformer Core Material Considerations",
+      "url": "https://www.triadmagnetics.com/transformer-core-material-considerations/",
+      "manufacturer": "Triad Magnetics",
+      "revision": "在线技术文章",
+      "locator": "Silicon steel / core geometry",
+      "scope": "叠片磁材与磁路"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

@@ -1,0 +1,242 @@
+{
+  "id": "FU01",
+  "question": "玻璃管内熔丝的形态与快断、慢断有什么联系？",
+  "lead": "玻璃管与熔体是不同分类维度。直丝、绕丝、低熔点接合、储热等可能影响延迟；快慢由原厂熔断特性和标记决定，不能把目视外形当认证。",
+  "confusion": "玻璃管与陶瓷管是外壳分类；F快断或T延时是动作特性。相同尺寸并不意味着同一分断能力。",
+  "applications": [
+    {
+      "title": "辅助电源",
+      "role": "低故障电流支路保护"
+    },
+    {
+      "title": "家电",
+      "role": "可更换过流熔断器"
+    },
+    {
+      "title": "控制板",
+      "role": "低功率回路保险"
+    }
+  ],
+  "principle": [
+    {
+      "title": "通流",
+      "body": "两端帽与内部熔丝形成路径；过流持续产生热。"
+    },
+    {
+      "title": "快慢结构",
+      "body": "常见快断为简化熔体；慢断可能用热容/储热、绕线组合。最终须查F/T和t-I标记。"
+    },
+    {
+      "title": "分断",
+      "body": "熔体熔化后可能形成电弧，玻璃外观无法确认分断容量。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/FU01-glass-fuse.svg",
+      "kind": "structure",
+      "title": "两种玻璃管常见熔体配置",
+      "caption": "结构示意而非型号精确成像；F/T不能由图形单独判断。",
+      "sourceRefs": [
+        "https://www.littelfuse.com/assetdocs/fuse-217-datasheet?assetguid=af55be94-c42e-41b1-ad43-e070e09443fe"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    },
+    {
+      "path": "assets/knowledge-v13/FU01-characteristic.svg",
+      "kind": "characteristic",
+      "title": "快断与延时：时间–电流特性",
+      "caption": "定性趋势，不能直接用曲线相对位置判定具体型号动作时间；实参见原厂F/T分类及动作区间。",
+      "sourceRefs": [
+        "https://www.littelfuse.com/assetdocs/fuse-217-datasheet?assetguid=af55be94-c42e-41b1-ad43-e070e09443fe"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两个金属端帽或轴向引线，无极性",
+    "packages": "5×20mm、6.3×32mm等",
+    "note": "示意的玻璃外观不等于分断能力；读取端帽标记。"
+  },
+  "parameters": [
+    {
+      "symbol": "In",
+      "name": "额定电流",
+      "unit": "A",
+      "meaning": "规定条件下持续电流额定",
+      "conditions": "环境温度和安装",
+      "factors": "熔体热平衡、端子散热",
+      "reading": "217 1A的动作时间区间按电流倍率查p.1。",
+      "pitfall": "不是等于In立即熔断。"
+    },
+    {
+      "symbol": "Un",
+      "name": "额定电压",
+      "unit": "V",
+      "meaning": "分断后须承受的最高规定系统电压",
+      "conditions": "AC/DC、恢复电压、频率或L/R",
+      "factors": "灭弧与绝缘",
+      "reading": "217 1A表列35A@250VAC；不得自动视为250VDC。",
+      "pitfall": "AC与DC分断不能直接互换。"
+    },
+    {
+      "symbol": "Ibreak",
+      "name": "分断能力",
+      "unit": "A / kA",
+      "meaning": "规定电压下可安全中断的预期故障电流",
+      "conditions": "原厂指定AC/DC、时间常数及认证",
+      "factors": "弧压、熔体、外壳及填料",
+      "reading": "217 1A表列35A@250VAC；不得自动视为250VDC。",
+      "pitfall": "不是额定工作电流或熔断电流。"
+    },
+    {
+      "symbol": "R / ΔV",
+      "name": "冷态电阻及压降",
+      "unit": "Ω / mV",
+      "meaning": "端到端电阻及通流压降",
+      "conditions": "冷态测试电流或额定电流",
+      "factors": "熔体截面、端子、温升",
+      "reading": "p.2 1A冷阻与额定压降分别列出。",
+      "pitfall": "冷态电阻不等于热态压降。"
+    },
+    {
+      "symbol": "I²t",
+      "name": "熔化或总分断电流平方时间",
+      "unit": "A²s",
+      "meaning": "熔化阶段或完整分断阶段的电流平方时间量",
+      "conditions": "电流幅值、类型及初始温度",
+      "factors": "熔体材质、封装热路径",
+      "reading": "p.2给标称熔化I²t，不是总分断。",
+      "pitfall": "预弧I²t与总I²t不可混用。"
+    },
+    {
+      "symbol": "t-I",
+      "name": "时间电流特性",
+      "unit": "s",
+      "meaning": "在指定电流水平下的熔断时间范围或典型曲线",
+      "conditions": "电流倍数、初温和负载历史",
+      "factors": "熔体质量、热传递、热容",
+      "reading": "p.1动作时间范围；p.3平均曲线。",
+      "pitfall": "从典型曲线不可读作绝对保证边界。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "倍率与熔断时间",
+      "reading": "217 1A属于0.125–6.3A组；150%至少60min，400%在0.01–0.3s范围。",
+      "limit": "实际安装温升和脉冲历史影响；平均曲线不是保证。",
+      "source": "https://www.littelfuse.com/assetdocs/fuse-217-datasheet?assetguid=af55be94-c42e-41b1-ad43-e070e09443fe",
+      "locator": "p.1，p.3"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "机制或结构",
+      "有利条件",
+      "使用限制"
+    ],
+    "rows": [
+      [
+        "玻璃管",
+        "可视熔体",
+        "易观察",
+        "分断依型号"
+      ],
+      [
+        "陶瓷管",
+        "耐热不透明外壳",
+        "可有高分断填料",
+        "仍需AC/DC保证"
+      ],
+      [
+        "PPTC",
+        "高阻可恢复",
+        "复位后可用",
+        "不完全断路"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "高故障电流破裂",
+      "location": "壳体及电弧",
+      "cause": "超过分断能力"
+    },
+    {
+      "phenomenon": "误熔断",
+      "location": "熔体与端帽",
+      "cause": "环境温升、浪涌与特性不匹配"
+    }
+  ],
+  "models": [
+    {
+      "part": "0217001.MXP",
+      "manufacturer": "Littelfuse",
+      "package": "5×20mm玻璃管",
+      "revision": "217 datasheet GD.2025-07-17",
+      "source": "https://www.littelfuse.com/assetdocs/fuse-217-datasheet?assetguid=af55be94-c42e-41b1-ad43-e070e09443fe",
+      "locator": "p.1–4",
+      "specs": [
+        {
+          "symbol": "In",
+          "value": "1 A",
+          "kind": "额定",
+          "conditions": "F型",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "Un/Ibreak",
+          "value": "250 VAC / 35 A",
+          "kind": "额定",
+          "conditions": "AC分断",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "R",
+          "value": "0.0964 Ω",
+          "kind": "标称冷态",
+          "conditions": "本版规格",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "熔化 I²t",
+          "value": "1.045 A²s",
+          "kind": "标称",
+          "conditions": "本版规格",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "400% t",
+          "value": "0.01…0.3 s",
+          "kind": "保证区间",
+          "conditions": "相应电流组",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "217 5×20 fast fuse",
+      "url": "https://www.littelfuse.com/assetdocs/fuse-217-datasheet?assetguid=af55be94-c42e-41b1-ad43-e070e09443fe",
+      "manufacturer": "Littelfuse",
+      "revision": "217 datasheet GD.2025-07-17",
+      "locator": "p.1–4",
+      "scope": "玻璃材料、分断规格与曲线"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料边界",
+      "reason": "不同版本冷阻和I²t略有变化；本页使用2025版表，不混入产品旧数值。"
+    }
+  ],
+  "preserved": "新增独立资料与原创教学图；不覆盖原数据、3D/图片、实验室、计算或目录ID。"
+}

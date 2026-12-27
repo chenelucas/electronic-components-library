@@ -1,0 +1,403 @@
+{
+  "question": "外部像常关硅 MOS 的 GaN 复合器件，里面是哪两颗芯片？",
+  "lead": "把高压耗尽型 GaN HEMT 和低压硅 MOS 串联。高压 HEMT 的门接外 S、源接 X；外部 G 控制硅 MOS，X 自偏置决定高压级门压。",
+  "confusion": "低压 Si 的体二极管会参与关栅反向路径；不能套用裸增强型 GaN 的零少数载流子恢复与门压。",
+  "applications": [
+    {
+      "title": "高压快开关",
+      "role": "沿用某些硅门驱动习惯但仍需原厂验证"
+    },
+    {
+      "title": "电源/PFC",
+      "role": "按具体复合器件反向电荷与动态 RDS 评估"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/N03-structure.svg",
+      "kind": "structure",
+      "title": "GaN Cascode：高压常开 HEMT + 低压 Si MOS",
+      "caption": "原理级电路；外 G 的实测电压不等于内部高压 HEMT 门源偏置。反向 S→D 路径包括低压 MOS 体二极管与高压 GaN 通道。",
+      "sourceRefs": [
+        "https://assets.nexperia.com/documents/application-note/AN90053.pdf",
+        "https://assets.nexperia.com/documents/technical-note/TN90004.pdf",
+        "https://www.renesas.com/en/document/dst/tp65h030g4pws-datasheet?r=498611"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "part": "TP65H030G4PWS",
+      "manufacturer": "Renesas",
+      "package": "TO247-3（源电位安装片）",
+      "revision": "R07DS1601EU0201 Rev.2.01，2026-06-29",
+      "source": "https://www.renesas.com/en/document/dst/tp65h030g4pws-datasheet?r=498611",
+      "locator": "p1 原理及封装；p5 电气特性；p6 反向特性",
+      "specs": [
+        {
+          "symbol": "VDS",
+          "value": "650 V",
+          "kind": "保证最小阻断",
+          "conditions": "VGS=0 V",
+          "locator": "p5"
+        },
+        {
+          "symbol": "RDS(on)eff",
+          "value": "30 / 37 mΩ",
+          "kind": "典型/最大",
+          "conditions": "VGS=12 V, ID=30 A, Tj=25°C（按原厂动态测量脚注）",
+          "locator": "p5"
+        },
+        {
+          "symbol": "RDS(on)eff",
+          "value": "62 mΩ",
+          "kind": "典型值",
+          "conditions": "VGS=12 V, ID=30 A, Tj=150°C（按原厂动态测量脚注）",
+          "locator": "p5"
+        },
+        {
+          "symbol": "VGS(th)",
+          "value": "3.3 / 4 / 4.8 V",
+          "kind": "最小/典型/最大",
+          "conditions": "VDS=VGS，ID=1 mA",
+          "locator": "p5"
+        },
+        {
+          "symbol": "VSD",
+          "value": "1.8 V",
+          "kind": "典型值",
+          "conditions": "VGS=0 V，IS=32 A，Tj=25°C",
+          "locator": "p6"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "G、S、D；以该型号封装图核对引脚编号，安装片与 S 电位相连。",
+    "packages": "该型号 TO247-3；同类亦有表贴与四脚 Kelvin 封装",
+    "note": "固定金属片不一定是 D，先读引脚图。"
+  },
+  "id": "N03",
+  "principle": [
+    {
+      "title": "正向关断",
+      "body": "外栅零偏时LV MOS截断，内部X电位升高使HV GaN相对其源栅压为负，2DEG通道被耗尽。高压由HV级负责。"
+    },
+    {
+      "title": "正向导通",
+      "body": "正外栅偏使LV MOS导通，X近外S，HV GaN VGS≈0重新打开；传统电流D→GaN→X→Si MOS→S。"
+    },
+    {
+      "title": "反向外栅关断",
+      "body": "外S高于外D后，LV Si MOS体二极管可使S→X，再经HV GaN反向沟道到D。端口实际压降由两级决定。"
+    },
+    {
+      "title": "反向外栅开通",
+      "body": "低压MOS通道可参与反向导通，高压GaN沟道仍须满足内部电位条件。"
+    },
+    {
+      "title": "换流",
+      "body": "LV体二极管恢复与两级非线性输出电荷、内部X耦合均影响开关端口响应；端口Qr不等于裸GaN自身少子恢复。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "V_{DS,max}",
+      "name": "漏源耐压",
+      "unit": "V",
+      "meaning": "关断状态下的漏源耐压上限。",
+      "conditions": "查看绝对最大额定值、击穿的测试电流与栅偏置、推荐母线裕量。",
+      "factors": "结温、端电场结构及实际过冲。",
+      "reading": "查看绝对最大额定值、击穿的测试电流与栅偏置、推荐母线裕量。",
+      "pitfall": "不能把绝对最大值作为推荐连续工作母线或雪崩允许值。"
+    },
+    {
+      "symbol": "I_D / I_{DM}",
+      "name": "连续/脉冲漏极电流",
+      "unit": "A",
+      "meaning": "指定热边界和脉宽下的额定端电流。",
+      "conditions": "在额定表中核对Tc/Tj、脉宽、SOA和实际动态应力。",
+      "factors": "热阻、壳温、封装载流、占空比、SOA。",
+      "reading": "在额定表中核对Tc/Tj、脉宽、SOA和实际动态应力。",
+      "pitfall": "封装额定或理论电流均不等于可长期工作峰值。"
+    },
+    {
+      "symbol": "V_{GS(ext)}",
+      "name": "外部栅源电压",
+      "unit": "V",
+      "meaning": "LV硅MOS门偏的工作与绝对允许值。",
+      "conditions": "看原厂独立推荐和最大值；实际门压下的Rds须核。",
+      "factors": "低压MOS栅氧、外部回路过冲、共源电感。",
+      "reading": "看原厂独立推荐和最大值；实际门压下的Rds须核。",
+      "pitfall": "不能用原生GaN的5–6V栅习惯推定级联驱动，也不能以±max驱动。"
+    },
+    {
+      "symbol": "V_{GS(th)}",
+      "name": "栅阈值",
+      "unit": "V",
+      "meaning": "指定极小漏电流条件下的门槛。",
+      "conditions": "看测试ID、VDS、温度以及Rds在实际门压的保证值。",
+      "factors": "温度、体区、界面陷阱、器件分布。",
+      "reading": "看测试ID、VDS、温度以及Rds在实际门压的保证值。",
+      "pitfall": "门槛不等于完全导通驱动电压。"
+    },
+    {
+      "symbol": "R_{DS(on)}",
+      "name": "导通电阻",
+      "unit": "mΩ",
+      "meaning": "指定门压及电流下的端子电阻。",
+      "conditions": "核实典型/最大值和指定VGS、ID、结温，再看温度曲线。",
+      "factors": "沟道、JFET区、漂移层、接触、温度与封装。",
+      "reading": "核实典型/最大值和指定VGS、ID、结温，再看温度曲线。",
+      "pitfall": "低温或典型值不是全部运行场景的保证。"
+    },
+    {
+      "symbol": "R_{DS(on),dyn}",
+      "name": "动态导通电阻",
+      "unit": "mΩ / 比值",
+      "meaning": "高压关断后重新开通的有效导通电阻，与静态值可能不同。",
+      "conditions": "读取原厂动态测量条件、测量窗口和恢复时间；有数据时再对比。",
+      "factors": "表面/缓冲层陷阱、关断电压与时长、温度、开通历史。",
+      "reading": "读取原厂动态测量条件、测量窗口和恢复时间；有数据时再对比。",
+      "pitfall": "不能以室温静态Rds代替高压高频动态值，也不代表必定严重。"
+    },
+    {
+      "symbol": "Q_g / Q_{gd}",
+      "name": "总栅电荷/米勒电荷",
+      "unit": "nC",
+      "meaning": "指定开关轨迹中驱动器须搬运的电荷及其中的米勒段。",
+      "conditions": "以Qg曲线和相应VDS、ID、目标驱动电压为条件；比较同工况。",
+      "factors": "母线、负载、门压、寄生与门漏电容。",
+      "reading": "以Qg曲线和相应VDS、ID、目标驱动电压为条件；比较同工况。",
+      "pitfall": "总Qg不是电容常数，也不等于全部开关损耗。"
+    },
+    {
+      "symbol": "C_{oss}, Q_{oss}, E_{oss}",
+      "name": "输出电容、输出电荷、储能",
+      "unit": "pF / nC / µJ",
+      "meaning": "输出端非线性电容、电荷/储能的不同描述；数据随端电压变化。",
+      "conditions": "分别寻找C-V、Q-V、E-V曲线及栅状态；三者不能用一点的Coss直接替代。",
+      "factors": "耗尽区、电压、结构、温度、测量法。",
+      "reading": "分别寻找C-V、Q-V、E-V曲线及栅状态；三者不能用一点的Coss直接替代。",
+      "pitfall": "不能因为Qrr为零就把Qoss或换流损耗视作零。"
+    },
+    {
+      "symbol": "V_{SD} / Q_r",
+      "name": "第三象限压降/复合恢复电荷",
+      "unit": "V / nC",
+      "meaning": "反向端口低压硅体PN结和HV反向通道的组合。",
+      "conditions": "找Qr/测量条件及开关前状态；与原生GaN Qrr=0并非同定义。",
+      "factors": "门源偏置、电流、di/dt、Coss、温度。",
+      "reading": "找Qr/测量条件及开关前状态；与原生GaN Qrr=0并非同定义。",
+      "pitfall": "复合端口有硅体二极管，不可标“没有任何二极管”。"
+    },
+    {
+      "symbol": "E_{on}, E_{off}",
+      "name": "开通/关断能量",
+      "unit": "µJ",
+      "meaning": "指定双脉冲条件下一次开关过渡的能量。",
+      "conditions": "按原厂E-I/E-Rg曲线及测试条件阅读，软开关不能直接套用硬开关图。",
+      "factors": "母线、负载、电感、温度、门阻、共源电感、对管与死区。",
+      "reading": "按原厂E-I/E-Rg曲线及测试条件阅读，软开关不能直接套用硬开关图。",
+      "pitfall": "不是恒定损耗，也不是Eoss或Qg的同义词。"
+    },
+    {
+      "symbol": "t_{SC} / SOA",
+      "name": "短路耐受与安全工作区",
+      "unit": "µs / A,V",
+      "meaning": "指定母线、栅压、温度等条件的故障耐受范围。",
+      "conditions": "仅采用原厂明确给出的实验条件/保证值，未给出时视为未验证。",
+      "factors": "沟道电流密度、温度、保护速度、封装。",
+      "reading": "仅采用原厂明确给出的实验条件/保证值，未给出时视为未验证。",
+      "pitfall": "SiC/GaN宽禁带材料不意味着通用短路耐量。"
+    },
+    {
+      "symbol": "T_j / R_{θJC}",
+      "name": "结温/结壳热阻",
+      "unit": "°C / K/W",
+      "meaning": "芯片允许结温与规定热流路径的温差关系。",
+      "conditions": "同时看绝对最大Tj、RθJC/瞬态Zθ、实际壳温定义和降额条件。",
+      "factors": "封装、界面热阻、散热路径、瞬态热容。",
+      "reading": "同时看绝对最大Tj、RθJC/瞬态Zθ、实际壳温定义和降额条件。",
+      "pitfall": "不是环境温度，也不能直接把任意RθJA套到不同PCB。"
+    },
+    {
+      "symbol": "V_X",
+      "name": "内部级联节点",
+      "unit": "V",
+      "meaning": "LV开关和HV GaN门源自偏置的中间节点。",
+      "conditions": "具体内节点动态以原厂AN及测试为准，非暴露外端测试点。",
+      "factors": "门槛、寄生电感和级联电容分配。",
+      "reading": "具体内节点动态以原厂AN及测试为准，非暴露外端测试点。",
+      "pitfall": "外部650V耐压不是LV内部芯片本身额定。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "热态导通总电阻",
+      "reading": "读组合端口Rds(T)，非单独高压GaN裸片数据。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://assets.nexperia.com/documents/data-sheet/GAN063-650WSA.pdf",
+      "locator": "p6 Fig.10"
+    },
+    {
+      "title": "非线性输出电荷",
+      "reading": "Qoss随VDS变，复合端口不因GaN无PN体二极管便无充放电。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://assets.nexperia.com/documents/data-sheet/GAN063-650WSA.pdf",
+      "locator": "p5 Fig.8"
+    },
+    {
+      "title": "端口反向恢复与VSD",
+      "reading": "Qr在原厂给出VDS、IS、di/dt、VGS下为有效测量；可有非零反向恢复。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://assets.nexperia.com/documents/data-sheet/GAN063-650WSA.pdf",
+      "locator": "p7 第三象限曲线；Fig.14"
+    },
+    {
+      "title": "级联动态内部耦合",
+      "reading": "内节点受两管门阈值和电容耦合影响，注意低压硅MOS。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://assets.nexperia.com/documents/application-note/AN90053.pdf",
+      "locator": "pp3–4 Fig.1–3"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "器件",
+      "结构和载流",
+      "栅控与零偏",
+      "反向路径",
+      "特点与用途"
+    ],
+    "rows": [
+      [
+        "GaN Cascode",
+        "HV耗尽GaN+LV增强Si MOS",
+        "外部零偏关",
+        "LV体二极管+GaN通道，可有Qr",
+        "高频组合开关"
+      ],
+      [
+        "原生增强型GaN",
+        "p-GaN/MIS等直接控制2DEG",
+        "直接零偏关",
+        "反向沟道，无硅PN体二极管",
+        "需要对应栅驱动"
+      ],
+      [
+        "原生耗尽型GaN",
+        "直接控制常开2DEG",
+        "零偏开，负门关",
+        "反向沟道",
+        "专用负偏或内部级"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "内节点过压/振铃异常",
+      "location": "回路电感、Coss、门阻、原厂内节点说明",
+      "cause": "寄生耦合和关断时内部X电位变化"
+    },
+    {
+      "phenomenon": "反向恢复发热",
+      "location": "VSD、IS、di/dt、死区",
+      "cause": "忽略LV硅MOS体PN结及端口Qr"
+    },
+    {
+      "phenomenon": "门极损坏",
+      "location": "VGSS、驱动尖峰、KS",
+      "cause": "以错误GaN栅压或超过LV MOS外极限驱动"
+    },
+    {
+      "phenomenon": "热损坏",
+      "location": "Rds(T/dyn)、热路径、真实回路",
+      "cause": "只据静态典型Rds或裸片理想电阻推断复合损耗"
+    }
+  ],
+  "references": [
+    {
+      "title": "GAN063-650WSA Datasheet",
+      "url": "https://assets.nexperia.com/documents/data-sheet/GAN063-650WSA.pdf",
+      "manufacturer": "Nexperia",
+      "revision": "2020-03-20",
+      "locator": "pp1–7以及Fig.14",
+      "scope": "端口及实型号条件"
+    },
+    {
+      "title": "GAN063-650WSA产品页",
+      "url": "https://www.nexperia.com/product/GAN063-650WSA",
+      "manufacturer": "Nexperia",
+      "revision": "网页无版次",
+      "locator": "Product description",
+      "scope": "高压GaN+低压Si MOS"
+    },
+    {
+      "title": "GaN FET application note",
+      "url": "https://assets.nexperia.com/documents/application-note/AN90053.pdf",
+      "manufacturer": "Nexperia",
+      "revision": "AN90053 Rev.2 2025-12-09",
+      "locator": "pp3–4 Fig.1–3",
+      "scope": "级联内电路和换流原理"
+    },
+    {
+      "title": "GaNFET技术说明",
+      "url": "https://assets.nexperia.com/documents/technical-note/TN90004.pdf",
+      "manufacturer": "Nexperia",
+      "revision": "TN90004 Rev.1.0 2020-07-21",
+      "locator": "p2",
+      "scope": "材料和双裸片"
+    },
+    {
+      "title": "GaN FET产品册",
+      "url": "https://assets.nexperia.com/documents/leaflet/nexperia_document_leaflet_GaNFETs_2025.pdf",
+      "manufacturer": "Nexperia",
+      "revision": "2025",
+      "locator": "p2",
+      "scope": "生命周期，历史例非新设计建议"
+    },
+    {
+      "title": "TP65H030G4PWS 原厂数据手册",
+      "url": "https://www.renesas.com/en/document/dst/tp65h030g4pws-datasheet?r=498611",
+      "manufacturer": "Renesas",
+      "revision": "Rev.2.01 2026-06-29",
+      "locator": "p1,p5–6",
+      "scope": "现行外部常关复合器件及端口数据"
+    },
+    {
+      "title": "TP65H030G4PWS 产品页",
+      "url": "https://www.renesas.com/en/products/tp65h030g4pws/part-details/tp65h030g4pws",
+      "manufacturer": "Renesas",
+      "revision": "网页",
+      "locator": "产品状态 Active",
+      "scope": "现行实例；NRND旧型号仅作为历史资料"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "原资料边界",
+      "reason": "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "无真实型号芯片内部X的独立规格与可转载微观图；外网原厂等效图不当作3D实体资产。"
+    }
+  ],
+  "preserved": "保留原 ID、关联、原始资料、数据及功能；仅补充 V1.3 图解与阅读入口。",
+  "related": [
+    "N01",
+    "N02",
+    "N04",
+    "S04"
+  ]
+}

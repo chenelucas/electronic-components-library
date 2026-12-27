@@ -1,0 +1,416 @@
+{
+  "id": "EX14",
+  "question": "门极触发、锁定电流和维持电流分别发生于何时？",
+  "lead": "SCR是PNPN再生结构。门极触发后主电流到达锁定条件，撤去门极仍继续导通；主电流低于维持条件并完成恢复，才重新阻断。",
+  "confusion": "普通BJT需要持续基极供给，SCR触发锁定后不靠持续门极；TRIAC为双主端交流控制。",
+  "applications": [
+    {
+      "title": "可控整流",
+      "role": "单方向相控"
+    },
+    {
+      "title": "预充电",
+      "role": "启动受控导通"
+    },
+    {
+      "title": "工业调压",
+      "role": "单向负载切换"
+    }
+  ],
+  "principle": [
+    {
+      "title": "触发",
+      "body": "G-K满足触发电流与电压，正偏A-K；仅门极脉冲本身不保证锁定。"
+    },
+    {
+      "title": "锁定",
+      "body": "脉冲撤除时主电流须已超过IL。"
+    },
+    {
+      "title": "维持及退出",
+      "body": "锁定后电流低于IH且满足恢复与反压条件，才能保持截止。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX14-latch.svg",
+      "kind": "structure",
+      "title": "SCR PNPN 结构与三个时刻",
+      "caption": "IL/IH的高低是概念示意，以厂家特定象限/条件的保证值为准。",
+      "sourceRefs": [
+        "https://www.st.com/resource/en/datasheet/tyn612.pdf",
+        "https://www.st.com/resource/en/application_note/an303-thyristors-and-triacs-latching-current-stmicroelectronics.pdf",
+        "https://www.st.com/resource/en/application_note/cd00003853-thyristors-and-triacs-holding-current--an-important-parameter-stmicroelectronics.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "preserved": "延用已核对原厂参数、型号与参考资料；旧数据、图片资源、锚点与原功能均保留。",
+  "appearance": {
+    "pins": "A（Anode，阳极）、K（Cathode，阴极）、G（Gate，门极）。主电流传统方向A→K，门极触发通常G→K；门极参考K而不是系统地。TYN612RG的p.1示例外观依次标K、A、G且散热片连接A，其他料号不可套用。",
+    "packages": "TO-92、TO-220、IPAK、DPAK、D²PAK、螺栓式、圆片压接式及功率模块。实际引脚与裸露金属电位以该料号规格书为准。",
+    "note": "符号是单向整流二极管式主电流路径，加一条接近K端的门极引线。已有TO-220通用三维外形只反映封装轮廓，不能据此识别芯片结构及绝缘属性。"
+  },
+  "parameters": [
+    {
+      "symbol": "VDRM",
+      "name": "重复峰值正向断态电压（Repetitive peak off-state voltage）",
+      "unit": "V",
+      "meaning": "器件未触发时可重复承受的正向峰值，在SCR是A相对K为正；TRIAC要分别关注MT2对MT1的两种极性。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "漂移区掺杂、厚度、边缘终端、结温、阻断条件。",
+      "reading": "与规定结温、漏电流、门极状态配合查看；区分VDSM非重复峰值和正常阻断。",
+      "pitfall": "不是交流有效值、触发电压或可长期依赖的雪崩钳位电压。"
+    },
+    {
+      "symbol": "VRRM",
+      "name": "重复峰值反向电压（Repetitive peak reverse voltage）",
+      "unit": "V",
+      "meaning": "SCR/整流二极管能重复承受的反向峰值；对TRIAC对应另一极性断态能力。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "反向结、边缘终端、结温；对称SCR与不对称SCR差异。",
+      "reading": "读取对应器件的额定值与反向漏电；区分VRSM非重复额定。",
+      "pitfall": "不能假定所有SCR的VRRM等于VDRM；模块端口耐压也不是任意两端的简单相加。"
+    },
+    {
+      "symbol": "IT(AV)",
+      "name": "平均通态电流（Average on-state current）",
+      "unit": "A",
+      "meaning": "规定周期和导通波形下一个SCR主路电流的平均值，涉及通态功耗和散热。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "导通角、电流形状、壳温、芯片热阻。",
+      "reading": "核对是否每臂、波形类型及壳温，和IT(RMS)分别读取。",
+      "pitfall": "不能当作整桥输出电流、瞬时峰值或与RMS相同。"
+    },
+    {
+      "symbol": "IT(RMS)",
+      "name": "通态电流有效值（RMS on-state current）",
+      "unit": "A",
+      "meaning": "反映电流平方平均热效应的主路电流，限制结温和互连电流。",
+      "conditions": "p.1 系列标称；p.2 Table 2 给180°导通、Tc=110°C；该表封装行标注TO-220AB ins.，不能据此断言裸片绝缘",
+      "factors": "波形、导通角、封装、壳温、散热条件。",
+      "reading": "读取额定有效值所对应的全波/半波及壳温；模块注意每臂或端子。",
+      "pitfall": "不能将正弦峰值、整机直流平均电流或短时浪涌与它混用。"
+    },
+    {
+      "symbol": "ITSM",
+      "name": "非重复浪涌峰值通态电流（Non-repetitive surge peak on-state current）",
+      "unit": "A",
+      "meaning": "在定义的短时浪涌条件下允许承受的SCR峰值主电流。",
+      "conditions": "Tj初始25°C、10 ms、非重复",
+      "factors": "初始结温、脉冲宽度、波形、反向再加电压、散热扩散。",
+      "reading": "看半正弦或全周期说明、10/8.3/20 ms的区别、重复性及I²t额定。",
+      "pitfall": "单次浪涌额定值不是连续工作电流，也不是任意波形的重复能力。"
+    },
+    {
+      "symbol": "VT/VTM",
+      "name": "通态电压及峰值通态压降（On-state voltage）",
+      "unit": "V",
+      "meaning": "SCR载流时A-K的压降，双载流子注入及串联电阻决定。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "主电流、结温、脉冲长度、漂移区电导调制。",
+      "reading": "核对指定IT、Tj和脉宽的最大值；单独辨认VTO与动态电阻。",
+      "pitfall": "不是MOSFET的RDS(on)，也不能把峰值压降读成固定常数。"
+    },
+    {
+      "symbol": "IGT",
+      "name": "门极触发电流（Gate trigger current）",
+      "unit": "mA",
+      "meaning": "在规定主端偏置和温度下，从门极注入触发再生的电流阈值。",
+      "conditions": "Tj=25°C，VD=12 V，RL=33 Ω；TYN x12非敏感T列",
+      "factors": "门极结构、器件灵敏度、温度、负载；TRIAC还取决于象限。",
+      "reading": "按相应器件的最大值及温度条件读；同时识别VGT、门极脉冲能力和最小触发规定。",
+      "pitfall": "IGT不是门极长期额定电流，也不等于锁定所需主电流。"
+    },
+    {
+      "symbol": "VGT",
+      "name": "门极触发电压（Gate trigger voltage）",
+      "unit": "V",
+      "meaning": "达到指定触发条件时门极相对阴极或MT1的电压。",
+      "conditions": "Tj=25°C，VD=12 V，RL=33 Ω",
+      "factors": "结温、电流、门极PN结及象限。",
+      "reading": "与IGT的相同主端试验条件阅读，驱动还受峰值门极电流和功耗限制。",
+      "pitfall": "不是绝缘栅MOS的阈值，也不是仅施加固定电压就保证触发。"
+    },
+    {
+      "symbol": "IL",
+      "name": "锁定电流（Latching current）",
+      "unit": "mA",
+      "meaning": "触发后撤去门极脉冲的一刻，能让正反馈维持的最小主电流。",
+      "conditions": "Tj=25°C，IG=1.2×IGT",
+      "factors": "门极电流及宽度、结温、负载电流建立速度；TRIAC象限。",
+      "reading": "查看规定IG、脉宽条件及最大IL，关注主电流刚爬升阶段。",
+      "pitfall": "与IH不同；即便达到IGT，主电流未建立到IL时撤掉门极仍可能关闭。"
+    },
+    {
+      "symbol": "IH",
+      "name": "维持电流（Holding current）",
+      "unit": "mA",
+      "meaning": "在器件已锁定且无门极驱动时，自维持通态所需的最小主电流。",
+      "conditions": "Tj=25°C，IT=500 mA，门极开路",
+      "factors": "温度、工艺、门极回路和TRIAC主电流方向。",
+      "reading": "查看规定起始通态电流、门极开路或回路条件和结温，典型温漂不可作保证。",
+      "pitfall": "不是门极电流或触发电流，电流降到该范围不代表已完整恢复耐压。"
+    },
+    {
+      "symbol": "tq",
+      "name": "电路换流关断时间（Circuit-commutated turn-off time）",
+      "unit": "µs",
+      "meaning": "主电流反向换流后，内部存储载流子充分消散到可重新承受正向断态电压所需的时间。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "结温、关断前电流、反向电压、-di/dt、再加电压及dv/dt。",
+      "reading": "按具体型号指定换流条件查典型或保证值；TRIAC通常更强调双向换流斜率。",
+      "pitfall": "不是门极撤信号的延时、也不是二极管trr；不应把某一典型tq当最坏保证。"
+    },
+    {
+      "symbol": "(dv/dt)cr",
+      "name": "临界断态电压上升率（Critical rate of rise of off-state voltage）",
+      "unit": "V/µs",
+      "meaning": "关断器件不发生电容电流误触发时可承受的断态电压上升斜率。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "结电容、温度、门极终端、所加电压、电流增益。",
+      "reading": "按门极状态、试验电压和温度读取；TRIAC的静态dv/dt与换流(dv/dt)c须分开。",
+      "pitfall": "耐压足够不等于斜率免疫，不能用静态值替代换流值。"
+    },
+    {
+      "symbol": "(di/dt)cr",
+      "name": "临界通态电流上升率（Critical rate of rise of on-state current）",
+      "unit": "A/µs",
+      "meaning": "触发初期导电区域尚未扩展至全芯片时，允许的主电流上升斜率。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "门极脉冲幅度/速度、开通区域、重复频率、结温、主端电压。",
+      "reading": "核对IG、门极电流斜率及频率等原厂条件；区分重复和非重复限制。",
+      "pitfall": "它不是换流电流下降率；即使平均电流低也可造成局部过热。"
+    },
+    {
+      "symbol": "I²t",
+      "name": "浪涌电流平方时间积分（I-squared t for fusing）",
+      "unit": "A²·s",
+      "meaning": "给定故障脉冲下用于描述短时热应力的额定量。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "初始结温、脉冲持续时间、电流形状和重复间隔。",
+      "reading": "对照原厂波形、初始温度及故障保护数据条件。",
+      "pitfall": "不能在任意脉冲宽度或反向电压条件下当通用常量。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "静态I–V及门极波形",
+      "reading": "横轴A-K电压、纵轴主电流；阻断与再生通态之间存在跳变。主电流回落后转到断态，正向开通和反向阻断是不同区域。",
+      "limit": "典型曲线不是极限保证；按标注工况使用。",
+      "source": "https://www.st.com/resource/en/application_note/dm00140123-basics-on-the-thyristor-scr-structure-and-its-application-stmicroelectronics.pdf",
+      "locator": "p.3 Fig.2(a)–(c)"
+    },
+    {
+      "title": "温度依赖的IGT、IL、IH",
+      "reading": "横轴Tj，纵轴相对25°C的归一化电流；该系列的典型曲线在低温更高、高温更低。读温漂趋势而非最坏温度保证值。",
+      "limit": "典型曲线不是极限保证；按标注工况使用。",
+      "source": "https://www.st.com/resource/en/datasheet/tyn612.pdf",
+      "locator": "p.4 Fig.6"
+    },
+    {
+      "title": "浪涌与周期数",
+      "reading": "横轴浪涌周期数、纵轴峰值通态电流。次数越多，允许峰值越低；非重复曲线与规定壳温下重复能力不能混用。",
+      "limit": "典型曲线不是极限保证；按标注工况使用。",
+      "source": "https://www.st.com/resource/en/datasheet/tyn612.pdf",
+      "locator": "p.5 Fig.7"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "比较维度",
+      "SCR",
+      "TRIAC",
+      "反并联双SCR"
+    ],
+    "rows": [
+      [
+        "结构与载流",
+        "PNPN四层三结、电导调制",
+        "共享硅片的双向再生结构",
+        "两颗独立PNPN芯片、相反方向连接"
+      ],
+      [
+        "控制方式",
+        "正向偏置下正IG触发，撤脉冲后锁定",
+        "主压与IG组合触发，按型号支持3/4象限",
+        "两方向分别触发，每颗门极参考自己的K"
+      ],
+      [
+        "反向行为",
+        "普通对称SCR反向阻断，非受控反向导通",
+        "反向随对应象限触发后双向主路导通",
+        "每一方向由相应SCR导通"
+      ],
+      [
+        "关断与换流",
+        "电流跌至IH以下并恢复阻断能力，关注tq",
+        "过零与再加反向电压的动态斜率共同决定",
+        "各SCR独立恢复，仍受电路换流影响"
+      ],
+      [
+        "应用位置",
+        "可控整流、DC端旁路、单向锁定保护",
+        "交流加热、灯具调光、感性负载开关",
+        "大电流交流软启动/静态继电器"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "门极触发后无法持续通态或半周缺失",
+      "location": "门极附近再生区、负载电流建立过程。",
+      "cause": "主电流建立速度慢，在IG撤去时尚未达到IL；或已导通电流跌到IH以下。"
+    },
+    {
+      "phenomenon": "断态意外开启",
+      "location": "中间结耗尽区及门极回路。",
+      "cause": "高dv/dt在结电容产生位移电流，引起局部再生；门极耦合干扰也可触发。"
+    },
+    {
+      "phenomenon": "开通瞬间局部熔损、短路",
+      "location": "门极周边、阴极金属互连及芯片局部。",
+      "cause": "主电流上升过快，电流还未扩展到整个芯片面积即可形成热点。"
+    },
+    {
+      "phenomenon": "关断后再导通或耐压损伤",
+      "location": "漂移区储存载流子、反偏结与边缘终端。",
+      "cause": "残余电荷未清除就施加正向电压，或者过压超过规定阻断。"
+    }
+  ],
+  "models": [
+    {
+      "part": "TYN612RG",
+      "manufacturer": "STMicroelectronics",
+      "package": "TO-220AB",
+      "revision": "DocID7475 Rev 11，2016-10",
+      "source": "https://www.st.com/resource/en/datasheet/tyn612.pdf",
+      "locator": "pp.1–3，Tables 1–3；p.4 Fig.6",
+      "specs": [
+        {
+          "symbol": "VDRM/VRRM",
+          "value": "600 V",
+          "kind": "绝对最大额定",
+          "conditions": "p.1 Table 1 对应完整型号；均为重复峰值",
+          "locator": "pp.1–3，Tables 1–3；p.4 Fig.6"
+        },
+        {
+          "symbol": "IT(RMS)",
+          "value": "12 A",
+          "kind": "绝对最大额定",
+          "conditions": "p.1 系列标称；p.2 Table 2 给180°导通、Tc=110°C；该表封装行标注TO-220AB ins.，不能据此断言裸片绝缘",
+          "locator": "pp.1–3，Tables 1–3；p.4 Fig.6"
+        },
+        {
+          "symbol": "ITSM",
+          "value": "140 A",
+          "kind": "绝对最大额定",
+          "conditions": "Tj初始25°C、10 ms、非重复",
+          "locator": "pp.1–3，Tables 1–3；p.4 Fig.6"
+        },
+        {
+          "symbol": "IGT",
+          "value": "2–15 mA",
+          "kind": "保证范围",
+          "conditions": "Tj=25°C，VD=12 V，RL=33 Ω；TYN x12非敏感T列",
+          "locator": "pp.1–3，Tables 1–3；p.4 Fig.6"
+        },
+        {
+          "symbol": "VGT",
+          "value": "1.3 V",
+          "kind": "保证最大值",
+          "conditions": "Tj=25°C，VD=12 V，RL=33 Ω",
+          "locator": "pp.1–3，Tables 1–3；p.4 Fig.6"
+        },
+        {
+          "symbol": "IL",
+          "value": "60 mA",
+          "kind": "保证最大值",
+          "conditions": "Tj=25°C，IG=1.2×IGT",
+          "locator": "pp.1–3，Tables 1–3；p.4 Fig.6"
+        },
+        {
+          "symbol": "IH",
+          "value": "30 mA",
+          "kind": "保证最大值",
+          "conditions": "Tj=25°C，IT=500 mA，门极开路",
+          "locator": "pp.1–3，Tables 1–3；p.4 Fig.6"
+        },
+        {
+          "symbol": "dV/dt",
+          "value": "200 V/µs",
+          "kind": "保证最小值",
+          "conditions": "Tj=125°C，VD=67% VDRM，门极开路",
+          "locator": "pp.1–3，Tables 1–3；p.4 Fig.6"
+        },
+        {
+          "symbol": "VTM",
+          "value": "1.6 V",
+          "kind": "保证最大值",
+          "conditions": "ITM=24 A，tp=380 µs，Tj=25°C",
+          "locator": "pp.1–3，Tables 1–3；p.4 Fig.6"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "TYN612系列标准12 A SCR规格书",
+      "url": "https://www.st.com/resource/en/datasheet/tyn612.pdf",
+      "manufacturer": "STMicroelectronics",
+      "revision": "DocID7475 Rev 11，2016-10",
+      "locator": "pp.1–5，Tables 1–4，Fig.1–7",
+      "scope": "料号、通态与门极电流、温度趋势、浪涌；该版本未给具体tq数值"
+    },
+    {
+      "title": "AN4607：SCR的结构与应用",
+      "url": "https://www.st.com/resource/en/application_note/dm00140123-basics-on-the-thyristor-scr-structure-and-its-application-stmicroelectronics.pdf",
+      "manufacturer": "STMicroelectronics",
+      "revision": "Rev 2，2018-09",
+      "locator": "pp.2–4，Fig.1–2",
+      "scope": "通用PNPN剖面、双晶体管等效、阻断/锁定/自然换流；不是实际料号剖面"
+    },
+    {
+      "title": "AN303：晶闸管和TRIAC锁定电流",
+      "url": "https://www.st.com/resource/en/application_note/an303-thyristors-and-triacs-latching-current-stmicroelectronics.pdf",
+      "manufacturer": "STMicroelectronics",
+      "revision": "Rev 3，2009-04",
+      "locator": "p.1 Fig.1；pp.2–3 Fig.2–3",
+      "scope": "锁定定义、主电流建立与门极脉冲关系"
+    },
+    {
+      "title": "AN302：晶闸管和TRIAC维持电流",
+      "url": "https://www.st.com/resource/en/application_note/cd00003853-thyristors-and-triacs-holding-current--an-important-parameter-stmicroelectronics.pdf",
+      "manufacturer": "STMicroelectronics",
+      "revision": "Rev 3，2008-03",
+      "locator": "p.1 Fig.1；pp.3–4",
+      "scope": "维持电流定义、温度和正负方向差异"
+    },
+    {
+      "title": "AN4606：SCR/TRIAC及可控桥抑制启动浪涌",
+      "url": "https://www.st.com/resource/en/application_note/dm00140117-inrushcurrent-limiter-circuits-icl-with-triacs-and-thyristors-scr-and-controlled-bridge-design-tips-stmicroelectronics.pdf",
+      "manufacturer": "STMicroelectronics",
+      "revision": "Rev 3，2024-01",
+      "locator": "pp.2–4 Fig.1–5，§1",
+      "scope": "直流端旁路、交流端旁路及混合桥电路位置"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "未公开/待补",
+      "reason": "未获取该料号的可复用真实实物照片与显微PNPN剖面/内部3D；仅链接原厂外观及通用结构图。"
+    },
+    {
+      "kind": "未公开/待补",
+      "reason": "TYN612RG选用的公开数据手册没有具体tq保证值，不能用其他SCR的典型值补齐。"
+    },
+    {
+      "kind": "未公开/待补",
+      "reason": "温度及动态曲线仅引用原厂图并定性解读，未进行数字化或新计算。"
+    }
+  ]
+}

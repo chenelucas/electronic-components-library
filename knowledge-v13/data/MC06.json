@@ -1,0 +1,223 @@
+{
+  "id": "MC06",
+  "question": "FPGA 的 LUT、触发器、布线和专用资源如何配合？",
+  "lead": "现场可编程门阵列（FPGA）由大量可编程逻辑单元和互连搭成数字电路。LUT决定组合真值，触发器储存时序状态，专用BRAM和DSP单元处理密集资源。",
+  "confusion": "FPGA通常不是逐指令运行；软核CPU可在其逻辑资源上实现，与固定MPU是不同层。资源数并不等于实现后稳定频率。",
+  "applications": [
+    {
+      "title": "并行采集",
+      "role": "接口并行解码"
+    },
+    {
+      "title": "实时数字处理",
+      "role": "专用乘加与流水线"
+    },
+    {
+      "title": "电力控制外围逻辑",
+      "role": "PWM时序与触发逻辑"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/MC06-main.svg",
+      "kind": "structure",
+      "title": "FPGA：逻辑块与专用资源并列",
+      "caption": "代表典型LUT式FPGA逻辑与资源关系；不表示具体芯片实际排列。",
+      "sourceRefs": [
+        "https://docs.amd.com/api/khub/documents/2LByHkO~nSZXcei2D55fTg/content"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "I/O bank、VCCINT/VCCAUX/VCCO、时钟引脚及配置/JTAG；参考实际包装pinout。",
+    "packages": "BGA常见，型号各封装I/O与高速资源不同。",
+    "note": "LUT/FF是逻辑资源；不是所有IO都有相同电压标准。"
+  },
+  "principle": [
+    {
+      "title": "查找表",
+      "body": "LUT用配置真值表选择输出；多输入组合逻辑由接线及表内容确定。"
+    },
+    {
+      "title": "触发器与布线",
+      "body": "FF在时钟边沿更新状态，布线选择信号连接，时钟网络降低分布不一致。"
+    },
+    {
+      "title": "专用块",
+      "body": "BRAM存储数据，DSP slice可做乘加等运算；配置控制所有资源，特定FPGA上电需加载比特流。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "LUT/FF",
+      "name": "逻辑资源",
+      "unit": "个",
+      "meaning": "组合与时序逻辑资源",
+      "conditions": "家族架构",
+      "factors": "布线、资源映射",
+      "reading": "查实际LUT/FF与LC口径",
+      "pitfall": "LC并非单个物理LUT"
+    },
+    {
+      "symbol": "BRAM",
+      "name": "块存储器",
+      "unit": "Kb",
+      "meaning": "块RAM容量",
+      "conditions": "宽深可配置",
+      "factors": "资源大小/级联",
+      "reading": "看总容量和块数",
+      "pitfall": "不等同外部DDR"
+    },
+    {
+      "symbol": "DSP slices",
+      "name": "专用运算单元",
+      "unit": "个",
+      "meaning": "乘加等运算资源",
+      "conditions": "级别/位宽",
+      "factors": "资源映射",
+      "reading": "查DSP功能",
+      "pitfall": "个数不保证算法吞吐"
+    },
+    {
+      "symbol": "I/O bank",
+      "name": "I/O资源",
+      "unit": "个/V",
+      "meaning": "每组电压和接口标准",
+      "conditions": "封装/Bank",
+      "factors": "参考电压、配置",
+      "reading": "核对指定pinout",
+      "pitfall": "不能跨不同Bank直接混用供电"
+    },
+    {
+      "symbol": "fMAX",
+      "name": "实现时钟上限",
+      "unit": "MHz",
+      "meaning": "布线后时序边界",
+      "conditions": "速度级/逻辑路径",
+      "factors": "路由与负载",
+      "reading": "具体设计时序条件",
+      "pitfall": "器件级无统一全部逻辑fMAX"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "CLB与资源表",
+      "reading": "DS180 Table4将逻辑单元、Slice、DSP及BlockRAM分别列出；UG474讲LUT和FF结构。",
+      "limit": "容量可核对、最终时序由具体实现确定。",
+      "source": "https://docs.amd.com/api/khub/documents/2LByHkO~nSZXcei2D55fTg/content",
+      "locator": "DS180 Table4 p.3；CLB章节"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "器件",
+      "基础资源",
+      "运行"
+    ],
+    "rows": [
+      [
+        "CPLD",
+        "积项宏单元",
+        "逻辑硬件"
+      ],
+      [
+        "FPGA",
+        "LUT/FF/BRAM/DSP",
+        "可并行硬件"
+      ],
+      [
+        "DSP",
+        "固定乘加执行单元",
+        "程序控制"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "逻辑某频率不稳定",
+      "location": "布线/FF",
+      "cause": "布线时序违例"
+    },
+    {
+      "phenomenon": "上电无功能",
+      "location": "配置接口",
+      "cause": "比特流未加载或电源时序异常"
+    },
+    {
+      "phenomenon": "跨域数据错误",
+      "location": "触发器",
+      "cause": "未合理处理异步时钟域"
+    }
+  ],
+  "models": [
+    {
+      "part": "XC7A35T-1CSG324C",
+      "manufacturer": "AMD/Xilinx",
+      "package": "CSG324",
+      "revision": "DS180 v2.6.1 2020-09-08",
+      "source": "https://docs.amd.com/api/khub/documents/2LByHkO~nSZXcei2D55fTg/content",
+      "locator": "Table4 p.3，ordering §及UG475",
+      "specs": [
+        {
+          "symbol": "Logic cells",
+          "value": "33,280",
+          "kind": "配置指标",
+          "conditions": "XC7A35T",
+          "locator": "Table4"
+        },
+        {
+          "symbol": "DSP slices",
+          "value": "90",
+          "kind": "配置",
+          "conditions": "XC7A35T",
+          "locator": "Table4"
+        },
+        {
+          "symbol": "Block RAM",
+          "value": "1,800 Kb",
+          "kind": "配置",
+          "conditions": "总块RAM容量",
+          "locator": "Table4"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "7 Series FPGAs Overview",
+      "url": "https://docs.amd.com/api/khub/documents/2LByHkO~nSZXcei2D55fTg/content",
+      "manufacturer": "AMD/Xilinx",
+      "revision": "DS180 v2.6.1",
+      "locator": "Table4 p.3",
+      "scope": "资源、系列与命名"
+    },
+    {
+      "title": "7 Series CLB Resources",
+      "url": "https://docs.amd.com/r/en-US/ug474_7Series_CLB/7-Series-FPGA-CLB-Resources",
+      "manufacturer": "AMD",
+      "revision": "UG474 网页",
+      "locator": "CLB Resources",
+      "scope": "LUT/FF口径"
+    },
+    {
+      "title": "Artix-7 pinout",
+      "url": "https://www.amd.com/en/developer/resources/adaptive-socs-and-fpgas/package-pinout-files/artix-7-package-device-pinout-files.html",
+      "manufacturer": "AMD",
+      "revision": "原厂页面",
+      "locator": "XC7A35T CSG324",
+      "scope": "确认包装"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "物理图",
+      "reason": "无本型号真实裸片结构授权；逻辑块图为自绘定性。"
+    }
+  ],
+  "preserved": "沿用原 data/MC06.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

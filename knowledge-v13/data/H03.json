@@ -1,0 +1,224 @@
+{
+  "id": "H03",
+  "question": "磁通门电流传感器为何能分辨极小直流偏置？",
+  "lead": "可饱和磁芯在交变励磁时对正负磁场产生可识别的响应；被测直流磁场造成两半周响应不对称，反馈可驱动补偿电流使其接近对称。",
+  "confusion": "磁通门不是用线圈感应直流输出。它需要主动励磁与解调；低频精度优势不能直接推成所有频段精度。",
+  "applications": [
+    {
+      "title": "精密电源及功率分析",
+      "role": "捕获电流直流分量及变化。"
+    },
+    {
+      "title": "电池研究和计量",
+      "role": "关注微小偏差、零点和长期稳定性。"
+    },
+    {
+      "title": "剩余电流监测",
+      "role": "适用型磁通门可检测直流剩余分量。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/H03-structure.svg",
+      "kind": "structure",
+      "title": "磁通门电流传感器为何能分辨极小直流偏置？",
+      "caption": "主动励磁、误差检测、闭环补偿三条链分开。不是具体型号拆解图。",
+      "sourceRefs": [
+        "https://www.lem.com/en/innovations",
+        "https://danisense.com/products/ds50ub-10v/"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/H03-detail.svg",
+      "kind": "characteristic",
+      "title": "偏置前后两半周的相对变化",
+      "caption": "仅表现正负半周不对称，不是采样数据或解调电压。",
+      "sourceRefs": [
+        "https://www.lem.com/en/innovations",
+        "https://danisense.com/products/ds50ub-10v/"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "主电流穿孔；电源、报警/状态、模拟电压或电流输出端。",
+    "packages": "穿孔盒式磁路、金属屏蔽模块、专用检测模块。",
+    "note": "不同型号磁芯及反馈布局差异很大。"
+  },
+  "principle": [
+    {
+      "title": "周期饱和",
+      "body": "激励线圈使高磁导磁芯在正、负方向反复接近饱和。无偏置时响应接近对称。"
+    },
+    {
+      "title": "磁场误差",
+      "body": "直流偏置令磁芯更易在一侧达到饱和而另一侧延后；解调器提取不对称的分量。"
+    },
+    {
+      "title": "闭环补偿",
+      "body": "补偿绕组建立反向磁场，保持误差信号接近零；补偿值对应输入电流。高频测量可能另有反馈路径。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Iprim",
+      "name": "连续原边电流",
+      "unit": "A",
+      "meaning": "允许持续准确测量的区间。",
+      "conditions": "波形、持续时间和温度。",
+      "factors": "磁芯、反馈驱动、热。",
+      "reading": "区分峰值和连续电流。",
+      "pitfall": "不是瞬态耐受额定。"
+    },
+    {
+      "symbol": "ε",
+      "name": "精度",
+      "unit": "ppm 或 %",
+      "meaning": "输出对真实输入的偏差。",
+      "conditions": "额定/读数基准、频率、温度、零点。",
+      "factors": "磁芯一致性、噪声、反馈增益。",
+      "reading": "总误差和线性误差分别读。",
+      "pitfall": "ppm线性不能代替总精度。"
+    },
+    {
+      "symbol": "Voff",
+      "name": "零点与漂移",
+      "unit": "µV/ppm",
+      "meaning": "零电流输出及环境变化。",
+      "conditions": "供电稳定、暖机条件和温度。",
+      "factors": "材料、电子学、磁环境。",
+      "reading": "查零点和长期漂移各自的条件。",
+      "pitfall": "不能由分辨率推得零点误差。"
+    },
+    {
+      "symbol": "φ",
+      "name": "相位偏差",
+      "unit": "°",
+      "meaning": "交流输出相对输入的时间相位。",
+      "conditions": "频率、输出负载和采集链。",
+      "factors": "解调、滤波和反馈。",
+      "reading": "功率分析还要考虑相位。",
+      "pitfall": "精密直流不代表交流相位无限好。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "磁通门的饱和检测",
+      "reading": "原厂指出采用可饱和电感作磁场传感，而非Hall元件。",
+      "limit": "具体绕组数和解调拓扑未由资料限定。",
+      "source": "https://www.lem.com/en/innovations",
+      "locator": "Fluxgate"
+    },
+    {
+      "title": "代表产品",
+      "reading": "DS50UB-10V 页面列连续电流、直线性及输出。",
+      "limit": "未获取完整温度/相位条件，不能给全规格结论。",
+      "source": "https://danisense.com/products/ds50ub-10v/",
+      "locator": "Description / Features"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "闭环Hall",
+      "闭环磁通门"
+    ],
+    "rows": [
+      [
+        "误差探测",
+        "Hall电压",
+        "磁芯饱和不对称"
+      ],
+      [
+        "附加励磁",
+        "通常无周期饱和",
+        "主动交变励磁"
+      ],
+      [
+        "重点",
+        "速度、范围",
+        "低偏置、稳定性"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "零点漂移",
+      "location": "磁芯及解调",
+      "cause": "温度、残留磁通、磁干扰"
+    },
+    {
+      "phenomenon": "状态异常且输出不线性",
+      "location": "补偿驱动",
+      "cause": "饱和或输出合规范围失效"
+    },
+    {
+      "phenomenon": "高频功率测量不一致",
+      "location": "反馈、采集链",
+      "cause": "相位与带宽不同"
+    }
+  ],
+  "models": [
+    {
+      "part": "DS50UB-10V",
+      "manufacturer": "Danisense",
+      "package": "穿孔Ø27.6 mm模块",
+      "revision": "产品页面",
+      "source": "https://danisense.com/products/ds50ub-10v/",
+      "locator": "Description and features",
+      "specs": [
+        {
+          "symbol": "I连续",
+          "value": "50 A",
+          "kind": "原厂列值",
+          "conditions": "连续测量",
+          "locator": "Description"
+        },
+        {
+          "symbol": "Vout",
+          "value": "10 V",
+          "kind": "原厂列值",
+          "conditions": "50 A 输入",
+          "locator": "Feature"
+        },
+        {
+          "symbol": "εL",
+          "value": "<5 ppm",
+          "kind": "原厂列值",
+          "conditions": "产品描述未列完整试验条件",
+          "locator": "Description"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "电流传感技术：Fluxgate",
+      "url": "https://www.lem.com/en/innovations",
+      "manufacturer": "LEM",
+      "revision": "原厂技术网页",
+      "locator": "Fluxgate",
+      "scope": "饱和式磁场误差探测"
+    },
+    {
+      "title": "DS50UB-10V",
+      "url": "https://danisense.com/products/ds50ub-10v/",
+      "manufacturer": "Danisense",
+      "revision": "产品页面",
+      "locator": "Features/Description",
+      "scope": "代表型号与连续额定"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "型号参数曲线",
+      "reason": "未取得可复用的完整原厂偏差/相位曲线。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

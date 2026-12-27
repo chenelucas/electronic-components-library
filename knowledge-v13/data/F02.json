@@ -1,0 +1,236 @@
+{
+  "id": "F02",
+  "question": "ZnO晶界如何产生非线性，反复浪涌可能改变什么？",
+  "lead": "圆片MOV由烧结氧化锌多晶材料及电极形成双向非线性电阻；晶界势垒限制低场电流，高场下电流急剧上升。重复浪涌可能改变晶界，造成漏电或压敏电压漂移。",
+  "confusion": "TVS使用半导体结击穿；MOV由大量晶界构成，GDT则以气体电离折返，三者的箝位和续流不同。",
+  "applications": [
+    {
+      "title": "交流入口",
+      "role": "浪涌限压"
+    },
+    {
+      "title": "光储辅助源",
+      "role": "瞬态浪涌保护"
+    },
+    {
+      "title": "继电器触点",
+      "role": "抑制感性瞬变"
+    }
+  ],
+  "principle": [
+    {
+      "title": "内部层次",
+      "body": "ZnO晶粒、晶界层、两面电极和绝缘涂覆层构成器件；晶界分布决定非线性。"
+    },
+    {
+      "title": "低场与高场",
+      "body": "低场漏电小；高场多个晶界通路导通，电阻下降但钳位电压仍升高。"
+    },
+    {
+      "title": "老化与热",
+      "body": "浪涌次数及热历史可能改变晶界参数；持续过压会引起过热；不能将单次Imax当重复额定。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/F02-grain-boundary.svg",
+      "kind": "structure",
+      "title": "ZnO晶界与非线性曲线",
+      "caption": "独立示意；蓝线仅说明可能的特性漂移，不宣称固定变化量。",
+      "sourceRefs": [
+        "https://www.tdk-electronics.tdk.com/inf/70/db/var/SIOV_Leaded_StandarD.pdf#page=9",
+        "https://www.tdk-electronics.tdk.com/inf/70/db/var/SIOV_Leaded_StandarD.pdf?ref_disty=digikey#page=10"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两电极、通常无极性",
+    "packages": "圆片径向引线，亦有SMD与保护模块",
+    "note": "绝缘涂层不等于设备隔离等级。"
+  },
+  "parameters": [
+    {
+      "symbol": "VRMS/VDC",
+      "name": "最大持续工作电压",
+      "unit": "V",
+      "meaning": "可长期施加的AC有效值或DC",
+      "conditions": "指定温度",
+      "factors": "材料、电压等级",
+      "reading": "两种额定分别查",
+      "pitfall": "不是V1mA。"
+    },
+    {
+      "symbol": "V1mA",
+      "name": "压敏电压",
+      "unit": "V",
+      "meaning": "指定1mA测得端电压",
+      "conditions": "DC 1mA",
+      "factors": "晶界数量/容差",
+      "reading": "查容差范围",
+      "pitfall": "不是持续工作电压。"
+    },
+    {
+      "symbol": "VC",
+      "name": "最大限制电压",
+      "unit": "V",
+      "meaning": "指定浪涌电流的端电压",
+      "conditions": "8/20等波形与电流",
+      "factors": "动态特性",
+      "reading": "读规定电流下值",
+      "pitfall": "与Imax不必同一条件。"
+    },
+    {
+      "symbol": "Imax",
+      "name": "最大冲击电流",
+      "unit": "A",
+      "meaning": "指定波形和次数能力",
+      "conditions": "8/20，次数",
+      "factors": "圆片尺寸、热历史",
+      "reading": "单次与重复分列",
+      "pitfall": "不是持续电流。"
+    },
+    {
+      "symbol": "Wmax",
+      "name": "最大能量",
+      "unit": "J",
+      "meaning": "指定脉冲能量能力",
+      "conditions": "脉宽、次数",
+      "factors": "体积与温升",
+      "reading": "本系列2ms条件",
+      "pitfall": "不能直接套到其他波形。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "晶界伏安",
+      "reading": "低电压高阻、浪涌时非线性急增，压敏电压与钳位分开。",
+      "limit": "无数值示意。",
+      "source": "https://www.tdk-electronics.tdk.com/inf/70/db/var/SIOV_Leaded_StandarD.pdf#page=9",
+      "locator": "p.9–10"
+    },
+    {
+      "title": "浪涌能力",
+      "reading": "原厂区分一次最大、重复标称及能量。",
+      "limit": "热历史与次数决定可用额定。",
+      "source": "https://www.tdk-electronics.tdk.com/inf/70/db/var/SIOV_Leaded_StandarD.pdf#page=9",
+      "locator": "p.9–10 ratings / characteristics"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "机制或结构",
+      "有利条件",
+      "使用限制"
+    ],
+    "rows": [
+      [
+        "MOV",
+        "多晶势垒",
+        "高浪涌能力、双向",
+        "老化与漏电"
+      ],
+      [
+        "TVS",
+        "半导体雪崩",
+        "快速精细钳位",
+        "能量与温升"
+      ],
+      [
+        "GDT",
+        "气体电离",
+        "高隔离电阻与通流",
+        "击穿延迟及续流"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "漏电增加、热失控",
+      "location": "晶界及圆片",
+      "cause": "长期过压或反复浪涌累积"
+    },
+    {
+      "phenomenon": "裂纹、短路",
+      "location": "陶瓷和电极",
+      "cause": "过大能量和热机械冲击"
+    }
+  ],
+  "models": [
+    {
+      "part": "B72214S0271K101（S14K275）",
+      "manufacturer": "TDK/EPCOS",
+      "package": "14 mm级圆片径向",
+      "revision": "SIOV StandarD series 原厂PDF",
+      "source": "https://www.tdk-electronics.tdk.com/inf/70/db/var/SIOV_Leaded_StandarD.pdf#page=9",
+      "locator": "p.9–10 ratings / characteristics",
+      "specs": [
+        {
+          "symbol": "VRMS/VDC",
+          "value": "275 VAC / 350 VDC",
+          "kind": "额定最大",
+          "conditions": "持续工作",
+          "locator": "p.9"
+        },
+        {
+          "symbol": "V1mA",
+          "value": "430 V ±10%",
+          "kind": "标称/容差",
+          "conditions": "1mA",
+          "locator": "p.10"
+        },
+        {
+          "symbol": "VC",
+          "value": "710 V",
+          "kind": "最大",
+          "conditions": "50 A脉冲，原厂表",
+          "locator": "p.10"
+        },
+        {
+          "symbol": "Imax",
+          "value": "4500 A",
+          "kind": "一次最大",
+          "conditions": "8/20 µs",
+          "locator": "p.9"
+        },
+        {
+          "symbol": "Wmax",
+          "value": "71 J",
+          "kind": "额定最大",
+          "conditions": "2ms",
+          "locator": "p.9"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "SIOV leaded varistors StandarD",
+      "url": "https://www.tdk-electronics.tdk.com/inf/70/db/var/SIOV_Leaded_StandarD.pdf#page=9",
+      "manufacturer": "TDK/EPCOS",
+      "revision": "SIOV StandarD series 原厂PDF",
+      "locator": "p.9–10",
+      "scope": "真实料号及定额"
+    },
+    {
+      "title": "StandarD characteristic table",
+      "url": "https://www.tdk-electronics.tdk.com/inf/70/db/var/SIOV_Leaded_StandarD.pdf?ref_disty=digikey#page=10",
+      "manufacturer": "TDK/EPCOS",
+      "revision": "SIOV StandarD series 原厂PDF",
+      "locator": "p.10",
+      "scope": "V1mA及最大限制电压"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料边界",
+      "reason": "内部实际晶界显微图与型号工艺未获复用许可；图为原理。"
+    }
+  ],
+  "preserved": "新增独立资料与原创教学图；不覆盖原数据、3D/图片、实验室、计算或目录ID。"
+}

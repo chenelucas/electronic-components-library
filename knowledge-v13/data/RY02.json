@@ -1,0 +1,208 @@
+{
+  "id": "RY02",
+  "question": "电磁功率继电器线圈与触点为什么是两个独立额定？",
+  "lead": "外部电压使线圈产生磁动势，铁芯和磁轭构成磁路，吸引衔铁并带动动触点改变位置。断电时弹簧使其恢复。触点电流走独立金属路径，线圈只负责电磁动作。",
+  "confusion": "线圈标称12V并非触点只能开关12V；触点通流能力不等于任意AC/DC的开断能力，开断弧和负载浪涌常是关键。",
+  "applications": [
+    {
+      "title": "储能/逆变器",
+      "role": "辅助电源、旁路状态及符合额定的通断"
+    },
+    {
+      "title": "配电控制",
+      "role": "低频隔离控制负载"
+    },
+    {
+      "title": "电源设备",
+      "role": "受控启动负载、状态转换"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/RY02-main.svg",
+      "kind": "structure",
+      "title": "电磁继电器：断电 NC 与吸合 NO",
+      "caption": "原理用双状态简图说明SPDT触点路径，省略实际弹簧/磁轭和电弧灭弧细节。",
+      "sourceRefs": [
+        "https://omronfs.omron.com/zh_CN/ecb/products/pdf/K100-CN-01.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "线圈2端；SPST（NO/NC）或SPDT（COM/NO/NC），多极型增加触点组。",
+    "packages": "PCB引脚、密封/防焊剂型、插拔功率继电器等",
+    "note": "触点布置按底视/顶视图区分，线圈有极性及抑制器件的型号不可反接。"
+  },
+  "principle": [
+    {
+      "title": "线圈和磁路",
+      "body": "励磁使磁通经过铁芯、气隙和衔铁，磁力超过弹簧与负载机械力后动作。热态线圈电阻上升会影响同电压的电流。"
+    },
+    {
+      "title": "触点状态",
+      "body": "NO型在未励磁时断开，NC闭合，SPDT改变COM通路；触点接触有接触电阻，动作/释放带机械延迟及弹跳。"
+    },
+    {
+      "title": "断开电弧",
+      "body": "有载触点分离时电弧可维持通路，DC无自然电流过零，感性/浪涌负载需核对对应开断额定与厂家限制。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Vcoil / Rcoil",
+      "name": "线圈额定电压/电阻",
+      "unit": "V/Ω",
+      "meaning": "励磁的额定输入与电阻",
+      "conditions": "指定线圈温度和容差",
+      "factors": "绕组、温度",
+      "reading": "热态吸合与冷态电流分开",
+      "pitfall": "线圈电压即负载电压"
+    },
+    {
+      "symbol": "Voperate / Vrelease",
+      "name": "吸合/释放电压",
+      "unit": "V/%",
+      "meaning": "指定条件下保证动作/恢复阈值",
+      "conditions": "额定值比例、温度",
+      "factors": "磁路和弹簧",
+      "reading": "核对驱动电压低端及关断余量",
+      "pitfall": "靠典型动作点保证所有温度"
+    },
+    {
+      "symbol": "Icarry / Iswitch",
+      "name": "通流/开断电流",
+      "unit": "A",
+      "meaning": "闭态热限制与有载切换限制",
+      "conditions": "负载种类、AC/DC、电压",
+      "factors": "触点材料、灭弧",
+      "reading": "两项独立看",
+      "pitfall": "10A触点可任意开断10A"
+    },
+    {
+      "symbol": "toperate / trelease",
+      "name": "动作/释放时间",
+      "unit": "ms",
+      "meaning": "驱动改变到触点切换",
+      "conditions": "线圈电压、抑制方式",
+      "factors": "机械机构及磁通",
+      "reading": "线圈钳位方式影响释放",
+      "pitfall": "先断开线圈触点立刻断"
+    },
+    {
+      "symbol": "Electrical life",
+      "name": "电气寿命",
+      "unit": "次",
+      "meaning": "指定负载下允许动作次数",
+      "conditions": "负载、温度、频率",
+      "factors": "材料磨损和电弧",
+      "reading": "与机械空载寿命区别",
+      "pitfall": "百万机械动作等于满载百万次"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "吸合和释放",
+      "reading": "驱动/电流经过磁路和弹簧阈值产生滞回；触点闭合有弹跳、负载断开可能电弧。",
+      "limit": "图只示意状态路径，具体动作时间/寿命必须查指定料号和条件。",
+      "source": "https://omronfs.omron.com/zh_CN/ecb/products/pdf/K100-CN-01.pdf",
+      "locator": "额定值/特性/线圈和触点图"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "种类",
+      "保持方式",
+      "适合"
+    ],
+    "rows": [
+      [
+        "功率电磁",
+        "持续线圈励磁",
+        "一般负载通断"
+      ],
+      [
+        "磁保持",
+        "脉冲切换，状态自持",
+        "低待机功耗"
+      ],
+      [
+        "固态",
+        "半导体控制",
+        "频繁切换，需散热及漏电评估"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "无法吸合或抖动",
+      "location": "线圈/驱动",
+      "cause": "热态电压不足或供电下降"
+    },
+    {
+      "phenomenon": "断电后触点依然闭合",
+      "location": "触点",
+      "cause": "异常浪涌造成粘连/焊接"
+    },
+    {
+      "phenomenon": "接触电阻增大",
+      "location": "触点",
+      "cause": "负载弧蚀、污染或接触压力下降"
+    }
+  ],
+  "models": [
+    {
+      "part": "G5LE-1 DC12",
+      "manufacturer": "Omron",
+      "package": "PCB穿孔 SPDT",
+      "revision": "K100-CN-01",
+      "source": "https://omronfs.omron.com/zh_CN/ecb/products/pdf/K100-CN-01.pdf",
+      "locator": "p.1 订货/线圈额定",
+      "specs": [
+        {
+          "symbol": "Vcoil",
+          "value": "12 VDC",
+          "kind": "额定",
+          "conditions": "DC12线圈",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Icoil",
+          "value": "33.3 mA",
+          "kind": "原厂额定",
+          "conditions": "指定温度和容差依据表",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Rcoil",
+          "value": "360 Ω",
+          "kind": "原厂额定",
+          "conditions": "指定温度和容差依据表",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "G5LE PCB功率继电器中文目录",
+      "url": "https://omronfs.omron.com/zh_CN/ecb/products/pdf/K100-CN-01.pdf",
+      "manufacturer": "Omron",
+      "revision": "K100-CN-01",
+      "locator": "p.1 线圈/订货",
+      "scope": "标准SPDT和线圈参数"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "该料号正式采购与具体触点负载",
+      "reason": "当前条目仅用线圈参数；各触点AC/DC负载规格及在售状态需核对最新版，不推断功率开断额定"
+    }
+  ],
+  "preserved": "沿用原 data/RY02.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

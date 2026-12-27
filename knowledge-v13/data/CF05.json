@@ -1,0 +1,255 @@
+{
+  "id": "CF05",
+  "question": "X 类电容通常跨接在哪里，认证类别与介质材料是什么关系？",
+  "lead": "X类通常跨接L–N或相–相线路，形成差模噪声就近回路。X1/X2是适用安全要求及认证类别，不是PP或PET材料名。",
+  "confusion": "普通高压MKP/MKT不能自动作为X认证替代；标准跨线X2也不自动适用于串联降压电源。",
+  "applications": [
+    {
+      "title": "逆变器/PCS交流EMI滤波",
+      "role": "分流相线之间差模噪声"
+    },
+    {
+      "title": "隔离辅源交流输入",
+      "role": "与电感和差模滤波网络协同"
+    },
+    {
+      "title": "工控及家电电源入口",
+      "role": "按安规额定抑制干扰"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/CF05-x-across-line.svg",
+      "kind": "principle",
+      "title": "X电容的差模跨线回路",
+      "caption": "蓝箭头表示差模电流方向相反，X跨接L与N。认证子类与介质是不同维度。",
+      "sourceRefs": [
+        "https://www.tdk-electronics.tdk.com/download/3107126/7f30b0110a521bb506ace36f0c56af5c/pdf-technical-information.pdf#page=10",
+        "https://www.tdk-electronics.tdk.com/inf/20/20/db/fc_2009/X2_B32921_928.pdf#page=20",
+        "https://webstore.iec.ch/en/publication/108455"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "跨线两端，无极性",
+    "packages": "盒式薄膜、获得对应安规认证的陶瓷等",
+    "note": "核对壳体X子类、VAC和具体认可文件；不是标注PP即可。"
+  },
+  "principle": [
+    {
+      "title": "差模分流",
+      "body": "L与N间的高频干扰电压由跨线电容得到低阻抗路径。"
+    },
+    {
+      "title": "类别与材料",
+      "body": "X为应用安全类别；PP和PET均有取得认证的产品，也存在未认证的普通PP/PET电容。"
+    },
+    {
+      "title": "工作边界",
+      "body": "跨线需持续AC、浪涌、湿热能力；串联供电更加关注长期容量稳定，须用明确适用部品。断电残压依整机要求。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Class X",
+      "name": "安全子类",
+      "unit": "—",
+      "meaning": "跨线安全用途与冲击要求",
+      "conditions": "适用标准版次及证书",
+      "factors": "部品结构和认证",
+      "reading": "核对具体X1/X2",
+      "pitfall": "非普通材料或耐压标志"
+    },
+    {
+      "symbol": "VAC",
+      "name": "交流额定",
+      "unit": "V RMS",
+      "meaning": "允许持续交流端压",
+      "conditions": "频率、温度及认证",
+      "factors": "介质、电极、封装",
+      "reading": "读取实际认证额定",
+      "pitfall": "VDC不等于VAC许可"
+    },
+    {
+      "symbol": "C / tol",
+      "name": "容量及允差",
+      "unit": "µF/%",
+      "meaning": "差模分流阻抗及初值变化",
+      "conditions": "标准测量和工作频率",
+      "factors": "介质、电极、湿热",
+      "reading": "同时看寿命后参数边界",
+      "pitfall": "初值非寿命后保证"
+    },
+    {
+      "symbol": "Impulse / THB",
+      "name": "冲击及湿热",
+      "unit": "V/h",
+      "meaning": "安全及可靠性边界",
+      "conditions": "规定温湿电压波形和时长",
+      "factors": "包封、电极与环境",
+      "reading": "读对应具体型号与证书",
+      "pitfall": "不能把试验条件当任意长期工作"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "阻抗对频率",
+      "reading": "原厂B3292*有不同容量的阻抗曲线，可结合实际频带阅读。",
+      "limit": "元件低阻非整机EMC保证。",
+      "source": "https://www.tdk-electronics.tdk.com/inf/20/20/db/fc_2009/X2_B32921_928.pdf#page=12",
+      "locator": "p.12 impedance"
+    },
+    {
+      "title": "跨线与串联",
+      "reading": "厂家说明通常X2跨线，与串联供电对容量稳定的额外要求分别列明。",
+      "limit": "不能仅凭X2标识用于串联用途。",
+      "source": "https://www.tdk-electronics.tdk.com/inf/20/20/db/fc_2009/X2_B32921_928.pdf#page=20",
+      "locator": "p.20 application note"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "位置",
+      "注意"
+    ],
+    "rows": [
+      [
+        "X类",
+        "L–N或相–相",
+        "差模及安全认可"
+      ],
+      [
+        "Y类",
+        "电源线到地或批准的隔离边界",
+        "共模与触电防护"
+      ],
+      [
+        "普通MKP/MKT",
+        "一般功能电路",
+        "缺少所需安规认证不可替代"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "容量衰减",
+      "location": "金属化层",
+      "cause": "反复自愈、湿热和AC应力"
+    },
+    {
+      "phenomenon": "绝缘或端接退化",
+      "location": "薄膜/喷金/包封",
+      "cause": "过冲击与热应力"
+    },
+    {
+      "phenomenon": "安全场景不适用",
+      "location": "选型与安装",
+      "cause": "X/Y、电压或证书范围错误"
+    }
+  ],
+  "models": [
+    {
+      "part": "B32921C3104M000",
+      "manufacturer": "TDK",
+      "package": "MKP径向盒式，13×6×12 mm，间距10 mm",
+      "revision": "原厂在线型号表",
+      "source": "https://www.tdk-electronics.tdk.com/en/3191402/products/product-catalog/film-capacitors/emi-suppression-capacitors/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32921C3104M000%2A%22%7D",
+      "locator": "订货码表",
+      "specs": [
+        {
+          "symbol": "C",
+          "value": "0.1 µF ±20%",
+          "kind": "型号规格",
+          "conditions": "M容差码",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "VAC",
+          "value": "305 V RMS AC",
+          "kind": "额定",
+          "conditions": "X2产品条件",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "Class",
+          "value": "X2",
+          "kind": "安规子类",
+          "conditions": "对应原厂部品认证",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "Tmax",
+          "value": "110°C",
+          "kind": "规格上限",
+          "conditions": "温度/认证条件另查",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "Dielectric",
+          "value": "MKP/PP",
+          "kind": "原厂材料分类",
+          "conditions": "部品",
+          "locator": "型号行"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "B32921C3104M000",
+      "url": "https://www.tdk-electronics.tdk.com/en/3191402/products/product-catalog/film-capacitors/emi-suppression-capacitors/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32921C3104M000%2A%22%7D",
+      "manufacturer": "TDK",
+      "revision": "在线",
+      "locator": "型号行",
+      "scope": "额定、材料及X2"
+    },
+    {
+      "title": "B32921–928 X2",
+      "url": "https://www.tdk-electronics.tdk.com/inf/20/20/db/fc_2009/X2_B32921_928.pdf#page=20",
+      "manufacturer": "TDK",
+      "revision": "原厂系列",
+      "locator": "p.20",
+      "scope": "跨线和串联区分"
+    },
+    {
+      "title": "B32932A MKT X2",
+      "url": "https://www.tdk-electronics.tdk.com/en/3191402/products/product-catalog/film-capacitors/emi-suppression-capacitors/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32932A3104%2A%22%7D",
+      "manufacturer": "TDK",
+      "revision": "在线",
+      "locator": "型号表",
+      "scope": "PET也可取得X类"
+    },
+    {
+      "title": "EMC technical information",
+      "url": "https://www.tdk-electronics.tdk.com/download/3107126/7f30b0110a521bb506ace36f0c56af5c/pdf-technical-information.pdf#page=10",
+      "manufacturer": "TDK",
+      "revision": "在线",
+      "locator": "p.10",
+      "scope": "差模及共模位置"
+    },
+    {
+      "title": "IEC 60384-14:2023+AMD1:2025",
+      "url": "https://webstore.iec.ch/en/publication/108455",
+      "manufacturer": "IEC",
+      "revision": "2023+2025",
+      "locator": "Scope",
+      "scope": "安全抑制电容标准"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "整机认证判断",
+      "reason": "未判定任何具体逆变器的安全子类及证书；请核对其适用设备要求、实际安装和完整证书。"
+    }
+  ],
+  "preserved": "现有 cap-parts.mjs X类跨线、残压和原始工具；cap-drawing.mjs 原交互局部剖面及原 cap-math.mjs discharge line；保留已有 GLB、照片/剖面、GIF、计算与实验入口，不改源码。"
+}

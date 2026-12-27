@@ -1,0 +1,198 @@
+{
+  "id": "IF06",
+  "question": "USB转UART芯片如何把USB包变成串口位序列？",
+  "lead": "USB-UART桥包含USB物理层、设备功能控制器、端点缓冲及UART序列器。USB主机按事务传包；桥接芯片将字节在FIFO排队，按波特率和帧格式逐位发送。",
+  "confusion": "USB-UART桥的UART电平不是RS-232/485线缆电平；需要相应收发器。USB包吞吐快不意味着UART无缓冲延迟。",
+  "applications": [
+    {
+      "title": "单板调试",
+      "role": "虚拟串口控制台"
+    },
+    {
+      "title": "量产维护",
+      "role": "固件下载及设备配置通道"
+    },
+    {
+      "title": "测试仪表",
+      "role": "上位机读取串口遥测"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/IF06-main.svg",
+      "kind": "structure",
+      "title": "USB包 → FIFO → UART起止位",
+      "caption": "UART波形为示例位序列，不是实测某报文，红/蓝无绝对时间或电压。",
+      "sourceRefs": [
+        "https://www.silabs.com/documents/public/data-sheets/cp2102n-datasheet.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "D+、D−、UART TXD/RXD，视型号有RTS/CTS、DTR、GPIO、VIO、VDD等。",
+    "packages": "QFN、SSOP等",
+    "note": "USB总线电源/自供电配置和UART逻辑电平须符合两侧规范。"
+  },
+  "principle": [
+    {
+      "title": "USB端",
+      "body": "USB控制器按枚举和主机事务接收数据，用端点缓冲管理分包。"
+    },
+    {
+      "title": "UART端",
+      "body": "串行器将字节按起始、数据、可选校验、停止位发送；反向接收通过采样及FIFO形成USB上传。"
+    },
+    {
+      "title": "流控与延迟",
+      "body": "两侧速率和调度并不同步；FIFO满时应有流控或软件缓冲，否则数据可能溢出。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Baud",
+      "name": "串口波特率",
+      "unit": "baud",
+      "meaning": "串口符号速率",
+      "conditions": "芯片支持的分频、格式",
+      "factors": "时钟误差",
+      "reading": "核对实际可设值与误差",
+      "pitfall": "等于USB速度"
+    },
+    {
+      "symbol": "FIFO",
+      "name": "收/发缓冲",
+      "unit": "byte",
+      "meaning": "吸收短期速率差的缓存容量",
+      "conditions": "方向和型号",
+      "factors": "主机调度、流控",
+      "reading": "分开RX及TX规格",
+      "pitfall": "缓存很大就不会丢数据"
+    },
+    {
+      "symbol": "VIO",
+      "name": "UART逻辑电压",
+      "unit": "V",
+      "meaning": "TX/RX的输入阈值和输出高低",
+      "conditions": "推荐供电条件",
+      "factors": "逻辑域和容限",
+      "reading": "检查电平匹配",
+      "pitfall": "可直接送RS232"
+    },
+    {
+      "symbol": "Latency",
+      "name": "桥接延迟",
+      "unit": "ms",
+      "meaning": "接收、缓存和主机USB调度到交付所需时间",
+      "conditions": "USB驱动和数据量",
+      "factors": "包长度、主机负载",
+      "reading": "不能只从波特率推断",
+      "pitfall": "USB固定提供实时确定时延"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "UART帧状态",
+      "reading": "空闲高、低起始位、LSB先出、可选校验及高停止位。USB端按包，不必须与每帧对齐。",
+      "limit": "示意8N1，不代表所有可设格式或实际串口电压。",
+      "source": "https://www.silabs.com/documents/public/data-sheets/cp2102n-datasheet.pdf",
+      "locator": "UART / Data Formats"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "集成",
+      "端口边界"
+    ],
+    "rows": [
+      [
+        "USB-UART桥",
+        "USB设备+PHY+UART",
+        "逻辑串口"
+      ],
+      [
+        "USB PHY",
+        "只物理层",
+        "ULPI/UTMI"
+      ],
+      [
+        "RS232收发器",
+        "正负线路转换",
+        "UART逻辑一侧"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "串口字符错误",
+      "location": "UART参数",
+      "cause": "双方baud/parity/stop不一致"
+    },
+    {
+      "phenomenon": "连续接收丢数据",
+      "location": "FIFO或硬件流控",
+      "cause": "高速突发与USB主机服务不足"
+    },
+    {
+      "phenomenon": "USB能枚举但控制板无响应",
+      "location": "逻辑连接",
+      "cause": "TX/RX交叉错误、电平或地不匹配"
+    }
+  ],
+  "models": [
+    {
+      "part": "CP2102N-A02-GQFN28",
+      "manufacturer": "Silicon Labs",
+      "package": "QFN-28",
+      "revision": "CP2102N Data Sheet（原厂在线）",
+      "source": "https://www.silabs.com/documents/public/data-sheets/cp2102n-datasheet.pdf",
+      "locator": "p.1–2 / UART Features",
+      "specs": [
+        {
+          "symbol": "UART",
+          "value": "最高3 Mbaud",
+          "kind": "额定支持",
+          "conditions": "UART接口，支持条件见表",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "TX/RX FIFO",
+          "value": "各512 B",
+          "kind": "原厂功能",
+          "conditions": "两个方向",
+          "locator": "p.1 block diagram"
+        },
+        {
+          "symbol": "USB",
+          "value": "Full-speed",
+          "kind": "原厂功能",
+          "conditions": "USB 2.0 FS",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "CP2102N Data Sheet",
+      "url": "https://www.silabs.com/documents/public/data-sheets/cp2102n-datasheet.pdf",
+      "manufacturer": "Silicon Labs",
+      "revision": "原厂在线",
+      "locator": "p.1–2, UART",
+      "scope": "桥接功能、FIFO、UART速率"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "主机特定驱动延迟",
+      "reason": "未取得实测数据，不承诺USB调度/虚拟串口时延"
+    }
+  ],
+  "preserved": "沿用原 data/IF06.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

@@ -1,0 +1,253 @@
+{
+  "id": "EX34",
+  "question": "陶瓷谐振器和石英晶体同样压电，为什么精度不同？",
+  "lead": "陶瓷谐振器使用压电陶瓷的机械共振选频，频率受材料、振动模式、支撑和负载影响。与石英相比，许多通用陶瓷谐振器兼顾低成本和易集成，但一般频率容差更宽。",
+  "confusion": "陶瓷谐振器不是有源晶振，也不等于陶瓷滤波器；三端型号常集成两个负载电容，但不能据端数推断全系列。",
+  "applications": [
+    {
+      "title": "小家电MCU时钟",
+      "role": "用于对绝对精度要求不同的数字系统。"
+    },
+    {
+      "title": "电表显示与逻辑",
+      "role": "提供微控制器时基。"
+    },
+    {
+      "title": "工业控制和一般外设",
+      "role": "用合适精度等级满足数字信号时序。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX34-structure.svg",
+      "kind": "structure",
+      "title": "陶瓷谐振器和石英晶体同样压电，为什么精度不同？",
+      "caption": "三端典型陶瓷谐振器内部元件和功能连接，非真实产品拆解。",
+      "sourceRefs": [
+        "https://www.murata.com/en-global/products/timingdevice/ceralock/overview/basic/summary",
+        "https://www.murata.com/~/media/webrenewal/products/timingdevice/ceralock/nem/comparison/dr-e17-0030.ashx?la=en"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX34-detail.svg",
+      "kind": "characteristic",
+      "title": "材料典型响应选择性",
+      "caption": "非量化示意，不代表指定型号的品质因数或容差。",
+      "sourceRefs": [
+        "https://www.murata.com/en-global/products/timingdevice/ceralock/overview/basic/summary",
+        "https://www.murata.com/~/media/webrenewal/products/timingdevice/ceralock/nem/comparison/dr-e17-0030.ashx?la=en"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "二端型和带两个内置电容的三端型；公共端由原厂引脚图定义。",
+    "packages": "小型SMD、引脚型。",
+    "note": "不能用晶体外部负载原样替换。"
+  },
+  "principle": [
+    {
+      "title": "压电陶瓷",
+      "body": "极化压电材料的应变与电场耦合，机械模式由材料和几何决定。"
+    },
+    {
+      "title": "电气谐振",
+      "body": "接入外部有源振荡器以后，机械谐振提供选频；其损耗与品质因数不同于石英。"
+    },
+    {
+      "title": "内置负载",
+      "body": "三端常见产品把两个负载电容集成，公共端用于振荡电路参考；二端型则没有此内部连接。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "f0",
+      "name": "标称频率",
+      "unit": "MHz/kHz",
+      "meaning": "原厂定义工作点频率。",
+      "conditions": "谐振方式、负载、电源、温度、输出条件。",
+      "factors": "压电材料、切型、结构和振荡器电路。",
+      "reading": "选型先看工作频率和定义。",
+      "pitfall": "裸谐振频率与完整时钟输出并非同一参数。"
+    },
+    {
+      "symbol": "Δf/f0",
+      "name": "频率偏差与温度稳定度",
+      "unit": "ppm/%",
+      "meaning": "相对参考频率误差或随温度漂移。",
+      "conditions": "参考温度、温区、电压和负载；注意是否含初始误差。",
+      "factors": "切型、温度、补偿与老化。",
+      "reading": "初始、温漂、电源、负载、老化分项读。",
+      "pitfall": "典型频率不意味着总误差在某一项容差内。"
+    },
+    {
+      "symbol": "Rr",
+      "name": "共振阻抗",
+      "unit": "Ω",
+      "meaning": "机械共振附近的损耗等效阻抗。",
+      "conditions": "厂家指定的共振测量条件。",
+      "factors": "材料、模式和电极。",
+      "reading": "核对最大值和测量条件。",
+      "pitfall": "不能直接视为直流电阻。"
+    },
+    {
+      "symbol": "C1/C2",
+      "name": "内置负载电容",
+      "unit": "pF",
+      "meaning": "三端型内部两个相对公共端的电容。",
+      "conditions": "规定测量频率。",
+      "factors": "电极结构和陶瓷介电常数。",
+      "reading": "区分参考/保证值。",
+      "pitfall": "不适用于所有两端型号。"
+    },
+    {
+      "symbol": "fage",
+      "name": "老化漂移",
+      "unit": "ppm/%",
+      "meaning": "指定时间和环境内相对初始频率变化。",
+      "conditions": "参考温度和持续时间。",
+      "factors": "材料、内部应力、污染、封装。",
+      "reading": "与初始误差、温漂区分。",
+      "pitfall": "首年不代表每年相同线性漂移。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "陶瓷机械振动",
+      "reading": "Murata说明PZT和振动模式。",
+      "limit": "典型与石英的差异不可泛化为每一型号。",
+      "source": "https://www.murata.com/en-global/products/timingdevice/ceralock/overview/basic/summary",
+      "locator": "Basic Knowledge, Summary"
+    },
+    {
+      "title": "16MHz产品对比",
+      "reading": "原厂对比两代产品的初始容差、温漂和内置电容。",
+      "limit": "型号及温区不同；老化定义另见正式规格书。",
+      "source": "https://www.murata.com/~/media/webrenewal/products/timingdevice/ceralock/nem/comparison/dr-e17-0030.ashx?la=en",
+      "locator": "p1 Electrical Characteristics"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "陶瓷谐振器",
+      "石英晶体"
+    ],
+    "rows": [
+      [
+        "材料",
+        "压电陶瓷",
+        "石英"
+      ],
+      [
+        "常见相对精度",
+        "一般较宽",
+        "一般较窄"
+      ],
+      [
+        "集成负载",
+        "三端版常有",
+        "通常外部或芯片寄生"
+      ],
+      [
+        "有源输出",
+        "无",
+        "无"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "振荡停止",
+      "location": "陶瓷片或外环路",
+      "cause": "机械裂纹或环路不足"
+    },
+    {
+      "phenomenon": "频率偏离",
+      "location": "负载及材料",
+      "cause": "电容、温度或应力"
+    },
+    {
+      "phenomenon": "误起振/异常频率",
+      "location": "振动模式",
+      "cause": "外部网络使非目标模式满足条件"
+    }
+  ],
+  "models": [
+    {
+      "part": "CSTNE16M0V530000R0",
+      "manufacturer": "Murata",
+      "package": "三端片式CERALOCK",
+      "revision": "原厂2019-05-29对比资料",
+      "source": "https://www.murata.com/~/media/webrenewal/products/timingdevice/ceralock/nem/comparison/dr-e17-0030.ashx?la=en",
+      "locator": "p1 右栏",
+      "specs": [
+        {
+          "symbol": "f0",
+          "value": "16 MHz",
+          "kind": "标称",
+          "conditions": "该料号",
+          "locator": "p1"
+        },
+        {
+          "symbol": "初始容差",
+          "value": "±0.5%",
+          "kind": "最大",
+          "conditions": "该型号",
+          "locator": "p1"
+        },
+        {
+          "symbol": "温度偏差",
+          "value": "±0.30%",
+          "kind": "最大",
+          "conditions": "−40…85℃，相对初始",
+          "locator": "p1"
+        },
+        {
+          "symbol": "C1,C2",
+          "value": "15 pF±20%",
+          "kind": "参考",
+          "conditions": "内置负载电容",
+          "locator": "p1"
+        },
+        {
+          "symbol": "Rr",
+          "value": "40 Ω",
+          "kind": "最大",
+          "conditions": "原厂共振阻抗",
+          "locator": "p1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "CERALOCK原理",
+      "url": "https://www.murata.com/en-global/products/timingdevice/ceralock/overview/basic/summary",
+      "manufacturer": "Murata",
+      "revision": "原厂技术网页",
+      "locator": "Summary",
+      "scope": "机械共振及特性"
+    },
+    {
+      "title": "陶瓷谐振器产品对比",
+      "url": "https://www.murata.com/~/media/webrenewal/products/timingdevice/ceralock/nem/comparison/dr-e17-0030.ashx?la=en",
+      "manufacturer": "Murata",
+      "revision": "2019-05-29",
+      "locator": "p1",
+      "scope": "真实品类规格与尺寸"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "完整型号曲线",
+      "reason": "未复制正式型号频温和阻抗曲线，保留原厂链接。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

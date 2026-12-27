@@ -1,0 +1,282 @@
+{
+  "id": "M02",
+  "question": "沟槽栅怎样在相同芯片面积容纳更多有效沟道？",
+  "lead": "把控制栅埋入纵向沟槽，在与 p 体区相接的侧壁产生纵向反型沟道，缩小元胞间距并缓解传统表面 JFET 瓶颈。",
+  "confusion": "沟槽栅不是屏蔽栅的充分证据；槽底电场与栅漏重叠影响开关和长期可靠性。",
+  "applications": [
+    {
+      "title": "低压电源和开关",
+      "role": "逻辑门控的低侧与同步导通"
+    },
+    {
+      "title": "变流器功率桥",
+      "role": "选取合适耐压、门驱、损耗和热边界"
+    }
+  ],
+  "appearance": {
+    "pins": "G、D、S；功率或散热端与辅助源参照具体封装图。",
+    "packages": "TO-220、TO-247、TO-252、表贴功率封装等。",
+    "note": "外形相似不代表相同栅技术。"
+  },
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/M02-structure.svg",
+      "kind": "structure",
+      "title": "沟槽硅 MOSFET：侧壁沟道与栅漏耦合",
+      "caption": "图片按沟槽原理绘制，不声称 IPT015N10N5 的精确元胞或屏蔽结构。型号原厂系列说明采用沟槽技术；Qgd、Coss 等设计定义未逐颗生产测试。",
+      "sourceRefs": [
+        "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+        "https://www.infineon.com/product-information/optimos-infineons-power-mosfet-family-architecture-explained"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "principle": [
+    {
+      "title": "侧壁反型",
+      "body": "栅场作用于沟槽侧壁 p 体区，电子导电层与源/漂移区连接。"
+    },
+    {
+      "title": "承压与场形",
+      "body": "关断后由漂移区、边缘终止等承担漏压，槽拐角附近需控制电场。"
+    },
+    {
+      "title": "开关",
+      "body": "漏栅寄生与电荷改变驱动速度；不能只看室温 RDS(on)。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VDS",
+      "name": "漏源耐压",
+      "unit": "V",
+      "meaning": "截止时 PN 结及漂移区承受反向电压的能力。",
+      "conditions": "VGS=0、指定漏电流，须核对最低温。",
+      "factors": "硅击穿电压通常随温度升高；最低温可能更低。 雪崩电压与电流、脉冲条件有关。",
+      "reading": "读取 V(BR)DSS 最小保证值。Vpk=Vbus,max+过冲。 额定耐压需留寄生过冲、温度、浪涌裕量。",
+      "pitfall": "不能用热态更高的典型耐压代替额定耐压。"
+    },
+    {
+      "symbol": "VGS(th)",
+      "name": "栅源阈值电压",
+      "unit": "V",
+      "meaning": "沟道在指定微小电流下开始出现，不代表充分导通。",
+      "conditions": "VDS=VGS、指定微小 ID。",
+      "factors": "硅增强型典型阈值随温度升高降低。 阈值测量电流、体偏置和工艺有影响。",
+      "reading": "读 min/typ/max，按测试条件比较。 误导通、驱动幅值及过零分析。",
+      "pitfall": "不能以阈值作为低 RDS(on) 的驱动电压。"
+    },
+    {
+      "symbol": "RDS(on)",
+      "name": "漏源导通电阻",
+      "unit": "mΩ",
+      "meaning": "充分导通的沟道、漂移区、接触/封装等综合阻抗。",
+      "conditions": "指定 VGS、ID、Tj，常用低占空比脉冲。",
+      "factors": "充分增强时通常正温度系数，低过驱条件需单独核对。 VGS 低、接触电阻、较大电流时会变化。",
+      "reading": "R=VDS/ID；P=Irms²·R(T,VGS)。 导通损耗、并联和热迭代。",
+      "pitfall": "最大值只适用于原测试条件；全周期 RMS 不再乘占空比。"
+    },
+    {
+      "symbol": "Coss",
+      "name": "输出电容",
+      "unit": "pF",
+      "meaning": "小信号 Cds+Cgd，随阻断电压显著变化。",
+      "conditions": "零栅压、指定漏源电压和交流频率。",
+      "factors": "温度影响器件内部结及动态损耗。 低 VDS 时尤其非线性；超结会急变。",
+      "reading": "Coss=dQoss/dVDS；能量为 ∫V·C(V)dV。 谐振、换流、ZVS 及硬开通。",
+      "pitfall": "不能以单点 Coss×V 代 Qoss 或 ½CossV² 代 Eoss。"
+    },
+    {
+      "symbol": "Qg",
+      "name": "总栅电荷",
+      "unit": "nC",
+      "meaning": "从规定关断栅压升到指定导通栅压所需的电荷。",
+      "conditions": "规定 VDD、ID、VGS 终点。",
+      "factors": "温度通过跨导、平台和寄生影响。 负载、漏压、驱动幅值改变电荷。",
+      "reading": "Qg=∫Igdt；0V驱动 P≈Qg·Vdrive·fs。 驱动电源功耗预算。",
+      "pitfall": "同次开、关循环不能把 Qg 乘 2；负压驱动需完整跨幅 Qg。"
+    },
+    {
+      "symbol": "Qgd",
+      "name": "栅漏米勒电荷",
+      "unit": "nC",
+      "meaning": "漏源电压转换阶段相关栅电荷。",
+      "conditions": "规定漏压、漏电流、栅驱动终点。",
+      "factors": "平台及器件电容随温度变化。 换流电压区间影响 Qgd。",
+      "reading": "tMiller≈Qgd/Ig(plateau)。 驱动电阻、开关电压变化率。",
+      "pitfall": "平台电荷不等于总 Qg。"
+    },
+    {
+      "symbol": "Qrr",
+      "name": "反向恢复电荷",
+      "unit": "nC",
+      "meaning": "已正向导通的 PN 结被反偏时抽取的电荷。",
+      "conditions": "规定 IF、VR、di/dt、Tj、测量窗口。",
+      "factors": "高温往往储存电荷增多，具体结构另核。 正向电流、换向速度和电压变化显著。",
+      "reading": "Qrr=∫|Ireverse|dt（定义按原厂）。 开通额外电流、损耗、EMI。",
+      "pitfall": "不能在已含恢复的 Eon 上重复叠加；V×Qrr 仅估算能量预算。"
+    },
+    {
+      "symbol": "SOA",
+      "name": "安全工作区",
+      "unit": "V / A",
+      "meaning": "在给定热边界及脉宽下的电压电流联合限制，可能有热失稳。",
+      "conditions": "指定 Tc、脉宽、单脉冲/重复、VGS。",
+      "factors": "高结温裕度减小。 RDS、芯片局部温升、最大电流、击穿分别约束。",
+      "reading": "沿原厂 SOA 曲线核对，不以额定 V×I 相乘代替。 线性模式、启动、浪涌及脉冲。",
+      "pitfall": "不允许用教学 SOA 曲线作器件选型。"
+    },
+    {
+      "symbol": "RθJC",
+      "name": "结到壳热阻",
+      "unit": "K/W",
+      "meaning": "稳态结温到指定壳温参考点的热阻。",
+      "conditions": "指定壳参考点、均匀发热等测试条件。",
+      "factors": "材料热导率可变化。 边界散热、热源位置和多芯片影响。",
+      "reading": "ΔT=Pchip·RθJC。 从测量壳温估算结温。",
+      "pitfall": "不把结壳热阻与结环境热阻串联。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "输出、温度与阈值",
+      "reading": "原厂 Fig5/7/9/10 分别看开态及温漂；与外部实际 VGS 比较。",
+      "limit": "专项目录保留已核原厂曲线，表下注1部分为设计定义。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+      "locator": "p7–8"
+    },
+    {
+      "title": "非线性电容和门荷",
+      "reading": "在指定 VDS、VGS 和 ID 条件读取。",
+      "limit": "不能把单点 Coss 当全区恒定。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+      "locator": "p8 Fig11 / p9 Fig14"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "结构/特性",
+      "主要导通机制",
+      "工程阅读重点"
+    ],
+    "rows": [
+      [
+        "普通沟槽栅",
+        "侧壁沟道",
+        "槽底电场、漏栅重叠"
+      ],
+      [
+        "屏蔽栅",
+        "侧壁沟道+屏蔽电极",
+        "降低耦合、影响 Coss"
+      ],
+      [
+        "平面",
+        "横向表面沟道",
+        "元胞密度、JFET 区域"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "漏源瞬态或热击穿",
+      "location": "漂移区、边缘终止及芯片热路径",
+      "cause": "母线叠加瞬态超压，或超出工作区/热边界。"
+    },
+    {
+      "phenomenon": "门极漏电异常、误导通",
+      "location": "栅介质、门源驱动与漏栅寄生",
+      "cause": "VGS 瞬态、dv/dt 陷入或回流寄生使实际门压超限。"
+    }
+  ],
+  "models": [
+    {
+      "part": "IPT015N10N5",
+      "manufacturer": "Infineon",
+      "package": "PG-HSOF-8 (TOLL)",
+      "revision": "Rev.2.4 · 2023-05-04",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+      "locator": "原厂 OptiMOS 技术文档说明为沟槽技术；具体单颗元胞屏蔽结构未在此份规格书披露，不据系列商标作屏蔽栅认定。",
+      "specs": [
+        {
+          "symbol": "VDS",
+          "value": "100 V",
+          "kind": "最小",
+          "conditions": "VGS=0 V，ID=1 mA；Tj=25°C",
+          "locator": "p4"
+        },
+        {
+          "symbol": "VGS(th)",
+          "value": "2.2 / 3 / 3.8 V",
+          "kind": "最小/典型/最大",
+          "conditions": "VDS=VGS，ID=280 µA；Tj=25°C",
+          "locator": "p4"
+        },
+        {
+          "symbol": "RDS(on)",
+          "value": "1.3 / 1.5 mΩ",
+          "kind": "典型/最大",
+          "conditions": "VGS=10 V，ID=150 A；Tj=25°C",
+          "locator": "p4"
+        },
+        {
+          "symbol": "Coss",
+          "value": "1800 / 2300 pF",
+          "kind": "典型/最大",
+          "conditions": "VGS=0 V，VDS=50 V，f=1 MHz；Tj=25°C；原厂表下注1：设计定义，非逐颗生产测试",
+          "locator": "p4"
+        },
+        {
+          "symbol": "Qg",
+          "value": "169 / 211 nC",
+          "kind": "典型/最大",
+          "conditions": "VDD=50 V，ID=100 A，VGS 0→10 V；Tj=25°C；原厂表下注1：设计定义，非逐颗生产测试",
+          "locator": "p4"
+        },
+        {
+          "symbol": "Qgd",
+          "value": "34 / 51 nC",
+          "kind": "典型/最大",
+          "conditions": "VDD=50 V，ID=100 A，VGS 0→10 V；Tj=25°C；原厂表下注1：设计定义，非逐颗生产测试",
+          "locator": "p4"
+        },
+        {
+          "symbol": "ID",
+          "value": "353 A",
+          "kind": "最大",
+          "conditions": "VGS=10 V，Tc=25°C；Tc=25°C",
+          "locator": "p3"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "IPT015N10N5 原厂规格书",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+      "manufacturer": "Infineon",
+      "revision": "Rev.2.4 · 2023-05-04",
+      "locator": "型号原厂页表",
+      "scope": "定量参数和典型曲线"
+    },
+    {
+      "title": "OptiMOS 原厂沟槽技术架构",
+      "url": "https://www.infineon.com/product-information/optimos-infineons-power-mosfet-family-architecture-explained",
+      "manufacturer": "Infineon",
+      "revision": "网页",
+      "locator": "技术说明",
+      "scope": "原厂 OptiMOS 技术文档说明为沟槽技术；具体单颗元胞屏蔽结构未在此份规格书披露，不据系列商标作屏蔽栅认定。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实芯片剖面和照片",
+      "reason": "公开原厂参数和技术架构可核对，未获取允许复用的实物内剖、尺寸或曝光条件；教学图不冒充。"
+    }
+  ],
+  "preserved": "本页是 V1.3 核心图文入口；V1.1 MOSFET 专项原有器件资料、交互12曲线、三温、10项计算、模型与状态、关联和链接完全保留，未修改、未复制为另一套工具。"
+}

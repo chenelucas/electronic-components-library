@@ -1,0 +1,239 @@
+{
+  "id": "EX24",
+  "question": "电压DAC的基准、转换网络和缓冲怎样影响输出？",
+  "lead": "数字码写入寄存器控制电阻网络等转换核心，由参考电压定义比例；输出缓冲驱动负载但受电源、摆幅、负载和稳定时间约束。",
+  "confusion": "ADC把模拟量变成码；电流输出DAC需要外部电流电压转换，不等同电压缓冲式。",
+  "applications": [
+    {
+      "title": "电源参考设定",
+      "role": "数字配置模拟阈值"
+    },
+    {
+      "title": "精密控制",
+      "role": "输出可调模拟电压"
+    },
+    {
+      "title": "仪表/数据采集",
+      "role": "信号校准与激励"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX24-structure.svg",
+      "kind": "structure",
+      "title": "电压DAC的基准、转换网络和缓冲怎样影响输出？",
+      "caption": "数字控制与参考为独立输入，缓冲从本地VDD供能，不由数字口提供负载电流。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/dac80501.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX24-characteristic.svg",
+      "kind": "characteristic",
+      "title": "DAC输出码阶梯与动态过渡",
+      "caption": "输出理想值随数字码增加呈阶梯，满量程受参考和增益设定，输出级在码改变后有有限建立时间及毛刺。无数字刻度。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/dac80501.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "VREFIO、OUT、VDD/GND、SPI/I²C及配置；DAC80501单通道缓冲输出。",
+    "packages": "VSSOP-10(DGS)",
+    "note": "具体后缀决定复位到零或中点，外参考/增益按寄存器。"
+  },
+  "principle": [
+    {
+      "title": "数字寄存",
+      "body": "串行输入更新数据寄存器，生效时刻由产品接口定义。"
+    },
+    {
+      "title": "参考比例",
+      "body": "内部/外部参考通过受控转换网络生成对应电平，R-2R是DAC80501架构。"
+    },
+    {
+      "title": "输出缓冲",
+      "body": "缓冲提供拉灌能力，增益与参考选择决定满量程；接近供电轨时负载使摆幅受限。"
+    },
+    {
+      "title": "动态误差",
+      "body": "码切换开关不同时翻转可出现短时毛刺；缓冲建立需要时间，复位码由配置决定。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "N / LSB",
+      "name": "分辨率/最小码步",
+      "unit": "bit/V",
+      "meaning": "码字长度和理想相邻步长",
+      "conditions": "满量程、参考与增益",
+      "factors": "转换网络",
+      "reading": "核绝对误差与分辨率",
+      "pitfall": "步长非准确度"
+    },
+    {
+      "symbol": "INL / DNL",
+      "name": "静态非线性",
+      "unit": "LSB",
+      "meaning": "偏离理想传递、相邻步误差",
+      "conditions": "校准和满量程条件",
+      "factors": "电阻匹配",
+      "reading": "看max和单调性",
+      "pitfall": "不代表总误差"
+    },
+    {
+      "symbol": "VREF / Gain",
+      "name": "参考/缓冲增益",
+      "unit": "V / V/V",
+      "meaning": "确定输出比例范围",
+      "conditions": "源选择、供电",
+      "factors": "内部基准和缓冲",
+      "reading": "查寄存器及范围",
+      "pitfall": "不等于供电电压"
+    },
+    {
+      "symbol": "Settling",
+      "name": "建立时间",
+      "unit": "µs",
+      "meaning": "更新后误差进入规定带所需时间",
+      "conditions": "码阶跃、负载、电容",
+      "factors": "网络/缓冲带宽",
+      "reading": "查允许误差和负载",
+      "pitfall": "不等于接口更新速率"
+    },
+    {
+      "symbol": "Glitch",
+      "name": "转换毛刺能量",
+      "unit": "nV·s",
+      "meaning": "码位翻转瞬间偏离目标的面积指标",
+      "conditions": "指定码跃迁",
+      "factors": "开关时差及寄生",
+      "reading": "核最大/典型测试跃迁",
+      "pitfall": "不能当稳态误差"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "输出驱动",
+      "reading": "Fig.7-35附近展示不同码和输出负载时的Source/Sink及中点码毛刺。",
+      "limit": "不是无限流，误差带按条件。",
+      "source": "https://www.ti.com/lit/ds/symlink/dac80501.pdf",
+      "locator": "p16 Typical Characteristics"
+    },
+    {
+      "title": "参考与增益",
+      "reading": "p21说明参考选择与增益寄存器。",
+      "limit": "输出仍受电源和负载。",
+      "source": "https://www.ti.com/lit/ds/symlink/dac80501.pdf",
+      "locator": "p21 DAC Transfer Function"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "电压输出DAC",
+        "转换网络+缓冲",
+        "直接提供模拟电压",
+        "摆幅/负载"
+      ],
+      [
+        "电流输出DAC",
+        "电流源或开关阵列",
+        "电流输出",
+        "外部转换/合规电压"
+      ],
+      [
+        "ADC",
+        "模拟至数字",
+        "方向相反",
+        "采样与量化"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "输出削顶",
+      "location": "输出缓冲",
+      "cause": "电源余量或负载超能力"
+    },
+    {
+      "phenomenon": "输出建立慢或振铃",
+      "location": "缓冲及容性负载",
+      "cause": "动态稳定范围/负载"
+    },
+    {
+      "phenomenon": "码跳变尖峰",
+      "location": "内部开关网络",
+      "cause": "多位切换毛刺"
+    }
+  ],
+  "models": [
+    {
+      "part": "DAC80501MDGST",
+      "manufacturer": "Texas Instruments",
+      "package": "VSSOP-10(DGS)",
+      "revision": "Rev.E",
+      "source": "https://www.ti.com/lit/ds/symlink/dac80501.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "Resolution",
+          "value": "16 bit",
+          "kind": "分辨率",
+          "conditions": "DAC80501",
+          "locator": "p1"
+        },
+        {
+          "symbol": "INL / DNL",
+          "value": "±1 LSB",
+          "kind": "最大",
+          "conditions": "16位性能，按电气表条件",
+          "locator": "p1"
+        },
+        {
+          "symbol": "Internal reference",
+          "value": "2.5 V",
+          "kind": "标称",
+          "conditions": "可配置满量程1.25/2.5/5V",
+          "locator": "p1"
+        },
+        {
+          "symbol": "Glitch energy",
+          "value": "4 nV·s",
+          "kind": "典型指标",
+          "conditions": "指定码转换条件",
+          "locator": "p1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "DAC80501MDGST原厂规格资料",
+      "url": "https://www.ti.com/lit/ds/symlink/dac80501.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.E",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

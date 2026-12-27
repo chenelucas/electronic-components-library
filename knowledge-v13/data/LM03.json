@@ -1,0 +1,228 @@
+{
+  "id": "LM03",
+  "question": "一体成型的分布气隙与集中气隙有什么区别？",
+  "lead": "将绕组埋入磁性复合材料，磁性颗粒之间的非磁性区域分布在磁路中；磁阻分散，不是只在一处开大气隙。实际金属软磁粉配方与结构依厂商。",
+  "confusion": "模压一体成型与带独立磁芯的屏蔽绕线型不同；不应把所有屏蔽电感都当作磁粉一体成型，也不能把软饱和误解为无饱和。",
+  "applications": [
+    {
+      "title": "同步Buck",
+      "role": "高电流储能与输出纹波滤波"
+    },
+    {
+      "title": "POL供电",
+      "role": "高密度板载电源"
+    },
+    {
+      "title": "电池侧低压DC/DC",
+      "role": "降低外部漏磁并承担高峰值电流"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/LM03-structure.svg",
+      "kind": "structure",
+      "title": "一体成型的分布气隙与集中气隙有什么区别？",
+      "caption": "剖面表示线圈埋入磁性复合材料及粒间分布磁阻；未透露真实粉末工艺。",
+      "sourceRefs": [
+        "https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xal/xal50xx/xal5030-222/",
+        "https://www.murata.com/en-global/products/inductor/power/overview/feature/power"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/LM03-detail.svg",
+      "kind": "characteristic",
+      "title": "偏置曲线（关系示意）",
+      "caption": "独立定性示意；无原厂数值刻度或拟合。查看列出的原厂资料了解适用条件。",
+      "sourceRefs": [
+        "https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xal/xal50xx/xal5030-222/",
+        "https://www.murata.com/en-global/products/inductor/power/overview/feature/power"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "典型两端SMT焊接，内部单线圈；端电极热路径重要。",
+    "packages": "低矮模压屏蔽体；不同磁粉、绕组形式、端子设计差异。",
+    "note": "示意颗粒空间/绕组包覆，不是所列产品微观照片。"
+  },
+  "principle": [
+    {
+      "title": "磁性复合材料",
+      "body": "颗粒及非磁绝缘层提供分布式磁阻；在DC偏置下磁导率通常渐变，使感量呈逐步下降。"
+    },
+    {
+      "title": "封装互连",
+      "body": "预成型线圈嵌入磁性材料后引出端子；短铜路径和包覆可减小漏磁、提高机械稳定性。"
+    },
+    {
+      "title": "热与高频",
+      "body": "铜损、磁损及颗粒结构随频率、纹波、温度变化。大电流额定必须区分热与饱和；包覆不保证完全屏蔽。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "L",
+      "name": "电感量",
+      "unit": "nH/µH",
+      "meaning": "在规定小信号及磁偏置下的储能/端口感量。",
+      "conditions": "原厂指定频率、激励电平、直流偏置。",
+      "factors": "绕组匝数、总磁阻、材料及频率。",
+      "reading": "注明测量条件与容差，可结合偏置曲线。",
+      "pitfall": "标称零偏电感不能当作带负载全温电感。"
+    },
+    {
+      "symbol": "Isat",
+      "name": "饱和电流",
+      "unit": "A",
+      "meaning": "在规定磁偏下电感下降至定义比例时的DC电流。",
+      "conditions": "厂家以10%、20%、30%等定义，温度另有说明。",
+      "factors": "材料、磁路、气隙和初始感量。",
+      "reading": "确认下降比例和曲线温度。",
+      "pitfall": "不是最大连续热电流。"
+    },
+    {
+      "symbol": "IR/Irms",
+      "name": "额定温升电流",
+      "unit": "A",
+      "meaning": "在厂家规定条件产生指定温升的电流。",
+      "conditions": "环境、安装、允许温升、电流波形。",
+      "factors": "绕组/芯体损耗、端接散热。",
+      "reading": "查额定条件、温度降额和气流。",
+      "pitfall": "与Isat不应互相替代。"
+    },
+    {
+      "symbol": "DCR",
+      "name": "直流电阻",
+      "unit": "Ω/mΩ",
+      "meaning": "绕组及端电极的直流串联阻值。",
+      "conditions": "指定温度、无高频激励。",
+      "factors": "铜/导体材质、长度、截面及端接。",
+      "reading": "查最大值，不混用典型值；热态通常更大。",
+      "pitfall": "不代表交流等效损耗或磁芯损耗。"
+    },
+    {
+      "symbol": "SRF",
+      "name": "自谐振频率",
+      "unit": "MHz/GHz",
+      "meaning": "绕组电感与寄生电容产生共振的频率。",
+      "conditions": "原厂小信号、夹具及安装条件。",
+      "factors": "匝间/层间电容、端电极、电感量。",
+      "reading": "先分清SRF频率是典型还是保证最小值。",
+      "pitfall": "额定SRF不是电感可无限保持感性的频率。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "偏置曲线",
+      "reading": "XAL5030横轴DC电流、纵轴电感量，达到厂家定义下降比例对应典型Isat。",
+      "limit": "工况温度、频率及负载纹波有别；原厂IR基于指定温升。",
+      "source": "https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xal/xal50xx/xal5030-222/",
+      "locator": "Performance curves: Inductance vs Current"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "一体成型",
+      "组装屏蔽电感"
+    ],
+    "rows": [
+      [
+        "磁路",
+        "绕组周围复合材料",
+        "独立磁芯与屏蔽件"
+      ],
+      [
+        "磁阻",
+        "可分布在颗粒边界",
+        "可采用集中/分布结构"
+      ],
+      [
+        "代价",
+        "模压热/磁材损耗",
+        "组装气隙、漏磁和尺寸"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "纹波突然增大",
+      "location": "磁性复合体",
+      "cause": "工作点偏置使有效电感下降"
+    },
+    {
+      "phenomenon": "端部发热",
+      "location": "铜绕组/端电极",
+      "cause": "高频电阻与持续通流叠加热负荷"
+    }
+  ],
+  "models": [
+    {
+      "part": "XAL5030-222MEC",
+      "manufacturer": "Coilcraft",
+      "package": "5 mm级模压SMT",
+      "revision": "原厂在线规格，无固定版次",
+      "source": "https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xal/xal50xx/xal5030-222/",
+      "locator": "Electrical specifications / Notes 2–6",
+      "specs": [
+        {
+          "symbol": "L",
+          "value": "2.2 µH ±20%",
+          "kind": "额定/容差",
+          "conditions": "1 MHz、0.1 Vrms、0 ADC",
+          "locator": "Note 2"
+        },
+        {
+          "symbol": "DCR",
+          "value": "14.5 mΩ",
+          "kind": "最大",
+          "conditions": "25°C",
+          "locator": "Note 3"
+        },
+        {
+          "symbol": "Isat",
+          "value": "9.2 A",
+          "kind": "典型",
+          "conditions": "25°C感量下降30%",
+          "locator": "Note 5"
+        },
+        {
+          "symbol": "Irms",
+          "value": "7.2 A / 9.7 A",
+          "kind": "参考",
+          "conditions": "25°C环境温升20°C / 40°C",
+          "locator": "Note 6"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "XAL5030-222原厂规格",
+      "url": "https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xal/xal50xx/xal5030-222/",
+      "manufacturer": "Coilcraft",
+      "revision": "在线规格",
+      "locator": "Specifications and curves",
+      "scope": "确认molded产品、数值及测法"
+    },
+    {
+      "title": "电源线电感结构和选型特征",
+      "url": "https://www.murata.com/en-global/products/inductor/power/overview/feature/power",
+      "manufacturer": "Murata",
+      "revision": "原厂技术页",
+      "locator": "Wire wound / Multilayer",
+      "scope": "储能结构及偏置影响"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实结构/图片",
+      "reason": "没有取得可复用真实内部图像授权，提供原厂链接与独立定性结构图。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

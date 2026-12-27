@@ -1,0 +1,239 @@
+{
+  "id": "CF02",
+  "question": "PP 薄膜的介质、极板和端面分别怎样影响谐振与脉冲应用？",
+  "lead": "PP介质低损耗，金属化厚度或独立箔影响电极电流与自愈，喷金和引出决定接触热与寄生电感。",
+  "confusion": "PP不是高脉冲认证；MKP、双面金属化和金属箔型有不同额定，须分别核对DC、AC、纹波热和快速脉冲。",
+  "applications": [
+    {
+      "title": "SRC/LLC/DAB谐振腔",
+      "role": "承担高频交流电流和电压"
+    },
+    {
+      "title": "功率器件吸收",
+      "role": "按指定脉冲能力控制端压扰动"
+    },
+    {
+      "title": "交流滤波/PFC",
+      "role": "明确AC和谐波温升边界"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/CF02-electrode-pulse.svg",
+      "kind": "structure",
+      "title": "PP介质、电极与端接",
+      "caption": "左为金属化薄层与独立箔结构，右为脉冲陡沿与应力路径。不是具体型号剖面。",
+      "sourceRefs": [
+        "https://www.tdk-electronics.tdk.com/download/530754/76160cdb800cf40be24ef767fe5082bb/pdf-generaltechnicalinformation.pdf",
+        "https://www.tdk-electronics.tdk.com/en/3191428/products/product-catalog/film-capacitors/capacitors-for-snubbering-resonant-circuits-pfc/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32652A3334J000%22%7D",
+        "https://www.tdk-electronics.tdk.com/en/374108/tech-library/articles/products-technologies/products-technologies/high-pulse-strength-and-current-capability-in-a-compact-design/1312010"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两端，无极性",
+    "packages": "径向盒式、宽片端子、模块式；MKP/FKP等",
+    "note": "PP不能说明实际电极和端接结构。"
+  },
+  "principle": [
+    {
+      "title": "介质",
+      "body": "PP介质损耗通常较低，适合明确频温范围内的交流谐振。"
+    },
+    {
+      "title": "电极",
+      "body": "薄金属化膜可局部自愈；独立箔、加厚或双面金属化有不同脉冲设计与失效机制。"
+    },
+    {
+      "title": "端面",
+      "body": "喷金集流和端接几何可以成为电流、温升与寄生电感的瓶颈。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "C",
+      "name": "容量",
+      "unit": "µF",
+      "meaning": "谐振频率及储能相关量",
+      "conditions": "规定频温和允差",
+      "factors": "介质、工艺、老化",
+      "reading": "分清初值与长期漂移",
+      "pitfall": "不只看标称值"
+    },
+    {
+      "symbol": "tanδ / ESR",
+      "name": "介质/串联损耗",
+      "unit": "—/mΩ",
+      "meaning": "高频损耗与温升",
+      "conditions": "频温和装配",
+      "factors": "介质、电极、喷金",
+      "reading": "对应实际工作频率",
+      "pitfall": "低损耗材料也可能端面过热"
+    },
+    {
+      "symbol": "dV/dt",
+      "name": "允许陡沿",
+      "unit": "V/µs",
+      "meaning": "脉冲对端接及电极应力",
+      "conditions": "规定峰值、脉宽、重复率",
+      "factors": "容量、极板与端接",
+      "reading": "查型号的陡沿及脉冲条件",
+      "pitfall": "不是持续电流额定"
+    },
+    {
+      "symbol": "VDC / VAC / Irms",
+      "name": "电压与纹波额定",
+      "unit": "V/A",
+      "meaning": "波形及热边界",
+      "conditions": "频温、波形、环境",
+      "factors": "介质与散热",
+      "reading": "分别选择",
+      "pitfall": "VAC不能由VDC简单换算"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "陡沿与交流额定",
+      "reading": "具体脉冲产品表给对应订货码的VDC/VAC/dVdt。",
+      "limit": "仍需读数据表对应波形、重复率及温度。",
+      "source": "https://www.tdk-electronics.tdk.com/en/3191428/products/product-catalog/film-capacitors/capacitors-for-snubbering-resonant-circuits-pfc/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32652A3334J000%22%7D",
+      "locator": "B32652A3334J000型号行"
+    },
+    {
+      "title": "低损耗及端接",
+      "reading": "加强/双面金属化是增强脉冲和接触性能的特殊技术。",
+      "limit": "不能凭PP泛称统一峰值。",
+      "source": "https://www.tdk-electronics.tdk.com/en/374108/tech-library/articles/products-technologies/products-technologies/high-pulse-strength-and-current-capability-in-a-compact-design/1312010",
+      "locator": "MMKP technology"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "技术",
+      "电极",
+      "典型侧重"
+    ],
+    "rows": [
+      [
+        "MKP",
+        "金属化PP",
+        "自愈、低损耗"
+      ],
+      [
+        "FKP/箔型",
+        "独立箔",
+        "脉冲电流取决于具体额定"
+      ],
+      [
+        "增强型金属化",
+        "厚化或双面",
+        "针对脉冲/端接"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "喷金过热",
+      "location": "集流端面",
+      "cause": "重复脉冲或接触电阻"
+    },
+    {
+      "phenomenon": "容量衰减",
+      "location": "金属化层",
+      "cause": "重复自愈或湿热"
+    },
+    {
+      "phenomenon": "介质损伤",
+      "location": "PP薄膜",
+      "cause": "超压、持续热或脉冲超限"
+    }
+  ],
+  "models": [
+    {
+      "part": "B32652A3334J000",
+      "manufacturer": "TDK",
+      "package": "MKP径向盒式，间距15 mm",
+      "revision": "原厂在线型号表",
+      "source": "https://www.tdk-electronics.tdk.com/en/3191428/products/product-catalog/film-capacitors/capacitors-for-snubbering-resonant-circuits-pfc/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32652A3334J000%22%7D",
+      "locator": "订货码型号行",
+      "specs": [
+        {
+          "symbol": "C",
+          "value": "0.33 µF ±5%",
+          "kind": "型号规格",
+          "conditions": "J容差码",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "VR",
+          "value": "250 V DC",
+          "kind": "额定",
+          "conditions": "规定频温条件",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "VAC",
+          "value": "160 V AC RMS",
+          "kind": "额定",
+          "conditions": "按系列频温条件",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "dV/dt",
+          "value": "200 V/µs",
+          "kind": "型号列值",
+          "conditions": "须满足系列脉冲条件",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "Tmax",
+          "value": "110°C",
+          "kind": "规格上限",
+          "conditions": "电压降额另查",
+          "locator": "型号行"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "B32652A3334J000",
+      "url": "https://www.tdk-electronics.tdk.com/en/3191428/products/product-catalog/film-capacitors/capacitors-for-snubbering-resonant-circuits-pfc/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32652A3334J000%22%7D",
+      "manufacturer": "TDK",
+      "revision": "在线",
+      "locator": "型号行",
+      "scope": "额定、容量及陡沿"
+    },
+    {
+      "title": "High pulse MMKP technology",
+      "url": "https://www.tdk-electronics.tdk.com/en/374108/tech-library/articles/products-technologies/products-technologies/high-pulse-strength-and-current-capability-in-a-compact-design/1312010",
+      "manufacturer": "TDK",
+      "revision": "2015",
+      "locator": "Technical article",
+      "scope": "电极及端接差别"
+    },
+    {
+      "title": "Film general technical information",
+      "url": "https://www.tdk-electronics.tdk.com/download/530754/76160cdb800cf40be24ef767fe5082bb/pdf-generaltechnicalinformation.pdf",
+      "manufacturer": "TDK",
+      "revision": "在线",
+      "locator": "Pulse / dielectric",
+      "scope": "损耗及材料边界"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "峰值电流单位",
+      "reason": "原厂在线目录列标题与量级不一致；未引入峰值电流数，需以对应PDF的单位为准。"
+    }
+  ],
+  "preserved": "现有 cap-parts.mjs PP谐振、脉冲、损耗及谐波；cap-drawing.mjs 原交互局部剖面及原 cap-math.mjs slope loss harmonics z；保留已有 GLB、照片/剖面、GIF、计算与实验入口，不改源码。"
+}

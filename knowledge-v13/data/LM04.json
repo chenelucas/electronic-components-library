@@ -1,0 +1,228 @@
+{
+  "id": "LM04",
+  "question": "工字芯电感为何在外部存在回磁路？",
+  "lead": "工字芯的上下法兰与中柱形成低磁阻局部路径，但两法兰之间没有完整的外侧闭合磁芯；部分回磁通通过空气，因而会产生漏磁。",
+  "confusion": "径向工字结构不是封闭罐形、磁屏蔽或模压一体结构；热缩管主要保护/绝缘，不能视为铁氧体磁屏蔽。",
+  "applications": [
+    {
+      "title": "小功率Buck",
+      "role": "径向储能电感"
+    },
+    {
+      "title": "电源滤波",
+      "role": "抑制电流高频成分"
+    },
+    {
+      "title": "辅源与线束滤波",
+      "role": "在空间允许时形成独立扼流元件"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/LM04-structure.svg",
+      "kind": "structure",
+      "title": "工字芯电感为何在外部存在回磁路？",
+      "caption": "中柱磁通与空气回磁线；无外部屏蔽类型的定性结构。",
+      "sourceRefs": [
+        "https://www.we-online.com/components/products/datasheet/7447720047.pdf",
+        "https://www.murata.com/en-global/products/inductor/power/overview/feature/power"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/LM04-detail.svg",
+      "kind": "characteristic",
+      "title": "电感量/DC电流（关系示意）",
+      "caption": "独立定性示意；无原厂数值刻度或拟合。查看列出的原厂资料了解适用条件。",
+      "sourceRefs": [
+        "https://www.we-online.com/components/products/datasheet/7447720047.pdf",
+        "https://www.murata.com/en-global/products/inductor/power/overview/feature/power"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "典型两根径向引脚；起绕标记仅示绕线方向。",
+    "packages": "绕线工字型、标准裸/热缩管保护型。",
+    "note": "实际产品是否外加磁屏蔽须核对。"
+  },
+  "principle": [
+    {
+      "title": "工字磁路",
+      "body": "主磁通穿过中柱后，从法兰边缘经空气回到另一端；漏磁在元件附近形成磁场。"
+    },
+    {
+      "title": "绕组位置",
+      "body": "绕组围绕细中柱，法兰限制轴向位移。线径、匝数和绝缘决定通流与电容。"
+    },
+    {
+      "title": "开放磁路代价",
+      "body": "磁路中的空气磁阻可帮助抵抗饱和但降低有效磁导；近旁金属/敏感线路可能受漏磁和涡流影响。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "L",
+      "name": "电感量",
+      "unit": "nH/µH",
+      "meaning": "在规定小信号及磁偏置下的储能/端口感量。",
+      "conditions": "原厂指定频率、激励电平、直流偏置。",
+      "factors": "绕组匝数、总磁阻、材料及频率。",
+      "reading": "注明测量条件与容差，可结合偏置曲线。",
+      "pitfall": "标称零偏电感不能当作带负载全温电感。"
+    },
+    {
+      "symbol": "Isat",
+      "name": "饱和电流",
+      "unit": "A",
+      "meaning": "在规定磁偏下电感下降至定义比例时的DC电流。",
+      "conditions": "厂家以10%、20%、30%等定义，温度另有说明。",
+      "factors": "材料、磁路、气隙和初始感量。",
+      "reading": "确认下降比例和曲线温度。",
+      "pitfall": "不是最大连续热电流。"
+    },
+    {
+      "symbol": "IR/Irms",
+      "name": "额定温升电流",
+      "unit": "A",
+      "meaning": "在厂家规定条件产生指定温升的电流。",
+      "conditions": "环境、安装、允许温升、电流波形。",
+      "factors": "绕组/芯体损耗、端接散热。",
+      "reading": "查额定条件、温度降额和气流。",
+      "pitfall": "与Isat不应互相替代。"
+    },
+    {
+      "symbol": "DCR",
+      "name": "直流电阻",
+      "unit": "Ω/mΩ",
+      "meaning": "绕组及端电极的直流串联阻值。",
+      "conditions": "指定温度、无高频激励。",
+      "factors": "铜/导体材质、长度、截面及端接。",
+      "reading": "查最大值，不混用典型值；热态通常更大。",
+      "pitfall": "不代表交流等效损耗或磁芯损耗。"
+    },
+    {
+      "symbol": "SRF",
+      "name": "自谐振频率",
+      "unit": "MHz/GHz",
+      "meaning": "绕组电感与寄生电容产生共振的频率。",
+      "conditions": "原厂小信号、夹具及安装条件。",
+      "factors": "匝间/层间电容、端电极、电感量。",
+      "reading": "先分清SRF频率是典型还是保证最小值。",
+      "pitfall": "额定SRF不是电感可无限保持感性的频率。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "电感量/DC电流",
+      "reading": "原厂规定10%和30%感量下降处的不同Isat；横轴偏置电流、纵轴感量变化；不能把两数字直接与他厂不同条件对比。",
+      "limit": "20°C基准、实际型号/安装条件；温升电流分别给。",
+      "source": "https://www.we-online.com/components/products/datasheet/7447720047.pdf",
+      "locator": "p.1 Electrical Properties；后续曲线"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "开放工字磁芯",
+      "屏蔽绕线电感"
+    ],
+    "rows": [
+      [
+        "磁路",
+        "空气回路明显",
+        "另有闭合磁性路径"
+      ],
+      [
+        "外耦合",
+        "一般更明显",
+        "通常更小，仍非零"
+      ],
+      [
+        "装配",
+        "径向插件常见",
+        "贴片或插件都有"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "周围敏感电路出现耦合",
+      "location": "法兰外空气磁场",
+      "cause": "开放回磁路径的漏磁耦合"
+    },
+    {
+      "phenomenon": "线圈开路",
+      "location": "引脚与漆包线连接",
+      "cause": "机械振动或过热损伤接点"
+    }
+  ],
+  "models": [
+    {
+      "part": "7447720047",
+      "manufacturer": "Würth Elektronik",
+      "package": "WE-TI 8095径向插件",
+      "revision": "002.000，2026-02-09",
+      "source": "https://www.we-online.com/components/products/datasheet/7447720047.pdf",
+      "locator": "p.1",
+      "specs": [
+        {
+          "symbol": "L",
+          "value": "4.7 µH ±20%",
+          "kind": "额定/容差",
+          "conditions": "100 kHz/5 mA",
+          "locator": "Electrical Properties"
+        },
+        {
+          "symbol": "IR",
+          "value": "4.5 A",
+          "kind": "最大",
+          "conditions": "ΔT=40 K",
+          "locator": "同表"
+        },
+        {
+          "symbol": "Isat",
+          "value": "7.2 A",
+          "kind": "典型",
+          "conditions": "感量下降10%",
+          "locator": "同表"
+        },
+        {
+          "symbol": "RDC",
+          "value": "30 mΩ",
+          "kind": "最大",
+          "conditions": "20°C",
+          "locator": "同表"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "WE-TI 7447720047规格书",
+      "url": "https://www.we-online.com/components/products/datasheet/7447720047.pdf",
+      "manufacturer": "Würth Elektronik",
+      "revision": "002.000，2026-02-09",
+      "locator": "p.1 及特性页",
+      "scope": "真实外观与电气额定；分类为径向绕线"
+    },
+    {
+      "title": "电源线电感结构和选型特征",
+      "url": "https://www.murata.com/en-global/products/inductor/power/overview/feature/power",
+      "manufacturer": "Murata",
+      "revision": "原厂技术页",
+      "locator": "Wire wound / Multilayer",
+      "scope": "储能结构及偏置影响"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实结构/图片",
+      "reason": "没有取得可复用真实内部图像授权，提供原厂链接与独立定性结构图。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

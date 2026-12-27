@@ -1,0 +1,251 @@
+{
+  "id": "EX32",
+  "question": "无源石英晶体为何有串联和并联两个谐振点？",
+  "lead": "石英的压电效应把电场和机械应变耦合。晶片在机械固有频率附近产生强响应，电气动支路呈现串联共振；电极静电电容与动支路相互作用又形成反谐振高阻点。",
+  "confusion": "石英晶体自身不会持续输出时钟，必须由外部有源振荡环维持。厂家标称频率可能按指定负载电容定义，不必等于固有fs或空载反谐振fp。",
+  "applications": [
+    {
+      "title": "MCU系统时钟",
+      "role": "作为振荡电路的高稳定谐振元件。"
+    },
+    {
+      "title": "通信及接口时钟",
+      "role": "在指定负载下稳定频率基准。"
+    },
+    {
+      "title": "实时钟",
+      "role": "低频晶体提供定时基准。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX32-structure.svg",
+      "kind": "structure",
+      "title": "无源石英晶体为何有串联和并联两个谐振点？",
+      "caption": "无源晶片结构和RLC等效模型一一说明；四端封装外形不表示四电极。",
+      "sourceRefs": [
+        "https://www.epsondevice.com/crystal/en/techinfo/column/crystal-unit/",
+        "https://www.epsondevice.com/crystal/en/product-search/crystal-unit.html?model=FA-238"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX32-detail.svg",
+      "kind": "characteristic",
+      "title": "串联谐振与反谐振",
+      "caption": "近谐振定性阻抗曲线，不是原厂型号图。",
+      "sourceRefs": [
+        "https://www.epsondevice.com/crystal/en/techinfo/column/crystal-unit/",
+        "https://www.epsondevice.com/crystal/en/product-search/crystal-unit.html?model=FA-238"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "2个有源电极；四焊盘封装常含外壳/地或空端，依图纸。",
+    "packages": "金属罐、SMD陶瓷封装、音叉型。",
+    "note": "必须区分晶体（无源）与有源振荡器。"
+  },
+  "principle": [
+    {
+      "title": "压电谐振",
+      "body": "交变电场激励机械振动，机械形变反过来产生电荷；切型、振动模式和尺寸决定频率。"
+    },
+    {
+      "title": "近谐振等效",
+      "body": "Rm、Lm、Cm组成动支路；C0表示电极静电电容。串联共振使动支路低阻，fp附近支路电纳彼此抵消。"
+    },
+    {
+      "title": "外部负载",
+      "body": "实际并联式振荡器工作在定义负载电容条件，PCB与芯片输入也贡献寄生电容。驱动过强可能改变频率及寿命。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "f0",
+      "name": "标称频率",
+      "unit": "MHz/kHz",
+      "meaning": "原厂定义工作点频率。",
+      "conditions": "谐振方式、负载、电源、温度、输出条件。",
+      "factors": "压电材料、切型、结构和振荡器电路。",
+      "reading": "选型先看工作频率和定义。",
+      "pitfall": "裸谐振频率与完整时钟输出并非同一参数。"
+    },
+    {
+      "symbol": "CL",
+      "name": "负载电容",
+      "unit": "pF",
+      "meaning": "原厂规定使晶体达到指定频率的等效负载。",
+      "conditions": "并联型和指定振荡模式。",
+      "factors": "芯片输入、外部电容和寄生。",
+      "reading": "匹配标称频率对应CL。",
+      "pitfall": "不是晶体C0。"
+    },
+    {
+      "symbol": "ESR",
+      "name": "等效串联电阻",
+      "unit": "Ω",
+      "meaning": "机械振动损耗在电路中的映射。",
+      "conditions": "规定谐振点与驱动级。",
+      "factors": "晶片与封装、模式、温度。",
+      "reading": "应区分最大额定与典型。",
+      "pitfall": "不是直流导通电阻。"
+    },
+    {
+      "symbol": "DL",
+      "name": "驱动等级",
+      "unit": "µW",
+      "meaning": "晶片允许的交流激励功率。",
+      "conditions": "具体振荡模式和条件。",
+      "factors": "压电应变与机械损耗。",
+      "reading": "查看原厂限制。",
+      "pitfall": "不是振荡芯片电源功耗。"
+    },
+    {
+      "symbol": "Δf/f0",
+      "name": "频率偏差与温度稳定度",
+      "unit": "ppm/%",
+      "meaning": "相对参考频率误差或随温度漂移。",
+      "conditions": "参考温度、温区、电压和负载；注意是否含初始误差。",
+      "factors": "切型、温度、补偿与老化。",
+      "reading": "初始、温漂、电源、负载、老化分项读。",
+      "pitfall": "典型频率不意味着总误差在某一项容差内。"
+    },
+    {
+      "symbol": "fage",
+      "name": "老化漂移",
+      "unit": "ppm/%",
+      "meaning": "指定时间和环境内相对初始频率变化。",
+      "conditions": "参考温度和持续时间。",
+      "factors": "材料、内部应力、污染、封装。",
+      "reading": "与初始误差、温漂区分。",
+      "pitfall": "首年不代表每年相同线性漂移。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "等效电路与谐振",
+      "reading": "原厂图解释动支路和频率附近的导纳关系。",
+      "limit": "等效参数和频率间距依型号、模式。",
+      "source": "https://www.epsondevice.com/crystal/en/techinfo/column/crystal-unit/",
+      "locator": "Fig.5 Equivalent circuit, Fig.6 Admittance locus"
+    },
+    {
+      "title": "型号负载与频偏",
+      "reading": "FA-238型号表给出负载电容、频率和电阻。",
+      "limit": "温区及容差随完整料号变化。",
+      "source": "https://www.epsondevice.com/crystal/en/product-search/crystal-unit.html?model=FA-238",
+      "locator": "Parametric search；Q22FA23801885"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "石英晶体",
+      "有源晶振"
+    ],
+    "rows": [
+      [
+        "基本构成",
+        "无源压电晶片",
+        "晶片+有源电路"
+      ],
+      [
+        "端口",
+        "电极，可能附地",
+        "VCC/GND/OUT/控制"
+      ],
+      [
+        "输出",
+        "不单独输出时钟",
+        "输出指定时钟信号"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "不起振",
+      "location": "外部振荡环和晶片",
+      "cause": "环路增益、负载、损耗或机械损伤"
+    },
+    {
+      "phenomenon": "频率偏移",
+      "location": "晶片负载",
+      "cause": "寄生、温度和老化"
+    },
+    {
+      "phenomenon": "频率偶发变化",
+      "location": "激励/振动模式",
+      "cause": "不适当驱动或环境应力"
+    }
+  ],
+  "models": [
+    {
+      "part": "Q22FA23801885 (FA-238)",
+      "manufacturer": "Epson",
+      "package": "3.2×2.5×0.7mm",
+      "revision": "原厂型号参数表",
+      "source": "https://www.epsondevice.com/crystal/en/product-search/crystal-unit.html?model=FA-238",
+      "locator": "Q22FA23801885",
+      "specs": [
+        {
+          "symbol": "f0",
+          "value": "24 MHz",
+          "kind": "标称",
+          "conditions": "该完整型号",
+          "locator": "型号表"
+        },
+        {
+          "symbol": "CL",
+          "value": "12 pF",
+          "kind": "公称",
+          "conditions": "对应负载",
+          "locator": "型号表"
+        },
+        {
+          "symbol": "ESR",
+          "value": "60 Ω",
+          "kind": "原厂列值",
+          "conditions": "需详查完整规格书条件",
+          "locator": "型号表"
+        },
+        {
+          "symbol": "T",
+          "value": "−30…+80℃",
+          "kind": "工作区间",
+          "conditions": "该型号",
+          "locator": "型号表"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "石英晶体原理",
+      "url": "https://www.epsondevice.com/crystal/en/techinfo/column/crystal-unit/",
+      "manufacturer": "Epson",
+      "revision": "原厂技术资料",
+      "locator": "Fig.5–6, load capacitance",
+      "scope": "等效和负载影响"
+    },
+    {
+      "title": "FA-238产品参数索引",
+      "url": "https://www.epsondevice.com/crystal/en/product-search/crystal-unit.html?model=FA-238",
+      "manufacturer": "Epson",
+      "revision": "原厂型号表",
+      "locator": "Q22FA23801885",
+      "scope": "实际产品列值"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "型号实际曲线",
+      "reason": "未取得该料号原厂阻抗、温度曲线与驱动级完整条件。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

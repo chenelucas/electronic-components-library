@@ -1,0 +1,232 @@
+{
+  "id": "CF01",
+  "question": "PET 薄膜结构和介质损耗怎样影响耦合及滤波用途？",
+  "lead": "PET聚酯薄膜介电常数较高，金属化制成紧凑电容；相比PP通常有较高介质损耗和不同温度响应，适合一般耦合及滤波。",
+  "confusion": "薄膜材料并非完整额定：同为MKT也可能有不同端接、电极厚度和交流应力边界。",
+  "applications": [
+    {
+      "title": "模拟信号耦合",
+      "role": "隔断直流、传递信号"
+    },
+    {
+      "title": "辅助电源普通滤波",
+      "role": "用稳定容量缓冲较低负荷"
+    },
+    {
+      "title": "定时和非苛刻整形支路",
+      "role": "结合温漂和损耗要求"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/CF01-pet-loss.svg",
+      "kind": "structure",
+      "title": "PET卷芯与材料损耗差别",
+      "caption": "左为错边卷芯；右表示典型材料损耗侧重，无数值刻度，不是同频温的实测曲线。",
+      "sourceRefs": [
+        "https://www.tdk-electronics.tdk.com/download/530754/76160cdb800cf40be24ef767fe5082bb/pdf-generaltechnicalinformation.pdf",
+        "https://www.tdk-electronics.tdk.com/inf/20/20/db/fc_2009/B32520_529.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两端，无极性",
+    "packages": "径向盒式、包封或某些叠层结构",
+    "note": "MKT为金属化PET技术标识，不是安全类别。"
+  },
+  "principle": [
+    {
+      "title": "结构",
+      "body": "在聚酯薄膜沉积薄金属层，卷绕或叠层，端面喷金接引脚，介质与电极承担不同工作。"
+    },
+    {
+      "title": "损耗",
+      "body": "PET较高介电常数利于容量密度，但频率、温度相关的损耗使大纹波下发热表现与PP不同。"
+    },
+    {
+      "title": "边界",
+      "body": "高谐振电流或重复脉冲必须核对明确允许AC、脉冲与热限，不能按材料名称判断。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "C / tol",
+      "name": "容量/允差",
+      "unit": "µF/%",
+      "meaning": "储荷量及初始偏差",
+      "conditions": "参考温频与小信号",
+      "factors": "膜材料、层数、温度",
+      "reading": "读取工作点允差与频温特性",
+      "pitfall": "标称不代表所有温度"
+    },
+    {
+      "symbol": "tanδ",
+      "name": "损耗因数",
+      "unit": "—",
+      "meaning": "交流介质及等效损耗",
+      "conditions": "频率、温度",
+      "factors": "材料及电极",
+      "reading": "同条件对比",
+      "pitfall": "不同频率不可直接互比"
+    },
+    {
+      "symbol": "VR / VAC",
+      "name": "直流/交流额定",
+      "unit": "V",
+      "meaning": "绝缘及交流热限",
+      "conditions": "波形频率和温度",
+      "factors": "膜厚、端接及热路径",
+      "reading": "分别查额定和降额",
+      "pitfall": "VDC不是VAC许可"
+    },
+    {
+      "symbol": "dV/dt",
+      "name": "允许陡沿",
+      "unit": "V/µs",
+      "meaning": "快速脉冲端接应力",
+      "conditions": "规定重复率、波形及幅度",
+      "factors": "膜电极、端接",
+      "reading": "仅使用明确给出的额定",
+      "pitfall": "不等同连续RMS电流"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "频率与温度",
+      "reading": "材料级损耗差异参考通用技术资料。",
+      "limit": "定性趋势不替代具体型号数据。",
+      "source": "https://www.tdk-electronics.tdk.com/download/530754/76160cdb800cf40be24ef767fe5082bb/pdf-generaltechnicalinformation.pdf",
+      "locator": "Film characteristics"
+    },
+    {
+      "title": "额定及温度",
+      "reading": "B32520–529系列列出额定及降额边界。",
+      "limit": "最高温度不等于全额电压适用。",
+      "source": "https://www.tdk-electronics.tdk.com/inf/20/20/db/fc_2009/B32520_529.pdf",
+      "locator": "Technical data / derating"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "介质",
+      "典型特性",
+      "用途侧重"
+    ],
+    "rows": [
+      [
+        "PET",
+        "容量密度常较好",
+        "普通滤波耦合"
+      ],
+      [
+        "PP",
+        "介质损耗常较低",
+        "谐振脉冲"
+      ],
+      [
+        "PPS",
+        "稳定和贴片应用",
+        "小信号滤波"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "容量衰减",
+      "location": "金属化或介质",
+      "cause": "湿热、电极退化"
+    },
+    {
+      "phenomenon": "端接过热",
+      "location": "喷金/引脚",
+      "cause": "重复大电流或接触异常"
+    },
+    {
+      "phenomenon": "介质击穿",
+      "location": "薄膜层",
+      "cause": "过压、脉冲或高温"
+    }
+  ],
+  "models": [
+    {
+      "part": "B32529C1104K289",
+      "manufacturer": "TDK",
+      "package": "MKT径向盒式，间距5 mm",
+      "revision": "原厂在线目录",
+      "source": "https://www.tdk-electronics.tdk.com/en/3191792/products/product-catalog/film-capacitors/capacitors-for-rfi-filtering-smoothing-general-purpose/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32529C1104%2A%22%7D",
+      "locator": "具体订货码表",
+      "specs": [
+        {
+          "symbol": "C",
+          "value": "0.1 µF ±10%",
+          "kind": "型号规格",
+          "conditions": "K容差码",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "VR",
+          "value": "100 V DC",
+          "kind": "额定",
+          "conditions": "温度及波形按系列",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "Tmax",
+          "value": "125°C",
+          "kind": "规格上限",
+          "conditions": "需核对温度降额",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "THB",
+          "value": "40°C / 93%RH / VR DC / 1000 h",
+          "kind": "规定试验条件",
+          "conditions": "型号目录",
+          "locator": "型号行"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "B32529C1104K289/189",
+      "url": "https://www.tdk-electronics.tdk.com/en/3191792/products/product-catalog/film-capacitors/capacitors-for-rfi-filtering-smoothing-general-purpose/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32529C1104%2A%22%7D",
+      "manufacturer": "TDK",
+      "revision": "在线",
+      "locator": "型号行",
+      "scope": "真实额定及材料"
+    },
+    {
+      "title": "B32520–B32529 MKT",
+      "url": "https://www.tdk-electronics.tdk.com/inf/20/20/db/fc_2009/B32520_529.pdf",
+      "manufacturer": "TDK",
+      "revision": "在线系列",
+      "locator": "Technical data",
+      "scope": "损耗及工作条件"
+    },
+    {
+      "title": "Film general technical information",
+      "url": "https://www.tdk-electronics.tdk.com/download/530754/76160cdb800cf40be24ef767fe5082bb/pdf-generaltechnicalinformation.pdf",
+      "manufacturer": "TDK",
+      "revision": "在线",
+      "locator": "Film characteristics",
+      "scope": "PET与PP区别"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "具体频温逐点数据",
+      "reason": "保留原专项损耗曲线；新增图无数值刻度，不声称实际测量。"
+    }
+  ],
+  "preserved": "现有 cap-parts.mjs PET材料损耗与脉冲说明；cap-drawing.mjs 原交互局部剖面及原 cap-math.mjs loss slope z；保留已有 GLB、照片/剖面、GIF、计算与实验入口，不改源码。"
+}

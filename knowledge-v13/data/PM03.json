@@ -1,0 +1,242 @@
+{
+  "id": "PM03",
+  "question": "同步Buck芯片开通和续流怎样经过内外器件？",
+  "lead": "同步Buck由上管与下管交替把SW接VIN或GND；外部电感维持电流，输出电容承担纹波；高边导通增加磁能，下边续流时电感继续供负载。",
+  "confusion": "异步Buck用二极管续流；同步Buck采用低边开关，也可能节能模式退出连续电流。",
+  "applications": [
+    {
+      "title": "辅助源12V至5V",
+      "role": "降压给数字控制"
+    },
+    {
+      "title": "板载MCU电源",
+      "role": "高效低压供电"
+    },
+    {
+      "title": "数字/模拟前级",
+      "role": "稳压分支"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/PM03-structure.svg",
+      "kind": "structure",
+      "title": "同步Buck芯片开通和续流怎样经过内外器件？",
+      "caption": "橙色高边导通与绿色低边续流共享L/OUT。两路不同时间，不同时导通。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/tps62130.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/PM03-characteristic.svg",
+      "kind": "characteristic",
+      "title": "同步Buck的开关节点和电感续流",
+      "caption": "高边开通时SW高、电感电流增；低边续流时SW低、电感电流减。图示CCM，不代表轻载PFM、DCM或负电流情形。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/tps62130.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "VIN/PVIN、SW、PGND、FB、EN、PG等；TPS62130内部同步开关，L/C外接。",
+    "packages": "VQFN-16(RGT)",
+    "note": "芯片开关峰值电流与输出额定不同；功率地/模拟地依型号。"
+  },
+  "principle": [
+    {
+      "title": "能量传输",
+      "body": "高边导通、低边关断，VIN→上管→SW→L→OUT，磁能与负载获得能量。"
+    },
+    {
+      "title": "续流",
+      "body": "上管关断、低边导通（死区二极管可能先导），正向电感电流由GND经低边到SW再至OUT。"
+    },
+    {
+      "title": "反馈",
+      "body": "FB监测输出并调整脉冲；电感和输出电容滤除开关电压形成近直流。"
+    },
+    {
+      "title": "轻载模式",
+      "body": "PFM/节能或强制PWM各有纹波、通流和效率取舍，不能假定所有模式都CCM。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VIN / VOUT",
+      "name": "输入/输出工作范围",
+      "unit": "V",
+      "meaning": "转换器允许输入及可调输出边界",
+      "conditions": "工作、启动、绝对极限分开",
+      "factors": "功率器件耐压及控制器",
+      "reading": "核最低启动与最大推荐",
+      "pitfall": "不以绝对最大作为常用电压"
+    },
+    {
+      "symbol": "I_SW / IOUT",
+      "name": "开关限流及负载电流",
+      "unit": "A",
+      "meaning": "内部峰值开关保护值与输出平均负载不是同一个量",
+      "conditions": "电路拓扑、VIN/VOUT、温度",
+      "factors": "电感纹波/效率/热",
+      "reading": "找转换器效率、限流曲线及模式",
+      "pitfall": "不可等同开关电流和输出额定"
+    },
+    {
+      "symbol": "fSW",
+      "name": "开关频率",
+      "unit": "Hz",
+      "meaning": "每秒功率级开关循环次数",
+      "conditions": "工作模式/同步/负载",
+      "factors": "振荡器、最小脉宽、节能模式",
+      "reading": "查固定频率与PFM条件",
+      "pitfall": "PFM不一定定频"
+    },
+    {
+      "symbol": "VFB",
+      "name": "反馈参考",
+      "unit": "V",
+      "meaning": "误差比较器/调节目标参考值",
+      "conditions": "调节范围与温度",
+      "factors": "参考精度、外部网络",
+      "reading": "读固定或可调模式",
+      "pitfall": "不是直接输出电压"
+    },
+    {
+      "symbol": "Mode",
+      "name": "轻载工作模式",
+      "unit": "PWM/PFM",
+      "meaning": "脉冲间隔/同步回流选择",
+      "conditions": "负载、模式引脚",
+      "factors": "控制策略及电感电流",
+      "reading": "查节能/强制PWM定义",
+      "pitfall": "轻载未必持续负电流"
+    },
+    {
+      "symbol": "UVLO / TSD",
+      "name": "欠压/过热保护",
+      "unit": "V/°C",
+      "meaning": "输入或芯片温度边界保护",
+      "conditions": "状态定义与温度",
+      "factors": "电源及芯片热",
+      "reading": "查迟滞、恢复",
+      "pitfall": "保护不代表稳压范围"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "工作与节能模式",
+      "reading": "功能框图和应用电路标出内置开关以及外部L/C。",
+      "limit": "模式、负载和实际波形依芯片。",
+      "source": "https://www.ti.com/lit/ds/symlink/tps62130.pdf",
+      "locator": "p1，Detailed Description"
+    },
+    {
+      "title": "输入范围和欠压",
+      "reading": "电气表明确VIN以及UVLO下降阈值。",
+      "limit": "绝对极限与启动、正常范围分别核。",
+      "source": "https://www.ti.com/lit/ds/symlink/tps62130.pdf",
+      "locator": "p5 Electrical Characteristics"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "同步Buck",
+        "上下MOS交替",
+        "续流低边沟道/体结",
+        "效率高，需防直通"
+      ],
+      [
+        "异步Buck",
+        "上开关+二极管",
+        "二极管续流",
+        "简单但压降"
+      ],
+      [
+        "LDO",
+        "线性串联",
+        "无高频磁件",
+        "效率由压差与热"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "SW尖峰",
+      "location": "功率开关回路",
+      "cause": "寄生电感和换流"
+    },
+    {
+      "phenomenon": "反馈不稳",
+      "location": "L/C和反馈节点",
+      "cause": "容值/布局或控制环不符"
+    },
+    {
+      "phenomenon": "电感或芯片过热",
+      "location": "磁件/开关",
+      "cause": "峰值、RMS或热边界超限"
+    }
+  ],
+  "models": [
+    {
+      "part": "TPS62130RGTR",
+      "manufacturer": "Texas Instruments",
+      "package": "VQFN-16(RGT)",
+      "revision": "Rev.F",
+      "source": "https://www.ti.com/lit/ds/symlink/tps62130.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "VIN",
+          "value": "3–17 V",
+          "kind": "工作范围",
+          "conditions": "TPS62130",
+          "locator": "p5"
+        },
+        {
+          "symbol": "IOUT",
+          "value": "3 A",
+          "kind": "额定输出",
+          "conditions": "实际热/输入输出条件",
+          "locator": "p1"
+        },
+        {
+          "symbol": "UVLO",
+          "value": "2.6 / 2.7 / 2.8 V",
+          "kind": "最小/典型/最大",
+          "conditions": "下降输入，PWM模式",
+          "locator": "p5"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "TPS62130RGTR原厂规格资料",
+      "url": "https://www.ti.com/lit/ds/symlink/tps62130.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.F",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

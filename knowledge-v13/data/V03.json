@@ -1,0 +1,290 @@
+{
+  "id": "V03",
+  "question": "隔离信号如何越过屏障，驱动功率来自何处？",
+  "lead": "隔离驱动器传递控制状态，不把输入侧电源直接送到输出栅极。输出侧用本地 VDD/VSS 提供门极充放电能量，并以功率管源极或发射极为参考。",
+  "confusion": "普通数字隔离器只恢复逻辑；非隔离驱动器没有跨绝缘屏障。带隔离电源的集成方案另含能量传递通道。",
+  "applications": [
+    {
+      "title": "储能逆变器 IGBT/SiC 半桥",
+      "role": "控制地与功率开关本地参考隔开"
+    },
+    {
+      "title": "DAB 高压/低压各桥",
+      "role": "使独立开关域接收PWM"
+    },
+    {
+      "title": "高频工业电源",
+      "role": "伴随高共模斜率的栅极控制"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/V03-structure.svg",
+      "kind": "structure",
+      "title": "屏障两侧的逻辑与供电边界",
+      "caption": "蓝色为输入/隔离后逻辑；橙色为本地栅极充电电流，绿色为本地回流。B通道独立浮地；外部供电不是跨屏障信号搬运。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/ucc21520.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/V03-characteristic.svg",
+      "kind": "characteristic",
+      "title": "传播延时与输出侧 UVLO",
+      "caption": "同一次PWM在接收域经过传播延时；输出本地供电跌落到UVLO条件时，即使输入高也禁止驱动。时序为定性、不代表数值延迟。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/ucc21520.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "输入 VCCI/GND/IN/EN或DIS；输出侧各VDDA/VSSA/OUTA和VDDB/VSSB/OUTB。型号例UCC21520DWR双通道。",
+    "packages": "宽体SOIC-16及其他经认证封装",
+    "note": "两输出域可各自浮地；芯片内部隔离等级不自动等于整机等级。"
+  },
+  "principle": [
+    {
+      "title": "1. 输入编码与隔离",
+      "body": "输入逻辑与滤波由VCCI/GND供给，编码器把状态转为跨屏障的信号。电容、磁耦或光耦是不同实现；隔离屏障不应形成直流连接。"
+    },
+    {
+      "title": "2. 输出恢复和本地供电",
+      "body": "输出侧接收、译码由独立VDDA/VSSA供电，输出上拉/下拉器件为栅极充放电。另一通道同理且可参考不同VSS。"
+    },
+    {
+      "title": "3. 电流路径",
+      "body": "开通时本地去耦电容→上拉→OUT→外部门阻→栅极/源（发射极）→VSS；关断时栅电荷经OUT下拉回VSS。不能把逻辑输入地当功率回流。"
+    },
+    {
+      "title": "4. UVLO与默认态",
+      "body": "输入与输出供电分别监测；任一域欠压时，原厂定义输出默认安全态。禁用、DESAT、软关断、米勒钳位是否存在按具体芯片确认，不是隔离必备。"
+    },
+    {
+      "title": "5. CMTI与延时",
+      "body": "开关节点相对另一侧地快速跃迁，共模位移电流可能扰动接收机。CMTI表明指定状态和共模斜率下信号正确，传播延时/失配影响桥臂时序。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VISO / VIOWM",
+      "name": "耐压与工作隔离电压",
+      "unit": "V RMS",
+      "meaning": "短时耐压与连续隔离工作额定不同",
+      "conditions": "UL1577试验时长/工作波形/绝缘认证",
+      "factors": "材料、厚度、污染、温度、封装距离",
+      "reading": "同时查持续工作、瞬态、浪涌和绝缘等级",
+      "pitfall": "不得把5.7kV耐压当长期工作电压"
+    },
+    {
+      "symbol": "CMTI",
+      "name": "共模瞬态抗扰度",
+      "unit": "kV/µs",
+      "meaning": "输入地与输出地快速变化时逻辑不误翻转的能力",
+      "conditions": "共模幅度、正/负斜率、状态与供电",
+      "factors": "屏障寄生电容、接收器、布局",
+      "reading": "对照高、低输入状态和min值",
+      "pitfall": "不能代替绝缘认证或抗EMI整机保证"
+    },
+    {
+      "symbol": "IOS / IOK",
+      "name": "峰值拉/灌电流",
+      "unit": "A",
+      "meaning": "本地输出级对栅电容短时充/放电的能力",
+      "conditions": "指定VDDA、短时峰值、测试负载",
+      "factors": "输出阻抗、供电、门阻、温度",
+      "reading": "同时参考上拉/下拉输出阻抗和栅极电荷",
+      "pitfall": "峰值不等于连续供电电流"
+    },
+    {
+      "symbol": "tPD / tPWD / tDM",
+      "name": "传播延时、脉宽失真、通道失配",
+      "unit": "ns",
+      "meaning": "输入跨阈到输出跨阈间隔及其差异",
+      "conditions": "输入斜率、供电、温度及负载条件",
+      "factors": "隔离编码接收链及输出级",
+      "reading": "按最大延时和失配，而不是仅典型值判断时序",
+      "pitfall": "同一型号不同规格版本可能有变化"
+    },
+    {
+      "symbol": "VUVLO",
+      "name": "欠压锁定阈值",
+      "unit": "V",
+      "meaning": "本地供电落于未能保证驱动的区间时锁定输出",
+      "conditions": "上升/下降阈值及供电域",
+      "factors": "电源容差、纹波与栅极脉冲",
+      "reading": "查各域门槛、迟滞和恢复延迟",
+      "pitfall": "欠压锁定不等于漏极过流保护"
+    },
+    {
+      "symbol": "DESAT / ASC / CLAMP",
+      "name": "保护及辅助输出功能",
+      "unit": "功能/时间",
+      "meaning": "去饱和检测、主动短路与米勒钳位等仅存在于对应型号",
+      "conditions": "型号具体引脚和状态机",
+      "factors": "故障判据、偏置及驱动端",
+      "reading": "依据内部功能表阅读默认输出",
+      "pitfall": "未标明保护不能当作具备"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "逻辑时序与共模抗扰",
+      "reading": "§6.10分别规定上升/下降传播延时、脉宽失真和两通道失配，并定义高低状态CMTI。",
+      "limit": "规定共模幅度与Tj下测得；不代表任意载荷和切换状态。",
+      "source": "https://www.ti.com/lit/ds/symlink/ucc21520.pdf",
+      "locator": "p9 §6.10"
+    },
+    {
+      "title": "绝缘寿命",
+      "reading": "Fig.6-1在给定温度和频率下展示电压与寿命关系；高持续电场加速绝缘寿命消耗。",
+      "limit": "统计推估不等于整机安全寿命，认证、结构、环境独立。",
+      "source": "https://www.ti.com/lit/ds/symlink/ucc21520.pdf",
+      "locator": "p10 Fig.6-1"
+    },
+    {
+      "title": "输入与输出域供电",
+      "reading": "根据功能框图定位输入编码、隔离器和输出级；输出侧UVLO与供电独立。",
+      "limit": "驱动电源是否隔离及两通道间工作电压需单独核对。",
+      "source": "https://www.ti.com/lit/ds/symlink/ucc21520.pdf",
+      "locator": "p18 §8.2；p8 §6.9"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "隔离栅驱动",
+        "传信号+本地驱动",
+        "有隔离屏障，输出域供能",
+        "CMTI、隔离额定、峰值电流"
+      ],
+      [
+        "数字隔离器",
+        "跨屏障恢复逻辑",
+        "输出仅逻辑，不是功率驱动级",
+        "驱动能力/默认态"
+      ],
+      [
+        "高低边非隔离驱动",
+        "电平移位、浮动参考",
+        "自举常用；没有安全隔离屏障",
+        "浮动额定、负瞬变"
+      ],
+      [
+        "隔离驱动+隔离供电",
+        "独立的信号和能量通道",
+        "具体方案可整合但需各自核定",
+        "两通道绝缘和电源能力"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "误开通",
+      "location": "接收端/门输出",
+      "cause": "共模快速变化或门回路寄生耦合造成状态干扰"
+    },
+    {
+      "phenomenon": "门压低且功率管发热",
+      "location": "输出供电/UVLO",
+      "cause": "本地电源跌落导致不完全开通或反复锁定"
+    },
+    {
+      "phenomenon": "门极纹波/时序不一致",
+      "location": "驱动回流和通道传播路径",
+      "cause": "错误并接参考地、延时失配、负载差异"
+    },
+    {
+      "phenomenon": "隔离击穿",
+      "location": "屏障/封装/PCB",
+      "cause": "连续电压或浪涌超界、外部爬电距离不足"
+    }
+  ],
+  "models": [
+    {
+      "part": "UCC21520DWR",
+      "manufacturer": "Texas Instruments",
+      "package": "DW宽体SOIC-16",
+      "revision": "SLUSCJ9F，Rev.F，2024-11",
+      "source": "https://www.ti.com/lit/ds/symlink/ucc21520.pdf",
+      "locator": "p1、p4、p9 §6.10；订货附录",
+      "specs": [
+        {
+          "symbol": "I_SOURCE / I_SINK",
+          "value": "4 A / 6 A",
+          "kind": "峰值典型指标",
+          "conditions": "p1特性，非连续输出",
+          "locator": "p1"
+        },
+        {
+          "symbol": "VISO",
+          "value": "5.7 kV RMS",
+          "kind": "指定短时耐压",
+          "conditions": "UL1577，1分钟",
+          "locator": "p1"
+        },
+        {
+          "symbol": "|CM_H| / |CM_L|",
+          "value": "125 V/ns",
+          "kind": "最小值",
+          "conditions": "VCM=1500 V，状态高/低",
+          "locator": "p9 §6.10"
+        },
+        {
+          "symbol": "tPDHL / tPDLH",
+          "value": "26 / 33 / 45 ns",
+          "kind": "最小/典型/最大",
+          "conditions": "VCCI=3.3/5V、VDDA/B=12V、COUT=0pF、Tj −40…150°C",
+          "locator": "p9 §6.10"
+        },
+        {
+          "symbol": "VDD",
+          "value": "最高25 V",
+          "kind": "工作范围上限",
+          "conditions": "各输出侧供电",
+          "locator": "p1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "UCC21520 / UCC21520A 双通道隔离驱动规格书",
+      "url": "https://www.ti.com/lit/ds/symlink/ucc21520.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "SLUSCJ9F，Rev.F，2024-11",
+      "locator": "pp1,4,8–10,18；p43修订记录",
+      "scope": "原厂端口、驱动、隔离与时序；Rev.F延时典型33ns，旧版19ns不能混作现值"
+    },
+    {
+      "title": "产品及订货信息",
+      "url": "https://www.ti.com/product/UCC21520",
+      "manufacturer": "Texas Instruments",
+      "revision": "网页，随订货状态更新",
+      "locator": "UCC21520DWR",
+      "scope": "具体订购与封装，技术参数以绑定版次规格书为准"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    },
+    {
+      "kind": "隔离介质微观剖面",
+      "reason": "本图独立绘制功能边界；具体电容隔离微结构以原厂公开资料为准。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

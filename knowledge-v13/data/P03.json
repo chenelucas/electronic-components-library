@@ -1,0 +1,271 @@
+{
+  "question": "全桥为什么不用改变电源极性，就能生成 ±Vdc？",
+  "lead": "两个半桥中点 A、B 相减构成桥端电压。相反桥臂开关组合提供正/负压，同侧提供零状态；电流相位与开关命令共同决定真实导通者。",
+  "confusion": "桥压为零不代表电流为零；死区期间可能由二极管续流。任何一只桥臂的上下管同时开通形成母线直通。",
+  "applications": [
+    {
+      "title": "单相逆变",
+      "role": "输出正/负桥电压"
+    },
+    {
+      "title": "隔离 DC/DC",
+      "role": "高压桥臂激励变压器"
+    },
+    {
+      "title": "电机/工业电源",
+      "role": "四象限电流需结合反并二极管"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/P03-structure.svg",
+      "kind": "structure",
+      "title": "全桥 IGBT：差模桥压与两类零状态",
+      "caption": "左图橙色正电流 A→B 时的 QAH、QBL 受控导通；反向电流路径不按命令武断判定。右图列四个理想有源状态。",
+      "sourceRefs": [
+        "https://www.infineon.com/assets/row/public/documents/24/49/infineon-f4-150r17me4-b11-datasheet-en.pdf",
+        "https://www.infineon.com/assets/row/public/documents/60/42/infineon-an2011-05-igbt-modules-explanation-applicationnotes-en.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "P/N 直流母线、A/B 交流桥端、四组独立 G/Eaux；部分模块带 NTC。",
+    "packages": "全桥一体模块如 F4-150R17ME4_B11 EconoDUAL 3。",
+    "note": "正负输出节点与门极端均以原厂内接线图校对。"
+  },
+  "id": "P03",
+  "principle": [
+    {
+      "title": "正电压状态",
+      "body": "左上Q_AH、右下Q_BL开启；当电流A→B时 P→Q_AH→A→负载→B→Q_BL→N，VA−VB为正。"
+    },
+    {
+      "title": "负电压状态",
+      "body": "左下Q_AL、右上Q_BH开启；负载电压为负，当电流B→A时P→Q_BH→B→负载→A→Q_AL→N。"
+    },
+    {
+      "title": "零电压状态",
+      "body": "两上或两下开关同时开启，不同桥臂中点接近同一母线。感性电流可能经其中IGBT与另一反向二极管闭合；不是负载电流立即为零。"
+    },
+    {
+      "title": "死区与能量回送",
+      "body": "四开关暂关闭或换流时，电感电流按方向进入反并联支路；例如A→B仍存在时N→A下二极管→负载→B上二极管→P，能量回母线。"
+    },
+    {
+      "title": "驱动约束",
+      "body": "任何同桥臂上下管同时开通都是直通；桥间相位或PWM取决于控制，不等于四个开关可任意组合。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VCES",
+      "name": "单位置集射阻断",
+      "unit": "V",
+      "meaning": "每开关承受母线电压和瞬态。",
+      "conditions": "按单管额定及开关条件读表。",
+      "factors": "直流链路及寄生。",
+      "reading": "按单管额定及开关条件读表。",
+      "pitfall": "全桥四管不产生4倍阻断能力。"
+    },
+    {
+      "symbol": "ICDC",
+      "name": "每位置连续电流",
+      "unit": "A",
+      "meaning": "指定壳温下该开关允许通流。",
+      "conditions": "同温度条件读取连续电流。",
+      "factors": "四管负载与Rth、端子。",
+      "reading": "同温度条件读取连续电流。",
+      "pitfall": "不能把两对开关的电流相加作负载额定。"
+    },
+    {
+      "symbol": "VCE(sat) / VF",
+      "name": "通态及反向二极管压降",
+      "unit": "V",
+      "meaning": "差模输出通路通常串联两个受控或续流元件。",
+      "conditions": "分别用IGBT或二极管表。",
+      "factors": "实际电流方向、门压、温度。",
+      "reading": "分别用IGBT或二极管表。",
+      "pitfall": "零电压状态仍可能有通态损失。"
+    },
+    {
+      "symbol": "LsCE",
+      "name": "模块杂散电感",
+      "unit": "nH",
+      "meaning": "模块内瞬态电流通路的电感。",
+      "conditions": "区分模块自身与系统总电感。",
+      "factors": "开关中点、母线布局、外接电容。",
+      "reading": "区分模块自身与系统总电感。",
+      "pitfall": "四管集成并非无寄生。"
+    },
+    {
+      "symbol": "Eon / Eoff",
+      "name": "开关边沿能量",
+      "unit": "mJ",
+      "meaning": "单IGBT在特定半桥换流条件的损耗。",
+      "conditions": "读同一测试条件与图。",
+      "factors": "电流、温度、外部RG、对侧二极管。",
+      "reading": "读同一测试条件与图。",
+      "pitfall": "全桥总热与每个开关的换流时序有关。"
+    },
+    {
+      "symbol": "VISOL / Rth",
+      "name": "隔离与热阻",
+      "unit": "kV / K/W",
+      "meaning": "对底板绝缘与芯片到散热面的传热。",
+      "conditions": "明确p.3绝缘试验和后续热参数口径。",
+      "factors": "陶瓷、环境、四位置热耦合。",
+      "reading": "明确p.3绝缘试验和后续热参数口径。",
+      "pitfall": "隔离底板不能替代电路自身的隔离变压器。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "原厂输出曲线",
+      "reading": "§4含IC对VCE曲线及不同温度、门极电压端点；有正温度系数的工况适于均流但须检查实际电流范围。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-f4-150r17me4-b11-datasheet-en.pdf",
+      "locator": "§4 p.7–9"
+    },
+    {
+      "title": "换流能量曲线",
+      "reading": "同§4显示开关能量随电流或RG变化；带反并联硅二极管的全桥，需按具体边沿条件读数。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-f4-150r17me4-b11-datasheet-en.pdf",
+      "locator": "§4 p.7–9"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "控制节点",
+      "通路",
+      "区别"
+    ],
+    "rows": [
+      [
+        "半桥",
+        "一个中点，两开关",
+        "P/N→中点",
+        "不能独立得到两端差模"
+      ],
+      [
+        "全桥",
+        "两个中点，四开关",
+        "P→一臂→负载→另臂→N",
+        "正/负/零电压"
+      ],
+      [
+        "三相桥",
+        "三个中点，六开关",
+        "多相组合",
+        "三相电机/并网"
+      ],
+      [
+        "单相不控整流桥",
+        "两交流端，无门极",
+        "自然整流",
+        "单向整流"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "A或B输出被母线钳住",
+      "location": "该IGBT及反并联支路",
+      "cause": "某开关短路/驱动粘连"
+    },
+    {
+      "phenomenon": "换相时母线过冲或保险动作",
+      "location": "桥臂二极管、IGBT、端子",
+      "cause": "负载电流续流路径与死区错误，或同桥臂直通"
+    },
+    {
+      "phenomenon": "一对对角管温升比另一对大",
+      "location": "局部芯片和焊接层",
+      "cause": "门驱不同、调制偏差、热界面不均"
+    }
+  ],
+  "models": [
+    {
+      "part": "F4-150R17ME4_B11",
+      "manufacturer": "Infineon",
+      "package": "EconoDUAL 3, PressFIT",
+      "revision": "Rev 1.20, 2025-07-31",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-f4-150r17me4-b11-datasheet-en.pdf",
+      "locator": "§1–2, §5–6",
+      "specs": [
+        {
+          "symbol": "VCES",
+          "value": "1700 V",
+          "kind": "最大额定",
+          "conditions": "Tvj=25℃",
+          "locator": "§1–2, §5–6"
+        },
+        {
+          "symbol": "ICDC",
+          "value": "150 A",
+          "kind": "额定",
+          "conditions": "TC=100℃,Tvjmax=175℃",
+          "locator": "§1–2, §5–6"
+        },
+        {
+          "symbol": "LsCE",
+          "value": "26 nH",
+          "kind": "典型值",
+          "conditions": "模块内部，Table 2",
+          "locator": "§1–2, §5–6"
+        },
+        {
+          "symbol": "VISOL",
+          "value": "3.4 kV RMS",
+          "kind": "试验值",
+          "conditions": "50Hz，1min；NTC同样列示",
+          "locator": "§1–2, §5–6"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "F4-150R17ME4_B11 datasheet",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-f4-150r17me4-b11-datasheet-en.pdf",
+      "manufacturer": "Infineon",
+      "revision": "1.20 2025-07-31",
+      "locator": "§1–6",
+      "scope": "隔离、开关参数、真实内接线/机械图"
+    },
+    {
+      "title": "Industrial IGBT modules technical information",
+      "url": "https://www.infineon.com/assets/row/public/documents/60/42/infineon-an2011-05-igbt-modules-explanation-applicationnotes-en.pdf",
+      "manufacturer": "Infineon",
+      "revision": "AN2011-05 V1.2, 2015-11",
+      "locator": "p.7 nomenclature",
+      "scope": "F4、FF、FS的区别及模块额定读法"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "原资料边界",
+      "reason": "缺少可合法转载的型号真实裸片及爆炸图；使用原厂电路图和机械图。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "实际热耦合矩阵、对角管动态均流与外部母线参数未公开。"
+    }
+  ],
+  "preserved": "保留原 ID、关联、原始资料、数据及功能；仅补充 V1.3 图解与阅读入口。",
+  "related": [
+    "I03",
+    "P01",
+    "P02",
+    "P04",
+    "P07",
+    "A02",
+    "A03"
+  ]
+}

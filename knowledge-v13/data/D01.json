@@ -1,0 +1,304 @@
+{
+  "id": "D01",
+  "question": "PN结与漂移区分别在导通与阻断时做什么？",
+  "lead": "正向PN注入降低势垒，漂移区可被电导调制；反向耗尽区扩展承压。这一载流子储存机制既帮助导通，也造成恢复时间。",
+  "confusion": "普通PN与快恢复PN（D02）：同为注入型，但后者优化寿命，减小储存与恢复。",
+  "applications": [
+    {
+      "title": "工频桥",
+      "role": "交流整流"
+    },
+    {
+      "title": "继电器线圈",
+      "role": "低重复频率续流"
+    },
+    {
+      "title": "低频直流",
+      "role": "反接隔离"
+    }
+  ],
+  "principle": [
+    {
+      "title": "正向",
+      "body": "PN结注入电子与空穴，正向电流 A→K；漂移层储存少子。"
+    },
+    {
+      "title": "反向",
+      "body": "耗尽区扩展，轻掺杂漂移区承担反压。反偏前已注入电荷必须抽取或复合。"
+    },
+    {
+      "title": "何时不能用",
+      "body": "型号未列trr/Qrr时，不应假定高频换流可忽略恢复。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/D01-pn.svg",
+      "kind": "structure",
+      "title": "正向注入与反向耗尽",
+      "caption": "同一方向示意，电荷点只是定性说明；非真实截面。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/88503/1n4001.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "preserved": "延用已核对原厂参数、型号与参考资料；旧数据、图片资源、锚点与原功能均保留。",
+  "appearance": {
+    "pins": "A（阳极）、K（阴极），轴向封装色环一般标记K；以封装图为准。",
+    "packages": "DO-41/DO-204AL、DO-201AD、SMA/SMB等；大电流器件也有螺栓和桥式封装。",
+    "note": "同尺寸外观不能识别标准恢复或快速恢复工艺。"
+  },
+  "parameters": [
+    {
+      "symbol": "VRRM",
+      "name": "重复峰值反向电压（Repetitive peak reverse voltage）",
+      "unit": "V",
+      "meaning": "反复反向偏置时允许承受的峰值电压。",
+      "conditions": "TA=25°C，除另列条件",
+      "factors": "反向偏置、温度、终端电场及瞬态过冲",
+      "reading": "1N4007见p.1，VRRM=1000 V。",
+      "pitfall": "标称耐压不是可反复工作的雪崩电压；不等于一次性耐压。"
+    },
+    {
+      "symbol": "IF(AV)",
+      "name": "平均正向电流（Average forward current）",
+      "unit": "A",
+      "meaning": "规定热条件和波形下的长期平均正向电流能力。",
+      "conditions": "TA=75°C；引线长度9.5 mm",
+      "factors": "脉冲占空、波形、热阻、壳温或环境温度",
+      "reading": "p.1以环境温度75°C、规定引线长度为基准；图1是温度降额。",
+      "pitfall": "同额定平均电流并不意味着相同峰值、RMS或封装散热条件。"
+    },
+    {
+      "symbol": "IF(RMS)",
+      "name": "均方根正向电流（RMS forward current）",
+      "unit": "A",
+      "meaning": "与封装导体电阻损耗和发热相关的有效电流限制。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "占空比、脉冲峰值、互连能力和热条件",
+      "reading": "此型号规格书不单列IF(RMS)；实际脉冲电流与热限制需单独评估。",
+      "pitfall": "不能用IF(AV)替代；缺数据也不代表不限制。"
+    },
+    {
+      "symbol": "IFSM",
+      "name": "非重复峰值浪涌正向电流（Non-repetitive surge forward current）",
+      "unit": "A",
+      "meaning": "规定单次浪涌波形与持续时间下的承受能力。",
+      "conditions": "8.3 ms单半正弦、叠加额定负载",
+      "factors": "初始结温、脉宽、波形、热容、重复间隔",
+      "reading": "p.1为8.3 ms单半正弦叠加额定负载，另列1 ms方波，波形不能混用。",
+      "pitfall": "不是长期或每周期重复的峰值电流额定值。"
+    },
+    {
+      "symbol": "VF",
+      "name": "正向压降（Forward voltage）",
+      "unit": "V",
+      "meaning": "指定电流和温度时的端子导通压降，与损耗和热有关。",
+      "conditions": "IF=1 A；TA=25°C",
+      "factors": "载流机制、温度、正向电流、串联电阻",
+      "reading": "p.2的1 A最大值与p.3图4典型曲线用途不同。",
+      "pitfall": "不能把摘要中某个小电流典型值当成满负载保证值。"
+    },
+    {
+      "symbol": "IR",
+      "name": "反向漏电流（Reverse leakage current）",
+      "unit": "µA / mA",
+      "meaning": "反向阻断下非理想漏电流，影响静态损耗与热稳定性。",
+      "conditions": "额定直流反压；TA=25/125°C",
+      "factors": "反向电压、结温、势垒、表面和边缘工艺",
+      "reading": "p.2分别列TA 25/125°C额定直流反压下保证上限。",
+      "pitfall": "高温漏电可能远高于常温；不能取常温典型值代表最坏工况。"
+    },
+    {
+      "symbol": "trr",
+      "name": "反向恢复时间（Reverse recovery time）",
+      "unit": "ns",
+      "meaning": "指定正向导通换至反偏后，电流达到规定恢复终点的时间。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "换流斜率、电流、电压、温度、测试终点和器件工艺",
+      "reading": "该规格书没有trr值；标准恢复不能当作快恢复使用。",
+      "pitfall": "不同起始和终点、不同温度的纳秒值不可直接排序。"
+    },
+    {
+      "symbol": "Qrr",
+      "name": "反向恢复电荷（Reverse recovery charge）",
+      "unit": "nC / µC",
+      "meaning": "规定反向恢复电流波形所对应的电荷；结电容分量与少数载流子分量可能同时存在。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "先前正向电流、二极管结温、换流速度及测试定义",
+      "reading": "该型号未给Qrr；实际高频应用需向厂家获取。",
+      "pitfall": "不能只看trr判断实际换流应力；若电容电荷已含在测量定义，不可重复计入。"
+    },
+    {
+      "symbol": "Cj",
+      "name": "结电容（Junction capacitance）",
+      "unit": "pF",
+      "meaning": "结区或势垒储存电场电荷造成的电压相关电容。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "反偏、测试频率和扰动幅度、芯片面积",
+      "reading": "p.3图6：典型25°C、1 MHz、50 mVpp。",
+      "pitfall": "它是依偏置变化的微分电容，不能用单点值代替整个换流过程。"
+    },
+    {
+      "symbol": "Tj",
+      "name": "结温（Junction temperature）",
+      "unit": "°C",
+      "meaning": "半导体有源区内部温度，影响允许电流与电气参数。",
+      "conditions": "绝对最大值表",
+      "factors": "环境、冷却、导通与换流损耗、互连热路径",
+      "reading": "p.1：结温-50至150°C；图1说明实际允许平均电流随环境温度降额。",
+      "pitfall": "封装表面温度、环境温度与芯片结温不相同。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "环境温度降额与浪涌",
+      "reading": "图1：平均电流随环境温度下降而提高；图2、3分别针对脉冲次数及方波浪涌，不能外推稳态额定。",
+      "limit": "典型曲线不是极限保证；按标注工况使用。",
+      "source": "https://www.vishay.com/docs/88503/1n4001.pdf",
+      "locator": "p.2图1–2；p.3图3"
+    },
+    {
+      "title": "正向I–V",
+      "reading": "图4以正向压降为横轴，正向电流为纵轴，Tj=25°C、300 µs、1%占空；典型曲线仅供估计。",
+      "limit": "典型曲线不是极限保证；按标注工况使用。",
+      "source": "https://www.vishay.com/docs/88503/1n4001.pdf",
+      "locator": "p.3图4"
+    },
+    {
+      "title": "高温漏电和结电容",
+      "reading": "图5以反向电压占峰值反压比例为横轴，漏电随温度显著增大；图6以反偏为横轴，典型结电容降低。",
+      "limit": "典型曲线不是极限保证；按标注工况使用。",
+      "source": "https://www.vishay.com/docs/88503/1n4001.pdf",
+      "locator": "p.3图5–6"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "器件类型",
+      "内部载流机制",
+      "主要优势",
+      "选型限制"
+    ],
+    "rows": [
+      [
+        "普通功率PN/PIN",
+        "注入型少数载流子",
+        "工频、低频、浪涌参数明确",
+        "通常恢复较慢"
+      ],
+      [
+        "快恢复PN",
+        "寿命/复合特性优化",
+        "更适合开关换流",
+        "VF、Qrr、温度折衷"
+      ],
+      [
+        "Si肖特基",
+        "金属-半导体多数载流子",
+        "低压低VF、少子恢复弱",
+        "高温漏电、耐压折衷"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "整流管短路或击穿",
+      "location": "VRRM、结温",
+      "cause": "反压过冲超过器件额定或边缘终端能力"
+    },
+    {
+      "phenomenon": "高温漏电增加、焊点或芯片损伤",
+      "location": "IR、IF(AV)、IFSM、Tj",
+      "cause": "工作热状态超限或反复浪涌造成局部发热"
+    },
+    {
+      "phenomenon": "高频桥臂过热和尖峰",
+      "location": "trr、Qrr、Irrm",
+      "cause": "慢恢复电荷叠加对侧开通及回路寄生"
+    }
+  ],
+  "models": [
+    {
+      "part": "1N4007",
+      "manufacturer": "Vishay",
+      "package": "DO-204AL（DO-41）",
+      "revision": "Doc 88503，29-Apr-2020",
+      "source": "https://www.vishay.com/docs/88503/1n4001.pdf",
+      "locator": "p.1绝对最大；p.2电气特性；p.3曲线",
+      "specs": [
+        {
+          "symbol": "VRRM",
+          "value": "1000 V",
+          "kind": "额定最大",
+          "conditions": "TA=25°C，除另列条件",
+          "locator": "p.1绝对最大；p.2电气特性；p.3曲线"
+        },
+        {
+          "symbol": "IF(AV)",
+          "value": "1 A",
+          "kind": "额定最大",
+          "conditions": "TA=75°C；引线长度9.5 mm",
+          "locator": "p.1绝对最大；p.2电气特性；p.3曲线"
+        },
+        {
+          "symbol": "IFSM",
+          "value": "30 A",
+          "kind": "额定最大",
+          "conditions": "8.3 ms单半正弦、叠加额定负载",
+          "locator": "p.1绝对最大；p.2电气特性；p.3曲线"
+        },
+        {
+          "symbol": "VF",
+          "value": "1.1 V",
+          "kind": "最大保证",
+          "conditions": "IF=1 A；TA=25°C",
+          "locator": "p.1绝对最大；p.2电气特性；p.3曲线"
+        },
+        {
+          "symbol": "IR",
+          "value": "5 µA / 50 µA",
+          "kind": "最大保证",
+          "conditions": "额定直流反压；TA=25/125°C",
+          "locator": "p.1绝对最大；p.2电气特性；p.3曲线"
+        },
+        {
+          "symbol": "Tj",
+          "value": "−50…150°C",
+          "kind": "额定范围",
+          "conditions": "绝对最大值表",
+          "locator": "p.1绝对最大；p.2电气特性；p.3曲线"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "1N4001–1N4007 General Purpose Plastic Rectifier",
+      "url": "https://www.vishay.com/docs/88503/1n4001.pdf",
+      "manufacturer": "Vishay",
+      "revision": "Doc 88503，29-Apr-2020",
+      "locator": "p.1–4",
+      "scope": "额定值、特性曲线、封装。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "未公开/待补",
+      "reason": "未获1N4007获许可的芯片内部剖面/真实内部3D"
+    },
+    {
+      "kind": "未公开/待补",
+      "reason": "未公布trr、Qrr及同测量条件的Irrm"
+    },
+    {
+      "kind": "未公开/待补",
+      "reason": "未给出IF(RMS)独立额定；不能补成零或推算保证值"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "id": "IF01",
+  "question": "RS-232为何不能把串口直接接到MCU的UART？",
+  "lead": "RS-232收发器把MCU侧非反相逻辑电平转换为线缆侧单端、相对于信号地的正负电压；典型UART TX高电平空闲时线端为负电压，接收器再转换回逻辑。",
+  "confusion": "RS-232描述电气层，UART表示异步序列格式；TX和RX不应当既无电平转换又直接接到正负线电压。",
+  "applications": [
+    {
+      "title": "设备调试",
+      "role": "连接PC串口与嵌入式控制板"
+    },
+    {
+      "title": "仪表通讯",
+      "role": "旧工业仪器点对点"
+    },
+    {
+      "title": "系统维修",
+      "role": "独立有线维护接口"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/IF01-main.svg",
+      "kind": "structure",
+      "title": "UART与RS-232：双极性和逻辑反转",
+      "caption": "上下时序只表示极性反转及空闲，不画绝对幅值和转换边沿时间。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/max3232e.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "逻辑端DIN/ROUT、线端DOUT/RIN，电荷泵电容脚C1/C2、V+/V−、VCC/GND。",
+    "packages": "SOIC、TSSOP、QFN等；DB9是接口连接器不是芯片封装",
+    "note": "DTE/DCE决定连接器收发定义；串口连接器并不保证符合RS-232电平。"
+  },
+  "principle": [
+    {
+      "title": "发送",
+      "body": "单电源集成电荷泵产生正负驱动电压，线路驱动器将TTL/CMOS高低逻辑反相后驱动单端线缆。"
+    },
+    {
+      "title": "接收",
+      "body": "线端阈值与迟滞电路识别双极性电压，逻辑侧恢复数字序列。"
+    },
+    {
+      "title": "电气边界",
+      "body": "RS-232点到点以信号地为参考，不是差分或隔离接口；线缆电容、地电位与保护决定实际距离。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VCC",
+      "name": "逻辑供电",
+      "unit": "V",
+      "meaning": "收发器正常工作的电源",
+      "conditions": "推荐工作条件",
+      "factors": "电荷泵与逻辑阈值",
+      "reading": "核对3.3/5V输入容限",
+      "pitfall": "线端最大耐压可直接加到逻辑脚"
+    },
+    {
+      "symbol": "Data rate",
+      "name": "数据速率",
+      "unit": "bit/s",
+      "meaning": "规定条件下逻辑传输速率",
+      "conditions": "负载电容与电阻等",
+      "factors": "压摆率、线缆",
+      "reading": "按数据表负载条件选",
+      "pitfall": "UART设高波特率接口就必然行"
+    },
+    {
+      "symbol": "VO",
+      "name": "线路输出幅值",
+      "unit": "V",
+      "meaning": "线缆端正负驱动电平",
+      "conditions": "规定负载",
+      "factors": "电荷泵与负载",
+      "reading": "读正/负最小值",
+      "pitfall": "稳态电压等于VCC"
+    },
+    {
+      "symbol": "Slew rate",
+      "name": "输出压摆率",
+      "unit": "V/µs",
+      "meaning": "转换速度和EMI的约束",
+      "conditions": "线路电容",
+      "factors": "驱动器与线缆",
+      "reading": "兼顾标准、速度和干扰",
+      "pitfall": "无限增快边沿最优"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "TTL与线端时序",
+      "reading": "UART逻辑空闲高，标准线端空闲为mark负电压；收发器两次反转后逻辑一致。",
+      "limit": "特定接收阈值需从手册核对，不从示意电平定量。",
+      "source": "https://www.ti.com/lit/ds/symlink/max3232e.pdf",
+      "locator": "Functional Block Diagram / Electrical Characteristics"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "接口",
+      "电气",
+      "连接"
+    ],
+    "rows": [
+      [
+        "UART逻辑",
+        "单端CMOS/TTL",
+        "板内"
+      ],
+      [
+        "RS-232",
+        "单端双极性",
+        "点对点"
+      ],
+      [
+        "RS-485",
+        "差分",
+        "多节点、终端"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "串口乱码或IO损伤",
+      "location": "线路端",
+      "cause": "正负电平直连逻辑"
+    },
+    {
+      "phenomenon": "数据互不响应",
+      "location": "连接器",
+      "cause": "DTE/DCE、TX RX接错或无参考地"
+    },
+    {
+      "phenomenon": "长线误码",
+      "location": "驱动和线缆",
+      "cause": "电容、地差、速率超限"
+    }
+  ],
+  "models": [
+    {
+      "part": "MAX3232ECD",
+      "manufacturer": "Texas Instruments",
+      "package": "SOIC-16",
+      "revision": "Rev.E（符号链接可更新）",
+      "source": "https://www.ti.com/lit/ds/symlink/max3232e.pdf",
+      "locator": "p.1 Features / Device Information",
+      "specs": [
+        {
+          "symbol": "VCC",
+          "value": "3–5.5 V",
+          "kind": "规定工作范围",
+          "conditions": "MAX3232E",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Data rate",
+          "value": "250 kbit/s",
+          "kind": "最高额定",
+          "conditions": "规定负载",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Channels",
+          "value": "2司机+2接收",
+          "kind": "原厂功能",
+          "conditions": "该型号",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "MAX3232E data sheet",
+      "url": "https://www.ti.com/lit/ds/symlink/max3232e.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.E",
+      "locator": "p.1/功能框图",
+      "scope": "线路驱动、接收、电荷泵"
+    },
+    {
+      "title": "MAX3232ECD订货页",
+      "url": "https://www.ti.com/product/zh-tw/MAX3232E/part-details/MAX3232ECD",
+      "manufacturer": "Texas Instruments",
+      "revision": "在线",
+      "locator": "Package",
+      "scope": "SOIC16 exact料号"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实内部芯片图",
+      "reason": "未取得许可；电荷泵和时序采用独立功能示意"
+    }
+  ],
+  "preserved": "沿用原 data/IF01.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

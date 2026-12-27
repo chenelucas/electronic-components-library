@@ -1,0 +1,242 @@
+{
+  "id": "PM04",
+  "question": "Boost关断后为什么可能仍有VIN到OUT的路径？",
+  "lead": "低边开关导通时电感储能，关断后SW抬高，电感与输入经整流通路一起给输出供能。传统Boost的整流器或同步管体二极管在关机时仍可能形成直通，除非明确有完全断开结构。",
+  "confusion": "Buck降低输入电压；Boost主要提高输出。同步整流不自动实现关断隔离。",
+  "applications": [
+    {
+      "title": "电池辅助升压",
+      "role": "低输入获得较高电源"
+    },
+    {
+      "title": "光伏前级",
+      "role": "升压至较高母线"
+    },
+    {
+      "title": "负载脉冲供电",
+      "role": "按芯片限流及储能选型"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/PM04-structure.svg",
+      "kind": "structure",
+      "title": "Boost关断后为什么可能仍有VIN到OUT的路径？",
+      "caption": "低边ON为橙色、OFF释能为绿色。关断输入直通可能经上方整流路径；不是所有芯片都带隔离开关。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/tps61088.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/PM04-characteristic.svg",
+      "kind": "characteristic",
+      "title": "Boost储能与释放时序",
+      "caption": "低边开通时电感增流，整流通路阻断；低边关断SW升高，电感与输入给输出电容和负载。经典CCM定性时序，非芯片实测。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/tps61088.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "VIN、SW、VOUT、FB/COMP、EN、PGND、BOOT/ILIM。",
+    "packages": "VQFN-20(RHL)",
+    "note": "TPS61088内置同步开关；原厂功能图判断关机隔离能力，不假设所有Boost相同。"
+  },
+  "principle": [
+    {
+      "title": "储能",
+      "body": "低边开关闭合，VIN→外L→SW→低边→GND；整流通路关闭，输出电容暂供负载。"
+    },
+    {
+      "title": "释能",
+      "body": "低边关断，SW升至输出附近；VIN和L经整流器或同步通路给OUT与负载。"
+    },
+    {
+      "title": "关机",
+      "body": "普通Boost的上方整流二极管或同步MOS体结可在VOUT低于输入时正向导通；若要求关断，需产品明确的隔离开关。"
+    },
+    {
+      "title": "反馈及保护",
+      "body": "FB决定脉冲，电感电流检测和限流保护；峰值开关额定不是输出电流。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VIN / VOUT",
+      "name": "输入/输出工作范围",
+      "unit": "V",
+      "meaning": "转换器允许输入及可调输出边界",
+      "conditions": "工作、启动、绝对极限分开",
+      "factors": "功率器件耐压及控制器",
+      "reading": "核最低启动与最大推荐",
+      "pitfall": "不以绝对最大作为常用电压"
+    },
+    {
+      "symbol": "I_SW / IOUT",
+      "name": "开关限流及负载电流",
+      "unit": "A",
+      "meaning": "内部峰值开关保护值与输出平均负载不是同一个量",
+      "conditions": "电路拓扑、VIN/VOUT、温度",
+      "factors": "电感纹波/效率/热",
+      "reading": "找转换器效率、限流曲线及模式",
+      "pitfall": "不可等同开关电流和输出额定"
+    },
+    {
+      "symbol": "fSW",
+      "name": "开关频率",
+      "unit": "Hz",
+      "meaning": "每秒功率级开关循环次数",
+      "conditions": "工作模式/同步/负载",
+      "factors": "振荡器、最小脉宽、节能模式",
+      "reading": "查固定频率与PFM条件",
+      "pitfall": "PFM不一定定频"
+    },
+    {
+      "symbol": "VFB",
+      "name": "反馈参考",
+      "unit": "V",
+      "meaning": "误差比较器/调节目标参考值",
+      "conditions": "调节范围与温度",
+      "factors": "参考精度、外部网络",
+      "reading": "读固定或可调模式",
+      "pitfall": "不是直接输出电压"
+    },
+    {
+      "symbol": "OVP",
+      "name": "输出过压保护",
+      "unit": "V",
+      "meaning": "异常输出电压的保护阈值",
+      "conditions": "故障状态和延时",
+      "factors": "控制器、反馈",
+      "reading": "查看失反馈和保护恢复",
+      "pitfall": "非稳定输出额定"
+    },
+    {
+      "symbol": "True disconnect",
+      "name": "关机负载隔离",
+      "unit": "功能",
+      "meaning": "关闭时VIN到OUT是否仍有通路",
+      "conditions": "EN及端压顺序",
+      "factors": "体二极管和独立断开管",
+      "reading": "看功能框图反向和关机条件",
+      "pitfall": "EN低不一定OUT断路"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "升压电路与同步整流",
+      "reading": "结构图中电感外置、主开关和整流开关集成。",
+      "limit": "10A是开关级指标非任意输出负载。",
+      "source": "https://www.ti.com/lit/ds/symlink/tps61088.pdf",
+      "locator": "p1/Functional block diagram"
+    },
+    {
+      "title": "输出过压",
+      "reading": "p1规定13.2 V OVP功能；正常输出仍以推荐范围核对。",
+      "limit": "保护阈值不是工作目标。",
+      "source": "https://www.ti.com/lit/ds/symlink/tps61088.pdf",
+      "locator": "p1 Features"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "Boost",
+        "输入与L串联，低边开关",
+        "关断整流供输出",
+        "默认可能直通"
+      ],
+      [
+        "同步Buck",
+        "SW交替接供电/地",
+        "滤波降压",
+        "非同一路直通"
+      ],
+      [
+        "带真关断Boost",
+        "附加隔离结构",
+        "关机输出隔离",
+        "需看具体产品"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "关机仍有电压",
+      "location": "整流路径",
+      "cause": "输入经二极管或同步体结直通"
+    },
+    {
+      "phenomenon": "电感饱和",
+      "location": "外部L",
+      "cause": "峰值电流超过热/磁能力"
+    },
+    {
+      "phenomenon": "高压尖峰",
+      "location": "SW/整流",
+      "cause": "寄生电感、布局、开关速度"
+    }
+  ],
+  "models": [
+    {
+      "part": "TPS61088RHLR",
+      "manufacturer": "Texas Instruments",
+      "package": "VQFN-20(RHL)",
+      "revision": "Rev.D",
+      "source": "https://www.ti.com/lit/ds/symlink/tps61088.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "VIN",
+          "value": "2.7–12 V",
+          "kind": "工作范围",
+          "conditions": "TPS61088",
+          "locator": "p1"
+        },
+        {
+          "symbol": "开关电阻",
+          "value": "11 mΩ / 13 mΩ",
+          "kind": "典型描述",
+          "conditions": "主开关/同步整流开关",
+          "locator": "p1"
+        },
+        {
+          "symbol": "OVP",
+          "value": "13.2 V",
+          "kind": "保护指标",
+          "conditions": "输出过压保护",
+          "locator": "p1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "TPS61088RHLR原厂规格资料",
+      "url": "https://www.ti.com/lit/ds/symlink/tps61088.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.D",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

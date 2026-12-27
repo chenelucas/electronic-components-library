@@ -1,0 +1,234 @@
+{
+  "id": "EX28",
+  "question": "为什么板间连接器的额定通流不能按触点数简单相乘？",
+  "lead": "板对板功率端子通过刀片、插簧和焊接端子形成跨板的低阻电流路径；接触微点承受电流及压力，多触点分流及散热依实际配对和布板。",
+  "confusion": "机械连接强度、单触点额定、整个多极连接器的连续通流是不同条件。不是所有针脚可按一个额定计算。",
+  "applications": [
+    {
+      "title": "功率板与母线板",
+      "role": "可插拔电力通路。"
+    },
+    {
+      "title": "储能逆变器模块",
+      "role": "连接电气与结构独立的板组件。"
+    },
+    {
+      "title": "服务器电源背板",
+      "role": "兼顾大电流与低压信号的模块化连接。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX28-structure.svg",
+      "kind": "structure",
+      "title": "为什么板间连接器的额定通流不能按触点数简单相乘？",
+      "caption": "剖面简化为两弹片接触一刀片，分流箭头不是特定内部结构复现。",
+      "sourceRefs": [
+        "https://suddendocs.samtec.com/catalog_english/pes.pdf",
+        "https://www.samtec.com/products/mpsc-02-24-02-01-03-l-ra-lc-sd"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX28-detail.svg",
+      "kind": "characteristic",
+      "title": "分流与热降额关系",
+      "caption": "定性概念：不同接触阻值与温升条件，不能用于数值选型。",
+      "sourceRefs": [
+        "https://suddendocs.samtec.com/catalog_english/pes.pdf",
+        "https://www.samtec.com/products/mpsc-02-24-02-01-03-l-ra-lc-sd"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "公刀片/插座弹片配对；可能混合信号、接地和定位针。",
+    "packages": "直插、直角、压接、焊接、锁扣/螺钉固定。",
+    "note": "需匹配配对系列、叠高和PCB占位。"
+  },
+  "principle": [
+    {
+      "title": "弹片接触",
+      "body": "插入刀片后弹性接触区建立压力，真实通流取决于接触微点。"
+    },
+    {
+      "title": "端接路径",
+      "body": "金属刀片、接点、尾部、焊料、PCB焊盘与铜箔均是电流路径。"
+    },
+    {
+      "title": "多极及高频",
+      "body": "并联触点的阻抗不同可能分流不均；相邻热点与高频电流分布影响额定适用性。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "IR",
+      "name": "额定电流",
+      "unit": "A",
+      "meaning": "在厂家规定的端接、环境及允许温升下给出的电流额定。",
+      "conditions": "配对件、导线/PCB、多极加载和环境温度。",
+      "factors": "接触阻值、导体截面、散热条件。",
+      "reading": "确认原厂电流降额及同时加载数量。",
+      "pitfall": "不是无条件可用电流、高频电流或任意多极相加。"
+    },
+    {
+      "symbol": "Rc",
+      "name": "连接电阻",
+      "unit": "mΩ",
+      "meaning": "接触区及端接路径的电阻，依连接和老化状态变化。",
+      "conditions": "规定量测端点及温度。",
+      "factors": "接触压力、氧化、镀层、焊接/压接质量。",
+      "reading": "确认包括哪部分导体和接触。",
+      "pitfall": "不是仅材料体电阻。"
+    },
+    {
+      "symbol": "ΔT",
+      "name": "允许温升",
+      "unit": "K",
+      "meaning": "规定通流条件下热点相对环境温差。",
+      "conditions": "安装、环境、持续时间、多极和线材。",
+      "factors": "接触损耗、PCB散热、气流。",
+      "reading": "查额定和温升曲线的边界。",
+      "pitfall": "环境温度与金属热点温度不一样。"
+    },
+    {
+      "symbol": "N",
+      "name": "功率/信号位置数",
+      "unit": "个",
+      "meaning": "可配对的不同触点数。",
+      "conditions": "定义加载和配对方式。",
+      "factors": "插座结构、间距、热耦合。",
+      "reading": "在料号表确认配置。",
+      "pitfall": "机械位置数不等于同时额定通流数。"
+    },
+    {
+      "symbol": "Vr",
+      "name": "额定电压",
+      "unit": "V",
+      "meaning": "适用于规定环境与配对的电压边界。",
+      "conditions": "AC/DC、间距、污染、标准。",
+      "factors": "绝缘、爬电、电气间隙。",
+      "reading": "核对具体系统标准。",
+      "pitfall": "不是孤立的绝缘试验值。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "双刀片接触与额定",
+      "reading": "Samtec PowerStrip原厂目录表列不同加载数的条件。",
+      "limit": "系列最大值不等于任一配置持续通流。",
+      "source": "https://suddendocs.samtec.com/catalog_english/pes.pdf",
+      "locator": "PowerStrip catalog；rated current table"
+    },
+    {
+      "title": "型号特定数据",
+      "reading": "型号页列信号、功率触点和电压额定。",
+      "limit": "多触点整组温升曲线另需查。",
+      "source": "https://www.samtec.com/products/mpsc-02-24-02-01-03-l-ra-lc-sd",
+      "locator": "Features"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "弹片刀片对插",
+      "螺柱固定"
+    ],
+    "rows": [
+      [
+        "装配",
+        "插配和锁紧",
+        "机械扭矩固定"
+      ],
+      [
+        "通流界面",
+        "弹片/刀片",
+        "压紧金属接触面"
+      ],
+      [
+        "限制",
+        "热、接触磨损、浮动",
+        "力矩、焊盘及压接接触"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "接点局部发热",
+      "location": "弹片和刀片",
+      "cause": "接触压力、污染或镀层损伤"
+    },
+    {
+      "phenomenon": "某一极端子过热",
+      "location": "并联路径或PCB",
+      "cause": "分流不均、焊点/铜箔缩颈"
+    },
+    {
+      "phenomenon": "接触断续",
+      "location": "对接结构",
+      "cause": "插入不足、振动或锁紧失效"
+    }
+  ],
+  "models": [
+    {
+      "part": "MPSC-02-24-02-01-03-L-RA-LC-SD",
+      "manufacturer": "Samtec",
+      "package": "直角PowerStrip/30插座",
+      "revision": "产品页",
+      "source": "https://www.samtec.com/products/mpsc-02-24-02-01-03-l-ra-lc-sd",
+      "locator": "Features；配合件MPTC",
+      "specs": [
+        {
+          "symbol": "Pitch",
+          "value": "5.00 mm",
+          "kind": "公称",
+          "conditions": "功率触点",
+          "locator": "Features"
+        },
+        {
+          "symbol": "Imax",
+          "value": "28 A",
+          "kind": "原厂最大值",
+          "conditions": "每功率刀片；具体加载条件见目录",
+          "locator": "Features"
+        },
+        {
+          "symbol": "Vmax",
+          "value": "250 VAC /353 VDC",
+          "kind": "原厂最大值",
+          "conditions": "配套连接型号",
+          "locator": "Features"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "PowerStrip目录",
+      "url": "https://suddendocs.samtec.com/catalog_english/pes.pdf",
+      "manufacturer": "Samtec",
+      "revision": "原厂目录",
+      "locator": "额定及双刀片说明",
+      "scope": "各加载数和构造"
+    },
+    {
+      "title": "MPSC型号页",
+      "url": "https://www.samtec.com/products/mpsc-02-24-02-01-03-l-ra-lc-sd",
+      "manufacturer": "Samtec",
+      "revision": "原厂产品页面",
+      "locator": "Features",
+      "scope": "代表型号"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "实际降额曲线",
+      "reason": "未复制完整的配对多点温升曲线及工作频率数据。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

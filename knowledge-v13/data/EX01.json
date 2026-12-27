@@ -1,0 +1,236 @@
+{
+  "id": "EX01",
+  "question": "滑臂、轨道和三端接法怎样形成线性或非线性变化？",
+  "lead": "旋钮带滑臂扫过弧形电阻轨，两端总阻值近似固定，滑臂输出位置决定两段阻值；线性、对数与反对数由轨道电阻分布决定，外部负载也能使输出偏离空载曲线。",
+  "confusion": "旋转电位器三端分压与只接两端的可调电阻不同；标称总电阻并不决定旋角输出函数。",
+  "applications": [
+    {
+      "title": "手动反馈",
+      "role": "用户旋钮调节参考"
+    },
+    {
+      "title": "音量控制",
+      "role": "对数特性可选"
+    },
+    {
+      "title": "位置设定",
+      "role": "线性与重复性按需求"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX01-pot-track.svg",
+      "kind": "structure",
+      "title": "滑臂与三种定性响应",
+      "caption": "图为轴端视角，A/B/W是功能端；三条曲线表示空载理想趋势，非型号实测点。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/51060/p11l.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "A/B 为轨道两端，W为滑臂；实际顺时针关系和引脚图看轴端视图。",
+    "packages": "面板/PCB旋转式、单联或多联。",
+    "note": "P11L原版手册列出A/L/F规律及多联样式，脚号不通用。"
+  },
+  "principle": [
+    {
+      "title": "阻轨与滑臂",
+      "body": "A至B之间连续阻体近似固定，W以滑动接点引出该位置电位。"
+    },
+    {
+      "title": "变化规律",
+      "body": "均匀阻轨通常对应线性空载电压比；非均匀轨道可形成对数等规律，方向互换也改变输出走势。"
+    },
+    {
+      "title": "负载和接触",
+      "body": "负载阻抗并联部分阻轨使曲线偏离理想；接触变化、轨道磨损和末端残阻造成误差。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Rt",
+      "name": "总电阻",
+      "unit": "Ω",
+      "meaning": "A/B间电阻",
+      "conditions": "初始条件",
+      "factors": "轨道材料",
+      "reading": "读阻值容差",
+      "pitfall": "不是W输出阻抗"
+    },
+    {
+      "symbol": "Taper",
+      "name": "曲线规律",
+      "unit": "—",
+      "meaning": "旋角与输出比关系",
+      "conditions": "近空载原厂条件",
+      "factors": "轨道分布",
+      "reading": "A线性、L对数、F反对数按P11L定义",
+      "pitfall": "各厂编码未必一致"
+    },
+    {
+      "symbol": "θe",
+      "name": "电气行程",
+      "unit": "°",
+      "meaning": "有效输出变化的角度",
+      "conditions": "从规定观察方向",
+      "factors": "机械结构",
+      "reading": "p.2 270°±10°",
+      "pitfall": "不等于机械旋角"
+    },
+    {
+      "symbol": "Lin",
+      "name": "独立线性度",
+      "unit": "%",
+      "meaning": "实际曲线与理想参考线差值",
+      "conditions": "原厂规定行程及负载",
+      "factors": "接点与轨道",
+      "reading": "p.2、p.11",
+      "pitfall": "不等于总阻值精度"
+    },
+    {
+      "symbol": "P70",
+      "name": "功率",
+      "unit": "W",
+      "meaning": "阻轨总耗散额定",
+      "conditions": "70℃、曲线类型",
+      "factors": "材料与模块",
+      "reading": "线性/非线性不同",
+      "pitfall": "局部滑臂负荷另查"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "Taper 曲线",
+      "reading": "p.2 横轴顺时针旋角百分比、纵轴输出比；辨别A/L/F，p.9建议高阻负载。",
+      "limit": "曲线方向以原厂端口视图为准；有负载不再等同。",
+      "source": "https://www.vishay.com/docs/51060/p11l.pdf",
+      "locator": "p.2,9"
+    },
+    {
+      "title": "独立线性",
+      "reading": "p.11 描述实际曲线偏离及适用电气行程。",
+      "limit": "线性度与总阻值容差分别读。",
+      "source": "https://www.vishay.com/docs/51060/p11l.pdf",
+      "locator": "p.11"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "线性旋钮",
+      "对数旋钮",
+      "多圈微调"
+    ],
+    "rows": [
+      [
+        "输出随位置",
+        "近线性",
+        "按规定对数规律",
+        "小步位移"
+      ],
+      [
+        "用途",
+        "设定",
+        "音量等规律",
+        "校准"
+      ],
+      [
+        "限制",
+        "负载与磨损",
+        "方向和曲线匹配",
+        "回差/滑臂"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "断续噪声",
+      "location": "滑臂",
+      "cause": "接触磨损"
+    },
+    {
+      "phenomenon": "输出非线性",
+      "location": "阻轨/外负载",
+      "cause": "规律不同或负载并联"
+    },
+    {
+      "phenomenon": "端点偏差",
+      "location": "末端接点",
+      "cause": "残余电阻"
+    }
+  ],
+  "models": [
+    {
+      "part": "P11L2FAGOSY00502KA（原厂组合订货示例）",
+      "manufacturer": "Vishay Sfernice",
+      "package": "12.5mm双联面板",
+      "revision": "51060 2026-03-13",
+      "source": "https://www.vishay.com/docs/51060/p11l.pdf",
+      "locator": "p.2,4,9",
+      "specs": [
+        {
+          "symbol": "R",
+          "value": "5 kΩ",
+          "kind": "订货示例",
+          "conditions": "502",
+          "locator": "p.9"
+        },
+        {
+          "symbol": "容差",
+          "value": "±10%",
+          "kind": "档位",
+          "conditions": "K 选购",
+          "locator": "p.9"
+        },
+        {
+          "symbol": "Taper",
+          "value": "A 线性",
+          "kind": "档位",
+          "conditions": "A",
+          "locator": "p.2,9"
+        },
+        {
+          "symbol": "电气行程",
+          "value": "270°±10°",
+          "kind": "规定",
+          "conditions": "标准",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "P70",
+          "value": "0.1 W/模块",
+          "kind": "额定",
+          "conditions": "线性，无额外开关模块条件",
+          "locator": "p.2"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "P11L 旋转电位器",
+      "url": "https://www.vishay.com/docs/51060/p11l.pdf",
+      "manufacturer": "Vishay",
+      "revision": "2026-03-13",
+      "locator": "p.2,4,9,11",
+      "scope": "曲线、行程、订货组合与线性定义。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "内部实拍",
+      "reason": "无对应组合拆解照；图为通用轨道。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 原旋转轨道/滑臂互动；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 pot；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

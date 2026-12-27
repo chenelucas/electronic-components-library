@@ -1,0 +1,227 @@
+{
+  "id": "F03",
+  "question": "GDT由高阻到弧光放电后为何可能续流？",
+  "lead": "平时气隙绝缘；过压电离形成辉光，足够电流时转为低弧压通道。若浪涌结束后的电源仍能维持电离，可能持续通流。",
+  "confusion": "TVS钳位仍处高电压区，GDT折返到较低弧光电压；GDT的DC击穿不等于冲击击穿或熄弧电压。",
+  "applications": [
+    {
+      "title": "通信线",
+      "role": "高能瞬态保护"
+    },
+    {
+      "title": "电源SPD",
+      "role": "泄放浪涌"
+    },
+    {
+      "title": "绝缘配合",
+      "role": "共模浪涌旁路"
+    }
+  ],
+  "principle": [
+    {
+      "title": "预击穿",
+      "body": "气体通常高阻，端间电容小。"
+    },
+    {
+      "title": "辉光与弧光",
+      "body": "局部气体电离产生放电；随着电流增大可进入弧光区，端电压降低。"
+    },
+    {
+      "title": "续流和复位",
+      "body": "外部电源足以维持弧光时GDT不会立即恢复高阻，直流系统尤其关注保持网络条件。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/F03-discharge.svg",
+      "kind": "principle",
+      "title": "两电极气隙与电离弧道",
+      "caption": "两状态为机制示意；精确压力与材料未公开。",
+      "sourceRefs": [
+        "https://www.bourns.com/docs/product-datasheets/2027-xx-sme.pdf#page=1"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两个放电电极，通常无极性方向",
+    "packages": "陶瓷圆柱、引线式、贴片电极",
+    "note": "三电极型另有公共电极，不能按二极形式读取。"
+  },
+  "parameters": [
+    {
+      "symbol": "DC Sparkover",
+      "name": "直流击穿电压",
+      "unit": "V",
+      "meaning": "慢速升压下开始放电的电压",
+      "conditions": "100V/s等规定速率",
+      "factors": "气体、间距、温度",
+      "reading": "查容差",
+      "pitfall": "不是冲击击穿。"
+    },
+    {
+      "symbol": "Impulse Sparkover",
+      "name": "冲击击穿电压",
+      "unit": "V",
+      "meaning": "快速升压到放电起始的峰值",
+      "conditions": "dV/dt",
+      "factors": "电离建立延迟",
+      "reading": "原厂给100和1000V/µs典型",
+      "pitfall": "不同速率不能直接互换。"
+    },
+    {
+      "symbol": "Vglow/Varc",
+      "name": "辉光/弧光电压",
+      "unit": "V",
+      "meaning": "不同电离状态下端电压",
+      "conditions": "指定电流",
+      "factors": "气体及电极",
+      "reading": "10mA和>1A分别查",
+      "pitfall": "不是击穿电压。"
+    },
+    {
+      "symbol": "Iimp",
+      "name": "冲击放电电流",
+      "unit": "A",
+      "meaning": "波形、次数限制下的放电能力",
+      "conditions": "8/20或10/350等",
+      "factors": "电极材料、热累积",
+      "reading": "核具体操作次数",
+      "pitfall": "不能用单次值当重复。"
+    },
+    {
+      "symbol": "Holdover",
+      "name": "保持导通条件",
+      "unit": "V / ms",
+      "meaning": "指定电源网络下放电维持时间",
+      "conditions": "厂商指定网络",
+      "factors": "供电、阻抗、续流",
+      "reading": "查厂商保持时间条件",
+      "pitfall": "不是所有电源都会自行熄弧。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "慢速和快速击穿",
+      "reading": "原厂230V的DC击穿和两种电压上升率的冲击典型值明显不同。",
+      "limit": "典型分布不能当最大保证。",
+      "source": "https://www.bourns.com/docs/product-datasheets/2027-xx-sme.pdf#page=1",
+      "locator": "p.1 Characteristics"
+    },
+    {
+      "title": "放电阶段",
+      "reading": "辉光电压和弧压不同；恢复依外部条件。",
+      "limit": "图未给真实波形或电离转折时间。",
+      "source": "https://www.bourns.com/docs/product-datasheets/2027-xx-sme.pdf#page=1",
+      "locator": "p.1 Characteristics"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "机制或结构",
+      "有利条件",
+      "使用限制"
+    ],
+    "rows": [
+      [
+        "GDT",
+        "气体电离折返",
+        "大浪涌、低电容",
+        "冲击击穿、续流"
+      ],
+      [
+        "MOV",
+        "非线性晶界钳位",
+        "无弧光锁定",
+        "热老化"
+      ],
+      [
+        "SIDACtor",
+        "半导体折返",
+        "精确触发、低导通电压",
+        "维持电流条件"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "持续导通",
+      "location": "气体弧道",
+      "cause": "外部源提供续流"
+    },
+    {
+      "phenomenon": "击穿电压变化或失效",
+      "location": "电极与气隙",
+      "cause": "超过脉冲额定或反复放电老化"
+    }
+  ],
+  "models": [
+    {
+      "part": "2027-23-SM",
+      "manufacturer": "Bourns",
+      "package": "8×6mm 2-electrode SMD",
+      "revision": "2027-xx-SM 原厂数据表",
+      "source": "https://www.bourns.com/docs/product-datasheets/2027-xx-sme.pdf#page=1",
+      "locator": "p.1 Characteristics",
+      "specs": [
+        {
+          "symbol": "DC Sparkover",
+          "value": "230 V ±15%",
+          "kind": "标称/容差",
+          "conditions": "100V/s",
+          "locator": "p.1 Characteristics"
+        },
+        {
+          "symbol": "Impulse Sparkover",
+          "value": "450 / 675 V",
+          "kind": "典型分布值",
+          "conditions": "100 / 1000 V/µs",
+          "locator": "p.1 Characteristics"
+        },
+        {
+          "symbol": "Arc voltage",
+          "value": "约10 V",
+          "kind": "典型",
+          "conditions": "I>1A",
+          "locator": "p.1 Characteristics"
+        },
+        {
+          "symbol": "Capacitance",
+          "value": "<1 pF",
+          "kind": "规定上限",
+          "conditions": "1MHz",
+          "locator": "p.1 Characteristics"
+        },
+        {
+          "symbol": "Impulse discharge",
+          "value": "2500 A",
+          "kind": "额定",
+          "conditions": "8/20µs，至少一次；1000A>10次",
+          "locator": "p.1 Characteristics"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "2027-xx-SM 2 electrode GDT",
+      "url": "https://www.bourns.com/docs/product-datasheets/2027-xx-sme.pdf#page=1",
+      "manufacturer": "Bourns",
+      "revision": "2027-xx-SM 原厂数据表",
+      "locator": "p.1",
+      "scope": "气隙器件定额、保持及击穿条件"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料边界",
+      "reason": "厂商未公开本型号气体配方、电极材料细节，请勿反推。"
+    }
+  ],
+  "preserved": "新增独立资料与原创教学图；不覆盖原数据、3D/图片、实验室、计算或目录ID。"
+}

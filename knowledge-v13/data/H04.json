@@ -1,0 +1,254 @@
+{
+  "id": "H04",
+  "question": "电流互感器的磁芯、原边和负载怎样分工？",
+  "lead": "CT利用变化的原边电流在磁芯内建立磁通；有负载的次级在相反磁势下提供一定比例的交流电流，负载电阻将其转换成电压。",
+  "confusion": "CT不同于罗氏线圈：次级本身是变换电流，正常须有匹配负载；铁芯有磁化误差与饱和风险。不能测恒定直流。",
+  "applications": [
+    {
+      "title": "工频 AC电能与保护",
+      "role": "按额定频率和负载感知交流电流"
+    },
+    {
+      "title": "开关电源电流检测",
+      "role": "高频CT检测脉动交流及保护信号"
+    },
+    {
+      "title": "逆变器交流支路",
+      "role": "隔离监测相电流"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/H04-structure.svg",
+      "kind": "structure",
+      "title": "电流互感器的磁芯、原边和负载怎样分工？",
+      "caption": "原边⊙穿芯，次级绕组及负载形成闭合通路；方向为示意。",
+      "sourceRefs": [
+        "https://www.coilcraft.com/getmedia/2c236066-2181-41e4-b318-e664c14962a3/cst.pdf",
+        "https://www.coilcraft.com/en-us/resources/application-notes/current-sense-transformers-for-switched-mode-power/"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/H04-detail.svg",
+      "kind": "characteristic",
+      "title": "温升电流曲线（关系示意）",
+      "caption": "独立定性示意；无原厂数值刻度或拟合。查看列出的原厂资料了解适用条件。",
+      "sourceRefs": [
+        "https://www.coilcraft.com/getmedia/2c236066-2181-41e4-b318-e664c14962a3/cst.pdf",
+        "https://www.coilcraft.com/en-us/resources/application-notes/current-sense-transformers-for-switched-mode-power/"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "P1/P2（或穿芯1匝）及S1/S2；同名端决定输出极性，原边方向按具体封装。",
+    "packages": "环形穿芯、开合式、板载高频SMT、闭口互感器。",
+    "note": "图中CT带外接负载；次级开路时可引起危险高压。"
+  },
+  "principle": [
+    {
+      "title": "原边",
+      "body": "穿过磁芯窗口的载流导体可构成1匝，磁通随原边电流变化。"
+    },
+    {
+      "title": "次级负载",
+      "body": "感应电流从指定绕组经负载形成闭合回路，并抵消原边磁势，形成稳定比例；负载大小影响电压、相位和饱和。"
+    },
+    {
+      "title": "频率和磁化",
+      "body": "励磁电流、磁芯有限磁导率与分布电容造成幅相误差；DC偏置、低频或开路可能使磁芯饱和或次级高压。"
+    },
+    {
+      "title": "绝缘边界",
+      "body": "电磁耦合不等于任意工作电压绝缘；按器件绝缘类别、主线及安装条件读。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Np:Ns",
+      "name": "绕组匝比",
+      "unit": "—",
+      "meaning": "原副绕组匝数比，表示磁耦合下的电压/电流转换关系。",
+      "conditions": "定义原副绕组、串并联接法及同名端。",
+      "factors": "匝数及配置。",
+      "reading": "查看具体内部接线与各绕组标识。",
+      "pitfall": "不是任意负载下固定输出电压。"
+    },
+    {
+      "symbol": "Lm",
+      "name": "励磁电感",
+      "unit": "µH/mH",
+      "meaning": "主磁通路径对应的感量，反映建立磁通所需电流。",
+      "conditions": "指定绕组、开路/指定连接、频率及偏置。",
+      "factors": "磁材、匝数、气隙。",
+      "reading": "核对测量端口；不同温度和偏置可能变化。",
+      "pitfall": "不是漏感或额定功率。"
+    },
+    {
+      "symbol": "Rb",
+      "name": "负载电阻",
+      "unit": "Ω",
+      "meaning": "次级电流转换到电压的负载，增大时也提高次级电压和磁通需求。",
+      "conditions": "规定原边电流、频率、波形及输出端。",
+      "factors": "额定VA、匝比与磁通余量。",
+      "reading": "按厂商负载/频率条件使用幅相误差数据。",
+      "pitfall": "负载越大不等于永远更灵敏且准确。"
+    },
+    {
+      "symbol": "比差/相差",
+      "name": "电流比误差/相位差",
+      "unit": "%/°",
+      "meaning": "实际变换与标称电流比、相位之间的偏差。",
+      "conditions": "指定负载、频率、原边量程。",
+      "factors": "励磁电流、磁导率、寄生。",
+      "reading": "查计量或传感器精度条件。",
+      "pitfall": "匝比标称不是整套精度。"
+    },
+    {
+      "symbol": "V·t",
+      "name": "伏秒额定/脉冲电压时间积",
+      "unit": "V·µs",
+      "meaning": "指定电压波形的允许单向磁通变化条件。",
+      "conditions": "规定励磁端、初始磁通、复位和波形。",
+      "factors": "磁芯面积、匝数、磁通范围与温度。",
+      "reading": "看双极或单极条件、脉宽和复位。",
+      "pitfall": "它不是绝缘耐压或脱离波形的最大电压。"
+    },
+    {
+      "symbol": "Visol",
+      "name": "绕组绝缘试验电压",
+      "unit": "V RMS/DC",
+      "meaning": "指定绕组间耐压试验值。",
+      "conditions": "规定交流/直流、试验时长和连接。",
+      "factors": "绝缘材料、层间间距、爬电距离。",
+      "reading": "核对完整绝缘标准及实际系统工作要求。",
+      "pitfall": "检测耐压不等于连续工作或加强绝缘等级。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "温升电流曲线",
+      "reading": "CST系列横轴原边Arms、纵轴相对25°C温升，随电流增大；二次负载条件另见规格。",
+      "limit": "不是准确度/相位曲线，工频与高频CT不同。",
+      "source": "https://www.coilcraft.com/getmedia/2c236066-2181-41e4-b318-e664c14962a3/cst.pdf",
+      "locator": "p.2 Temperature Rise vs Current"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "铁芯CT",
+      "罗氏线圈"
+    ],
+    "rows": [
+      [
+        "被测侧",
+        "交流磁化，次级闭合",
+        "磁场变化率，空芯环"
+      ],
+      [
+        "输出",
+        "一定比例次级电流",
+        "原始感应电压需积分"
+      ],
+      [
+        "限制",
+        "饱和/负载/开路",
+        "低频下垂/积分器输出"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "输出削顶",
+      "location": "磁芯",
+      "cause": "低频或过大磁通进入饱和"
+    },
+    {
+      "phenomenon": "次级高压",
+      "location": "次级绕组与端子",
+      "cause": "原边仍带电却开路"
+    },
+    {
+      "phenomenon": "幅相偏差",
+      "location": "负载与励磁路径",
+      "cause": "负载条件偏离校准"
+    }
+  ],
+  "models": [
+    {
+      "part": "CST1-100LD",
+      "manufacturer": "Coilcraft",
+      "package": "CST1板载SMT电流互感器",
+      "revision": "Doc 385 Rev2021-06-08",
+      "source": "https://www.coilcraft.com/getmedia/2c236066-2181-41e4-b318-e664c14962a3/cst.pdf",
+      "locator": "p.1",
+      "specs": [
+        {
+          "symbol": "Np:Ns",
+          "value": "1:100",
+          "kind": "标称",
+          "conditions": "一匝原边",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "L",
+          "value": "2000 µH",
+          "kind": "最小",
+          "conditions": "次级100 kHz/0.1 Vrms",
+          "locator": "Note 2"
+        },
+        {
+          "symbol": "Iin",
+          "value": "20 A",
+          "kind": "最大",
+          "conditions": "25°C环境约40°C温升",
+          "locator": "Note 5"
+        },
+        {
+          "symbol": "V·t",
+          "value": "54 V·µs",
+          "kind": "额定",
+          "conditions": "次级6–4",
+          "locator": "Note 4"
+        },
+        {
+          "symbol": "Rb",
+          "value": "5 Ω",
+          "kind": "参考",
+          "conditions": "20 A原边、1 V输出条件",
+          "locator": "Note 6"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "CST1/CST2数据手册",
+      "url": "https://www.coilcraft.com/getmedia/2c236066-2181-41e4-b318-e664c14962a3/cst.pdf",
+      "manufacturer": "Coilcraft",
+      "revision": "385，2021-06-08",
+      "locator": "pp.1–2",
+      "scope": "真实端子图、规格及温升曲线"
+    },
+    {
+      "title": "Current Sense Transformers for Switched-mode Power Supplies",
+      "url": "https://www.coilcraft.com/en-us/resources/application-notes/current-sense-transformers-for-switched-mode-power/",
+      "manufacturer": "Coilcraft",
+      "revision": "在线说明",
+      "locator": "Burden resistor / transformer selection",
+      "scope": "CT作用及负载条件"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

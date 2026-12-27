@@ -168,11 +168,11 @@
       "current": "主电流仍通过底板侧两侧引脚及内部翻置引线框，不依靠外部散热器通流。",
       "driver": "文档示例为 G 和并联 S；具体有无 Kelvin 端须按型号确认，不能因顶冷自动假设。",
       "heat": "采用顶向主热路的型号中，芯片→翻置引线框/顶部热片→TIM→上方散热器；板焊点并非主要热串联路径。",
-      "metal": "所引用 Infineon TOLT 顶露金属与 D 相连；其他厂商相似外形须查 Pin/Tab definition。",
+      "metal": "所引用 Infineon TOLT 顶露金属与 D 相连；其他厂商相似外形须查 Pin/Tab definition。；反例：IGLT65R110B2 双向GaN的顶面衬底热片仅导热，不是通用D端，须从任何系统电气节点绝缘。",
       "insulation": "顶露 D 不是绝缘接触面；TIM 可能仅导热，是否绝缘及耐压应按实际材料/系统。",
       "assembly": "引脚回流焊到 PCB；顶部与冷却面通过规定界面材料接触，固定结构按原厂装配说明。",
       "uses": "大电流双向 DC/DC、马达驱动、紧凑高功率开关板；顶部冷却空间充足时。",
-      "warning": "TOLT 的官方展开是 TO-Leaded Top-Side Cooling；不要写成 TOLL 的引脚兼容版。",
+      "warning": "TOLT 的官方展开是 TO-Leaded Top-Side Cooling；不要写成 TOLL 的引脚兼容版。；同一家族名称也可能存在不同热片电位，必须按完整器件料号验证。",
       "references": [
         {
           "title": "Infineon TO-Leaded Top-Side Cooling (TOLT) application note",
@@ -183,6 +183,14 @@
           "title": "Infineon PG-HDSOP 封装家族",
           "url": "https://www.infineon.com/package-family/PG-HDSOP",
           "locator": "HDSOP-16/22、BSC/TSC、QDPAK Dual 变体"
+        },
+        {
+          "title": "IGLT65R110B2 CoolGaN 双向开关原厂规格书",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iglt65r110b2-datasheet-en.pdf",
+          "manufacturer": "Infineon",
+          "revision": "Rev.1.2 2026-10-20",
+          "locator": "p.1、p.14",
+          "scope": "TOLT PG-HDSOP-16 双向GaN的衬底散热片只用于热耦合，必须通过绝缘材料与系统各电气节点隔离。"
         }
       ]
     },
@@ -461,7 +469,8 @@
     ],
     "N04": [
       "DFN",
-      "TOLL"
+      "TOLL",
+      "TOLT"
     ],
     "EX14": [
       "TO220",
@@ -517,16 +526,6 @@
       "MODULE_NOB"
     ],
     "P05": [
-      "TO220",
-      "TO2473",
-      "TO2474",
-      "D2PAK",
-      "TOLL",
-      "TOLT",
-      "QDPAK",
-      "DFN",
-      "MODULE_BASE",
-      "MODULE_NOB",
       "PRESS"
     ],
     "P06": [
@@ -551,6 +550,24 @@
       "MODULE_BASE",
       "MODULE_NOB",
       "DFN"
+    ],
+    "M01": [
+      "TO220"
+    ],
+    "M02": [
+      "TOLL"
+    ],
+    "M03": [
+      "TO220"
+    ],
+    "M04": [
+      "TO2473"
+    ],
+    "M05": [
+      "TO220"
+    ],
+    "M06": [
+      "TO220"
     ]
   },
   "gaps": [

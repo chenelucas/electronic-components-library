@@ -1,0 +1,208 @@
+{
+  "id": "IF03",
+  "question": "CAN显性和隐性怎样实现，收发器会自行仲裁吗？",
+  "lead": "CAN控制器负责帧、CRC、位填充、仲裁等协议；ISO 11898-2高速CAN收发器负责把TXD/RXD逻辑转换为CANH/CANL差分电平。显性位使两线分离，隐性位释放驱动，显性可覆盖其他节点的隐性。",
+  "confusion": "显性与隐性不是两端相反的推挽输出；CAN仲裁属于控制器对发送位和实际总线位的比较，不是收发器自己决定报文优先级。",
+  "applications": [
+    {
+      "title": "能源储能通信",
+      "role": "PCS/BMS的多节点总线"
+    },
+    {
+      "title": "自动化",
+      "role": "状态量和报警报文"
+    },
+    {
+      "title": "设备诊断",
+      "role": "设备与维护控制器共用差分链路"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/IF03-main.svg",
+      "kind": "structure",
+      "title": "CAN：发送与读回、显性覆盖隐性",
+      "caption": "只表达状态及总线线电位相对变化，不代表实测电平、延迟或终端。TXD低驱动显性。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/tcan1042h.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "TXD、RXD、VCC、GND、CANH、CANL、STB；某些型号有独立VIO。",
+    "packages": "SOIC-8、VSON等",
+    "note": "H与V为型号后缀，耐总线故障/逻辑电压功能不同，不可混用。"
+  },
+  "principle": [
+    {
+      "title": "显性/隐性",
+      "body": "显性时输出级建立差分电压，隐性时两条线由总线网络及偏置维持较小差值，故共享显性覆盖隐性。"
+    },
+    {
+      "title": "协议与物理层",
+      "body": "控制器经TXD发送，并用RXD自我监听；若发隐性而读到显性，仲裁按协议处理。收发器不存帧优先级。"
+    },
+    {
+      "title": "网络",
+      "body": "总线终端匹配、支线长度、共模和传播时间影响仲裁位与采样点；低功耗/待机由特定型号定义。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VOD",
+      "name": "显性差分幅度",
+      "unit": "V",
+      "meaning": "CANH−CANL显性时的差值",
+      "conditions": "指定电源/终端/温度",
+      "factors": "输出级与线缆",
+      "reading": "读最小显性输出和接收阈值",
+      "pitfall": "用CANH电位直接当差分"
+    },
+    {
+      "symbol": "VCM",
+      "name": "共模范围",
+      "unit": "V",
+      "meaning": "两线平均电位允许范围",
+      "conditions": "正常接收区间",
+      "factors": "地位差、连接环境",
+      "reading": "区别故障耐压与工作范围",
+      "pitfall": "故障保护额定就是可通信范围"
+    },
+    {
+      "symbol": "tLOOP",
+      "name": "环路延时",
+      "unit": "ns",
+      "meaning": "TXD变位到RXD回读的延时",
+      "conditions": "总线负载/电压",
+      "factors": "驱动和接收延时",
+      "reading": "加入全网络传播预算",
+      "pitfall": "位时间只等于线速倒数无需延迟"
+    },
+    {
+      "symbol": "Data rate",
+      "name": "CAN FD速率",
+      "unit": "bit/s",
+      "meaning": "规定条件下支持的数据段速率",
+      "conditions": "型号后缀及网络拓扑",
+      "factors": "边沿对称、采样点",
+      "reading": "仲裁和数据相位分开",
+      "pitfall": "同族全部支持最高FD速率"
+    },
+    {
+      "symbol": "DTO",
+      "name": "显性超时",
+      "unit": "s/ms",
+      "meaning": "限制TXD持续低电平占用总线",
+      "conditions": "指定工作模式",
+      "factors": "内部超时计时",
+      "reading": "核对最低允许协议速率",
+      "pitfall": "代替CAN控制器仲裁"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "状态与环路延时",
+      "reading": "TXD低时显性，CANH上升CANL下降，RXD反映总线显性；隐性时两线电位靠近。",
+      "limit": "相对线电压、延迟由实际负载确定，不按图估数。",
+      "source": "https://www.ti.com/lit/ds/symlink/tcan1042h.pdf",
+      "locator": "Table 9-3 / Driver Receiver Timing"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "器件",
+      "实现层",
+      "信号"
+    ],
+    "rows": [
+      [
+        "CAN控制器",
+        "协议/仲裁/CRC",
+        "TXD RXD"
+      ],
+      [
+        "CAN收发器",
+        "差分物理层",
+        "CANH CANL"
+      ],
+      [
+        "RS485收发器",
+        "差分电路，无CAN显隐性机制",
+        "A B/DE"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "全网通信停滞",
+      "location": "TXD或总线",
+      "cause": "节点持续显性或线端短路"
+    },
+    {
+      "phenomenon": "高速FD误码",
+      "location": "传播时延",
+      "cause": "线缆和支线过长或采样点不足"
+    },
+    {
+      "phenomenon": "逻辑侧电平异常",
+      "location": "RXD/VIO",
+      "cause": "误把5V型号当带VIO版本"
+    }
+  ],
+  "models": [
+    {
+      "part": "TCAN1042HD",
+      "manufacturer": "Texas Instruments",
+      "package": "SOIC-8",
+      "revision": "Rev.D",
+      "source": "https://www.ti.com/lit/ds/symlink/tcan1042h.pdf",
+      "locator": "p.1, Table 9-3",
+      "specs": [
+        {
+          "symbol": "CAN FD",
+          "value": "2 Mbps",
+          "kind": "额定支持",
+          "conditions": "非G型号",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Bus fault",
+          "value": "±70 V",
+          "kind": "故障保护额定",
+          "conditions": "H版本，不等于工作共模",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "tLOOP",
+          "value": "110 ns",
+          "kind": "典型值",
+          "conditions": "原厂特性摘要；完整测试条件见电气表",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "TCAN1042 CAN FD 收发器数据手册",
+      "url": "https://www.ti.com/lit/ds/symlink/tcan1042h.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.D",
+      "locator": "p.1, Table 9-3",
+      "scope": "状态、故障保护及型号区别"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实网络波形",
+      "reason": "本条目没有实测线缆、终端或时序；示意不替代实际网络分析"
+    }
+  ],
+  "preserved": "沿用原 data/IF03.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

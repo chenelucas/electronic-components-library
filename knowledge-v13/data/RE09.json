@@ -1,0 +1,218 @@
+{
+  "id": "RE09",
+  "question": "铝壳、绝缘填料和安装面怎样构成热通路？",
+  "lead": "阻丝发热经绝缘填料传给铝壳，壳体扩散热量后主要经底部安装面、界面接触和散热板传出；自由空气中的额定功率和装到指定底板的额定不能混用。",
+  "confusion": "铝壳是热/封装维度，不代表内部必然普通或无感绕线，也不是默认载流端或绝缘保护端。",
+  "applications": [
+    {
+      "title": "制动电阻",
+      "role": "短时耗散能量"
+    },
+    {
+      "title": "母线泄放",
+      "role": "承受高端压和温度"
+    },
+    {
+      "title": "假负载",
+      "role": "利用机壳散热"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/RE09-thermal-path.svg",
+      "kind": "structure",
+      "title": "阻芯→填料→铝壳→安装板",
+      "caption": "青色箭头示意主要热通路，绝缘填料与安装界面不表示某厂家材料名或热阻值。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/30201/rhnh.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两个电端及壳体/安装孔（非统一端子）。",
+    "packages": "螺装铝壳、机壳安装。",
+    "note": "热片对电端的绝缘按原厂声明，不以金属外壳代替保护地设计。"
+  },
+  "principle": [
+    {
+      "title": "阻芯及绝缘",
+      "body": "线绕电阻与外壳之间保持绝缘。"
+    },
+    {
+      "title": "外壳扩散",
+      "body": "铝壳将局部热量分散，部分经空气，更多经贴合的机壳/散热板。"
+    },
+    {
+      "title": "安装约束",
+      "body": "底面平整、界面材料和热板条件决定额定功率：原厂指定散热板条件之外必须重查降额。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "P25",
+      "name": "连续功率",
+      "unit": "W",
+      "meaning": "指定环境/散热条件的额定",
+      "conditions": "25℃且厂家散热板",
+      "factors": "芯体与安装板",
+      "reading": "RH/NH p.1 与安装要求",
+      "pitfall": "自由空气不可按满额定"
+    },
+    {
+      "symbol": "Rθ",
+      "name": "热阻",
+      "unit": "K/W",
+      "meaning": "不同热路位置之间温差/耗散",
+      "conditions": "边界与安装条件",
+      "factors": "填料、铝壳、界面",
+      "reading": "明确芯/壳/环境节点",
+      "pitfall": "不可重复叠加同一路径"
+    },
+    {
+      "symbol": "Umax",
+      "name": "最大工作电压",
+      "unit": "V",
+      "meaning": "端至端持续电压",
+      "conditions": "功率上限另查",
+      "factors": "绝缘与端距",
+      "reading": "按 RH005 等具体型号",
+      "pitfall": "不是壳体绝缘试验值"
+    },
+    {
+      "symbol": "Pulse",
+      "name": "脉冲能力",
+      "unit": "W,s,J",
+      "meaning": "脉冲过载热边界",
+      "conditions": "起始温度、周期",
+      "factors": "芯体热容量",
+      "reading": "看原厂曲线",
+      "pitfall": "壳温不等于芯体瞬时温度"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "安装条件",
+      "reading": "RH/NH 的 chassis mounting 利用安装板散热，降额和热安装说明应与表中 P25 同读。",
+      "limit": "自由空气功率下降，不能凭额定字样推导全工况。",
+      "source": "https://www.vishay.com/docs/30201/rhnh.pdf",
+      "locator": "p.1、derating/heat sink mounting"
+    },
+    {
+      "title": "尺寸与最大电压",
+      "reading": "按具体 RH/NH 型号及最大功率选对应参数。",
+      "limit": "普通与低感工作电压上限可能不同。",
+      "source": "https://www.vishay.com/docs/30201/rhnh.pdf",
+      "locator": "p.1 Standard electrical specs"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "铝壳 RH",
+      "低感 NH",
+      "陶瓷壳水泥"
+    ],
+    "rows": [
+      [
+        "热出路",
+        "安装面",
+        "安装面",
+        "主要壳表面"
+      ],
+      [
+        "芯体",
+        "绕线",
+        "Ayrton–Perry",
+        "线绕/膜"
+      ],
+      [
+        "限制",
+        "安装板条件",
+        "低感仍有残量",
+        "内部热滞后"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "温升偏高",
+      "location": "安装面",
+      "cause": "接触热阻或底板温度高"
+    },
+    {
+      "phenomenon": "开路",
+      "location": "芯体端接",
+      "cause": "过热/冲击"
+    },
+    {
+      "phenomenon": "漏电风险",
+      "location": "绝缘填料与壳",
+      "cause": "局部绝缘破坏"
+    }
+  ],
+  "models": [
+    {
+      "part": "RH0054R125FC02",
+      "manufacturer": "Vishay Dale",
+      "package": "RH005 铝壳",
+      "revision": "Doc30201 2026-09-02",
+      "source": "https://www.vishay.com/docs/30201/rhnh.pdf",
+      "locator": "p.1–2",
+      "specs": [
+        {
+          "symbol": "R",
+          "value": "4.125 Ω",
+          "kind": "订货示例",
+          "conditions": "SnPb C02",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "容差",
+          "value": "±1%",
+          "kind": "档位",
+          "conditions": "F",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "P25",
+          "value": "7.5 W",
+          "kind": "额定",
+          "conditions": "指定散热条件；旧本体印5W",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Umax",
+          "value": "160 V",
+          "kind": "最大",
+          "conditions": "功率限制也需满足",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "RH/NH 铝壳电阻",
+      "url": "https://www.vishay.com/docs/30201/rhnh.pdf",
+      "manufacturer": "Vishay",
+      "revision": "2026-09-02",
+      "locator": "p.1–2及降额",
+      "scope": "铝壳和安装、低感可选及订货。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "真实热路数据",
+      "reason": "特定安装板/界面温升应依据原厂及实际边界，本图无热阻数值。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 RH/NH 铝壳安装与自由空气热路；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 heat/dc/pulse；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

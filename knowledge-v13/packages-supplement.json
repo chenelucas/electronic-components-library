@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "scope": "V1.3独立封装补充；保留原11类ID、分类和旧资料；示意不可替代Pinout或原厂尺寸。",
+  "packages": [
+    {
+      "id": "TO220",
+      "name": "TO-220",
+      "figures": [
+        {
+          "path": "assets/knowledge-v13/PK-TO220.svg",
+          "kind": "structure",
+          "title": "TO-220：主电流、驱动或散热边界",
+          "caption": "左正视概念图，右背片及TIM至散热器示意；未给尺寸，绝缘/螺钉须按具体料号。",
+          "sourceRefs": [
+            "https://www.vishay.com/docs/91021/irf540.pdf#page=1"
+          ],
+          "dataType": "定性教学示意"
+        }
+      ],
+      "thermal": "常见背片→TIM/绝缘垫→散热器；引脚与PCB也有分流热路径。",
+      "metal": "常规裸背片示例IRF540为D，绝缘全包型号不同；金属孔/螺钉可能与动电位相关。",
+      "driver": "主S与驱动回流常共享源引脚；布线可从器件脚近端取样，但不能取消封装段共源电感。",
+      "boundary": "TO-220是族名，不等同G/D/S和D背片的普适规定；需看引脚图、是否全包、安装面及绝缘设计。",
+      "comparison": [
+        "对TO-247-3：同类THT背面散热，大小及引线/热能力不同；不能凭体积推断额定。",
+        "对D²PAK：PCB焊接热路径和固定方式不同。"
+      ],
+      "references": [
+        {
+          "title": "IRF540 TO-220AB",
+          "url": "https://www.vishay.com/docs/91021/irf540.pdf#page=1",
+          "manufacturer": "Vishay",
+          "revision": "原厂PDF",
+          "locator": "p.1封装及电路符号",
+          "scope": "3端MOSFET实例"
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "真实外形/内部3D",
+          "reason": "本补充只用独立定性结构图，精确尺寸、内部连接和制程按原厂数据及实物；未复制受限CAD。"
+        }
+      ],
+      "preserved": "保留 power-knowledge/packages.json 原11类、原引用、产品和器件索引，不新增器件ID。"
+    },
+    {
+      "id": "TO2473",
+      "name": "TO-247-3",
+      "figures": [
+        {
+          "path": "assets/knowledge-v13/PK-TO2473.svg",
+          "kind": "structure",
+          "title": "TO-247-3：主电流、驱动或散热边界",
+          "caption": "左为概念外观，右从芯片源极到引脚与驱动回流的共享段。",
+          "sourceRefs": [
+            "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-cn.pdf#page=1",
+            "https://www.infineon.com/assets/row/public/documents/24/42/infineon-trenchstop5-in-to-247-4pin-applicationnotes-en.pdf#page=4"
+          ],
+          "dataType": "定性教学示意"
+        }
+      ],
+      "thermal": "背片经TIM/绝缘层至散热器为主；具体RthJC参考标注的壳温点。",
+      "metal": "普通裸露D/C片示例G-D-S；绝缘和特殊引脚的型号必须另判。",
+      "driver": "驱动参考和功率回路均经过封装源/发射极共同Ls，电流di/dt造成有效栅压变化。",
+      "boundary": "长直插引脚电气/机械都重要。布线近端回流不等于4Pin Kelvin，不能替代器件确认。",
+      "comparison": [
+        "相对TO-220：外形和引脚间距通常更大；散热与寄生随具体装配。",
+        "相对TO-247-4：无额外独立sense时封装公共回路无法完全去除。"
+      ],
+      "references": [
+        {
+          "title": "IPW65R041CFD7 数据表",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-cn.pdf#page=1",
+          "manufacturer": "Infineon",
+          "revision": "原厂中文版",
+          "locator": "p.1 Pin configuration",
+          "scope": "3端G/D/S实例"
+        },
+        {
+          "title": "TRENCHSTOP 5 4pin说明",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-trenchstop5-in-to-247-4pin-applicationnotes-en.pdf#page=4",
+          "manufacturer": "Infineon",
+          "revision": "Rev1.0 2014-10-16",
+          "locator": "p.4 Fig.3",
+          "scope": "对照3/4端驱动路径"
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "真实外形/内部3D",
+          "reason": "本补充只用独立定性结构图，精确尺寸、内部连接和制程按原厂数据及实物；未复制受限CAD。"
+        }
+      ],
+      "preserved": "保留 power-knowledge/packages.json 原11类、原引用、产品和器件索引，不新增器件ID。"
+    },
+    {
+      "id": "TO2474",
+      "name": "TO-247-4 / Kelvin",
+      "figures": [
+        {
+          "path": "assets/knowledge-v13/PK-TO2474.svg",
+          "kind": "structure",
+          "title": "TO-247-4 / Kelvin：主电流、驱动或散热边界",
+          "caption": "IGBT四功能端仅作示例；具体料号C/E1/E2/G端序看厂家图，Kelvin不能作为主回流。",
+          "sourceRefs": [
+            "https://www.infineon.com/assets/row/public/documents/24/42/infineon-trenchstop5-in-to-247-4pin-applicationnotes-en.pdf#page=4",
+            "https://www.infineon.com/assets/row/public/documents/24/42/infineon-applicationnote-mosfet-coolmos-c7-650v-in-to-247-4pin-applicationnotes-en.pdf#page=4"
+          ],
+          "dataType": "定性教学示意"
+        }
+      ],
+      "thermal": "TO-247后背片至散热器，机械热路和3端族相似，但不保证相同热额定。",
+      "metal": "示例IGBT C背片/集电极；MOS为D或特殊定义，必须核对引脚序号及Tab连接。",
+      "driver": "E1/S_power走大电流，E2/Sense专门驱动回流；二者在芯片近端相连，外部不应让主电流流入sense。",
+      "boundary": "4脚不必然是Kelvin；本图依据Infineon C/E1/E2/G结构，脚位序仅表示功能，不给通用脚号。",
+      "comparison": [
+        "与3端相比：Kelvin缩短公共发射极/源电感影响路径；并不消除其余电感。",
+        "MOS的S/Sense与IGBT的E1/E2等价角色，不能混淆具体脚位。"
+      ],
+      "references": [
+        {
+          "title": "TRENCHSTOP 5 in TO-247-4pin",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-trenchstop5-in-to-247-4pin-applicationnotes-en.pdf#page=4",
+          "manufacturer": "Infineon",
+          "revision": "Rev1.0 2014",
+          "locator": "p.4 Fig.3",
+          "scope": "E1/E2功率/控制独立"
+        },
+        {
+          "title": "CoolMOS C7 Kelvin nMOS说明",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-applicationnote-mosfet-coolmos-c7-650v-in-to-247-4pin-applicationnotes-en.pdf#page=4",
+          "manufacturer": "Infineon",
+          "revision": "原厂AN",
+          "locator": "p.4",
+          "scope": "MOSFET source sense"
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "真实外形/内部3D",
+          "reason": "本补充只用独立定性结构图，精确尺寸、内部连接和制程按原厂数据及实物；未复制受限CAD。"
+        }
+      ],
+      "preserved": "保留 power-knowledge/packages.json 原11类、原引用、产品和器件索引，不新增器件ID。"
+    },
+    {
+      "id": "D2PAK",
+      "name": "D²PAK / TO-263",
+      "figures": [
+        {
+          "path": "assets/knowledge-v13/PK-D2PAK.svg",
+          "kind": "structure",
+          "title": "D²PAK / TO-263：主电流、驱动或散热边界",
+          "caption": "左右结合底焊盘热路及多脚外观。图不规定全部G/S/D脚号。",
+          "sourceRefs": [
+            "https://www.onsemi.com/download/data-sheet/pdf/fdb0165n807l-d.pdf#page=2"
+          ],
+          "dataType": "定性教学示意"
+        }
+      ],
+      "thermal": "后底裸片经焊料到PCB D铜区，过孔/底部散热器构成主要系统热路。",
+      "metal": "FDB0165N807L D²PAK-7L示例Tab与D相连。Tab电位是电气节点而非地。",
+      "driver": "多源引脚并联用于分摊主电流；无独立Kelvin时仍需尽量靠近源端取驱动参考。",
+      "boundary": "有3脚/7脚等变体；不可把本图多脚示意当固定引脚分配。热设计同时要保证焊点与PCB铜箔电流密度。",
+      "comparison": [
+        "TO-220转表面贴装后常把散热从背片—散热器变为底焊盘—PCB，系统热阻不可直接沿用。",
+        "D²PAK-7与TOLL：引脚伸出和占板方式不同。"
+      ],
+      "references": [
+        {
+          "title": "FDB0165N807L 数据表",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/fdb0165n807l-d.pdf#page=2",
+          "manufacturer": "onsemi/Fairchild",
+          "revision": "原厂PDF",
+          "locator": "p.2 D2PAK-7L Pin and Tab",
+          "scope": "D背片与多脚结构"
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "真实外形/内部3D",
+          "reason": "本补充只用独立定性结构图，精确尺寸、内部连接和制程按原厂数据及实物；未复制受限CAD。"
+        }
+      ],
+      "preserved": "保留 power-knowledge/packages.json 原11类、原引用、产品和器件索引，不新增器件ID。"
+    },
+    {
+      "id": "TOLL",
+      "name": "TOLL / TO-Leadless",
+      "figures": [
+        {
+          "path": "assets/knowledge-v13/PK-TOLL.svg",
+          "kind": "structure",
+          "title": "TOLL / TO-Leadless：主电流、驱动或散热边界",
+          "caption": "底焊盘图采用功能级布局，不作实际脚距和镜像方向的机械尺寸证据。",
+          "sourceRefs": [
+            "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf#page=1",
+            "https://www.infineon.com/package-technology/tolx-package-family"
+          ],
+          "dataType": "定性教学示意"
+        }
+      ],
+      "thermal": "主热路径通过裸底金属和PCB铜层，安装焊料与过孔决定实际散热。",
+      "metal": "IPT015N10N5的底部D连接是裸露功率焊盘、1 G、2–8 S；具体焊盘图需核对。",
+      "driver": "多S端降低引脚电阻，但不能从并联源脚数量推断存在独立Kelvin sense。",
+      "boundary": "TOLL封装并不等同TOLT。底面与正面引脚视图镜像，图仅讲连接功能；要按底视焊盘图。",
+      "comparison": [
+        "vs D²PAK：leadless减少外伸脚和占板，PCB仍承担热。",
+        "vs TOLT：TOLL以底部散热为主，后者暴露顶部D面。"
+      ],
+      "references": [
+        {
+          "title": "IPT015N10N5 TOLL规格书",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf#page=1",
+          "manufacturer": "Infineon",
+          "revision": "原厂PDF",
+          "locator": "p.1 pins",
+          "scope": "D/G/S引脚功能"
+        },
+        {
+          "title": "TOLx封装族",
+          "url": "https://www.infineon.com/package-technology/tolx-package-family",
+          "manufacturer": "Infineon",
+          "revision": "在线",
+          "locator": "Cooling",
+          "scope": "区别底部与顶部冷却"
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "真实外形/内部3D",
+          "reason": "本补充只用独立定性结构图，精确尺寸、内部连接和制程按原厂数据及实物；未复制受限CAD。"
+        }
+      ],
+      "preserved": "保留 power-knowledge/packages.json 原11类、原引用、产品和器件索引，不新增器件ID。"
+    },
+    {
+      "id": "TOLT",
+      "name": "TOLT / Top-side cooled",
+      "figures": [
+        {
+          "path": "assets/knowledge-v13/PK-TOLT.svg",
+          "kind": "structure",
+          "title": "TOLT / Top-side cooled：主电流、驱动或散热边界",
+          "caption": "同一剖面中红箭头表示热上出、两蓝表示D/S载流、绿为驱动回路。",
+          "sourceRefs": [
+            "https://www.infineon.com/products/power/mosfet/n-channel/optimos-strongirfet-packages/tolt"
+          ],
+          "dataType": "定性教学示意"
+        }
+      ],
+      "thermal": "顶部裸金属D，经TIM/电绝缘层至顶置散热器，可少依赖主PCB传热。",
+      "metal": "原厂TOLT族翻转载流框架示例顶面暴露D；散热器可能跨多个不同电位，绝缘不能省略。；IGLT65R110B2 顶面衬底热片仅导热，必须与全部系统电气节点隔离。",
+      "driver": "大电流通过两侧多鸥翼引脚；栅极驱动返回须依据是否有sense端及源路径。",
+      "boundary": "热路径与功率路径分开不代表D电位已隔离；顶部螺钉压力、翘曲、TIM及电气间隙按规格。",
+      "comparison": [
+        "相比TOLL，顶散热不需要热全部穿过PCB，但电气焊点仍载流。",
+        "相比QDPAK，脚排列/尺寸及参考回流定义不同。"
+      ],
+      "references": [
+        {
+          "title": "Infineon TOLT Top-side cooling",
+          "url": "https://www.infineon.com/products/power/mosfet/n-channel/optimos-strongirfet-packages/tolt",
+          "manufacturer": "Infineon",
+          "revision": "在线",
+          "locator": "Package concept / Benefits",
+          "scope": "顶D，反转引线框架，两侧鸥翼脚"
+        },
+        {
+          "title": "IGLT65R110B2 CoolGaN 双向开关原厂规格书",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iglt65r110b2-datasheet-en.pdf",
+          "manufacturer": "Infineon",
+          "revision": "Rev.1.2 2026-10-20",
+          "locator": "p.1、p.14",
+          "scope": "TOLT PG-HDSOP-16 双向GaN的衬底散热片只用于热耦合，必须通过绝缘材料与系统各电气节点隔离。"
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "真实外形/内部3D",
+          "reason": "本补充只用独立定性结构图，精确尺寸、内部连接和制程按原厂数据及实物；未复制受限CAD。"
+        }
+      ],
+      "preserved": "保留 power-knowledge/packages.json 原11类、原引用、产品和器件索引，不新增器件ID。"
+    },
+    {
+      "id": "QDPAK",
+      "name": "Q-DPAK / QDPAK",
+      "figures": [
+        {
+          "path": "assets/knowledge-v13/PK-QDPAK.svg",
+          "kind": "structure",
+          "title": "Q-DPAK / QDPAK：主电流、驱动或散热边界",
+          "caption": "顶部D、功率群脚与两独立控制脚是指定实物文献的功能映射，线条非真实封装布线。",
+          "sourceRefs": [
+            "https://www.infineon.com/assets/row/public/documents/24/49/infineon-imcq120r005m2h-datasheet-en.pdf#page=1",
+            "https://www.infineon.com/products/power/mosfet/n-channel/500v-950v/coolmos-latest-packages/high-voltage-tolt"
+          ],
+          "dataType": "定性教学示意"
+        }
+      ],
+      "thermal": "示例TSC顶部D裸面至TIM和散热器；QDPAK族也存在底部冷却变体，不能一概顶散热。",
+      "metal": "IMCQ120R005M2H p1: 1 G、2 sense、3至11 S、12至22/tab D；top TAB与D同电位。",
+      "driver": "驱动返回2号sense，不让其替代多S功率焊脚；保持控制线独立靠近。",
+      "boundary": "外形封装族名不证明冷却方向、绝缘、针脚分组、磁件距离、夹持力或性能。按具体PG-HDSOP料号及安装资料。",
+      "comparison": [
+        "TSC与BSC封装热出方向可能不同。",
+        "和TO2474同样可用独立sense，但封装载流和散热路径不同。"
+      ],
+      "references": [
+        {
+          "title": "IMCQ120R005M2H SiC MOSFET",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-imcq120r005m2h-datasheet-en.pdf#page=1",
+          "manufacturer": "Infineon",
+          "revision": "原厂PDF",
+          "locator": "p.1 Pin config",
+          "scope": "G/Source sense/S/D+Tab"
+        },
+        {
+          "title": "高压TOLT与QDPAK",
+          "url": "https://www.infineon.com/products/power/mosfet/n-channel/500v-950v/coolmos-latest-packages/high-voltage-tolt",
+          "manufacturer": "Infineon",
+          "revision": "在线",
+          "locator": "top cooled",
+          "scope": "TSC族比较"
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "真实外形/内部3D",
+          "reason": "本补充只用独立定性结构图，精确尺寸、内部连接和制程按原厂数据及实物；未复制受限CAD。"
+        }
+      ],
+      "preserved": "保留 power-knowledge/packages.json 原11类、原引用、产品和器件索引，不新增器件ID。"
+    },
+    {
+      "id": "DFN",
+      "name": "功率 DFN / SON",
+      "figures": [
+        {
+          "path": "assets/knowledge-v13/PK-DFN.svg",
+          "kind": "structure",
+          "title": "功率 DFN / SON：主电流、驱动或散热边界",
+          "caption": "左右对照不同硅器件的热路，不把外壳名当固定顶部电位。",
+          "sourceRefs": [
+            "https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf#page=1",
+            "https://www.onsemi.com/download/data-sheet/pdf/ntmfscht1d5n06c-d.pdf#page=1",
+            "https://www.ti.com/document-viewer/lit/html/ssztct5"
+          ],
+          "dataType": "定性教学示意"
+        }
+      ],
+      "thermal": "常规CSD18540Q5B优先经PCB底盘；双冷DFN有顶部和底部热通路，可用顶部散热器，但热阻需按工况理解。",
+      "metal": "示例TI SON引脚1–3 S、4 G、5–8 D；onsemi双冷NTMFSCHT1D5N06C顶部Source pad，不可假定都是D。",
+      "driver": "驱动回到源参考；多个功率S或独立sense由引脚定义决定。",
+      "boundary": "DFN/SON是小型无引脚封装族，具有底焊盘不代表一律D/地或可直接接机壳；上下表面热及电位独立核对。",
+      "comparison": [
+        "vs TOLL：封装面积和引线框架不同。",
+        "普通底散热 vs 双冷：顶部金属、电位和散热器安装条件不同。"
+      ],
+      "references": [
+        {
+          "title": "CSD18540Q5B SON5×6",
+          "url": "https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf#page=1",
+          "manufacturer": "Texas Instruments",
+          "revision": "Rev.B",
+          "locator": "p.1 Pins",
+          "scope": "底散热MOSFET示例"
+        },
+        {
+          "title": "NTMFSCHT1D5N06C DUAL COOL",
+          "url": "https://www.onsemi.com/download/data-sheet/pdf/ntmfscht1d5n06c-d.pdf#page=1",
+          "manufacturer": "onsemi",
+          "revision": "原厂PDF",
+          "locator": "p.1 Top Source pad",
+          "scope": "真实顶部电位反例"
+        },
+        {
+          "title": "底部散热路径",
+          "url": "https://www.ti.com/document-viewer/lit/html/ssztct5",
+          "manufacturer": "Texas Instruments",
+          "revision": "2015",
+          "locator": "Fig.1",
+          "scope": "底散热器路径"
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "真实外形/内部3D",
+          "reason": "本补充只用独立定性结构图，精确尺寸、内部连接和制程按原厂数据及实物；未复制受限CAD。"
+        }
+      ],
+      "preserved": "保留 power-knowledge/packages.json 原11类、原引用、产品和器件索引，不新增器件ID。"
+    },
+    {
+      "id": "MODULE_BASE",
+      "name": "带底板绝缘功率模块",
+      "figures": [
+        {
+          "path": "assets/knowledge-v13/PK-MODULE_BASE.svg",
+          "kind": "structure",
+          "title": "带底板绝缘功率模块：主电流、驱动或散热边界",
+          "caption": "层叠结构依据典型绝缘模块原理，未复刻某厂型号截面。",
+          "sourceRefs": [
+            "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2012-05-mounting-instructions-62mm-applicationnotes-en.pdf#page=18",
+            "https://community.infineon.com/t5/Knowledge-Base-Articles/Why-Infineon-EasyPACK-modules-specify-only-junction-to-sink-thermal-resistance-R/ta-p/1227328"
+          ],
+          "dataType": "定性教学示意"
+        }
+      ],
+      "thermal": "芯片连接层→上铜/陶瓷/下铜→底板→TIM→散热器，底板帮助扩热和安装。",
+      "metal": "隔离式DBC下方底板通常不直接连主电路，但不是天然保护地；与散热器绝缘/电气连接取决于产品认证和系统。",
+      "driver": "功率端与G/E或S参考、温度传感脚分组；可有独立Kelvin但不由模块外形决定。",
+      "boundary": "不同模块介质、基板、焊/烧结、底板及液冷方案不同；按安装力矩、平整度和原厂绝缘/热阻定义。",
+      "comparison": [
+        "vs 无底板：增加扩热及机械支撑层，界面也增加。",
+        "vs 压接模块：底板绝缘界面和压力端电气功能不同。"
+      ],
+      "references": [
+        {
+          "title": "62mm module mounting AN2012-05",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2012-05-mounting-instructions-62mm-applicationnotes-en.pdf#page=18",
+          "manufacturer": "Infineon",
+          "revision": "Rev2.0",
+          "locator": "p.17–18 mounting / TIM",
+          "scope": "底板安装热界面"
+        },
+        {
+          "title": "EasyPACK不同热阻定义",
+          "url": "https://community.infineon.com/t5/Knowledge-Base-Articles/Why-Infineon-EasyPACK-modules-specify-only-junction-to-sink-thermal-resistance-R/ta-p/1227328",
+          "manufacturer": "Infineon",
+          "revision": "原厂技术文章",
+          "locator": "Package construction",
+          "scope": "基板+底板与无底板"
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "真实外形/内部3D",
+          "reason": "本补充只用独立定性结构图，精确尺寸、内部连接和制程按原厂数据及实物；未复制受限CAD。"
+        }
+      ],
+      "preserved": "保留 power-knowledge/packages.json 原11类、原引用、产品和器件索引，不新增器件ID。"
+    },
+    {
+      "id": "MODULE_NOB",
+      "name": "无底板绝缘功率模块",
+      "figures": [
+        {
+          "path": "assets/knowledge-v13/PK-MODULE_NOB.svg",
+          "kind": "structure",
+          "title": "无底板绝缘功率模块：主电流、驱动或散热边界",
+          "caption": "上下PCB/模块/陶瓷—散热器层级明确；少画底板不表示没有电隔离。",
+          "sourceRefs": [
+            "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2023-07-assembly-instructions-for-the-easy-modules-applicationnotes-en.pdf#page=4",
+            "https://community.infineon.com/t5/Knowledge-Base-Articles/Why-Infineon-EasyPACK-modules-specify-only-junction-to-sink-thermal-resistance-R/ta-p/1227328"
+          ],
+          "dataType": "定性教学示意"
+        }
+      ],
+      "thermal": "芯片→金属化陶瓷→薄TIM→散热器，无厚金属底板；数据表可能直接定义结到散热器热阻RthJS/JH。",
+      "metal": "绝缘陶瓷隔开功率铜岛与底端；底部导热面与外部散热器不必然同电位，隔离认证要核对。",
+      "driver": "针脚连接可用PressFIT/焊接，功率及驱动回流依据模块引脚图；关键信号脚不承载主电流。",
+      "boundary": "陶瓷刚度、夹持、平整与TIM压力窗口尤重要。不得把压装针脚（PressFIT）混成压接模块（Press-pack）。",
+      "comparison": [
+        "与带底板：减少一层厚底板，实际热阻比较须统一参考点。",
+        "与PRESS：无芯片压接大电极路径；连接和压力目的不同。"
+      ],
+      "references": [
+        {
+          "title": "AN2023-07 Easy-PressFIT assembly",
+          "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2023-07-assembly-instructions-for-the-easy-modules-applicationnotes-en.pdf#page=4",
+          "manufacturer": "Infineon",
+          "revision": "AN2023-07",
+          "locator": "p.4 Module assembly",
+          "scope": "无底板、针脚与模块"
+        },
+        {
+          "title": "EasyPACK热阻定义",
+          "url": "https://community.infineon.com/t5/Knowledge-Base-Articles/Why-Infineon-EasyPACK-modules-specify-only-junction-to-sink-thermal-resistance-R/ta-p/1227328",
+          "manufacturer": "Infineon",
+          "revision": "原厂技术文章",
+          "locator": "Construction",
+          "scope": "DCB底面和结到散热器"
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "真实外形/内部3D",
+          "reason": "本补充只用独立定性结构图，精确尺寸、内部连接和制程按原厂数据及实物；未复制受限CAD。"
+        }
+      ],
+      "preserved": "保留 power-knowledge/packages.json 原11类、原引用、产品和器件索引，不新增器件ID。"
+    },
+    {
+      "id": "PRESS",
+      "name": "Press-pack 压接式功率模块",
+      "figures": [
+        {
+          "path": "assets/knowledge-v13/PK-PRESS.svg",
+          "kind": "structure",
+          "title": "Press-pack 压接式功率模块：主电流、驱动或散热边界",
+          "caption": "仅阐明典型压力结构与上下通流/出热。实际厂家的力/弹簧位置、失效特性与器件构造并不相同。",
+          "sourceRefs": [
+            "https://www.hitachienergy.com/us/en/products-and-solutions/semiconductors/stakpak"
+          ],
+          "dataType": "定性教学示意"
+        }
+      ],
+      "thermal": "上下压力接触面均可导热，实际热阻和温度参考点取决于压装与冷却结构。",
+      "metal": "上下主电极可能均连接有源电位，通常不能按绝缘模块底板直接认定为地或绝缘。",
+      "driver": "栅及参考端按模块定义单独接出；压力主通流面不能代替驱动专用返回。",
+      "boundary": "压力必须均匀且处于原厂允许窗口；串联压堆、电气和机械故障模式及装配方式专属。概念图不提供实装力值。",
+      "comparison": [
+        "与绝缘模块：压接主电极承载电流且两侧可能带电。",
+        "与双侧冷却焊接模块：双热路不等同压力接触芯片。"
+      ],
+      "references": [
+        {
+          "title": "StakPak press-pack IGBT/diode",
+          "url": "https://www.hitachienergy.com/us/en/products-and-solutions/semiconductors/stakpak",
+          "manufacturer": "Hitachi Energy",
+          "revision": "在线",
+          "locator": "Uniform chip pressure / spring technology",
+          "scope": "弹簧均匀芯片压力、压堆"
+        }
+      ],
+      "gaps": [
+        {
+          "kind": "真实外形/内部3D",
+          "reason": "本补充只用独立定性结构图，精确尺寸、内部连接和制程按原厂数据及实物；未复制受限CAD。"
+        }
+      ],
+      "preserved": "保留 power-knowledge/packages.json 原11类、原引用、产品和器件索引，不新增器件ID。"
+    }
+  ]
+}

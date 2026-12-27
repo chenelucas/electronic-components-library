@@ -1,0 +1,459 @@
+{
+  "id": "R04",
+  "question": "双SCR的共端、串联与独立门极回路怎么辨别？",
+  "lead": "识别每只SCR的A、K、G，先找公共功率端，再确认各自G-K触发回路；同一模块中的门极不能按外观假设共地。",
+  "confusion": "R05含一只SCR和一只二极管，只有受控SCR需门极；R04两只皆需触发。",
+  "applications": [
+    {
+      "title": "大功率可控整流",
+      "role": "串联或共端组合"
+    },
+    {
+      "title": "工业调压",
+      "role": "交流控制回路"
+    },
+    {
+      "title": "预充电/旁路",
+      "role": "受控导通"
+    }
+  ],
+  "principle": [
+    {
+      "title": "串联结构",
+      "body": "K1/A2为中点，G1相对K1、G2相对K2；隔离/驱动依实际参考。"
+    },
+    {
+      "title": "共阴/共阳",
+      "body": "共阴时K公用，但两只G仍是不同控制端；共阳时则K不同。"
+    },
+    {
+      "title": "门极与锁定",
+      "body": "SCR触发后须形成锁定电流；后续关断靠主电流低于维持条件，而不是取消G。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/R04-dual-scr.svg",
+      "kind": "symbol",
+      "title": "双SCR串联与共阴的端口参考",
+      "caption": "两种拓扑示意，不对应所有模块机械引脚。",
+      "sourceRefs": [
+        "https://www.infineon.com/assets/row/public/documents/60/49/infineon-tt162n-datasheet-en.pdf?fileId=db3a304412b407950112b42f789a4bb5",
+        "https://www.st.com/resource/en/application_note/dm00140123-basics-on-the-thyristor-scr-structure-and-its-application-stmicroelectronics.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "symbol"
+      ]
+    },
+    {
+      "path": "assets/knowledge-v13/R04-independent.svg",
+      "kind": "characteristic",
+      "title": "双SCR：两路门极与锁定状态独立",
+      "caption": "仅示意每只SCR自己的G-K回路；撤G不等于立即关断，电流、电压与恢复条件决定实际状态。",
+      "sourceRefs": [
+        "https://www.infineon.com/assets/row/public/documents/60/49/infineon-tt162n-datasheet-en.pdf?fileId=db3a304412b407950112b42f789a4bb5",
+        "https://www.st.com/resource/en/application_note/an303-thyristors-and-triacs-latching-current-stmicroelectronics.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "preserved": "延用已核对原厂参数、型号与参考资料；旧数据、图片资源、锚点与原功能均保留。",
+  "appearance": {
+    "pins": "通常有三个粗主端（两个外端和共享节点），每只SCR各自G端以及相应K参考端；也可能为其它接线。以TT162N系列p.3为例：TT型主流路径3→1→2，两侧门极G分别是6、4，回流辅助K分别是7（与1同节点）、5（与2同节点）。TT-K为共阴，TT-A为共阳，均需查其独立接线图。",
+    "packages": "常见工业螺钉端子绝缘底板、压力接触式Power Block和焊接接触式绝缘模块。TT162N16KOF为34 mm Power Block（TP34），具有隔离铜底板。",
+    "note": "外壳上大电流螺柱、门极插片和辅助阴极形状不同；辅助K不用于承担主功率电流。通用TT标签不能替代料号电路图，后缀KOF也不能误读成该系列TT-K接线后缀。"
+  },
+  "parameters": [
+    {
+      "symbol": "内部接线",
+      "name": "主电路连接与端子定义（Internal circuit & terminal assignment）",
+      "unit": "接线图",
+      "meaning": "定义各芯片阳极、阴极、共享节点及门极引出和阴极参考。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "厂商型号后缀、模块内铜导体连线、芯片组合和封装系列。",
+      "reading": "必须以型号内部接线和顶部视图共同识别大电流端、辅助门极及回流端。",
+      "pitfall": "三个功率端外观一致不代表共阳、共阴、串联或反并联接线可以互换。"
+    },
+    {
+      "symbol": "VDRM",
+      "name": "重复峰值正向断态电压（Repetitive peak off-state voltage）",
+      "unit": "V",
+      "meaning": "器件未触发时可重复承受的正向峰值，在SCR是A相对K为正；TRIAC要分别关注MT2对MT1的两种极性。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "漂移区掺杂、厚度、边缘终端、结温、阻断条件。",
+      "reading": "与规定结温、漏电流、门极状态配合查看；区分VDSM非重复峰值和正常阻断。",
+      "pitfall": "不是交流有效值、触发电压或可长期依赖的雪崩钳位电压。"
+    },
+    {
+      "symbol": "VRRM",
+      "name": "重复峰值反向电压（Repetitive peak reverse voltage）",
+      "unit": "V",
+      "meaning": "SCR/整流二极管能重复承受的反向峰值；对TRIAC对应另一极性断态能力。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "反向结、边缘终端、结温；对称SCR与不对称SCR差异。",
+      "reading": "读取对应器件的额定值与反向漏电；区分VRSM非重复额定。",
+      "pitfall": "不能假定所有SCR的VRRM等于VDRM；模块端口耐压也不是任意两端的简单相加。"
+    },
+    {
+      "symbol": "IT(AV)",
+      "name": "平均通态电流（Average on-state current）",
+      "unit": "A",
+      "meaning": "规定周期和导通波形下一个SCR主路电流的平均值，涉及通态功耗和散热。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "导通角、电流形状、壳温、芯片热阻。",
+      "reading": "核对是否每臂、波形类型及壳温，和IT(RMS)分别读取。",
+      "pitfall": "不能当作整桥输出电流、瞬时峰值或与RMS相同。"
+    },
+    {
+      "symbol": "IT(RMS)",
+      "name": "通态电流有效值（RMS on-state current）",
+      "unit": "A",
+      "meaning": "反映电流平方平均热效应的主路电流，限制结温和互连电流。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "波形、导通角、封装、壳温、散热条件。",
+      "reading": "读取额定有效值所对应的全波/半波及壳温；模块注意每臂或端子。",
+      "pitfall": "不能将正弦峰值、整机直流平均电流或短时浪涌与它混用。"
+    },
+    {
+      "symbol": "ITSM",
+      "name": "非重复浪涌峰值通态电流（Non-repetitive surge peak on-state current）",
+      "unit": "A",
+      "meaning": "在定义的短时浪涌条件下允许承受的SCR峰值主电流。",
+      "conditions": "初始Tj=Tj max（125°C），tp=10 ms；p.1",
+      "factors": "初始结温、脉冲宽度、波形、反向再加电压、散热扩散。",
+      "reading": "看半正弦或全周期说明、10/8.3/20 ms的区别、重复性及I²t额定。",
+      "pitfall": "单次浪涌额定值不是连续工作电流，也不是任意波形的重复能力。"
+    },
+    {
+      "symbol": "IGT",
+      "name": "门极触发电流（Gate trigger current）",
+      "unit": "mA",
+      "meaning": "在规定主端偏置和温度下，从门极注入触发再生的电流阈值。",
+      "conditions": "Tj=25°C，VD=6 V",
+      "factors": "门极结构、器件灵敏度、温度、负载；TRIAC还取决于象限。",
+      "reading": "按相应器件的最大值及温度条件读；同时识别VGT、门极脉冲能力和最小触发规定。",
+      "pitfall": "IGT不是门极长期额定电流，也不等于锁定所需主电流。"
+    },
+    {
+      "symbol": "VGT",
+      "name": "门极触发电压（Gate trigger voltage）",
+      "unit": "V",
+      "meaning": "达到指定触发条件时门极相对阴极或MT1的电压。",
+      "conditions": "Tj=25°C，VD=6 V",
+      "factors": "结温、电流、门极PN结及象限。",
+      "reading": "与IGT的相同主端试验条件阅读，驱动还受峰值门极电流和功耗限制。",
+      "pitfall": "不是绝缘栅MOS的阈值，也不是仅施加固定电压就保证触发。"
+    },
+    {
+      "symbol": "IL",
+      "name": "锁定电流（Latching current）",
+      "unit": "mA",
+      "meaning": "触发后撤去门极脉冲的一刻，能让正反馈维持的最小主电流。",
+      "conditions": "Tj=25°C，VD=6 V，RGK≥10 Ω，iGM=0.6 A，diG/dt=0.6 A/µs，tg=20 µs",
+      "factors": "门极电流及宽度、结温、负载电流建立速度；TRIAC象限。",
+      "reading": "查看规定IG/BJT再生条件及最大IL；注意在电流刚爬升时的定义。",
+      "pitfall": "与IH不同；即便达到IGT，主电流未建立到IL时撤掉门极仍可能关闭。"
+    },
+    {
+      "symbol": "IH",
+      "name": "维持电流（Holding current）",
+      "unit": "mA",
+      "meaning": "在器件已锁定且无门极驱动时，自维持通态所需的最小主电流。",
+      "conditions": "Tj=25°C，VD=6 V，RA=5 Ω",
+      "factors": "温度、工艺、门极回路和TRIAC主电流方向。",
+      "reading": "查看规定起始通态电流、门极开路或回路条件和结温，典型温漂不可作保证。",
+      "pitfall": "不是门极电流或触发电流，电流降到该范围不代表已完整恢复耐压。"
+    },
+    {
+      "symbol": "tq",
+      "name": "电路换流关断时间（Circuit-commutated turn-off time）",
+      "unit": "µs",
+      "meaning": "主电流反向换流后，内部存储载流子充分消散到可重新承受正向断态电压所需的时间。",
+      "conditions": "O时间等级；Tj=Tj max，iTM=ITAVM，VRM=100 V，VDM=0.67 VDRM，dVD/dt=20 V/µs，-diT/dt=10 A/µs",
+      "factors": "结温、关断前电流、反向电压、-di/dt、再加电压及dv/dt。",
+      "reading": "按具体型号指定换流条件查典型或保证值；TRIAC通常更强调双向换流斜率。",
+      "pitfall": "不是门极撤信号的延时、也不是二极管trr；不应把某一典型tq当最坏保证。"
+    },
+    {
+      "symbol": "(dv/dt)cr",
+      "name": "临界断态电压上升率（Critical rate of rise of off-state voltage）",
+      "unit": "V/µs",
+      "meaning": "关断器件不发生电容电流误触发时可承受的断态电压上升斜率。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "结电容、温度、门极终端、所加电压、电流增益。",
+      "reading": "按门极状态、试验电压和温度读取；TRIAC的静态dv/dt与换流(dv/dt)c须分开。",
+      "pitfall": "耐压足够不等于斜率免疫，不能用静态值替代换流值。"
+    },
+    {
+      "symbol": "(di/dt)cr",
+      "name": "临界通态电流上升率（Critical rate of rise of on-state current）",
+      "unit": "A/µs",
+      "meaning": "触发初期导电区域尚未扩展至全芯片时，允许的主电流上升斜率。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "门极脉冲幅度/速度、开通区域、重复频率、结温、主端电压。",
+      "reading": "核对IG、门极电流斜率及频率等原厂条件；区分重复和非重复限制。",
+      "pitfall": "它不是换流电流下降率；即使平均电流低也可造成局部过热。"
+    },
+    {
+      "symbol": "RthJC",
+      "name": "结壳热阻（Thermal resistance, junction to case）",
+      "unit": "K/W",
+      "meaning": "从结到规定壳温参考位置的稳态热阻，模块常分别给单臂及整模块。",
+      "conditions": "180°正弦导通条件，p.2；DC另列",
+      "factors": "压接或焊接、陶瓷基板、导通角、芯片共享热路。",
+      "reading": "确认每臂/模块、直流/正弦、壳温参考，短脉冲另看Zth。",
+      "pitfall": "不能把整模块热阻直接用于一颗芯片的局部热负荷，也不是结到环境热阻。"
+    },
+    {
+      "symbol": "VISOL",
+      "name": "绝缘试验电压（Isolation test voltage）",
+      "unit": "V RMS",
+      "meaning": "绝缘基板两侧规定试验时间与漏电条件的耐受电压。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "陶瓷绝缘层、爬电距离、封装和制造工艺。",
+      "reading": "按试验频率和持续时间、端子对基板连接检查；最终绝缘等级依完整系统。",
+      "pitfall": "一分钟耐压试验值不是连续工作绝缘电压，也不说明模块的门极与主功率端隔离。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "每臂瞬态热阻和导通角",
+      "reading": "横轴为时间，纵轴每臂ZthJC；正弦与矩形电流各自有不同导通角的曲线，持续时间延长后趋向稳态边界。不能用整个模块平均热阻替代单臂热点。",
+      "limit": "典型曲线不是极限保证；按标注工况使用。",
+      "source": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-tt162n-datasheet-en.pdf?fileId=db3a304412b407950112b42f789a4bb5",
+      "locator": "p.5 上下两幅ZthJC曲线"
+    },
+    {
+      "title": "单臂导通损耗与波形",
+      "reading": "横轴单臂平均主电流，纵轴通态耗散，按正弦/矩形波形及导通角分别给曲线；同一平均电流并不保证热应力一致。",
+      "limit": "典型曲线不是极限保证；按标注工况使用。",
+      "source": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-tt162n-datasheet-en.pdf?fileId=db3a304412b407950112b42f789a4bb5",
+      "locator": "pp.6–7，On-state power loss per arm"
+    },
+    {
+      "title": "恢复电荷与换流电流斜率",
+      "reading": "横轴是关断主电流下降率，纵轴恢复电荷，曲线按不同关断前主电流绘制；只用于该系列指定反压及结温条件。",
+      "limit": "典型曲线不是极限保证；按标注工况使用。",
+      "source": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-tt162n-datasheet-en.pdf?fileId=db3a304412b407950112b42f789a4bb5",
+      "locator": "p.11，Recovered charge Qr"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "双SCR同向串联",
+      "双SCR共阴",
+      "双SCR共阳",
+      "反并联SCR（独立可控）"
+    ],
+    "rows": [
+      [
+        "内部节点",
+        "首只K连次只A",
+        "两只K接一个公共端",
+        "两只A接一个公共端",
+        "两只A/K交叉至两个主节点"
+      ],
+      [
+        "传统电流方向",
+        "一端→中点→另一端顺向",
+        "两个外端分别→共同K",
+        "共同A→两个外端之一",
+        "主电流可在两方向，调用相应SCR"
+      ],
+      [
+        "驱动参考",
+        "两个阴极不同电位",
+        "共阴时两门极参考可能同节点",
+        "门极分别参考独立K",
+        "每只G对各自K"
+      ],
+      [
+        "典型位置",
+        "整流桥单相桥臂或三相其中一相",
+        "全桥正端一组的可控整流支路",
+        "全桥负端一组的可控整流支路",
+        "交流半周双向控制/软启动"
+      ],
+      [
+        "主要提醒",
+        "中点可接工频相线，非默认高压串联均压模块",
+        "共阴不是两方向反并联",
+        "共阳不能共享同一参考K",
+        "同向串联不是反并联，外部接法以型号允许为准"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "某一半周没有电流或直流输出畸变",
+      "location": "辅助K、G插片和公共铜排节点。",
+      "cause": "门极与对应阴极参考误接、触发不足或主端连接类型选错。"
+    },
+    {
+      "phenomenon": "换流失败，前一臂在后一臂触发后继续带流",
+      "location": "各SCR的漂移区和反偏耗尽区。",
+      "cause": "剩余电荷未恢复阻断、再加电压或换流条件超限。"
+    },
+    {
+      "phenomenon": "大电流后端子发热、模块阻值变化",
+      "location": "大电流互连、内部接触层、基板。",
+      "cause": "压接/螺柱接触异常及热循环导致局部接触电阻上升；焊接类模块另可能出现焊层疲劳。"
+    },
+    {
+      "phenomenon": "绝缘击穿或漏电",
+      "location": "陶瓷层、模块边缘和端子间绝缘。",
+      "cause": "基板裂纹、污染、绝缘层局部场集中，或外部爬电路径不当。"
+    }
+  ],
+  "models": [
+    {
+      "part": "TT162N16KOF（OPN: TT162N16KOFHPSA2）",
+      "manufacturer": "Infineon Technologies",
+      "package": "Power Block 34 mm / TP34，压力接触绝缘铜底板",
+      "revision": "Rev 3.5，2021-05-21",
+      "source": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-tt162n-datasheet-en.pdf?fileId=db3a304412b407950112b42f789a4bb5",
+      "locator": "pp.1–3；原厂产品页型号与组合",
+      "specs": [
+        {
+          "symbol": "VDRM/VRRM",
+          "value": "1600 V",
+          "kind": "绝对最大额定",
+          "conditions": "1600 V型号，Tj=-40°C至Tj max；每SCR",
+          "locator": "pp.1–3；原厂产品页型号与组合"
+        },
+        {
+          "symbol": "ITAVM",
+          "value": "162 A",
+          "kind": "绝对最大额定",
+          "conditions": "Tc=85°C，180°正弦；晶闸管单臂额定，不是整桥输出",
+          "locator": "pp.1–3；原厂产品页型号与组合"
+        },
+        {
+          "symbol": "ITRMSM",
+          "value": "260 A",
+          "kind": "绝对最大额定",
+          "conditions": "单臂最大通态有效值，p.1",
+          "locator": "pp.1–3；原厂产品页型号与组合"
+        },
+        {
+          "symbol": "ITSM",
+          "value": "4400 A",
+          "kind": "绝对最大额定",
+          "conditions": "初始Tj=Tj max（125°C），tp=10 ms；p.1",
+          "locator": "pp.1–3；原厂产品页型号与组合"
+        },
+        {
+          "symbol": "IGT",
+          "value": "150 mA",
+          "kind": "保证最大值",
+          "conditions": "Tj=25°C，VD=6 V",
+          "locator": "pp.1–3；原厂产品页型号与组合"
+        },
+        {
+          "symbol": "VGT",
+          "value": "2 V",
+          "kind": "保证最大值",
+          "conditions": "Tj=25°C，VD=6 V",
+          "locator": "pp.1–3；原厂产品页型号与组合"
+        },
+        {
+          "symbol": "IL",
+          "value": "800 mA",
+          "kind": "保证最大值",
+          "conditions": "Tj=25°C，VD=6 V，RGK≥10 Ω，iGM=0.6 A，diG/dt=0.6 A/µs，tg=20 µs",
+          "locator": "pp.1–3；原厂产品页型号与组合"
+        },
+        {
+          "symbol": "IH",
+          "value": "200 mA",
+          "kind": "保证最大值",
+          "conditions": "Tj=25°C，VD=6 V，RA=5 Ω",
+          "locator": "pp.1–3；原厂产品页型号与组合"
+        },
+        {
+          "symbol": "tq",
+          "value": "200 µs",
+          "kind": "典型值",
+          "conditions": "O时间等级；Tj=Tj max，iTM=ITAVM，VRM=100 V，VDM=0.67 VDRM，dVD/dt=20 V/µs，-diT/dt=10 A/µs",
+          "locator": "pp.1–3；原厂产品页型号与组合"
+        },
+        {
+          "symbol": "RthJC",
+          "value": "0.200 K/W（单臂）；0.100 K/W（模块）",
+          "kind": "保证最大值",
+          "conditions": "180°正弦导通条件，p.2；DC另列",
+          "locator": "pp.1–3；原厂产品页型号与组合"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "TT162N/TD162N相控晶闸管模块规格书",
+      "url": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-tt162n-datasheet-en.pdf?fileId=db3a304412b407950112b42f789a4bb5",
+      "manufacturer": "Infineon Technologies Bipolar",
+      "revision": "Rev 3.5，2021-05-21",
+      "locator": "pp.1–3 电气、绝缘和内部接法；pp.5–13 热/浪涌/门极特性曲线",
+      "scope": "系列资料同时列出TT、TD、TT-K、TD-A、TT-A连接，支持区分三主端及辅助门极。"
+    },
+    {
+      "title": "TT162N16KOF原厂产品页",
+      "url": "https://www.infineon.com/part/TT162N16KOF",
+      "manufacturer": "Infineon Technologies",
+      "revision": "在线产品页，无固定版次",
+      "locator": "Product details 与型号表",
+      "scope": "压力接触、34 mm、1600 V/162 A及OPN核对"
+    },
+    {
+      "title": "电网相控晶闸管/二极管模块命名规则",
+      "url": "https://www.infineon.com/dgdl/Infineon-Naming_system_Type_designation_thyristor_and_diode_modules-AP-v01_00-EN.pdf?fileId=5546d462636cc8fb0163ac578d241b18",
+      "manufacturer": "Infineon Technologies",
+      "revision": "v01_00",
+      "locator": "p.1 命名表",
+      "scope": "区分TT器件与TD器件组合、额定电压及封装；实际接线以对应规格书型号电路图为准。"
+    },
+    {
+      "title": "AN4607：SCR的结构与应用",
+      "url": "https://www.st.com/resource/en/application_note/dm00140123-basics-on-the-thyristor-scr-structure-and-its-application-stmicroelectronics.pdf",
+      "manufacturer": "STMicroelectronics",
+      "revision": "Rev 2，2018-09",
+      "locator": "pp.2–4，Fig.1–2",
+      "scope": "通用PNPN剖面、双晶体管等效、阻断/锁定/自然换流；不是实际料号剖面"
+    },
+    {
+      "title": "AN303：晶闸管和TRIAC锁定电流",
+      "url": "https://www.st.com/resource/en/application_note/an303-thyristors-and-triacs-latching-current-stmicroelectronics.pdf",
+      "manufacturer": "STMicroelectronics",
+      "revision": "Rev 3，2009-04",
+      "locator": "p.1 Fig.1；pp.2–3 Fig.2–3",
+      "scope": "锁定定义、主电流建立与门极脉冲关系"
+    },
+    {
+      "title": "AN302：晶闸管和TRIAC维持电流",
+      "url": "https://www.st.com/resource/en/application_note/cd00003853-thyristors-and-triacs-holding-current--an-important-parameter-stmicroelectronics.pdf",
+      "manufacturer": "STMicroelectronics",
+      "revision": "Rev 3，2008-03",
+      "locator": "p.1 Fig.1；pp.3–4",
+      "scope": "维持电流定义、温度和正负方向差异"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "未公开/待补",
+      "reason": "真实模块芯片组内部照片、分层三维和压力接触剖面未取得可复用许可，提供原厂端子与内部电路图链接。"
+    },
+    {
+      "kind": "未公开/待补",
+      "reason": "只对TT162N系列图作端子级核查；反并联具体料号尚未选入，反并联接法为功能型描述而非本型号声明。"
+    },
+    {
+      "kind": "未公开/待补",
+      "reason": "未数字化曲线，未引入模块级自动计算、硬件测试或仿真。"
+    }
+  ]
+}

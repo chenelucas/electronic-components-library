@@ -1,0 +1,212 @@
+{
+  "id": "EX29",
+  "question": "为什么层叠铜排比单根铜排/电缆更关注去返回路形状？",
+  "lead": "层叠铜排把相反方向的去、回电流通过薄绝缘层布置在彼此靠近且大面积重叠的导体上。相互磁场抵消有助降低等效环路电感；端子、铜层及介质还必须承受电、热、机械负荷。",
+  "confusion": "铜多并不自动低电感。若去回层不重叠、转接拉远或端子有大环路，叠层段的优势也可能被抵消；并非越薄绝缘越安全。",
+  "applications": [
+    {
+      "title": "功率模块直流母线",
+      "role": "缩短开关换流的去回路径。"
+    },
+    {
+      "title": "PCS与逆变器配电",
+      "role": "连接电容、桥臂和直流输入端。"
+    },
+    {
+      "title": "大电流直流分配",
+      "role": "形成紧凑的配电结构。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX29-structure.svg",
+      "kind": "structure",
+      "title": "为什么层叠铜排比单根铜排/电缆更关注去返回路形状？",
+      "caption": "两导体层和中间介质的去回路径，几何无比例。",
+      "sourceRefs": [
+        "https://www.mersen.com/en/products/bus-bars",
+        "https://us.mersen.com/sites/default/files/files_imported_ep/AR-Laminated-Bus-Bars-Reduce-Inductance-and-Manufacturing-Costs.pdf",
+        "https://us.mersen.com/en/resources/bus-bars-expert-corner/design-guide-bus-bars"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX29-detail.svg",
+      "kind": "characteristic",
+      "title": "分离与重叠回路磁场",
+      "caption": "不是电磁仿真，只有方向和关系。",
+      "sourceRefs": [
+        "https://www.mersen.com/en/products/bus-bars",
+        "https://us.mersen.com/sites/default/files/files_imported_ep/AR-Laminated-Bus-Bars-Reduce-Inductance-and-Manufacturing-Costs.pdf",
+        "https://us.mersen.com/en/resources/bus-bars-expert-corner/design-guide-bus-bars"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "DC+/DC−等独立铜/铝层及端口；层间介质、绝缘边和可能的压紧结构。",
+    "packages": "层压片、刚性立体折弯配电排、模块化叠层。",
+    "note": "常按用户机械结构和电气条件做定制件。"
+  },
+  "principle": [
+    {
+      "title": "层间电流回路",
+      "body": "去程和回程磁场相反，紧邻并重叠的路径减小非公共区域，降低回路感性。"
+    },
+    {
+      "title": "绝缘介质",
+      "body": "层间介质隔断直流但产生电容，同时受工作电压、温度与边缘绝缘要求。"
+    },
+    {
+      "title": "端部与热路",
+      "body": "引出端、折弯、窄颈、螺接处仍有电流集中；不同层温升、绝缘与散热共同决定额定。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Lloop",
+      "name": "回路电感",
+      "unit": "nH",
+      "meaning": "完整去回回路的感性参数。",
+      "conditions": "明确端口、频率及回路边界。",
+      "factors": "路径重叠、间距、端部结构。",
+      "reading": "核对测量/提取端口。",
+      "pitfall": "单层自感不等于回路电感。"
+    },
+    {
+      "symbol": "C",
+      "name": "层间电容",
+      "unit": "pF/nF",
+      "meaning": "导体间寄生电容。",
+      "conditions": "规定层间连接与频率。",
+      "factors": "介质厚度、重叠面积和介电性质。",
+      "reading": "看相关导体哪两层。",
+      "pitfall": "低电感不代表所有寄生都小。"
+    },
+    {
+      "symbol": "IR",
+      "name": "额定电流",
+      "unit": "A",
+      "meaning": "在厂家规定的端接、环境及允许温升下给出的电流额定。",
+      "conditions": "配对件、导线/PCB、多极加载和环境温度。",
+      "factors": "接触阻值、导体截面、散热条件。",
+      "reading": "确认原厂电流降额及同时加载数量。",
+      "pitfall": "不是无条件可用电流、高频电流或任意多极相加。"
+    },
+    {
+      "symbol": "ΔT",
+      "name": "允许温升",
+      "unit": "K",
+      "meaning": "规定通流条件下热点相对环境温差。",
+      "conditions": "安装、环境、持续时间、多极和线材。",
+      "factors": "接触损耗、PCB散热、气流。",
+      "reading": "查额定和温升曲线的边界。",
+      "pitfall": "环境温度与金属热点温度不一样。"
+    },
+    {
+      "symbol": "diel",
+      "name": "介质与绝缘边界",
+      "unit": "mm/V",
+      "meaning": "层绝缘材料和工作边缘间距。",
+      "conditions": "工作电压与绝缘条件。",
+      "factors": "材料、机械弯折、环境和温升。",
+      "reading": "按制造商绝缘系统的条件理解。",
+      "pitfall": "不是只凭铜间最薄距离判断。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "导体形状与低电感",
+      "reading": "原厂资料说明平面并排和薄介质叠层的回路磁耦合。",
+      "limit": "定制端子及真实连接几何影响系统值。",
+      "source": "https://us.mersen.com/sites/default/files/files_imported_ep/AR-Laminated-Bus-Bars-Reduce-Inductance-and-Manufacturing-Costs.pdf",
+      "locator": "p2 Conductor inductance"
+    },
+    {
+      "title": "尺寸及绝缘要求",
+      "reading": "原厂结构选项按导体、介质、配合和温度确定。",
+      "limit": "无统一标准额定电流/电感可用于所有定制件。",
+      "source": "https://us.mersen.com/en/resources/bus-bars-expert-corner/design-guide-bus-bars",
+      "locator": "Mechanical/Electrical design sections"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "普通宽铜排",
+      "叠层铜排"
+    ],
+    "rows": [
+      [
+        "去回关系",
+        "依布置",
+        "紧邻并重叠"
+      ],
+      [
+        "加工",
+        "冲压/折弯等",
+        "导体加工、介质层压"
+      ],
+      [
+        "约束",
+        "端接与散热",
+        "额外层间绝缘和耦合"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "局部高温",
+      "location": "端口、窄颈或接头",
+      "cause": "截面受限、接触阻值或散热不足"
+    },
+    {
+      "phenomenon": "换流回路过冲",
+      "location": "引出端与整条回路",
+      "cause": "实际环路电感高于叠层主体"
+    },
+    {
+      "phenomenon": "层间绝缘受损",
+      "location": "介质边缘/折弯处",
+      "cause": "机械应力、温度或电气应力"
+    }
+  ],
+  "models": [],
+  "references": [
+    {
+      "title": "Laminated bus bar",
+      "url": "https://www.mersen.com/en/products/bus-bars",
+      "manufacturer": "Mersen",
+      "revision": "原厂产品页",
+      "locator": "Design and construction",
+      "scope": "层叠结构及选项"
+    },
+    {
+      "title": "低电感母排白皮书",
+      "url": "https://us.mersen.com/sites/default/files/files_imported_ep/AR-Laminated-Bus-Bars-Reduce-Inductance-and-Manufacturing-Costs.pdf",
+      "manufacturer": "Mersen",
+      "revision": "原厂资料",
+      "locator": "p2",
+      "scope": "相邻导体磁耦合"
+    },
+    {
+      "title": "Bus bar设计资料",
+      "url": "https://us.mersen.com/en/resources/bus-bars-expert-corner/design-guide-bus-bars",
+      "manufacturer": "Mersen",
+      "revision": "原厂指南",
+      "locator": "Design guide",
+      "scope": "材料及绝缘"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "代表型号及验证数据",
+      "reason": "层叠铜排多为定制件，未取得可对应固定几何的原厂料号与参数，未填通用数值。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

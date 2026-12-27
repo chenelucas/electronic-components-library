@@ -1,0 +1,320 @@
+{
+  "question": "只看端子图能否认出直流正负端、桥臂中点与辅助发射极？",
+  "lead": "半桥由上下两个独立门控 IGBT 串在同一母线上，中点接负载。电流方向决定导通路径是 IGBT 还是反并联二极管，而非由 gate 状态单独决定。",
+  "confusion": "三个粗主端不是随意确定的 C/E：半桥是 P、N、SW；两个辅助发射极跟随各自功率参考节点，不是总电流回路。与全桥或共发射极模块的端子能力不可互换。",
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/P02-structure.svg",
+      "kind": "structure",
+      "title": "半桥内部连接及端子方向",
+      "caption": "以 FF300R12KT4 为编号示例。1=SW，2=N，3=P，上管4/5=G/E，下管6/7=G/E；连接按原厂 p.7 拓扑独立重绘，不是机械外观。",
+      "sourceRefs": [
+        "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/P02-states.svg",
+      "kind": "principle",
+      "title": "正向与反向负载电流的四种通路",
+      "caption": "相同拓扑、同一参考方向，对比主动导通和两管关断续流。闭合回路的外部负载与母线连接仅未画出。",
+      "sourceRefs": [
+        "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/P02-thermal.svg",
+      "kind": "structure",
+      "title": "绝缘底板与两个开关位置共用热路",
+      "caption": "示意铜/陶瓷/铜底板及 TIM；非真实芯片排布，按 FF300R12KT4 p.3 材料描述。",
+      "sourceRefs": [
+        "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "FF300R12KT4 p.7 原厂接线：端子3=P/DC+（上管C），端子2=N/DC−（下管E），端子1=SW（上管E/下管C）；4=G_H，5=E_H辅助；6=G_L，7=E_L辅助。原厂 p.7 顶视主端子从左往右 1/2/3，并非 P/N/SW 从左到右。",
+    "packages": "典型 62 mm、EconoDUAL、EasyPACK、PrimePACK 等双单元封装。",
+    "note": "示例型号官方产品页为 Active and preferred；原公开规格书 Rev2.1 标为 preliminary。具体脚号仅适用所述版本，不同模块需按原图确认。上管辅助 E 参考 SW 浮动，模块底板隔离不等于两组驱动参考可共用。"
+  },
+  "applications": [
+    {
+      "title": "光储 PCS",
+      "role": "三个半桥组成 U/V/W 开关桥"
+    },
+    {
+      "title": "双向 DC/DC",
+      "role": "一个半桥控制电感节点电位"
+    },
+    {
+      "title": "DAB 高压桥",
+      "role": "两个半桥组成一侧全桥"
+    },
+    {
+      "title": "电机逆变",
+      "role": "每相独立桥臂与续流"
+    }
+  ],
+  "principle": [
+    {
+      "title": "先识别 3 个主端和 2 对门驱动",
+      "body": "P 接上管集电极，N 接下管发射极，SW 是两者串联中点。上管辅助 E 跟随 SW，不能直接与下管参考 N 混接。"
+    },
+    {
+      "title": "负载电流 i>0（SW→负载）",
+      "body": "上管主动导通时 P→QH→SW；两管关断后感性电流仍需连续，路径 N→DL→SW。"
+    },
+    {
+      "title": "负载电流 i<0（负载→SW）",
+      "body": "下管主动导通时 SW→QL→N；两管关断时 SW→DH→P，可能回送母线。"
+    },
+    {
+      "title": "换流和损耗口径",
+      "body": "下续流二极管电流换到上管时，二极管反向恢复可能造成上管开通电流尖峰；另一个方向同理。不能将上、下管同时导通作为有效输出状态。"
+    },
+    {
+      "title": "两个开关共享底板",
+      "body": "模块内有独立 IGBT 与 FWD 功率支路，各自热阻不同，但共同底板及热界面可产生热耦合。辅助发射极不是主功率端。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料版本",
+      "reason": "公开可读 FF300R12KT4 Rev2.1（2013-11-04）明确为 Preliminary Data；数值限该版本。当前官方产品状态 Active and preferred，量产规格如有更新需原厂确认。"
+    },
+    {
+      "kind": "内部照片",
+      "reason": "精确晶粒、键合线、铜箔排布和真实内部芯片热流图未公开；重绘图是拓扑/结构教学图。"
+    }
+  ],
+  "preserved": "沿用 V1.2 原始 P02 powerKnowledge、原 ID、已有参考和关联。仅新增候选阅读资料及独立 SVG；不改旧资源或工具。",
+  "id": "P02",
+  "parameters": [
+    {
+      "symbol": "VCES / IC",
+      "name": "单位置阻断及额定电流",
+      "unit": "V / A",
+      "meaning": "每个位置额定；IC定义与TC有关。",
+      "conditions": "Tvj25℃ 的 VCES 与 IC 在指定壳温的持续条件分开。",
+      "factors": "结温、换流过冲及封装。",
+      "reading": "看每开关表格、不要把两只串联电压相加。",
+      "pitfall": "半桥1200V不是2400V额定。"
+    },
+    {
+      "symbol": "VCE(sat) / VF",
+      "name": "IGBT压降 / 续流管压降",
+      "unit": "V",
+      "meaning": "正反两个路径由不同芯片损耗支配。",
+      "conditions": "按 IC、IF、VGE、Tvj 分别查看；低温及高温不可混用。",
+      "factors": "电流、Tj、门压与二极管注入。",
+      "reading": "分别读取IGBT和diode参数。",
+      "pitfall": "不能将VF并入VCE重复计数。"
+    },
+    {
+      "symbol": "Eon/Eoff/Erec",
+      "name": "三类换流能量",
+      "unit": "mJ",
+      "meaning": "对侧二极管恢复影响IGBT开通，二极管Erec单独属于关断事件。",
+      "conditions": "母线、IC、VGE、Rg、di/dt、Tvj。",
+      "factors": "门电阻、对侧恢复、VDC、L、Tj。",
+      "reading": "识别测试拓扑、开关与二极管损耗口径。",
+      "pitfall": "Eon不是二极管的独立Erec，禁止简单重复相加。"
+    },
+    {
+      "symbol": "LsCE",
+      "name": "模块杂散电感",
+      "unit": "nH",
+      "meaning": "回路边沿引起的电压超调与谐振贡献。",
+      "conditions": "模块内部电气口径，与外部母线寄生分离。",
+      "factors": "内部铜排、芯片互连、端子。",
+      "reading": "按规格的内部回路口径，另考察外部母线。",
+      "pitfall": "低Ls不意味着外部无需去耦。"
+    },
+    {
+      "symbol": "RGint / QG",
+      "name": "内部栅电阻与门电荷",
+      "unit": "Ω / µC",
+      "meaning": "栅门电流与换流速度的相关参数。",
+      "conditions": "门压摆幅与原厂指定控制端；各自驱动参考。",
+      "factors": "芯片并联、VGE摆幅、Miller耦合。",
+      "reading": "同工作点读RG内外组合，两驱动参考须分离。",
+      "pitfall": "不能用公共地替代上管E_H。"
+    },
+    {
+      "symbol": "VISOL",
+      "name": "底板隔离",
+      "unit": "kV RMS",
+      "meaning": "主功率端和底板间的短时绝缘试验。",
+      "conditions": "原厂 50Hz/1min RMS 绝缘试验。",
+      "factors": "陶瓷、爬电路径、温度。",
+      "reading": "核对50Hz/1min与实际绝缘需求。",
+      "pitfall": "不证明模块内部上下开关电气隔离。"
+    },
+    {
+      "symbol": "RthJC / E_aux",
+      "name": "热阻 / 辅助发射极",
+      "unit": "K/W / —",
+      "meaning": "热参数属于各芯片；E_aux提供栅驱独立回路。",
+      "conditions": "per IGBT、per diode，各自 RthJC；辅助发射极为独立驱动回流。",
+      "factors": "共同底板与发射极寄生。",
+      "reading": "查单IGBT、单二极管和辅助端图。",
+      "pitfall": "不能将辅助端充当功率发射极。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "VCE/IC与温度",
+      "reading": "固定15V门压，输出曲线在高电流区表现出压降温度依赖；单管条件与模块内热耦合应区别。",
+      "limit": "VGE=15V，25/125/150℃，IC横截读取同 IC 的 VCE；此为初步数据的典型图，非保证值。",
+      "source": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf",
+      "locator": "p.4 Output characteristic"
+    },
+    {
+      "title": "二极管开关损耗与热阻抗",
+      "reading": "恢复损耗随电流、温度与换流速率而变；瞬态热阻随时间升到稳态。",
+      "limit": "原厂典型曲线；按该型号的门压、温度、母线、换流条件解读，非保证值。",
+      "source": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf",
+      "locator": "p.6 Diode switching losses / ZthJC"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "器件",
+      "独立开关",
+      "主节点",
+      "实现能力"
+    ],
+    "rows": [
+      [
+        "单管P01",
+        "1",
+        "C/E",
+        "需组合"
+      ],
+      [
+        "半桥P02",
+        "2",
+        "P/N/SW",
+        "单相腿"
+      ],
+      [
+        "全桥P03",
+        "4",
+        "P/N/A/B",
+        "正反电压与零状态"
+      ],
+      [
+        "三相桥P04",
+        "6",
+        "P/N/U/V/W",
+        "三相调制"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "母线尖峰并保护动作",
+      "location": "两IGBT与母线金属",
+      "cause": "上下栅误导通或死区不满足，发生直通"
+    },
+    {
+      "phenomenon": "只有一方向正常，反向损耗异常",
+      "location": "二极管结、G/E辅助回路",
+      "cause": "反并联二极管损坏或辅助发射极悬空"
+    },
+    {
+      "phenomenon": "一个桥臂发热显著",
+      "location": "单开关连接层及底板",
+      "cause": "局部散热不良、键合疲劳或异常门压"
+    }
+  ],
+  "models": [
+    {
+      "part": "FF300R12KT4",
+      "manufacturer": "Infineon",
+      "package": "62mm C-series",
+      "revision": "2.1, 2013-11-04（原文 Preliminary Data）",
+      "source": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf",
+      "locator": "p.1–3,7",
+      "specs": [
+        {
+          "symbol": "VCES",
+          "value": "1200 V",
+          "kind": "最大额定",
+          "conditions": "Tvj=25℃",
+          "locator": "p.1 Maximum Rated Values"
+        },
+        {
+          "symbol": "ICnom",
+          "value": "300 A",
+          "kind": "额定",
+          "conditions": "TC=100℃, Tvjmax=175℃",
+          "locator": "p.1 Maximum Rated Values"
+        },
+        {
+          "symbol": "VCE(sat)",
+          "value": "1.75 V / 2.15 V",
+          "kind": "典型 / 最大",
+          "conditions": "IC=300A,VGE=15V,Tvj=25℃",
+          "locator": "p.1 Characteristic Values"
+        },
+        {
+          "symbol": "LsCE",
+          "value": "20 nH",
+          "kind": "典型值",
+          "conditions": "模块内部",
+          "locator": "p.3 Module stray inductance"
+        },
+        {
+          "symbol": "VISOL",
+          "value": "4 kV RMS",
+          "kind": "试验值",
+          "conditions": "50Hz/1min",
+          "locator": "p.3 Module insulation"
+        },
+        {
+          "symbol": "VF / RthJC",
+          "value": "1.65 V typ / 0.15 K/W",
+          "kind": "典型 / 最大热数据",
+          "conditions": "VF IF=300A,VGE=0V,Tvj25℃；热阻每二极管",
+          "locator": "p.2 Diode characteristic / thermal"
+        },
+        {
+          "symbol": "RthJC",
+          "value": "0.093 K/W",
+          "kind": "最大热数据",
+          "conditions": "per IGBT",
+          "locator": "p.1 IGBT thermal"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "FF300R12KT4 technical data",
+      "url": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf",
+      "manufacturer": "Infineon",
+      "revision": "2.1 2013-11-04（初步数据）",
+      "locator": "p.1–7",
+      "scope": "接线、参数、典型输出和恢复曲线"
+    },
+    {
+      "title": "62 mm module mounting instructions",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2012-05-mounting-instructions-62mm-applicationnotes-en.pdf",
+      "manufacturer": "Infineon",
+      "revision": "AN2012-05 V2.0, 2013-02",
+      "locator": "安装说明",
+      "scope": "共用底板和散热界面"
+    },
+    {
+      "title": "FF300R12KT4 官方产品状态与配置",
+      "url": "https://www.infineon.com/part/FF300R12KT4",
+      "manufacturer": "Infineon",
+      "revision": "在线产品页（2026-12核查）",
+      "locator": "Product details / Product status",
+      "scope": "确认 Active and preferred、half bridge、62mm、1200V、300A；公开PDF仍为Preliminary。"
+    }
+  ]
+}

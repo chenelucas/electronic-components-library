@@ -1,0 +1,263 @@
+{
+  "id": "EX26",
+  "question": "雪崩光电二极管如何倍增信号，偏置与温度为何重要？",
+  "lead": "APD在反向高场区域内让光生载流子撞击并产生新载流子，实现有限雪崩倍增。线性APD偏压低于击穿，但增益随偏压/温度敏感，倍增噪声和暗电流也增加。",
+  "confusion": "PIN主要收集一次光生载流子；SPAD工作在过击穿Geiger模式且需淬灭，不能混同线性APD。",
+  "applications": [
+    {
+      "title": "弱光探测",
+      "role": "内部增益提高光电流"
+    },
+    {
+      "title": "光学测距信号接收",
+      "role": "在具体响应和噪声边界内使用"
+    },
+    {
+      "title": "光通信/仪器",
+      "role": "需要高增益与宽带接收"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX26-structure.svg",
+      "kind": "structure",
+      "title": "雪崩光电二极管如何倍增信号，偏置与温度为何重要？",
+      "caption": "独立吸收区和高场倍增区，显示初级电子进入高场后冲击电离；非真实型号剖面。",
+      "sourceRefs": [
+        "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/si_apd_kapd0001e.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX26-characteristic.svg",
+      "kind": "characteristic",
+      "title": "APD增益随反向偏压和温度变化",
+      "caption": "靠近击穿时倍增增益快速增加；硅APD击穿随温度变化导致曲线平移。仅原理趋势，不给特定偏置/增益。",
+      "sourceRefs": [
+        "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/si_apd_kapd0001e.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "两个主要端口A/K；陶瓷窗口或金属罐，部分模块含温度/前放接口。",
+    "packages": "陶瓷封装",
+    "note": "工作高反压、极性与每型号击穿散布明确核对；本图线性模式，不含SPAD淬灭。"
+  },
+  "principle": [
+    {
+      "title": "光吸收",
+      "body": "入射光在吸收区产生初级电子/空穴。"
+    },
+    {
+      "title": "倍增",
+      "body": "载流子进入高电场区域被加速，通过冲击电离产生更多载流子，形成内部增益M。"
+    },
+    {
+      "title": "增益与偏压",
+      "body": "提高反偏更接近击穿使M上升，线性区仍应受控低于击穿。VBR随温度变化，固定偏压时增益也变。"
+    },
+    {
+      "title": "噪声与速度",
+      "body": "随机碰撞造成过剩噪声，暗电流也可被倍增；高增益、带宽、偏温稳定存在取舍。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "M",
+      "name": "雪崩增益",
+      "unit": "无量纲",
+      "meaning": "有倍增时相对初始光电流的比值",
+      "conditions": "指定波长/反偏/温度",
+      "factors": "倍增区电场与材料",
+      "reading": "读标称M与偏置条件",
+      "pitfall": "非固定电流增益"
+    },
+    {
+      "symbol": "VBR",
+      "name": "击穿电压",
+      "unit": "V",
+      "meaning": "定义反向电流下的击穿门槛",
+      "conditions": "暗电流/温度",
+      "factors": "电场及结结构",
+      "reading": "核个体分布与工作反偏",
+      "pitfall": "线性APD不按击穿额定直接驱动"
+    },
+    {
+      "symbol": "dVBR/dT",
+      "name": "击穿温度系数",
+      "unit": "V/°C",
+      "meaning": "温度改变击穿电压",
+      "conditions": "规定工作区间",
+      "factors": "碰撞电离温度依赖",
+      "reading": "与M温度曲线联看",
+      "pitfall": "固定电压不保证固定增益"
+    },
+    {
+      "symbol": "ID / excess noise",
+      "name": "暗电流/过剩噪声",
+      "unit": "A / 比值",
+      "meaning": "无光漏电及倍增统计噪声",
+      "conditions": "温度/偏压/M",
+      "factors": "缺陷和倍增随机性",
+      "reading": "查噪声条件与带宽",
+      "pitfall": "内部倍增不会无噪声"
+    },
+    {
+      "symbol": "BW",
+      "name": "截止频率",
+      "unit": "MHz",
+      "meaning": "给定增益下光电响应带宽",
+      "conditions": "M、RL、结电容",
+      "factors": "渡越和倍增长度",
+      "reading": "核M与带宽条件",
+      "pitfall": "增益越高未必越快"
+    },
+    {
+      "symbol": "CD",
+      "name": "端电容",
+      "unit": "pF",
+      "meaning": "APD与读出负载耦合",
+      "conditions": "反偏、面积、频率",
+      "factors": "结结构",
+      "reading": "读对应增益/偏压",
+      "pitfall": "非全偏置固定"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "型号增益与响应",
+      "reading": "选型表S8664-55在M=50对应带宽、结电容，测试λ及负载列明。",
+      "limit": "不能把该点推广其他M/温度。",
+      "source": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/si_apd_kapd0001e.pdf",
+      "locator": "p8 Short wavelength type APD"
+    },
+    {
+      "title": "温漂和偏压",
+      "reading": "原厂列击穿温度系数；偏置应随器件与温度核对，噪声额外出现。",
+      "limit": "工作偏压不等于VBR最大值；增益曲线定性。",
+      "source": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/si_apd_kapd0001e.pdf",
+      "locator": "p8 Specifications / Si APD technical guide"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "线性APD",
+        "吸收+高场倍增",
+        "击穿以下受控增益",
+        "偏压/温漂/噪声"
+      ],
+      [
+        "PIN",
+        "宽耗尽吸收区",
+        "普通无倍增",
+        "电容及速度"
+      ],
+      [
+        "SPAD",
+        "过击穿触发雪崩",
+        "单光子事件+淬灭",
+        "死时间/暗计数"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "暗噪过高",
+      "location": "吸收/倍增区",
+      "cause": "高温、高场增益或漏电"
+    },
+    {
+      "phenomenon": "增益随温度漂",
+      "location": "偏置/高场区",
+      "cause": "VBR温度系数"
+    },
+    {
+      "phenomenon": "失效或非线性",
+      "location": "雪崩区",
+      "cause": "偏压进击穿或光功率过大"
+    }
+  ],
+  "models": [
+    {
+      "part": "S8664-55",
+      "manufacturer": "Hamamatsu Photonics",
+      "package": "陶瓷封装",
+      "revision": "Si APD selection guide，KAPD0001E（版本以原文为准）",
+      "source": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/si_apd_kapd0001e.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "有效面积",
+          "value": "5×5 mm",
+          "kind": "标称",
+          "conditions": "S8664-55",
+          "locator": "p8"
+        },
+        {
+          "symbol": "VBR",
+          "value": "500 V",
+          "kind": "最大值",
+          "conditions": "ID=100µA",
+          "locator": "p8"
+        },
+        {
+          "symbol": "M",
+          "value": "50",
+          "kind": "指定测试增益",
+          "conditions": "λ=420nm，表格相应条件",
+          "locator": "p8"
+        },
+        {
+          "symbol": "Cutoff frequency",
+          "value": "40 MHz",
+          "kind": "典型指标",
+          "conditions": "指定M=50，RL=50Ω",
+          "locator": "p8"
+        },
+        {
+          "symbol": "CD",
+          "value": "80 pF",
+          "kind": "典型指标",
+          "conditions": "表所指M=50",
+          "locator": "p8"
+        },
+        {
+          "symbol": "dVBR/dT",
+          "value": "0.78 V/°C",
+          "kind": "典型指标",
+          "conditions": "该系列表格",
+          "locator": "p8"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "S8664-55原厂规格资料",
+      "url": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/si_apd_kapd0001e.pdf",
+      "manufacturer": "Hamamatsu Photonics",
+      "revision": "Si APD selection guide，KAPD0001E（版本以原文为准）",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

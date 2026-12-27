@@ -1,0 +1,241 @@
+{
+  "id": "H06",
+  "question": "隔离电压测量怎样把高压信息传到低压侧？",
+  "lead": "磁式电压传感器先通过电阻把电压转换为小电流，原边匝数提高磁势；闭环Hall测量其磁通并驱动副边补偿，输出端获得隔离的比例信号。数字隔离式则先转换为编码信息。",
+  "confusion": "隔离耐压试验不是可连续施加的工作电压；输出额定、电压分压和原边电流不可混同。",
+  "applications": [
+    {
+      "title": "逆变器直流母线",
+      "role": "独立参考地之间测量高压直流量。"
+    },
+    {
+      "title": "电网测量",
+      "role": "反馈交流相电压和幅相信息。"
+    },
+    {
+      "title": "电池高压支路",
+      "role": "测量电池电压并避免把高压地与控制地直接相连。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/H06-structure.svg",
+      "kind": "structure",
+      "title": "隔离电压测量怎样把高压信息传到低压侧？",
+      "caption": "显示原边转换、绝缘边界、闭环反馈和输出。",
+      "sourceRefs": [
+        "https://www.lem.com/sites/default/files/products_datasheets/lv_25-p_v21.pdf",
+        "https://www.lem.com/en/innovations"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/H06-detail.svg",
+      "kind": "characteristic",
+      "title": "线性范围与输出削顶",
+      "caption": "归一化定性传递关系，未设数值坐标。",
+      "sourceRefs": [
+        "https://www.lem.com/sites/default/files/products_datasheets/lv_25-p_v21.pdf",
+        "https://www.lem.com/en/innovations"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "原边HT+/HT−或IN+/IN−；副边供电、信号输出和参考端。",
+    "packages": "磁式PCB模块，或者隔离放大/调制器IC。",
+    "note": "不同型号的外部分压和输出负载要求不同。"
+  },
+  "principle": [
+    {
+      "title": "原边转换",
+      "body": "闭环Hall型依靠外串电阻和原边多匝绕组，将电压变化转成磁势变化。"
+    },
+    {
+      "title": "隔离传递",
+      "body": "通过磁耦合而非公共导线传递信息；正常绝缘并非没有位移电流。"
+    },
+    {
+      "title": "输出重建",
+      "body": "闭环副边补偿电流经规定测量电阻转换为电压；调制型则跨势垒传数字信息再重建。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "UP",
+      "name": "输入工作区间",
+      "unit": "V",
+      "meaning": "待测原边电压范围。",
+      "conditions": "电阻、初级电流和绝缘条件。",
+      "factors": "输入网络及限幅。",
+      "reading": "读允许连续输入和峰值。",
+      "pitfall": "不能直接用绝缘试验电压推定。"
+    },
+    {
+      "symbol": "IP",
+      "name": "额定原边电流",
+      "unit": "mA",
+      "meaning": "磁式输入绕组的信号电流。",
+      "conditions": "额定RMS/瞬时范围。",
+      "factors": "原边串阻、温度。",
+      "reading": "与允许输入范围联合阅读。",
+      "pitfall": "原边电流不是负载电流。"
+    },
+    {
+      "symbol": "IS",
+      "name": "额定副边输出",
+      "unit": "mA",
+      "meaning": "补偿回路输出电流。",
+      "conditions": "规定供电和测量电阻。",
+      "factors": "变比、输出合规电压。",
+      "reading": "看Rm范围。",
+      "pitfall": "不是直接的输出电压。"
+    },
+    {
+      "symbol": "Visol",
+      "name": "绕组绝缘试验电压",
+      "unit": "V RMS/DC",
+      "meaning": "指定绕组间耐压试验值。",
+      "conditions": "规定交流/直流、试验时长和连接。",
+      "factors": "绝缘材料、层间间距、爬电距离。",
+      "reading": "核对完整绝缘标准及实际系统工作要求。",
+      "pitfall": "检测耐压不等于连续工作或加强绝缘等级。"
+    },
+    {
+      "symbol": "tD",
+      "name": "响应延时",
+      "unit": "µs",
+      "meaning": "输入突变至规定输出变化的时间。",
+      "conditions": "指定输入阶跃、外部R1和幅度。",
+      "factors": "输入滤波、磁路及放大器。",
+      "reading": "与带宽和相位一起看。",
+      "pitfall": "不能跨型号直接比较未注明定义的延时。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "输入电流与测量电阻",
+      "reading": "核对LV 25-P原厂表中的IP、IS、Rm和供电条件。",
+      "limit": "电阻范围随电源和输入电流不同。",
+      "source": "https://www.lem.com/sites/default/files/products_datasheets/lv_25-p_v21.pdf",
+      "locator": "p1 Electrical data"
+    },
+    {
+      "title": "隔离与爬电说明",
+      "reading": "原厂绝缘协调表和使用说明。",
+      "limit": "安全评估须采用正确等级及完整条件。",
+      "source": "https://www.lem.com/sites/default/files/products_datasheets/lv_25-p_v21.pdf",
+      "locator": "p2 Insulation；p4 Instructions"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "磁式闭环Hall",
+      "隔离调制/放大"
+    ],
+    "rows": [
+      [
+        "输入",
+        "电压→电流→磁势",
+        "电压→调制或模拟转换"
+      ],
+      [
+        "势垒",
+        "绕组/结构绝缘",
+        "集成隔离势垒"
+      ],
+      [
+        "输出",
+        "补偿电流或电压",
+        "模拟信号或数字码"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "比例偏离",
+      "location": "原边电阻/副边负载",
+      "cause": "阻值漂移或输出合规不足"
+    },
+    {
+      "phenomenon": "波形边沿滞后",
+      "location": "磁路或滤波",
+      "cause": "频响限制"
+    },
+    {
+      "phenomenon": "高低压侧干扰",
+      "location": "势垒及接地环境",
+      "cause": "寄生电容和共模瞬态"
+    }
+  ],
+  "models": [
+    {
+      "part": "LV 25-P",
+      "manufacturer": "LEM",
+      "package": "PCB隔离模块",
+      "revision": "2022-12-28 Version 21",
+      "source": "https://www.lem.com/sites/default/files/products_datasheets/lv_25-p_v21.pdf",
+      "locator": "p1 Electrical data",
+      "specs": [
+        {
+          "symbol": "IPN",
+          "value": "10 mA",
+          "kind": "额定",
+          "conditions": "原边RMS",
+          "locator": "p1"
+        },
+        {
+          "symbol": "ISN",
+          "value": "25 mA",
+          "kind": "额定",
+          "conditions": "副边RMS",
+          "locator": "p1"
+        },
+        {
+          "symbol": "Np:Ns",
+          "value": "2500:1000",
+          "kind": "原厂列值",
+          "conditions": "内部绕组",
+          "locator": "p1"
+        },
+        {
+          "symbol": "UC",
+          "value": "±12…15 V",
+          "kind": "工作范围",
+          "conditions": "±5%",
+          "locator": "p1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "LV 25-P 规格书",
+      "url": "https://www.lem.com/sites/default/files/products_datasheets/lv_25-p_v21.pdf",
+      "manufacturer": "LEM",
+      "revision": "Version 21",
+      "locator": "pp1-4",
+      "scope": "电气参数和连接结构"
+    },
+    {
+      "title": "隔离传感技术",
+      "url": "https://www.lem.com/en/innovations",
+      "manufacturer": "LEM",
+      "revision": "技术页面",
+      "locator": "Voltage Sensors",
+      "scope": "不同隔离方式"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "完整曲线",
+      "reason": "未复制原厂动态响应或三温实测曲线。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

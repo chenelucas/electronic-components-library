@@ -1,0 +1,197 @@
+{
+  "id": "MC02",
+  "question": "DSP 的乘加、流水线与数据通路为何适合数字信号处理？",
+  "lead": "数字信号处理器（DSP）针对规则数值流，配备乘法、累加和并行取数/执行资源。DSC是偏实时控制的混合定位，不等于每个DSP都有电源PWM。",
+  "confusion": "普通MCU也可能有DSP指令；区别来自并行执行组织、访存带宽和循环指令，而非名字或主频。",
+  "applications": [
+    {
+      "title": "采样滤波",
+      "role": "重复乘加"
+    },
+    {
+      "title": "频谱分析",
+      "role": "蝶形运算与缓存"
+    },
+    {
+      "title": "电力电子数字控制",
+      "role": "变换/滤波算法；外设具体看型号"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/MC02-main.svg",
+      "kind": "structure",
+      "title": "乘加与流水线数据通路",
+      "caption": "展示乘加依赖与并行数据来源；非具体DSP微架构时序图。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/tms320c6748.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "时钟、复位、核心/I/O多电源、DDR/EMIF、串行端口；DSP运算单元在芯片内部。",
+    "packages": "BGA/QFP等。",
+    "note": "I/O供电和数据存储接口与核心电压分开查。"
+  },
+  "principle": [
+    {
+      "title": "并行访存",
+      "body": "程序与数据可经独立缓存/数据通路取入，减轻逐次取数导致的停顿。"
+    },
+    {
+      "title": "乘加",
+      "body": "把一对样本与系数相乘并累加到寄存器，避免通用软件多条独立操作。多功能单元可同时处理不同指令。"
+    },
+    {
+      "title": "流水线",
+      "body": "取指、译码和不同执行级重叠；遇到数据依赖、缓存未命中或分支，流水线仍可能停顿。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "fCLK",
+      "name": "内核频率",
+      "unit": "MHz",
+      "meaning": "执行资源的时钟",
+      "conditions": "速度档/电源温度",
+      "factors": "流水线",
+      "reading": "查速度级表",
+      "pitfall": "不等于实际MIPS"
+    },
+    {
+      "symbol": "MAC",
+      "name": "乘加吞吐",
+      "unit": "MAC/s",
+      "meaning": "单位时间乘加处理能力",
+      "conditions": "位宽、固定/浮点",
+      "factors": "执行单元、访存",
+      "reading": "按运算类型与并行条件",
+      "pitfall": "峰值与应用耗时有别"
+    },
+    {
+      "symbol": "L1P/L1D/L2",
+      "name": "缓存/存储",
+      "unit": "KB",
+      "meaning": "缓存指令与数据",
+      "conditions": "映射/分区配置",
+      "factors": "命中与并行带宽",
+      "reading": "查缓存结构",
+      "pitfall": "容量不代表零延迟"
+    },
+    {
+      "symbol": "DMA",
+      "name": "数据搬运资源",
+      "unit": "通道",
+      "meaning": "外设或存储的自主传输",
+      "conditions": "控制器与请求配置",
+      "factors": "总线竞争",
+      "reading": "查独立通道数",
+      "pitfall": "DMA不是计算核"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "峰值并行执行",
+      "reading": "C674x文档列6个ALU、2个乘法功能单元与不同精度吞吐；看具体指令和精度，不能拿峰值当控制周期。",
+      "limit": "缓存/流水线和实际编译影响耗时。",
+      "source": "https://www.ti.com/lit/ds/symlink/tms320c6748.pdf",
+      "locator": "§1.1 p.1、§1.3"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "核心特点",
+      "限制"
+    ],
+    "rows": [
+      [
+        "通用MCU",
+        "内核+控制外设",
+        "乘加资源依具体芯片"
+      ],
+      [
+        "DSP",
+        "专用计算/并行访存",
+        "应用需安排数据通路"
+      ],
+      [
+        "FPGA",
+        "并行硬件数据流",
+        "资源和时钟约束"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "输出溢出失真",
+      "location": "固定点累加器",
+      "cause": "数值范围不足或截断"
+    },
+    {
+      "phenomenon": "处理截止时间延误",
+      "location": "缓存/流水线",
+      "cause": "访存冲突、数据依赖"
+    },
+    {
+      "phenomenon": "DMA数据陈旧",
+      "location": "缓存一致性",
+      "cause": "缓冲区未正确同步"
+    }
+  ],
+  "models": [
+    {
+      "part": "TMS320C6748EZWTD4E",
+      "manufacturer": "Texas Instruments",
+      "package": "ZWT PBGA-361",
+      "revision": "SPRS590G Rev.G 2017-01",
+      "source": "https://www.ti.com/lit/ds/symlink/tms320c6748.pdf",
+      "locator": "§1.1 p.1–2，§7.1",
+      "specs": [
+        {
+          "symbol": "Core",
+          "value": "C674x VLIW",
+          "kind": "结构配置",
+          "conditions": "fixed/floating point",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "L1P/L1D/L2",
+          "value": "32/32/256 KB",
+          "kind": "配置",
+          "conditions": "RAM/cache分区可配",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Multiplier",
+          "value": "2",
+          "kind": "结构配置",
+          "conditions": "不同精度吞吐另列",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "TMS320C6748 datasheet",
+      "url": "https://www.ti.com/lit/ds/symlink/tms320c6748.pdf",
+      "manufacturer": "TI",
+      "revision": "SPRS590G, 2017-01",
+      "locator": "§1.1、§1.3",
+      "scope": "DSP单元、缓存及外设"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "物理结构",
+      "reason": "不具备所选DSP裸片图；图示仅讲通用数值通路。"
+    }
+  ],
+  "preserved": "沿用原 data/MC02.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

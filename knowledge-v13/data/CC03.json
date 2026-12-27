@@ -1,0 +1,258 @@
+{
+  "id": "CC03",
+  "question": "Ⅱ 类 MLCC 的直流偏压、温度和老化为何会共同改变有效容量？",
+  "lead": "铁电介质的场依赖响应受偏压、温度及时间影响；电源中实际小信号有效容量可能远低于包装上的零偏标称值。",
+  "confusion": "X7R的温度代码不是直流偏压降容保证，也不是寿命与三因素同时施加的总误差保证。",
+  "applications": [
+    {
+      "title": "Buck/LDO输入输出",
+      "role": "高电场下有效容量影响能量缓冲与环路边界"
+    },
+    {
+      "title": "数字/驱动去耦",
+      "role": "局部脉动与阻抗谐振"
+    },
+    {
+      "title": "自举电容",
+      "role": "关注实际偏压、温度、时间及叠加纹波后的有效储荷能力"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/CC03-ferroelectric.svg",
+      "kind": "structure",
+      "title": "铁电畴响应与三种容量变化",
+      "caption": "左为电极层；右以晶畴方向作定性教学示意，并分别标明直流偏压、温度、时间三类影响。不是晶格级TCAD。",
+      "sourceRefs": [
+        "https://www.murata.com/en-sg/support/faqs/capacitor/ceramiccapacitor/char/0017",
+        "https://www.murata.com/support/faqs/capacitor/ceramiccapacitor/char/0005",
+        "https://www.murata.com/en-us/support/faqs/capacitor/ceramiccapacitor/char/0006"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    },
+    {
+      "path": "assets/knowledge-v13/CC03-bias-age.svg",
+      "kind": "characteristic",
+      "title": "偏压、温度和老化阅读",
+      "caption": "定性曲线无刻度，温度响应随配方而异；老化的参考时间由厂家定义。",
+      "sourceRefs": [
+        "https://www.murata.com/support/faqs/capacitor/ceramiccapacitor/char/0005",
+        "https://www.murata.com/en-us/support/faqs/capacitor/ceramiccapacitor/char/0006",
+        "https://www.murata.com/en-sg/support/faqs/capacitor/ceramiccapacitor/char/0017"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两端电极、无极性",
+    "packages": "0201至大型贴片多种尺寸；高压产品有特殊端接",
+    "note": "C值、电压码与介质等级不说明同封装各料号实际DC bias。"
+  },
+  "principle": [
+    {
+      "title": "高介电常数",
+      "body": "常见钛酸钡系铁电材料在外加场下的增量极化响应改变，导致高偏压时小信号有效容量下降。"
+    },
+    {
+      "title": "温度代码",
+      "body": "X7R类别约-55～125°C，并按标准条件容量变化±15%；这不包含实际DC偏压或全部寿命误差。"
+    },
+    {
+      "title": "铁电老化",
+      "body": "畴结构随时间趋稳定，容量可按对数时间下降；越过居里温区的合适热过程可能重新起算，仍按厂家回火条件。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Ceff",
+      "name": "工作点有效容量",
+      "unit": "µF",
+      "meaning": "实际偏压下增量储荷能力",
+      "conditions": "DC偏压、AC幅值、频率、温度、时间",
+      "factors": "配方、尺寸、电极厚度",
+      "reading": "按原厂DC bias曲线同料号同条件读",
+      "pitfall": "零偏标称不是工作点保证"
+    },
+    {
+      "symbol": "Temp code",
+      "name": "温度特性码",
+      "unit": "—",
+      "meaning": "规定温度区间及容量变化等级",
+      "conditions": "标准规定测试条件",
+      "factors": "介质配方",
+      "reading": "如X7R读-55～125°C及±15%标准条件",
+      "pitfall": "不含直流偏压"
+    },
+    {
+      "symbol": "Aging",
+      "name": "老化率",
+      "unit": "%/decade",
+      "meaning": "铁电材料随对数时间的容量变化",
+      "conditions": "参考时间和热历史",
+      "factors": "配方、热过程",
+      "reading": "读取数据表参考起点与老化条件",
+      "pitfall": "非线性每小时恒定变化"
+    },
+    {
+      "symbol": "VR / IR",
+      "name": "额定电压/绝缘电阻",
+      "unit": "V / MΩ",
+      "meaning": "电场与漏电边界",
+      "conditions": "指定温度及电压",
+      "factors": "介质厚度、湿度、裂纹",
+      "reading": "同时关注工作点端压和绝缘",
+      "pitfall": "短期额定不自动适用于高温"
+    },
+    {
+      "symbol": "ESR/ESL",
+      "name": "等效寄生量",
+      "unit": "Ω/H",
+      "meaning": "频域损耗和自谐振",
+      "conditions": "频率、幅度和测量端口",
+      "factors": "封装、布局、电极",
+      "reading": "并联时也要检查不同电容的谐振交互",
+      "pitfall": "低频容量大不等于所有频率低阻"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "DC bias",
+      "reading": "不同容量、封装、额定电压甚至相同标称的不同料号降容曲线都可能不同。",
+      "limit": "应从厂家的选型/模型工具获得相同器件数据。",
+      "source": "https://www.murata.com/support/faqs/capacitor/ceramiccapacitor/char/0005",
+      "locator": "DC bias FAQ"
+    },
+    {
+      "title": "温度及老化",
+      "reading": "参考时点、热历史与温度类别必须同时核对，必要时读多条件数据。",
+      "limit": "不推荐把三条不同测试条件曲线机械相乘。",
+      "source": "https://www.murata.com/en-us/support/faqs/capacitor/ceramiccapacitor/char/0006",
+      "locator": "Aging FAQ"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "容量密度",
+      "稳定性侧重"
+    ],
+    "rows": [
+      [
+        "Ⅰ类 C0G",
+        "低",
+        "低损耗、低漂移"
+      ],
+      [
+        "Ⅱ类 X7R",
+        "高",
+        "较宽温区与偏压敏感"
+      ],
+      [
+        "Ⅱ类 X5R",
+        "高",
+        "温度上限不同，仍看DC bias"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "降容导致功能异常",
+      "location": "铁电介质",
+      "cause": "直流工作点、温度或时间影响"
+    },
+    {
+      "phenomenon": "漏电/短路",
+      "location": "陶瓷裂纹",
+      "cause": "板弯、焊接或机械冲击"
+    },
+    {
+      "phenomenon": "电容异常噪声",
+      "location": "介质与PCB",
+      "cause": "压电/电致伸缩及机械共振"
+    }
+  ],
+  "models": [
+    {
+      "part": "GRM31CR71E475KA88",
+      "manufacturer": "Murata",
+      "package": "1206 / 3216M；厚度上限1.8 mm",
+      "revision": "2026/08 动态模型清单",
+      "source": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx?cvid=20261106010000000000&la=en#page=40",
+      "locator": "p.40原厂模型清单基码，卷带后缀需查订货",
+      "specs": [
+        {
+          "symbol": "C",
+          "value": "4.7 µF ±10%",
+          "kind": "型号规格",
+          "conditions": "标准测量条件",
+          "locator": "基码行"
+        },
+        {
+          "symbol": "VR",
+          "value": "25 V DC",
+          "kind": "额定",
+          "conditions": "原厂条件",
+          "locator": "基码行"
+        },
+        {
+          "symbol": "Class",
+          "value": "X7R",
+          "kind": "介质类别",
+          "conditions": "EIA 类别",
+          "locator": "基码行"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Dynamic model component list",
+      "url": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx?cvid=20261106010000000000&la=en#page=40",
+      "manufacturer": "Murata",
+      "revision": "2026/08",
+      "locator": "p.40",
+      "scope": "基码及规格"
+    },
+    {
+      "title": "DC bias FAQ",
+      "url": "https://www.murata.com/support/faqs/capacitor/ceramiccapacitor/char/0005",
+      "manufacturer": "Murata",
+      "revision": "在线",
+      "locator": "Characteristic FAQ",
+      "scope": "偏压"
+    },
+    {
+      "title": "Class 1/2 FAQ",
+      "url": "https://www.murata.com/en-sg/support/faqs/capacitor/ceramiccapacitor/char/0017",
+      "manufacturer": "Murata",
+      "revision": "在线",
+      "locator": "FAQ",
+      "scope": "温度及类别"
+    },
+    {
+      "title": "Aging FAQ",
+      "url": "https://www.murata.com/en-us/support/faqs/capacitor/ceramiccapacitor/char/0006",
+      "manufacturer": "Murata",
+      "revision": "在线",
+      "locator": "FAQ",
+      "scope": "老化"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "具体型号有效容量",
+      "reason": "已确认基码而未确认完整卷带后缀及可复用三变量测量数据；禁止给定16V下的精确容量。"
+    }
+  ],
+  "preserved": "现有 cap-parts.mjs Ⅱ类偏压/阻抗/瞬态原专项；cap-drawing.mjs 原交互局部剖面及原 cap-math.mjs bias z transient；保留已有 GLB、照片/剖面、GIF、计算与实验入口，不改源码。"
+}

@@ -1,0 +1,256 @@
+{
+  "id": "OP01",
+  "question": "LED的有源层及封装光路怎样改变发光颜色与方向？",
+  "lead": "正向载流子注入有源区复合发光，材料带隙和量子结构决定谱线；透明或漫射封装、反射杯及透镜决定出光方向与角度。",
+  "confusion": "普通PN二极管重点是电流/整流；LED的电致发光和光学封装需要额外指标。",
+  "applications": [
+    {
+      "title": "故障/状态指示",
+      "role": "用可见光表征工作状态"
+    },
+    {
+      "title": "光耦发射端",
+      "role": "用红外LED跨隔离传信号"
+    },
+    {
+      "title": "光电传感与显示",
+      "role": "配合光谱和角分布"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/OP01-structure.svg",
+      "kind": "structure",
+      "title": "LED的有源层及封装光路怎样改变发光颜色与方向？",
+      "caption": "自绘通孔LED示意，p/n有源区与反射杯、封装透镜分层说明；外观不是本料号照片。",
+      "sourceRefs": [
+        "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/OP01-characteristic.svg",
+      "kind": "characteristic",
+      "title": "LED相对亮度与正向电流",
+      "caption": "正向电流增加时光输出在工作范围内提升，高温、自热和光效可能改变斜率；源于原厂光强-IF曲线方向。",
+      "sourceRefs": [
+        "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "A阳极、K阴极；引脚长短/外壳平边只是常见识别，实物按原厂极性图。",
+    "packages": "5mm T-1¾通孔",
+    "note": "封装透镜形状决定发光视角但不能辨别芯片材料；LED反向额定有限。"
+  },
+  "principle": [
+    {
+      "title": "正向注入",
+      "body": "p型、n型区域载流子注入有源区，复合将能量以光子释放。"
+    },
+    {
+      "title": "光谱",
+      "body": "有源材料/结构及温度决定光谱与峰值；人眼亮度还由光谱加权。"
+    },
+    {
+      "title": "光路",
+      "body": "芯片、反射杯、封装折射率和透镜/散射层改变出光角和外部光通量。"
+    },
+    {
+      "title": "热与老化",
+      "body": "电流和温度改变光效、VF与寿命；持续额定和脉冲额定独立。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VF",
+      "name": "正向压降",
+      "unit": "V",
+      "meaning": "给定正向电流的端口电压",
+      "conditions": "IF/温度",
+      "factors": "PN与材料",
+      "reading": "看I-V和T曲线",
+      "pitfall": "不是固定值"
+    },
+    {
+      "symbol": "IF / IF,peak",
+      "name": "正向电流",
+      "unit": "mA",
+      "meaning": "连续/脉冲驱动限制",
+      "conditions": "脉宽、占空、温度",
+      "factors": "晶片与热阻",
+      "reading": "看降额",
+      "pitfall": "峰值不等于连续"
+    },
+    {
+      "symbol": "λp / λd",
+      "name": "峰值/主波长",
+      "unit": "nm",
+      "meaning": "谱峰与视觉等效色",
+      "conditions": "电流和温度",
+      "factors": "有源层材料",
+      "reading": "分清两定义",
+      "pitfall": "色名非精确波长"
+    },
+    {
+      "symbol": "Iv",
+      "name": "发光强度",
+      "unit": "mcd",
+      "meaning": "指定方向人眼加权光强",
+      "conditions": "IF及测量角",
+      "factors": "光效与透镜",
+      "reading": "与角度一同阅读",
+      "pitfall": "非总光通量"
+    },
+    {
+      "symbol": "2θ½",
+      "name": "半强度视角",
+      "unit": "°",
+      "meaning": "相对中心光强减半的全角",
+      "conditions": "封装/光路",
+      "factors": "透镜、散射",
+      "reading": "看空间分布",
+      "pitfall": "大视角不保证更强中心"
+    },
+    {
+      "symbol": "Tj",
+      "name": "结温",
+      "unit": "°C",
+      "meaning": "LED芯片温度影响VF、亮度和寿命",
+      "conditions": "实际散热",
+      "factors": "电能/热路径",
+      "reading": "查降额和寿命条件",
+      "pitfall": "非环境温度"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "波长与视角",
+      "reading": "p3光谱相对强度和空间角分布为不同坐标；角宽与中心光强并非独立。",
+      "limit": "无绝对亮度保证，按电流/温度。",
+      "source": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf",
+      "locator": "p3 Spectral/Spatial Distribution"
+    },
+    {
+      "title": "光强和电流",
+      "reading": "p3展示相对亮度随正向电流以及温度和降额曲线。",
+      "limit": "高温和自热限制电流。",
+      "source": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf",
+      "locator": "p3 Luminous Intensity vs IF/TA"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "发光LED",
+        "复合辐射+透镜",
+        "光输出",
+        "光谱、角度、热"
+      ],
+      [
+        "整流二极管",
+        "PN导通/阻断",
+        "电信号",
+        "耐压恢复"
+      ],
+      [
+        "光电二极管",
+        "入射光产生电流",
+        "接收光",
+        "响应度/暗电流"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "亮度下降",
+      "location": "芯片和封装",
+      "cause": "过热/光学老化"
+    },
+    {
+      "phenomenon": "无光",
+      "location": "芯片/键合",
+      "cause": "反向或过流损伤/开路"
+    },
+    {
+      "phenomenon": "颜色偏差",
+      "location": "有源区/温度",
+      "cause": "工况与光谱偏移"
+    }
+  ],
+  "models": [
+    {
+      "part": "WP7113ID",
+      "manufacturer": "Kingbright",
+      "package": "5mm T-1¾通孔",
+      "revision": "V.14A，2026-01-08",
+      "source": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "颜色",
+          "value": "高效红色，GaAsP/GaP",
+          "kind": "型号属性",
+          "conditions": "WP7113ID",
+          "locator": "p1/p3"
+        },
+        {
+          "symbol": "视角",
+          "value": "30°",
+          "kind": "标称空间光学参数",
+          "conditions": "WP7113ID 发光角，规定条件",
+          "locator": "p1"
+        },
+        {
+          "symbol": "Iv",
+          "value": "25 min / 50 typ mcd",
+          "kind": "最小/典型值",
+          "conditions": "IF=10mA，30°视角；发光强度容差见脚注",
+          "locator": "p1 Selection Guide"
+        },
+        {
+          "symbol": "DC IF",
+          "value": "30 mA",
+          "kind": "绝对最大值",
+          "conditions": "连续正向；须按温度降额",
+          "locator": "p2"
+        },
+        {
+          "symbol": "VR",
+          "value": "5 V",
+          "kind": "绝对最大值",
+          "conditions": "反向电压",
+          "locator": "p2"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "WP7113ID原厂规格资料",
+      "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf",
+      "manufacturer": "Kingbright",
+      "revision": "V.14A，2026-01-08",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

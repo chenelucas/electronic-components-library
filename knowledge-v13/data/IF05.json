@@ -1,0 +1,205 @@
+{
+  "id": "IF05",
+  "question": "USB PHY和USB控制器分别处理什么？",
+  "lead": "USB PHY负责差分D+/D−收发、线路编码/物理检测、时钟及模拟驱动；控制器经PHY接口管理链路状态、USB事务与端点。主机、设备或OTG角色由完整系统配合决定。",
+  "confusion": "支持480Mb/s的高速PHY不等于芯片自带USB设备类、协议栈或PD/VBUS供电控制器；Type-C连接器也不自动证明USB3。",
+  "applications": [
+    {
+      "title": "数据采集",
+      "role": "处理器外接高速USB2物理端"
+    },
+    {
+      "title": "工业诊断",
+      "role": "控制板与上位机链路"
+    },
+    {
+      "title": "网关",
+      "role": "USB主机接外设的高速线路"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/IF05-main.svg",
+      "kind": "structure",
+      "title": "USB PHY：链路控制器和物理线缆分层",
+      "caption": "ULPI型外设结构的定性边界；VBUS电源开关/保护不一定在PHY内，D线非普通UART。",
+      "sourceRefs": [
+        "https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DataSheets/00001783C.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "D+/D−，ULPI DATA[7:0]、CLK、DIR、NXT、STP，复位、电源，某些OTG检测端。",
+    "packages": "QFN、BGA等",
+    "note": "USB2 高速线路、参考晶振/时钟和电源域按特定PHY电气与布局要求。"
+  },
+  "principle": [
+    {
+      "title": "物理接入",
+      "body": "PHY检测插拔及线路状态，通过差分发送/接收、编码和时钟恢复把线缆电信号变为数字数据。"
+    },
+    {
+      "title": "协议分层",
+      "body": "ULPI等并行接口在PHY和链路间传递数据及控制。USB枚举、设备类、描述符通常由控制器与软件配合。"
+    },
+    {
+      "title": "电源角色",
+      "body": "VBUS检测、主机供电与设备取电需要电源角色和保护。USB Type-C CC及PD协商不由该USB2 PHY自动提供。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Speed",
+      "name": "USB物理速率",
+      "unit": "bit/s",
+      "meaning": "支持LS/FS/HS的额定模式",
+      "conditions": "指定版本和线路电气",
+      "factors": "内部PLL、信号质量",
+      "reading": "逐项查模式",
+      "pitfall": "PHY速率等于应用净吞吐"
+    },
+    {
+      "symbol": "ULPI",
+      "name": "PHY接口",
+      "unit": "bit/MHz",
+      "meaning": "控制器和PHY的传输宽度/时钟",
+      "conditions": "指定方向握手",
+      "factors": "时钟质量、布线",
+      "reading": "查DIR/NXT/STP时序",
+      "pitfall": "普通8位GPIO就可直接当ULPI"
+    },
+    {
+      "symbol": "VDD/VIO",
+      "name": "电源域",
+      "unit": "V",
+      "meaning": "物理模拟及逻辑接口电压",
+      "conditions": "推荐工作表",
+      "factors": "电源排序和噪声",
+      "reading": "区分VBUS与芯片供电",
+      "pitfall": "USB5V直接供PHY所有脚"
+    },
+    {
+      "symbol": "Eye / Jitter",
+      "name": "眼图/抖动",
+      "unit": "V/ps",
+      "meaning": "信号幅值与边沿时序裕量",
+      "conditions": "规范测试夹具及模式",
+      "factors": "阻抗、线路损耗、时钟",
+      "reading": "实际标准模板与认证区分",
+      "pitfall": "直流D+/D−差值决定眼图"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "USB线路状态",
+      "reading": "PHY进行速度识别和差分传输；链路层的事务调度另行发生。",
+      "limit": "仅功能示意，实际J/K命名和极性与速度模式有关。",
+      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DataSheets/00001783C.pdf",
+      "locator": "Functional Overview / ULPI Timing"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "层",
+      "功能",
+      "例"
+    ],
+    "rows": [
+      [
+        "PHY",
+        "线路收发/时钟",
+        "USB3300"
+      ],
+      [
+        "USB控制器",
+        "链路/端点/事务",
+        "处理器USB核心"
+      ],
+      [
+        "USB-UART桥",
+        "USB设备逻辑与UART",
+        "CP2102N"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "枚举失败",
+      "location": "PHY/控制器",
+      "cause": "电源或参考时钟错误、复位方向未协调"
+    },
+    {
+      "phenomenon": "高速传输退回全速",
+      "location": "D线或模式",
+      "cause": "阻抗、连接、检测配置不符合"
+    },
+    {
+      "phenomenon": "VBUS异常",
+      "location": "电源域",
+      "cause": "主机供电开关/限流与设备角色混淆"
+    }
+  ],
+  "models": [
+    {
+      "part": "USB3300-EZK-TR",
+      "manufacturer": "Microchip",
+      "package": "VQFN-32",
+      "revision": "DS00001783C",
+      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DataSheets/00001783C.pdf",
+      "locator": "p.1–4 / Functional Block",
+      "specs": [
+        {
+          "symbol": "Speed",
+          "value": "480 Mbit/s",
+          "kind": "额定USB高速",
+          "conditions": "USB 2.0 HS",
+          "locator": "p.1–4"
+        },
+        {
+          "symbol": "ULPI",
+          "value": "8 bit",
+          "kind": "原厂接口",
+          "conditions": "链路侧ULPI",
+          "locator": "p.1–4"
+        },
+        {
+          "symbol": "Package",
+          "value": "32 VQFN",
+          "kind": "原厂封装",
+          "conditions": "USB3300-EZK-TR",
+          "locator": "产品订货页"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "USB3300 HS USB PHY data sheet",
+      "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DataSheets/00001783C.pdf",
+      "manufacturer": "Microchip",
+      "revision": "DS00001783C",
+      "locator": "p.1–4, Timing",
+      "scope": "PHY及ULPI、速度"
+    },
+    {
+      "title": "USB3300产品页",
+      "url": "https://www.microchip.com/en-us/product/usb3300",
+      "manufacturer": "Microchip",
+      "revision": "在线",
+      "locator": "Ordering",
+      "scope": "-EZK-TR封装与型号"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实电气眼图",
+      "reason": "未取得合法复用且明确模式的原始曲线，未伪造USB一致性结果"
+    }
+  ],
+  "preserved": "沿用原 data/IF05.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

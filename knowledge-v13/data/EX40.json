@@ -1,0 +1,256 @@
+{
+  "id": "EX40",
+  "question": "电流检测放大器怎样从高共模提取小差分？",
+  "lead": "分流电阻两端有很小差分压，同时可能整体随高压开关节点跳变。CSA专门的宽共模前端提取差分，经精密增益和REF移位得到地参考输出；动态CMRR与PWM共模抑制并非一回事。",
+  "confusion": "普通仪表放大器未必支持超过电源的共模；高边CSA不自动具备电气隔离。",
+  "applications": [
+    {
+      "title": "逆变器相电流",
+      "role": "从PWM共模节点采样毫伏差分"
+    },
+    {
+      "title": "电池充放电检测",
+      "role": "双向电流及偏置输出"
+    },
+    {
+      "title": "电源电流限值",
+      "role": "高边分流采样"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX40-structure.svg",
+      "kind": "structure",
+      "title": "电流检测放大器怎样从高共模提取小差分？",
+      "caption": "橙色大电流经分流电阻；蓝色仅取样小差分，输入两端共同随高压变化。REF单独设置输出。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/ina240.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX40-characteristic.svg",
+      "kind": "characteristic",
+      "title": "CSA的高共模瞬态与差分信号",
+      "caption": "共同电位可随PWM切换，但真正分流差分很小；即使差分固定，输出共模扰动可能产生瞬时偏差再恢复。不是实测。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/ina240.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "IN+/IN−、VS/GND、REF1/REF2、OUT；INA240A系列增益固定后缀。",
+    "packages": "SOIC-8(D)",
+    "note": "共模输入可以超过低压供电但只能处于许可范围；外部功率电流不经放大器。"
+  },
+  "principle": [
+    {
+      "title": "分流与Kelvin采样",
+      "body": "主电流经过分流器，两个独立小电流端读取差分，放大器输入并不承载主功率。"
+    },
+    {
+      "title": "宽共模前端",
+      "body": "内部耐压和匹配网络使两输入高共模在范围内仍提取小差分，有限CMRR产生误差。"
+    },
+    {
+      "title": "差分增益与REF",
+      "body": "固定精密增益和参考端决定输出偏置及方向，对应极性依IN端连接。"
+    },
+    {
+      "title": "PWM抑制",
+      "body": "高斜率共模跃迁可产生瞬时输出扰动；增强PWM抑制是特殊前端能力而非所有CSA通用。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VCM",
+      "name": "输入共模范围",
+      "unit": "V",
+      "meaning": "两输入平均电位的许可区",
+      "conditions": "供电/温度/差分",
+      "factors": "输入前端耐压",
+      "reading": "查正/负范围",
+      "pitfall": "不等于隔离耐压"
+    },
+    {
+      "symbol": "G / GE",
+      "name": "差分增益和误差",
+      "unit": "V/V/%",
+      "meaning": "分流压差到OUT比例",
+      "conditions": "型号及温度",
+      "factors": "精密匹配",
+      "reading": "按固定后缀读取",
+      "pitfall": "非电流单位"
+    },
+    {
+      "symbol": "CMRR / PWM rejection",
+      "name": "直流与动态共模抑制",
+      "unit": "dB/瞬态",
+      "meaning": "共同输入变化残留输出误差",
+      "conditions": "频率、边沿、VCM",
+      "factors": "前端匹配、瞬态恢复",
+      "reading": "DC和PWM波形分开读",
+      "pitfall": "高DC CMRR不保证瞬态为0"
+    },
+    {
+      "symbol": "VOS",
+      "name": "输入失调",
+      "unit": "µV",
+      "meaning": "微小差分的等效误差",
+      "conditions": "VCM/温度",
+      "factors": "输入偏置匹配",
+      "reading": "看最大及漂移",
+      "pitfall": "对轻载更显著"
+    },
+    {
+      "symbol": "REF / VOUT",
+      "name": "参考/输出摆幅",
+      "unit": "V",
+      "meaning": "双向电流零点及输出边界",
+      "conditions": "参考配置与负载",
+      "factors": "输出级、参考抑制",
+      "reading": "查REF1/2和Vout范围",
+      "pitfall": "不是电流隔离零点"
+    },
+    {
+      "symbol": "BW / settling",
+      "name": "带宽与建立",
+      "unit": "Hz/µs",
+      "meaning": "小信号与动态恢复",
+      "conditions": "幅度、增益、负载",
+      "factors": "内部滤波与放大级",
+      "reading": "读PWM跃迁和阶跃条件",
+      "pitfall": "不等同采样速率"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "共模范围与误差",
+      "reading": "p5规定−4…80V、CMRR与频响；独立于低压供电。",
+      "limit": "瞬态范围不应超绝对限制。",
+      "source": "https://www.ti.com/lit/ds/symlink/ina240.pdf",
+      "locator": "p5 Electrical Characteristics"
+    },
+    {
+      "title": "PWM共模阶跃",
+      "reading": "查增强PWM抑制的瞬态曲线，从输入共模边沿看OUT恢复。",
+      "limit": "不同布局/源阻抗和滤波有影响。",
+      "source": "https://www.ti.com/lit/ds/symlink/ina240.pdf",
+      "locator": "Typical Characteristics / Enhanced PWM Rejection"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "CSA",
+        "耐高共模差分前端",
+        "小分流压差到低压OUT",
+        "动态PWM抑制"
+      ],
+      [
+        "仪表放大器",
+        "高阻差分前级",
+        "共模/输出联合范围",
+        "未必超供电VCM"
+      ],
+      [
+        "隔离电流传感",
+        "磁或隔离ADC",
+        "电气隔离",
+        "隔离工作额定"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "高压尖峰误测",
+      "location": "共模前端",
+      "cause": "PWM边沿/共模超范围"
+    },
+    {
+      "phenomenon": "轻载误差",
+      "location": "输入/分流",
+      "cause": "失调及温漂支配"
+    },
+    {
+      "phenomenon": "读数削顶",
+      "location": "输出级/REF",
+      "cause": "输出摆幅或基准不符"
+    }
+  ],
+  "models": [
+    {
+      "part": "INA240A2DR",
+      "manufacturer": "Texas Instruments",
+      "package": "SOIC-8(D)",
+      "revision": "Rev.C",
+      "source": "https://www.ti.com/lit/ds/symlink/ina240.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "VCM",
+          "value": "−4…80 V",
+          "kind": "最小/最大工作范围",
+          "conditions": "V_SENSE=0，TA=−40…125°C",
+          "locator": "p5"
+        },
+        {
+          "symbol": "CMRR",
+          "value": "120 min / 132 typ dB",
+          "kind": "最小/典型",
+          "conditions": "VCM −4…80V，VSENSE=0，TA=−40…125°C",
+          "locator": "p5"
+        },
+        {
+          "symbol": "Gain error",
+          "value": "±0.05 typ / ±0.20 max %",
+          "kind": "典型/最大",
+          "conditions": "GND+50mV≤OUT≤VS−200mV",
+          "locator": "p5"
+        },
+        {
+          "symbol": "BW",
+          "value": "100 kHz",
+          "kind": "典型",
+          "conditions": "各增益，2% THD+N",
+          "locator": "p5"
+        },
+        {
+          "symbol": "G, A2",
+          "value": "50 V/V",
+          "kind": "标称增益",
+          "conditions": "INA240A2固定增益型号",
+          "locator": "p1 / Table5-1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "INA240A2DR原厂规格资料",
+      "url": "https://www.ti.com/lit/ds/symlink/ina240.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.C",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

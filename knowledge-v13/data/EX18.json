@@ -1,0 +1,197 @@
+{
+  "id": "EX18",
+  "question": "接触器和PCB功率继电器为何不能按相同电流额定替用？",
+  "lead": "电磁接触器面向主回路重复开闭，常有多个主触点，由线圈和衔铁统一驱动，辅助触点提供状态及联锁。较大负载开断时依靠触点间距与灭弧结构处理电弧。",
+  "confusion": "AC-1电阻负载额定不等于AC-3电动机负载额定，也不等于DC开断。线圈控制电压、主回路利用类别和辅助触点容量独立。",
+  "applications": [
+    {
+      "title": "PCS主回路",
+      "role": "适用于经核定交流负载的电网/负载开关"
+    },
+    {
+      "title": "工业电机控制",
+      "role": "多相主触点联动及辅助联锁"
+    },
+    {
+      "title": "电源切换",
+      "role": "指定利用类别的受控主回路断合"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX18-main.svg",
+      "kind": "structure",
+      "title": "接触器：三相主触点、灭弧室、辅助反馈",
+      "caption": "原理为三极交流接触器。灭弧室帮助电弧冷却/分割；磁吹为部分DC型号可选而非此型号证据。",
+      "sourceRefs": [
+        "https://iportal2.schneider-electric.com/Contents/docs/SQD-LC1D09BD.PDF"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "A1/A2线圈；三极L1/L2/L3进与T1/T2/T3出；辅助NO/NC按端号。",
+    "packages": "DIN导轨/螺钉端子接触器、专用高压DC接触器等",
+    "note": "端号、安装方向、灭弧罩、线圈抑制、触点安全属性以具体型号为准。"
+  },
+  "principle": [
+    {
+      "title": "磁机构",
+      "body": "线圈吸合衔铁联动多个主触点与辅助触点；断电靠弹簧复位。"
+    },
+    {
+      "title": "灭弧",
+      "body": "触点断开需足够间隙并用灭弧室分割/冷却电弧；AC自然过零有助熄弧，专用DC结构可用磁吹或其他措施，且可能极性相关。"
+    },
+    {
+      "title": "利用类别",
+      "body": "不同负载的开启浪涌、切断电流与功率因数决定操作等级。AC-1与AC-3在同一型号上额定不同；辅助触点需单独查。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Ie",
+      "name": "额定操作电流",
+      "unit": "A",
+      "meaning": "特定利用类别下可工作电流",
+      "conditions": "Ue/环境/AC-1等",
+      "factors": "接点热与开断弧",
+      "reading": "结合利用类别选择",
+      "pitfall": "最大Ie通用"
+    },
+    {
+      "symbol": "Uc",
+      "name": "控制回路电压",
+      "unit": "V",
+      "meaning": "线圈额定控制电压",
+      "conditions": "AC/DC及频率",
+      "factors": "吸合/保持设计",
+      "reading": "查低端吸合、高端发热",
+      "pitfall": "主回路电压就是线圈电压"
+    },
+    {
+      "symbol": "Ue / Ui",
+      "name": "工作/绝缘电压",
+      "unit": "V",
+      "meaning": "开断工作电压与绝缘配合额定",
+      "conditions": "利用类别与等级",
+      "factors": "介质、间隙、接触材料",
+      "reading": "功能和绝缘分别核查",
+      "pitfall": "Ui即允许负载开断电压"
+    },
+    {
+      "symbol": "Electrical durability",
+      "name": "电寿命",
+      "unit": "次",
+      "meaning": "特定负载及频率下动作寿命",
+      "conditions": "Ie/Ue/类别",
+      "factors": "触点磨损",
+      "reading": "根据开断等级曲线",
+      "pitfall": "机械寿命即电寿命"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "利用类别额定",
+      "reading": "同一LC1D09BD在≤440VAC、≤60℃条件下，AC-1为25A，AC-3为9A。",
+      "limit": "是原厂表列对比，不对DC或其他功率因数/寿命作外推。",
+      "source": "https://iportal2.schneider-electric.com/Contents/docs/SQD-LC1D09BD.PDF",
+      "locator": "p.1 [Ie] rated operational current"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "负载等级",
+      "典型定义",
+      "额定不能互代"
+    ],
+    "rows": [
+      [
+        "AC-1",
+        "无感或轻感负载",
+        "热与一般开断"
+      ],
+      [
+        "AC-3",
+        "鼠笼电机启动/运行断开",
+        "特定电机负载"
+      ],
+      [
+        "DC专用",
+        "直流弧",
+        "需相应DC类别"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "切断后无法安全断开",
+      "location": "主触点",
+      "cause": "利用类别不匹配、焊接或持续电弧"
+    },
+    {
+      "phenomenon": "反复吸合发热",
+      "location": "线圈/机械",
+      "cause": "欠压抖动或衔铁异物"
+    },
+    {
+      "phenomenon": "状态显示与主触点不一致",
+      "location": "辅助触点",
+      "cause": "辅助非安全镜像触点或主触点粘连"
+    }
+  ],
+  "models": [
+    {
+      "part": "LC1D09BD",
+      "manufacturer": "Schneider Electric",
+      "package": "TeSys三极接触器",
+      "revision": "官方原厂PDF",
+      "source": "https://iportal2.schneider-electric.com/Contents/docs/SQD-LC1D09BD.PDF",
+      "locator": "p.1 Main",
+      "specs": [
+        {
+          "symbol": "Uc",
+          "value": "24 VDC",
+          "kind": "规定额定",
+          "conditions": "控制回路",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Ie AC-1",
+          "value": "25 A",
+          "kind": "操作额定",
+          "conditions": "≤440VAC，≤60℃",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Ie AC-3",
+          "value": "9 A",
+          "kind": "操作额定",
+          "conditions": "≤440VAC，≤60℃",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "LC1D09BD Product Data Sheet",
+      "url": "https://iportal2.schneider-electric.com/Contents/docs/SQD-LC1D09BD.PDF",
+      "manufacturer": "Schneider Electric",
+      "revision": "原厂PDF",
+      "locator": "p.1 Main",
+      "scope": "三极与利用类别额定"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实灭弧室拆解及磁吹",
+      "reason": "没有此型号可信剖面及允许复用图；仅一般功能示意，不宣称该AC型号有特定磁吹结构"
+    }
+  ],
+  "preserved": "沿用原 data/EX18.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

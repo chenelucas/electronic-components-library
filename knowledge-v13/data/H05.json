@@ -1,0 +1,237 @@
+{
+  "id": "H05",
+  "question": "罗氏线圈为何要积分、为什么不测恒定直流？",
+  "lead": "空芯环形线圈由被测电流磁场变化产生感应电压，其原始信号与电流变化率相关；有源积分环节在其带宽内将此信号还原为交流电流波形。",
+  "confusion": "铁芯CT依靠次级电流抵消主磁势，而罗氏空芯线圈不发生铁磁饱和。稳态DC变化率为零, 积分不能凭空恢复DC基线。",
+  "applications": [
+    {
+      "title": "大电流母排交流检测",
+      "role": "空芯便于套装、避免铁芯饱和"
+    },
+    {
+      "title": "逆变器高频纹波观察",
+      "role": "在大DC背景下观察变化分量"
+    },
+    {
+      "title": "故障脉冲观测",
+      "role": "在带宽/峰值变化率限制内提取快速电流变化"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/H05-structure.svg",
+      "kind": "structure",
+      "title": "罗氏线圈为何要积分、为什么不测恒定直流？",
+      "caption": "感应线圈、被测原边、电压输出和积分器是不同功能层。",
+      "sourceRefs": [
+        "https://www.pemuk.com/support/the-rogowski-coil",
+        "https://www.pemuk.com/products/cwt-range/cwt"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/H05-detail.svg",
+      "kind": "characteristic",
+      "title": "低频与高频边界（关系示意）",
+      "caption": "独立定性示意；无原厂数值刻度或拟合。查看列出的原厂资料了解适用条件。",
+      "sourceRefs": [
+        "https://www.pemuk.com/support/the-rogowski-coil",
+        "https://www.pemuk.com/products/cwt-range/cwt"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "套装被测导体，线圈引出感应信号至匹配积分器；箭头标正测量方向。",
+    "packages": "柔性开合式、PCB罗氏线圈、刚性环；输出可为裸线圈或集成积分型。",
+    "note": "安装位置和环闭合影响线圈灵敏度。"
+  },
+  "principle": [
+    {
+      "title": "空芯环",
+      "body": "绕线围住导体，原边磁场随电流变化，绕线感应电压；非磁骨架避免铁芯磁饱和。"
+    },
+    {
+      "title": "积分还原",
+      "body": "积分器接收线圈信号，经有源滤波/调理输出与交流电流成比例信号。有限直流漂移抑制使低频响应下降。"
+    },
+    {
+      "title": "带宽和外扰",
+      "body": "线圈分布电感/电容、同轴线缆及积分器限制高频；探头与载流导体相对位置、外部场和dv/dt耦合会影响误差。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "M",
+      "name": "线圈互感/本体灵敏度",
+      "unit": "H 或 V·s/A",
+      "meaning": "原始感应电压对电流变化率的比例。",
+      "conditions": "裸线圈、规定几何及闭合位置。",
+      "factors": "匝数、回路截面积、绕线均匀性。",
+      "reading": "确认单位，区别积分后mV/A。",
+      "pitfall": "不能把本体灵敏度当成最终电流传感器比例。"
+    },
+    {
+      "symbol": "S",
+      "name": "积分后灵敏度",
+      "unit": "mV/A",
+      "meaning": "调理输出相对电流的标定比例。",
+      "conditions": "指定输出阻抗、频带、积分器与线缆。",
+      "factors": "线圈M值和积分网络。",
+      "reading": "读量程内线性、负载阻抗和位置误差。",
+      "pitfall": "不能直接测DC。"
+    },
+    {
+      "symbol": "fL/fH",
+      "name": "低高频截止点",
+      "unit": "Hz/MHz",
+      "meaning": "传输增益衰减的频带边界。",
+      "conditions": "给定探头线缆和积分器，通常-3 dB。",
+      "factors": "积分器时间常数，线圈寄生。",
+      "reading": "低频下垂与高频相位均需关注。",
+      "pitfall": "带宽不是全频准确度保证。"
+    },
+    {
+      "symbol": "Droop",
+      "name": "平台下垂",
+      "unit": "%/ms",
+      "meaning": "脉冲平坦电流在有限低频响应下的衰减率。",
+      "conditions": "厂家规定积分器/时间窗。",
+      "factors": "低频补偿及积分器。",
+      "reading": "按脉冲持续时间理解幅值变形。",
+      "pitfall": "不能把下垂误当实际电流变化。"
+    },
+    {
+      "symbol": "di/dt",
+      "name": "峰值电流变化率能力",
+      "unit": "kA/µs",
+      "meaning": "线圈显著感应电压及积分输入的变化率限值。",
+      "conditions": "设备型号及峰值、RMS限制。",
+      "factors": "线圈和输入过压。",
+      "reading": "峰值与RMS斜率分别读。",
+      "pitfall": "空芯不饱和不等于电子输出无限幅。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "低频与高频边界",
+      "reading": "原厂Performance给LF(-3dB)、HF(-3dB)、Droop及电流范围；随着频率偏离带内，幅值和相位逐渐偏离。",
+      "limit": "同一探头线圈、线缆与积分器配置，原厂列的2.5 m线缆条件不能随意换用。",
+      "source": "https://www.pemuk.com/products/cwt-range/cwt",
+      "locator": "Performance / Technical Specifications"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "罗氏空芯",
+      "铁芯CT",
+      "霍尔"
+    ],
+    "rows": [
+      [
+        "DC",
+        "不能测恒定DC",
+        "不能测恒定DC",
+        "可检测DC"
+      ],
+      [
+        "信号",
+        "感应变化率+积分",
+        "次级电流",
+        "磁场转电信号"
+      ],
+      [
+        "限制",
+        "积分下垂/带宽",
+        "芯饱和及开路",
+        "偏置、带宽和磁路"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "低频波形下垂",
+      "location": "积分器",
+      "cause": "有限低频截止"
+    },
+    {
+      "phenomenon": "高频波形畸变",
+      "location": "线圈/线缆",
+      "cause": "寄生L/C和外部电场耦合"
+    },
+    {
+      "phenomenon": "量程削顶",
+      "location": "电子积分输出",
+      "cause": "放大器输出超范围"
+    }
+  ],
+  "models": [
+    {
+      "part": "CWT/30",
+      "manufacturer": "PEM",
+      "package": "300 mm线圈与调理器（示例配置）",
+      "revision": "原厂在线规格",
+      "source": "https://www.pemuk.com/products/cwt-range/cwt",
+      "locator": "Performance / Technical Specifications",
+      "specs": [
+        {
+          "symbol": "S",
+          "value": "1.0 mV/A",
+          "kind": "额定",
+          "conditions": "输出负载≥100 kΩ",
+          "locator": "CWT/30"
+        },
+        {
+          "symbol": "Peak",
+          "value": "6000 A",
+          "kind": "额定峰值",
+          "conditions": "±6 V输出、高阻负载",
+          "locator": "Performance"
+        },
+        {
+          "symbol": "Droop",
+          "value": "0.5 %/ms",
+          "kind": "表列",
+          "conditions": "当前探头配置",
+          "locator": "Performance"
+        },
+        {
+          "symbol": "fL/fH",
+          "value": "0.6 Hz / 16 MHz",
+          "kind": "-3dB表列",
+          "conditions": "HF 2.5 m线缆、300 mm线圈",
+          "locator": "Notes"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "What is a Rogowski coil?",
+      "url": "https://www.pemuk.com/support/the-rogowski-coil",
+      "manufacturer": "PEM",
+      "revision": "在线技术说明",
+      "locator": "Principle / integrator / bandwidth",
+      "scope": "空芯变化率、积分器与频率边界"
+    },
+    {
+      "title": "CWT探头",
+      "url": "https://www.pemuk.com/products/cwt-range/cwt",
+      "manufacturer": "PEM",
+      "revision": "原厂在线规格",
+      "locator": "Performance",
+      "scope": "型号量程、灵敏度及带宽条件"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

@@ -1,0 +1,238 @@
+{
+  "id": "FU08",
+  "question": "感温与断开结构和电流熔断器有什么差异？",
+  "lead": "温度保险丝（thermal link）主要由安装处温度触发一次性断开。颗粒式结构可利用感温材料熔化释放弹簧触点，与依过流自热熔断的熔丝保护不同。",
+  "confusion": "温控开关可复位；温度保险丝通常一次性动作。PPTC高阻并未保证完全断路。",
+  "applications": [
+    {
+      "title": "变压器",
+      "role": "绕组或外壳超温断开"
+    },
+    {
+      "title": "电热器具",
+      "role": "独立过温保护"
+    },
+    {
+      "title": "电源与适配器",
+      "role": "局部过温后切断"
+    }
+  ],
+  "principle": [
+    {
+      "title": "感温",
+      "body": "SF型有机感温颗粒位于金属壳内部；周围热量通过壳和引线传递。"
+    },
+    {
+      "title": "断开",
+      "body": "颗粒熔化使弹簧与滑动接触机构释放，电极断开并保持；不同温度保险丝也可用低熔点合金结构。"
+    },
+    {
+      "title": "安装与额定",
+      "body": "动作由器件本体温度而非远处传感器温度决定。动作温度、保持温度、动作后承受温度及载流电压必须分开。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/FU08-thermal-cutoff.svg",
+      "kind": "principle",
+      "title": "颗粒式温度保险丝正常与动作状态",
+      "caption": "通用机构示意，真实材料及几何依原厂。",
+      "sourceRefs": [
+        "https://media.schott.com/api/public/content/40179e114d8344099c14551c1d60378f?download=true&v=3e0875ee#page=1",
+        "https://www.schott.com/en-us/products/sefuse-p1000292/product-variants",
+        "https://media.schott.com/api/public/content/8e5cebe38a5845299a0698c8fb7c60f0?download=true&v=1a67d786#page=7"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两引线端，通常无极性；金属外壳是否带电按原厂接线。",
+    "packages": "轴向金属筒、方形小体积及专用安装体",
+    "note": "SF139R0为短引线型号，R1为长引线；封装和安装条件防误动作。"
+  },
+  "parameters": [
+    {
+      "symbol": "Tf",
+      "name": "额定动作温度",
+      "unit": "°C",
+      "meaning": "规定检测电流和温升条件下转为开路的额定温度",
+      "conditions": "原厂定义",
+      "factors": "材料熔化与传热",
+      "reading": "SF139R0 142°C，实测动作温度另有条件",
+      "pitfall": "型号139不是必等Tf。"
+    },
+    {
+      "symbol": "Th",
+      "name": "保持温度",
+      "unit": "°C",
+      "meaning": "规定条件下仍保持导通的温度上限",
+      "conditions": "额定电流或原厂条件",
+      "factors": "热路径、通流发热",
+      "reading": "查保持温度，不直接以Tf使用",
+      "pitfall": "不等于瞬时动作温度。"
+    },
+    {
+      "symbol": "Tm",
+      "name": "最高承受温度",
+      "unit": "°C",
+      "meaning": "动作后仍保持规定断开状态的最大温度",
+      "conditions": "原厂定义",
+      "factors": "绝缘和接触间隙",
+      "reading": "与Tf/Th不同",
+      "pitfall": "不是正常连续工作温度。"
+    },
+    {
+      "symbol": "In / Un",
+      "name": "额定电流与电压",
+      "unit": "A / V",
+      "meaning": "器件载流及动作时允许的系统电气条件",
+      "conditions": "阻性/感性、AC/DC、认证",
+      "factors": "触点额定、绝缘",
+      "reading": "按型号认证组核对",
+      "pitfall": "温度动作不能替代过流分断。"
+    },
+    {
+      "symbol": "Response",
+      "name": "热响应特性",
+      "unit": "s",
+      "meaning": "热量由安装点传到感温材料的延迟",
+      "conditions": "热接触、壳体、升温速率",
+      "factors": "热容和安装",
+      "reading": "原厂未给通用响应固定时间",
+      "pitfall": "不能假设远处温度瞬时等于器件。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "额定动作与实际动作",
+      "reading": "原厂SF139R目录对Tf142°C和实际139±2°C分别列出。",
+      "limit": "实际动作与额定试验严格匹配，不等于所有热源的温度。",
+      "source": "https://media.schott.com/api/public/content/8e5cebe38a5845299a0698c8fb7c60f0?download=true&v=1a67d786#page=7",
+      "locator": "p.7 SF-R table"
+    },
+    {
+      "title": "动作方式",
+      "reading": "原厂产品区分SF颗粒型和SM低熔点合金型。",
+      "limit": "内部精确尺寸未披露。",
+      "source": "https://www.schott.com/en-us/products/sefuse-p1000292/product-variants",
+      "locator": "产品分类"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "机制或结构",
+      "有利条件",
+      "使用限制"
+    ],
+    "rows": [
+      [
+        "温度保险丝",
+        "感温材料释放触点/熔点",
+        "一次性温度保护",
+        "热安装与载流"
+      ],
+      [
+        "电流熔断器",
+        "过流自热熔体",
+        "过流/短路保护",
+        "分断额定"
+      ],
+      [
+        "温控开关",
+        "双金属或温控机构",
+        "可周期复位",
+        "触点与滞回"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "过热但未动作",
+      "location": "感温体与热源接触",
+      "cause": "热滞后或安装点不代表热点"
+    },
+    {
+      "phenomenon": "过早开路",
+      "location": "触点及感温材料",
+      "cause": "引线热传导、环境温升或装配热损伤"
+    }
+  ],
+  "models": [
+    {
+      "part": "SF139R0",
+      "manufacturer": "SCHOTT SEFUSE",
+      "package": "短引线SF金属筒",
+      "revision": "SCHOTT SF-R Application Instructions；原厂产品目录",
+      "source": "https://media.schott.com/api/public/content/40179e114d8344099c14551c1d60378f?download=true&v=3e0875ee#page=1",
+      "locator": "p.1 Ratings；目录p.7",
+      "specs": [
+        {
+          "symbol": "Tf",
+          "value": "142°C",
+          "kind": "额定动作",
+          "conditions": "规定检测电流及原厂温升条件",
+          "locator": "Application Instructions p.1"
+        },
+        {
+          "symbol": "Operating temperature",
+          "value": "139±2°C",
+          "kind": "规定动作范围",
+          "conditions": "SF139R型目录条件",
+          "locator": "目录SF-R p.7"
+        },
+        {
+          "symbol": "Th",
+          "value": "127°C",
+          "kind": "规定保持温度",
+          "conditions": "目录SF139R型号",
+          "locator": "目录SF-R p.7"
+        },
+        {
+          "symbol": "In/Un",
+          "value": "250VAC 10/15/16A 或120VAC 20A",
+          "kind": "认证额定组",
+          "conditions": "阻性负载；实际认证组按产品认证核对，不等同所有组同时适用",
+          "locator": "Application Instructions p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Application Instructions SEFUSE SF-R",
+      "url": "https://media.schott.com/api/public/content/40179e114d8344099c14551c1d60378f?download=true&v=3e0875ee#page=1",
+      "manufacturer": "SCHOTT",
+      "revision": "原厂说明",
+      "locator": "p.1",
+      "scope": "完整后缀、额定动作温度、电气认证组选项"
+    },
+    {
+      "title": "SEFUSE SF及SM产品类型",
+      "url": "https://www.schott.com/en-us/products/sefuse-p1000292/product-variants",
+      "manufacturer": "SCHOTT",
+      "revision": "原厂产品页",
+      "locator": "产品系列",
+      "scope": "颗粒型和低熔点合金型"
+    },
+    {
+      "title": "SEFUSE thermal links catalogue（西语版）",
+      "url": "https://media.schott.com/api/public/content/8e5cebe38a5845299a0698c8fb7c60f0?download=true&v=1a67d786#page=7",
+      "manufacturer": "SCHOTT",
+      "revision": "产品目录",
+      "locator": "p.7 SF-R",
+      "scope": "实际动作温度、Th、认证"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料边界",
+      "reason": "没有该型号许可的精确剖面，图为颗粒式原理；未核定完整Tm及认证组选项，不过度推断。"
+    }
+  ],
+  "preserved": "新增独立资料与原创教学图；不覆盖原数据、3D/图片、实验室、计算或目录ID。"
+}

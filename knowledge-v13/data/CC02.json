@@ -1,0 +1,234 @@
+{
+  "id": "CC02",
+  "question": "Ⅰ 类陶瓷介质为何适合稳定的定时与谐振用途？",
+  "lead": "C0G/NP0等Ⅰ类材料以较低介电常数换取低损耗、较小温漂和直流偏压依赖，适合频率与相位需要稳定的场合。",
+  "confusion": "同是MLCC，几何形状并不能判断介质级别；Ⅰ类不是Ⅱ类电容的简单高压档。",
+  "applications": [
+    {
+      "title": "晶振和频率网络",
+      "role": "减小电容变化带来的频率漂移"
+    },
+    {
+      "title": "模拟精密滤波、补偿",
+      "role": "稳定小信号增益与相位"
+    },
+    {
+      "title": "小容量高频谐振",
+      "role": "降低介质损耗与偏压变化"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/CC02-class1-section.svg",
+      "kind": "structure",
+      "title": "C0G多层结构与稳定性",
+      "caption": "交替接至端头的电极及定性偏压趋势。曲线无数值刻度，非具体型号测量。",
+      "sourceRefs": [
+        "https://www.murata.com/en-sg/support/faqs/capacitor/ceramiccapacitor/char/0017",
+        "https://www.murata.com/support/faqs/capacitor/ceramiccapacitor/char/0005",
+        "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2506.ashx?cvid=20250805040438000000&la=ja-jp#page=177"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两端电极，无极性",
+    "packages": "0402/0603/0805等贴片或特殊引线件",
+    "note": "C0G/NP0需看规格书介质标识，外观不能证明。"
+  },
+  "principle": [
+    {
+      "title": "稳定的材料响应",
+      "body": "Ⅰ类通常使用非铁电或弱场依赖介质，温度补偿特性较稳定。"
+    },
+    {
+      "title": "多层并联",
+      "body": "内部电极多层并联增面积，但较低介电常数使同封装容量往往较小。"
+    },
+    {
+      "title": "低损耗用途",
+      "body": "定时、谐振及高Q滤波关注容量公差、温度变化和ESR/Q，而不是只追求大容量。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "C / tol",
+      "name": "电容量/允差",
+      "unit": "pF/nF / %",
+      "meaning": "设计的交流储荷能力及偏差",
+      "conditions": "指定温度、频率和信号幅值",
+      "factors": "面积、介质、工艺",
+      "reading": "区分容差和工作条件变化",
+      "pitfall": "不依据封装推断容量"
+    },
+    {
+      "symbol": "TC",
+      "name": "温度系数",
+      "unit": "ppm/K",
+      "meaning": "随温度的容量斜率",
+      "conditions": "介质类别温度区间",
+      "factors": "介质材料",
+      "reading": "C0G常见类别约±30ppm/K；具体按产品",
+      "pitfall": "不把类别标称当任意温度保证"
+    },
+    {
+      "symbol": "Q / DF",
+      "name": "品质因数/损耗",
+      "unit": "— / %",
+      "meaning": "小信号介质和电极损耗",
+      "conditions": "频率、幅值、温度",
+      "factors": "介质、电极和结构",
+      "reading": "谐振需看实际频率以及额定电压",
+      "pitfall": "不同频率值不能直接互比"
+    },
+    {
+      "symbol": "VR",
+      "name": "额定电压",
+      "unit": "V dc",
+      "meaning": "介质绝缘工作边界",
+      "conditions": "规定温度和电场",
+      "factors": "厚度、材料、端距",
+      "reading": "直流叠加信号的端压必须符合数据表",
+      "pitfall": "非浪涌或无条件RF功率保证"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "温度与偏压",
+      "reading": "Ⅰ类温度/偏压稳定性较好；仍要取厂家曲线及实际频率读。",
+      "limit": "曲线不表示所有Ⅰ类零误差。",
+      "source": "https://www.murata.com/en-sg/support/faqs/capacitor/ceramiccapacitor/char/0017",
+      "locator": "Class 1/2 characteristics"
+    },
+    {
+      "title": "老化",
+      "reading": "铁电Ⅱ类常见随时间老化；C0G通常无这类显著铁电老化。",
+      "limit": "不同材料和牌号的具体漂移依规格。",
+      "source": "https://www.murata.com/en-us/support/faqs/capacitor/ceramiccapacitor/char/0006",
+      "locator": "Aging FAQ"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "材料",
+      "容量密度",
+      "适用侧重"
+    ],
+    "rows": [
+      [
+        "C0G/NP0",
+        "通常较低",
+        "频率、精密补偿"
+      ],
+      [
+        "X7R（Ⅱ类）",
+        "较高",
+        "储能、旁路"
+      ],
+      [
+        "薄膜",
+        "依尺寸/介质",
+        "稳定性及高压/脉冲选择"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "机械开裂",
+      "location": "陶瓷体/端头",
+      "cause": "弯板、热冲击或应力集中"
+    },
+    {
+      "phenomenon": "绝缘下降",
+      "location": "介质",
+      "cause": "超电压或湿热、缺陷"
+    },
+    {
+      "phenomenon": "高频异常损耗",
+      "location": "电极/端接",
+      "cause": "实际频率、电流或寄生越过额定"
+    }
+  ],
+  "models": [
+    {
+      "part": "GRM1885C1H102JA01D",
+      "manufacturer": "Murata",
+      "package": "0603 / 1608，厚度最大0.9 mm",
+      "revision": "原厂 2025/06 静态模型清单",
+      "source": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2506.ashx?cvid=20250805040438000000&la=ja-jp#page=177",
+      "locator": "p.177 基码 GRM1885C1H102JA01；D后缀见厂家模型查询",
+      "specs": [
+        {
+          "symbol": "C",
+          "value": "1000 pF ±5%",
+          "kind": "型号规格",
+          "conditions": "原厂测量条件",
+          "locator": "基码行"
+        },
+        {
+          "symbol": "VR",
+          "value": "50 V DC",
+          "kind": "额定",
+          "conditions": "原厂条件",
+          "locator": "基码行"
+        },
+        {
+          "symbol": "Class",
+          "value": "C0G",
+          "kind": "介质类别",
+          "conditions": "原厂分类",
+          "locator": "基码行"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Class 1 and Class 2 ceramic capacitors",
+      "url": "https://www.murata.com/en-sg/support/faqs/capacitor/ceramiccapacitor/char/0017",
+      "manufacturer": "Murata",
+      "revision": "在线",
+      "locator": "FAQ",
+      "scope": "材料特性区别"
+    },
+    {
+      "title": "DC bias FAQ",
+      "url": "https://www.murata.com/support/faqs/capacitor/ceramiccapacitor/char/0005",
+      "manufacturer": "Murata",
+      "revision": "在线",
+      "locator": "Characteristic FAQ",
+      "scope": "直流偏压"
+    },
+    {
+      "title": "Aging FAQ",
+      "url": "https://www.murata.com/en-us/support/faqs/capacitor/ceramiccapacitor/char/0006",
+      "manufacturer": "Murata",
+      "revision": "在线",
+      "locator": "FAQ",
+      "scope": "老化"
+    },
+    {
+      "title": "Static Model component list",
+      "url": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2506.ashx?cvid=20250805040438000000&la=ja-jp#page=177",
+      "manufacturer": "Murata",
+      "revision": "2025/06",
+      "locator": "p.177 基码表",
+      "scope": "型号规格"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "精密实测曲线",
+      "reason": "暂无获许可且能绑定完整料号的逐点Q/温度数据；示意无数值刻度。"
+    }
+  ],
+  "preserved": "现有 cap-parts.mjs Ⅰ类介质/温漂及阻抗；cap-drawing.mjs 原交互局部剖面及原 cap-math.mjs drift z loss；保留已有 GLB、照片/剖面、GIF、计算与实验入口，不改源码。"
+}

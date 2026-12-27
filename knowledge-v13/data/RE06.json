@@ -1,0 +1,242 @@
+{
+  "id": "RE06",
+  "question": "金属箔图形和基底应力补偿如何影响温漂？",
+  "lead": "合金箔固定在绝缘基底并刻蚀成折返电阻路径；合金本征温度效应与基底经粘接层传递的热膨胀应变相互叠加，经工艺设计可得到很低净温漂。",
+  "confusion": "金属箔不是普通沉积薄膜；箔折返减少净磁通不代表零寄生，低 TCR 也不等于零功率系数。",
+  "applications": [
+    {
+      "title": "精密基准",
+      "role": "低温漂比例网络"
+    },
+    {
+      "title": "测量仪器",
+      "role": "长期稳定与低过剩噪声"
+    },
+    {
+      "title": "微伏/电流测量",
+      "role": "关注温差产生的热电势"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/RE06-foil-strain.svg",
+      "kind": "structure",
+      "title": "折返箔路径与温度/应力补偿",
+      "caption": "应力箭头仅表示相对热膨胀产生的应变耦合；非真实材料系数或应力正负预测。",
+      "sourceRefs": [
+        "https://vpgfoilresistors.com/products/through-hole-leaded-resistors/z201/datasheet?642031a953dde5a3bca76a5c199f3a7a=1"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两端无极，精密封装可能有四端接线。",
+    "packages": "树脂包封轴向/引出、精密贴片等。",
+    "note": "本例为 Z201 引脚封装；不能据外壳推断内部箔图形。"
+  },
+  "principle": [
+    {
+      "title": "合金箔图形化",
+      "body": "独立金属箔粘接基底，蚀刻/修调成折返路径。相邻段电流方向可反向，残余电感与端部几何仍存在。"
+    },
+    {
+      "title": "净温漂补偿",
+      "body": "膜材自身的电阻温度变化与基底通过粘接产生的机械应变影响电阻，专用材料和工艺调节净 TCR。"
+    },
+    {
+      "title": "功率与热电势",
+      "body": "自热会造成箔与基底温度/应变不均匀，PCR 和长期稳定性须单独核查；不同金属接头存在温差时会出现热电压。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "TCR",
+      "name": "温度系数",
+      "unit": "ppm/℃",
+      "meaning": "环境温度引起的相对变化",
+      "conditions": "指定温区/参考温/阻值段",
+      "factors": "合金及应力补偿",
+      "reading": "Z Series 表中区分典型与最大散布",
+      "pitfall": "典型不等于保证均值"
+    },
+    {
+      "symbol": "PCR",
+      "name": "功率系数",
+      "unit": "ppm",
+      "meaning": "功率变化造成的可逆阻值变化",
+      "conditions": "规定负荷与环境",
+      "factors": "局部热应力",
+      "reading": "查看对应型号与时间尺度",
+      "pitfall": "不是环境 TCR 的直接同义项"
+    },
+    {
+      "symbol": "Thermal EMF",
+      "name": "热电势",
+      "unit": "μV/℃或 μV/W",
+      "meaning": "异种金属连接的温差电压",
+      "conditions": "端头温差/功率给定",
+      "factors": "引线、接点、热布局",
+      "reading": "Z201 p.3 条件",
+      "pitfall": "不应算成实际阻值容差"
+    },
+    {
+      "symbol": "ΔR/R",
+      "name": "长期漂移",
+      "unit": "%",
+      "meaning": "规定负荷/时间后的电阻变动",
+      "conditions": "稳定性条件",
+      "factors": "粘接应力、封装和热",
+      "reading": "查负载寿命额定",
+      "pitfall": "并非工况通用保证"
+    },
+    {
+      "symbol": "P70",
+      "name": "环境功率额定",
+      "unit": "W",
+      "meaning": "特定环境下允许耗散",
+      "conditions": "70℃及125℃另一档",
+      "factors": "基底散热与封装",
+      "reading": "Z201 p.2",
+      "pitfall": "不可跨型号套用同系列最高1W"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "功率降额与型号范围",
+      "reading": "Z 系列 p.1 功率降额图区分额定百分比与环境温度；p.2 Z201 各额定点。",
+      "limit": "同系列最高功率不属于每只型号。",
+      "source": "https://vpgfoilresistors.com/products/through-hole-leaded-resistors/z201/datasheet?642031a953dde5a3bca76a5c199f3a7a=1",
+      "locator": "p.1–2 Power derating / Model selection"
+    },
+    {
+      "title": "TCR 散布",
+      "reading": "p.1 以电阻范围、参考温度给出典型 TCR 和最大散布。",
+      "limit": "不得把典型 ±0.2 ppm/℃ 当作整系列最坏情况。",
+      "source": "https://vpgfoilresistors.com/products/through-hole-leaded-resistors/z201/datasheet?642031a953dde5a3bca76a5c199f3a7a=1",
+      "locator": "p.1 Typical TCR and max spread"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "箔",
+      "薄膜",
+      "线绕"
+    ],
+    "rows": [
+      [
+        "阻体",
+        "粘接合金箔",
+        "沉积合金层",
+        "合金绕线"
+      ],
+      [
+        "关键特性",
+        "热膨胀应力补偿",
+        "工艺/低漂移",
+        "热容量和脉冲能力"
+      ],
+      [
+        "限制",
+        "热电势、PCR、成本",
+        "膜温、应力",
+        "电感取决绕法"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "功率下阻值偏移",
+      "location": "箔/粘接层",
+      "cause": "自热造成非均匀应变"
+    },
+    {
+      "phenomenon": "低电流读数误差",
+      "location": "端头异种金属",
+      "cause": "热电势"
+    },
+    {
+      "phenomenon": "长期漂移",
+      "location": "箔和基底界面",
+      "cause": "应力状态老化或过热"
+    }
+  ],
+  "models": [
+    {
+      "part": "Y145380K5000V9L",
+      "manufacturer": "VPG Foil",
+      "package": "Z201 引脚",
+      "revision": "9660-EN Rev 2024-10-08",
+      "source": "https://vpgfoilresistors.com/products/through-hole-leaded-resistors/z201/datasheet?642031a953dde5a3bca76a5c199f3a7a=1",
+      "locator": "p.1–4",
+      "specs": [
+        {
+          "symbol": "R",
+          "value": "80.5 kΩ",
+          "kind": "订货示例",
+          "conditions": "Z201 80K5000",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "容差",
+          "value": "±0.005%",
+          "kind": "保证档",
+          "conditions": "V",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "P70",
+          "value": "0.6 W",
+          "kind": "额定",
+          "conditions": "Z201 70℃",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "P125",
+          "value": "0.3 W",
+          "kind": "额定",
+          "conditions": "Z201 125℃",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "Umax",
+          "value": "300 V",
+          "kind": "最大",
+          "conditions": "Z201",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "TCR",
+          "value": "±0.2 典型、±0.6 ppm/℃ 最大散布（表列）",
+          "kind": "典型/最大分列",
+          "conditions": "100Ω～600kΩ；-55～125℃，25℃参考，Z201阻值仍限其自身",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "VPG Z 系列 Z Foil",
+      "url": "https://vpgfoilresistors.com/products/through-hole-leaded-resistors/z201/datasheet?642031a953dde5a3bca76a5c199f3a7a=1",
+      "manufacturer": "VPG",
+      "revision": "9660-EN Rev 2024-10-08",
+      "locator": "p.1–4",
+      "scope": "准确订货示例、TCR散布、功率/热电势及规格。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "真实应力图",
+      "reason": "原厂未披露特定料号应力空间分布、箔厚与补偿材料数值。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 Z201原页箔结构与热电势知识；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 drift/noise/dc；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

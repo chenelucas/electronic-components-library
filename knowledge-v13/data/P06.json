@@ -1,0 +1,270 @@
+{
+  "question": "低压大电流 MOSFET 模块如何均流？为什么 Kelvin 源很重要？",
+  "lead": "多个 Si MOSFET 芯片可并联构成一个开关。稳定电阻随温度变化有助部分稳态均流，但 Vth、源极寄生和栅回路差异仍会造成动态偏流。",
+  "confusion": "模块的几百安额定不代表单颗裸片能力；若功率源与驱动源共用大电流回路，L·di/dt 会反馈到有效 VGS。",
+  "applications": [
+    {
+      "title": "低压电池 DC/DC",
+      "role": "多个芯片并联降低导通压降"
+    },
+    {
+      "title": "大电流同步整流",
+      "role": "关注反向沟道和体二极管恢复"
+    },
+    {
+      "title": "电机低压供电",
+      "role": "封装端子及铜排也影响电流"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/P06-structure.svg",
+      "kind": "structure",
+      "title": "硅 MOSFET 模块：功率并联与门回路差异",
+      "caption": "三颗裸片仅为示例，不是 APTM10AM02FG 实际数量。右图无刻度的教学趋势区分动态电流不均和稳态；不承诺实际均流。",
+      "sourceRefs": [
+        "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "D/S 或半桥 P/N/SW；每只开关 G 与辅助源（Kelvin S）按型号。",
+    "packages": "SP6C 相腿 Si FREDFET（APTM10AM02FG）；旧版原厂手册作技术例。",
+    "note": "模块内真实芯片数量及高频布线未披露；功率源和门回流按原厂接线。"
+  },
+  "id": "P06",
+  "principle": [
+    {
+      "title": "正向导通",
+      "body": "满足VGS后，上臂D→S沟道连接VBUS至OUT，下臂D→S连接OUT至负母线；只能按互补状态选择。"
+    },
+    {
+      "title": "反向电流",
+      "body": "MOSFET开通沟道可双向通流；关断且源极电位高于漏极时体二极管S→D导通，死区期间常通过体二极管。"
+    },
+    {
+      "title": "换流",
+      "body": "体二极管由正向转反向时会发生少子恢复；Coss随VDS变化、需要充放电。源回路寄生造成门极实际VGS与逻辑命令差异。"
+    },
+    {
+      "title": "均流",
+      "body": "静态导阻随结温变化可有一定均流作用，但开关瞬态由输入电容、栅阻与支路寄生决定；热均流不能保证动态均流。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VDSS",
+      "name": "漏源阻断额定",
+      "unit": "V",
+      "meaning": "关断条件允许的漏源峰值。",
+      "conditions": "按max与测试电流，不将雪崩峰值当正常额定。",
+      "factors": "母线及寄生尖峰、温度。",
+      "reading": "按max与测试电流，不将雪崩峰值当正常额定。",
+      "pitfall": "100V不是100V母线无需余量。"
+    },
+    {
+      "symbol": "RDS(on)",
+      "name": "模块开关漏源通态电阻",
+      "unit": "mΩ",
+      "meaning": "在具体门压、电流与Tj下通态电阻，含模块口径的互连。",
+      "conditions": "APTM示例10V、200A下2.25typ/2.5max。",
+      "factors": "裸片面积、导体、温度、VGS。",
+      "reading": "APTM示例10V、200A下2.25typ/2.5max。",
+      "pitfall": "不要把模块RDS(on)当成每个内部裸片导阻。"
+    },
+    {
+      "symbol": "ID / IDM",
+      "name": "漏极连续/脉冲电流",
+      "unit": "A",
+      "meaning": "受热边界和封装主端约束的单位置额定。",
+      "conditions": "查25/80℃的连续额定和脉冲单独条件。",
+      "factors": "TC、脉宽、热路。",
+      "reading": "查25/80℃的连续额定和脉冲单独条件。",
+      "pitfall": "脉冲1900A不能用于长期工作。"
+    },
+    {
+      "symbol": "Qg / Qgd",
+      "name": "总栅电荷/米勒电荷",
+      "unit": "nC",
+      "meaning": "决定充放电负担与高频切换边沿。",
+      "conditions": "查具体VGS,Vbus,ID。",
+      "factors": "内部并联片数、母线、驱动点。",
+      "reading": "查具体VGS,Vbus,ID。",
+      "pitfall": "QG并不等于Ciss乘任意门压，注意非线性。"
+    },
+    {
+      "symbol": "Coss / Qrr",
+      "name": "输出电容及体二极管恢复电荷",
+      "unit": "nF / µC",
+      "meaning": "输出充放电与体二极管反向恢复是不同过程。",
+      "conditions": "分别看电容测量条件、体二极管表。",
+      "factors": "偏压、温度、导通时间和换流速率。",
+      "reading": "分别看电容测量条件、体二极管表。",
+      "pitfall": "低RDS不自动意味着低Qrr或ZVS。"
+    },
+    {
+      "symbol": "Ls / Kelvin S",
+      "name": "回路电感与辅助源",
+      "unit": "nH / —",
+      "meaning": "共同源电感引起门极反馈，主回路电感引起过冲。",
+      "conditions": "根据引脚配置和测量回路读数据。",
+      "factors": "内部/外部连接长度与对称性。",
+      "reading": "根据引脚配置和测量回路读数据。",
+      "pitfall": "Kelvin端不可承受主回路电流。"
+    },
+    {
+      "symbol": "RthJC / VISOL",
+      "name": "热阻与底板隔离",
+      "unit": "K/W / V",
+      "meaning": "热量与壳体之间通道及规定绝缘试验。",
+      "conditions": "定位每开关与整个模块口径。",
+      "factors": "隔离层、芯片面积、安装面。",
+      "reading": "定位每开关与整个模块口径。",
+      "pitfall": "底板隔离不代表两个功率节点隔离。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "电流上限与壳温",
+      "reading": "原厂绝对额定在TC=25℃与80℃不同；实际可通流依赖散热、负载波形和端口温度。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf",
+      "locator": "p.1 Absolute maximum ratings"
+    },
+    {
+      "title": "门电荷与电容",
+      "reading": "p.2给出50V/400A/10V门极条件的Qg，输出电容在25V偏压1MHz下规定，不能照当全偏压常数。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf",
+      "locator": "p.2 Dynamic characteristics"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "模块",
+      "正向通路",
+      "反向/换流",
+      "适用"
+    ],
+    "rows": [
+      [
+        "硅MOSFET",
+        "单极沟道，导阻",
+        "体二极管/受控反向沟道",
+        "低压大电流"
+      ],
+      [
+        "IGBT",
+        "电导调制，VCEsat",
+        "反并联二极管和拖尾",
+        "较高耐压中低开关频率"
+      ],
+      [
+        "全SiC MOSFET",
+        "SiC沟道，高场耐压",
+        "体二极管/沟道或外SBD",
+        "较高耐压高频"
+      ],
+      [
+        "GaN半桥",
+        "横向2DEG沟道",
+        "反向沟道，无本征Si体二极管",
+        "适合高频紧凑节点"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "并联片局部热失控",
+      "location": "芯片和内部铜连接",
+      "cause": "支路R/L与门极驱动失配、接触面积变化"
+    },
+    {
+      "phenomenon": "下桥振铃或交叉导通",
+      "location": "G/S驱动参考及主回路",
+      "cause": "共同源电感、Miller注入、体二极管恢复"
+    },
+    {
+      "phenomenon": "终端局部发黑但芯片温度不明",
+      "location": "VBUS/N/OUT端子",
+      "cause": "螺栓或连接电阻增加，低压高电流使发热点集中"
+    }
+  ],
+  "models": [
+    {
+      "part": "APTM10AM02FG",
+      "manufacturer": "Microchip / Microsemi",
+      "package": "SP6C",
+      "revision": "Rev 2, 2012-10",
+      "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf",
+      "locator": "p.1–2",
+      "specs": [
+        {
+          "symbol": "VDSS",
+          "value": "100 V",
+          "kind": "绝对最大额定值",
+          "conditions": "p.1",
+          "locator": "p.1–2"
+        },
+        {
+          "symbol": "ID",
+          "value": "370 A",
+          "kind": "连续额定",
+          "conditions": "TC=80℃",
+          "locator": "p.1–2"
+        },
+        {
+          "symbol": "RDS(on)",
+          "value": "2.25 / 2.5 mΩ",
+          "kind": "典型 / 最大",
+          "conditions": "VGS=10V,ID=200A,Tj=25℃",
+          "locator": "p.1–2"
+        },
+        {
+          "symbol": "Qg",
+          "value": "1360 nC",
+          "kind": "典型值",
+          "conditions": "VGS=10V, Vbus=50V, ID=400A",
+          "locator": "p.1–2"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "APTM10AM02FG Phase leg MOSFET datasheet",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf",
+      "manufacturer": "Microchip/Microsemi",
+      "revision": "Rev2 2012-10",
+      "locator": "p.1–2及封装尺寸",
+      "scope": "真实电路、低压大电流额定和门电荷"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "原资料边界",
+      "reason": "无原厂公开的并联晶粒片数、热与电分布图，不能从2.25mΩ逆推。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "单支路动态实测及互连截面缺失；现有模型不代替实际均流。"
+    }
+  ],
+  "preserved": "保留原 ID、关联、原始资料、数据及功能；仅补充 V1.3 图解与阅读入口。",
+  "related": [
+    "M01",
+    "M02",
+    "P01",
+    "P02",
+    "P07",
+    "P09",
+    "A02",
+    "A03"
+  ]
+}

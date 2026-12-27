@@ -1,0 +1,241 @@
+{
+  "id": "EX33",
+  "question": "有源晶振为什么只接电源就能输出时钟？",
+  "lead": "有源晶体振荡器把石英谐振器、维持振荡的放大器和输出缓冲放在同一封装内，供电后自动起振并提供定义的时钟输出。",
+  "confusion": "无源晶体需要外部振荡电路；有源晶振的OUT不能按晶体电极使用。OE与ST可能分别只是禁用输出或停止内部振荡。",
+  "applications": [
+    {
+      "title": "数字系统时钟",
+      "role": "独立提供MCU或FPGA时钟。"
+    },
+    {
+      "title": "通信接口",
+      "role": "输出规定频率和电平标准的基准。"
+    },
+    {
+      "title": "多板系统",
+      "role": "用缓冲的时钟信号驱动指定负载。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX33-structure.svg",
+      "kind": "structure",
+      "title": "有源晶振为什么只接电源就能输出时钟？",
+      "caption": "内部振荡闭环与独立输出缓冲的功能关系。",
+      "sourceRefs": [
+        "https://download.epsondevice.com/td/pdf/td_spxo_spso_mhz/SG-210STF_X1G0041710403_en.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX33-detail.svg",
+      "kind": "characteristic",
+      "title": "供电/使能及输出时序",
+      "caption": "定性启动和高阻时序，不按原厂时间比例。",
+      "sourceRefs": [
+        "https://download.epsondevice.com/td/pdf/td_spxo_spso_mhz/SG-210STF_X1G0041710403_en.pdf"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "一般VCC、GND、OUT、OE/ST/NC；也有差分输出多脚封装。",
+    "packages": "4焊盘SMD、有引脚金属封装、差分晶振。",
+    "note": "引脚和逻辑类型须看具体型号。"
+  },
+  "principle": [
+    {
+      "title": "有源维持振荡",
+      "body": "内部放大网络提供能量维持石英晶片振动，达到稳定振荡。"
+    },
+    {
+      "title": "输出缓冲",
+      "body": "内部振荡弱信号经整形和输出级变成规定格式，例如CMOS、差分、削顶正弦。"
+    },
+    {
+      "title": "控制端",
+      "body": "OE禁用输出与ST低功耗停振并非一定等价；重新启动延时按规格。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "f0",
+      "name": "标称频率",
+      "unit": "MHz/kHz",
+      "meaning": "原厂定义工作点频率。",
+      "conditions": "谐振方式、负载、电源、温度、输出条件。",
+      "factors": "压电材料、切型、结构和振荡器电路。",
+      "reading": "选型先看工作频率和定义。",
+      "pitfall": "裸谐振频率与完整时钟输出并非同一参数。"
+    },
+    {
+      "symbol": "Δf/f0",
+      "name": "频率偏差与温度稳定度",
+      "unit": "ppm/%",
+      "meaning": "相对参考频率误差或随温度漂移。",
+      "conditions": "参考温度、温区、电压和负载；注意是否含初始误差。",
+      "factors": "切型、温度、补偿与老化。",
+      "reading": "初始、温漂、电源、负载、老化分项读。",
+      "pitfall": "典型频率不意味着总误差在某一项容差内。"
+    },
+    {
+      "symbol": "fage",
+      "name": "老化漂移",
+      "unit": "ppm/%",
+      "meaning": "指定时间和环境内相对初始频率变化。",
+      "conditions": "参考温度和持续时间。",
+      "factors": "材料、内部应力、污染、封装。",
+      "reading": "与初始误差、温漂区分。",
+      "pitfall": "首年不代表每年相同线性漂移。"
+    },
+    {
+      "symbol": "VCC/ICC",
+      "name": "供电及电流",
+      "unit": "V/mA",
+      "meaning": "内部有源电路需要的供电与耗流。",
+      "conditions": "电源、输出负载、频率、工作/待机。",
+      "factors": "振荡和输出级。",
+      "reading": "正常电流及待机分别读。",
+      "pitfall": "不是无源晶体驱动等级。"
+    },
+    {
+      "symbol": "tstr",
+      "name": "启动时间",
+      "unit": "ms",
+      "meaning": "从规定供电或使能状态到有效时钟的时间。",
+      "conditions": "电源比例、负载、控制引脚。",
+      "factors": "晶体Q值、环路、芯片状态。",
+      "reading": "明确起止定义。",
+      "pitfall": "不是输出单边沿上升时间。"
+    },
+    {
+      "symbol": "jitter",
+      "name": "抖动",
+      "unit": "ps",
+      "meaning": "输出边沿或相位的短期变化。",
+      "conditions": "规定时间/频率范围和统计方法。",
+      "factors": "内部噪声、供电和负载。",
+      "reading": "区分周期抖动与积分相位抖动。",
+      "pitfall": "不能和温漂ppm混为一项。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "ST与输出电平",
+      "reading": "SG-210STF规格书表列高、低ST状态的振荡及输出行为。",
+      "limit": "其他晶振的OE逻辑可能不同。",
+      "source": "https://download.epsondevice.com/td/pdf/td_spxo_spso_mhz/SG-210STF_X1G0041710403_en.pdf",
+      "locator": "pp1–2 Pin Function, Operating/Electrical"
+    },
+    {
+      "title": "时钟品质与频率稳定",
+      "reading": "该完整料号列工作范围、总频率容差与老化。",
+      "limit": "此处不提供实际抖动图和频谱数值。",
+      "source": "https://download.epsondevice.com/td/pdf/td_spxo_spso_mhz/SG-210STF_X1G0041710403_en.pdf",
+      "locator": "p1 Frequency characteristics"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "晶体",
+      "SPXO"
+    ],
+    "rows": [
+      [
+        "输出",
+        "需外部振荡器",
+        "CMOS等时钟"
+      ],
+      [
+        "频率定义",
+        "CL、谐振模式",
+        "完整工作范围"
+      ],
+      [
+        "功耗",
+        "晶片驱动级",
+        "供电与输出耗流"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "上电无时钟",
+      "location": "供电/ST/OUT",
+      "cause": "启动条件或控制端禁用"
+    },
+    {
+      "phenomenon": "时钟边沿失真",
+      "location": "输出端",
+      "cause": "负载、电平、传输环境"
+    },
+    {
+      "phenomenon": "频率异常",
+      "location": "振荡器/参考",
+      "cause": "温区、供电或器件失效"
+    }
+  ],
+  "models": [
+    {
+      "part": "X1G004171040300 (SG-210STF 16MHz J)",
+      "manufacturer": "Epson",
+      "package": "2.5×2.0×0.8mm",
+      "revision": "2025-06-18",
+      "source": "https://download.epsondevice.com/td/pdf/td_spxo_spso_mhz/SG-210STF_X1G0041710403_en.pdf",
+      "locator": "p1 ordering & characteristics",
+      "specs": [
+        {
+          "symbol": "f0",
+          "value": "16 MHz",
+          "kind": "标称",
+          "conditions": "CMOS output",
+          "locator": "p1"
+        },
+        {
+          "symbol": "VCC",
+          "value": "1.60–3.63 V",
+          "kind": "工作范围",
+          "conditions": "规定运行状态",
+          "locator": "p1"
+        },
+        {
+          "symbol": "ftol",
+          "value": "±25 ppm",
+          "kind": "最大容差",
+          "conditions": "−40…+85℃；含初始、温度、电源、负载",
+          "locator": "p1"
+        },
+        {
+          "symbol": "tstr",
+          "value": "3 ms",
+          "kind": "最大",
+          "conditions": "起点90%VCC",
+          "locator": "p1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "SG-210STF规格书",
+      "url": "https://download.epsondevice.com/td/pdf/td_spxo_spso_mhz/SG-210STF_X1G0041710403_en.pdf",
+      "manufacturer": "Epson",
+      "revision": "2025-06-18",
+      "locator": "pp1–2",
+      "scope": "准确料号和参数、引脚状态"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "原厂波形",
+      "reason": "未复制原厂相噪、抖动或不同负载边沿数据。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

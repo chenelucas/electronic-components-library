@@ -1,0 +1,416 @@
+{
+  "question": "单片逆导与封装内独立反并二极管有什么差别？",
+  "lead": "RC-IGBT 同一硅片背面有不同的集电极区域，集成 E→C 二极管通路；普通共封装 IGBT 与 FWD 可为不同芯片而画出相同电路符号。",
+  "confusion": "逆导不是逆阻；RC 有恢复和热耦合，软开关系列不一定允许硬换流。",
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/I04-structure.svg",
+      "kind": "structure",
+      "title": "同片逆导与双芯片共封装",
+      "caption": "典型 RC 背面 p 注入区与 n+ 二极管区共享 n− 漂移硅。红=C→E，蓝=E→C，均为传统电流。右图为独立晶粒接线。",
+      "sourceRefs": [
+        "https://www.infineon.com/assets/row/public/documents/10/45/infineon-reverse-conducting-rcda-igbt-productbrief-en.pdf",
+        "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ikd04n60rc2-datasheet-en.pdf"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "id": "I04",
+  "applications": [
+    {
+      "title": "家电变频驱动如冰箱压缩机、空调电机的半桥/三相桥臂",
+      "role": "选择明确支持硬换流的 RC-Drives 系列。"
+    },
+    {
+      "title": "感应加热炉串联谐振半桥或准谐振开关",
+      "role": "使用针对软开关优化的逆导型系列以承载反向谐振电流。"
+    },
+    {
+      "title": "变频微波炉等谐振变换级的开关及续流路径",
+      "role": "变频微波炉等谐振变换级的开关及续流路径；利用单片集成减少封装连接体积。"
+    },
+    {
+      "title": "小型工业驱动、泵类和辅助电机设备中的逆变桥臂",
+      "role": "小型工业驱动、泵类和辅助电机设备中的逆变桥臂；须核对实际二极管恢复和短路规格。"
+    }
+  ],
+  "appearance": {
+    "pins": "G（门极）、C（集电极）、E（发射极）；正向 IGBT 传统电流 C→E，反向续流二极管 E→C。Infineon IKD04N60RC2 在首页 DPAK 外观图标出 G、C（背部/焊接片）与 E；按实际安装方向核对图纸。",
+    "packages": "DPAK（PG-TO252-3）、SOT-223、TO-247 等，另可能采用模块集成；同一 RC 家族存在不同电流和耐压等级。",
+    "note": "反并二极管符号不告诉你是单片还是双芯片，需核实原厂明确 monolithic integrated diode。原厂也可能在商品名称使用‘body diode’，此处不是 Si MOSFET 的本征体二极管或双向可控沟道。"
+  },
+  "principle": [
+    {
+      "title": "正向阻断",
+      "body": "VCE>0 且 G 关断，IGBT 漂移区耗尽；同片二极管被反偏。在阻断极限下应核对 ICES 及正向 VCES。"
+    },
+    {
+      "title": "开通、正向通态",
+      "body": "驱动充入栅电荷使沟道形成，建立电子/空穴注入的 IGBT 正向 C→E 电流；器件两部分共享硅区，但正向电流不是简单经二极管绕过 IGBT。"
+    },
+    {
+      "title": "关断",
+      "body": "门压撤去，MOS 通道关闭，存储载流子逐步被清除并形成拖尾；电路需要另一条电流路径来承接感性负载。"
+    },
+    {
+      "title": "反向续流",
+      "body": "当 E 电位高于 C 到足以正偏集成二极管时，传统电流 E→C，无需栅端将其当作普通受控反向开关；部分 RC 优化方案的反向压降/存储可受具体栅偏置影响，按原厂试验条件识别。"
+    },
+    {
+      "title": "反向恢复与再阻断",
+      "body": "从二极管续流换至另一开关时，存储载流子被清除形成 Qrr 和反向恢复电流，在硬换流下常叠加到另一器件开通电流与损耗。软开关可改变换流电压/电流路径，对少子器件仍需确认恢复边界。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VCES / V(BR)CES",
+      "name": "集电极-发射极阻断/击穿电压",
+      "unit": "V",
+      "meaning": "关断且栅极按规定偏置时，C 相对 E 为正的阻断能力；击穿电压为规定微小集电极电流时的最低值。",
+      "conditions": "额定极限与击穿试验条件分读，核对 VGE、IC、Tj，观察低温特性及开关尖峰。",
+      "factors": "漂移区厚度与掺杂、缓冲或场截止层、边缘终端、结温。",
+      "reading": "额定极限与击穿试验条件分读，核对 VGE、IC、Tj，观察低温特性及开关尖峰。",
+      "pitfall": "正向耐压不代表 E 对 C 的反向耐压，也不是可长期运行的母线建议值。"
+    },
+    {
+      "symbol": "IC / ICM",
+      "name": "连续/脉冲集电极电流",
+      "unit": "A",
+      "meaning": "正向 IGBT 集电极与同片二极管反向 IF 是不同额定；连续、脉冲都须分别遵守各自结温约束。",
+      "conditions": "同时查看 TC、TJmax 及脉冲脚注；注意额定电流等级与 25℃ 理想壳温极限不同。",
+      "factors": "芯片面积、导通压降、热路径、封装互连与环境。",
+      "reading": "同时查看 TC、TJmax 及脉冲脚注；注意额定电流等级与 25℃ 理想壳温极限不同。",
+      "pitfall": "同片集成不代表两种导电方向的 25/100℃ 电流额定相同。"
+    },
+    {
+      "symbol": "VGE / VGES",
+      "name": "栅极-发射极电压",
+      "unit": "V",
+      "meaning": "栅极相对发射极的电压控制 MOS 沟道，绝缘栅限制其最大电场。",
+      "conditions": "区分推荐驱动偏置、稳态绝对最大值和限时脉冲值；以器件 E 或指定辅助 E 为基准。",
+      "factors": "栅氧厚度、驱动源阻抗、封装共发射极电感、Miller 耦合。",
+      "reading": "区分推荐驱动偏置、稳态绝对最大值和限时脉冲值；以器件 E 或指定辅助 E 为基准。",
+      "pitfall": "不能把绝对最大 VGE 当推荐常用驱动电压。"
+    },
+    {
+      "symbol": "VGE(th)",
+      "name": "栅极阈值电压",
+      "unit": "V",
+      "meaning": "达到手册中指定微小 IC 时的 VGE；只说明沟道开始形成。",
+      "conditions": "看 VCE=VGE 等测试接线及 IC 定义；比较三温最小、典型、最大值。",
+      "factors": "温度、阈值工艺、栅氧和偏置老化。",
+      "reading": "看 VCE=VGE 等测试接线及 IC 定义；比较三温最小、典型、最大值。",
+      "pitfall": "达到阈值不等于额定电流下已充分导通。"
+    },
+    {
+      "symbol": "VCE(sat)",
+      "name": "集电极-发射极饱和压降",
+      "unit": "V",
+      "meaning": "在门极充足驱动和规定集电极电流时的通态压降，包含结压降、沟道及电导调制后的漂移区压降。",
+      "conditions": "看静态表及 IC-VCE、VCE(sat)-Tj 曲线，区分芯片与封装端子测值。",
+      "factors": "注入效率、载流子寿命、漂移区厚度、栅压、结温和电流密度。",
+      "reading": "看静态表及 IC-VCE、VCE(sat)-Tj 曲线，区分芯片与封装端子测值。",
+      "pitfall": "不是一个与电流无关的固定电压，也不能直接套 MOSFET 的 RDS(on) 模型。"
+    },
+    {
+      "symbol": "Qg / Qgc",
+      "name": "总栅电荷 / 栅-集电极电荷",
+      "unit": "nC 或 µC",
+      "meaning": "为改变栅电位及集电极电压需送入或移出的电荷，Qgc 对应主要 Miller 阶段。",
+      "conditions": "读门电荷曲线与相同栅压摆幅的 Qg；Qgc 不是所有驱动电荷。",
+      "factors": "栅面积、栅结构、栅-集电极电容、电压摆幅、测试 VCE/IC。",
+      "reading": "读门电荷曲线与相同栅压摆幅的 Qg；Qgc 不是所有驱动电荷。",
+      "pitfall": "仅看输入电容或 VGE(th) 不能确定完整动态驱动能力。"
+    },
+    {
+      "symbol": "Eon / Eoff",
+      "name": "开通/关断损耗能量",
+      "unit": "µJ 或 mJ",
+      "meaning": "开关事件中 C-E 电压与电流同时存在所形成的耗散能量；Eoff 可含关断尾电流。",
+      "conditions": "核对动态测试电路、VCC、IC、Rg、VGE、Tj 和积分口径，尤其确认 Eon 是否包含对侧二极管恢复电流引起的 IGBT 耗散。",
+      "factors": "母线电压、电流、结温、载流子存储、门极电阻、杂散电感以及换流二极管。",
+      "reading": "核对动态测试电路、VCC、IC、Rg、VGE、Tj 和积分口径，尤其确认 Eon 是否包含对侧二极管恢复电流引起的 IGBT 耗散。",
+      "pitfall": "不同测试条件的典型能量不能直接排优劣；不要简单重复计入已包含的恢复分量。"
+    },
+    {
+      "symbol": "RBSOA",
+      "name": "反偏安全工作区",
+      "unit": "V / A",
+      "meaning": "关断时芯片承受 C-E 正电压及尚未消失的正向集电极电流的允许区域。",
+      "conditions": "查 RBSOA/SSOA 图及脚注，注意脉冲限制和工作温度。",
+      "factors": "关断栅压、Rg、杂散电感、芯片终端、电流集中、Tj。",
+      "reading": "查 RBSOA/SSOA 图及脚注，注意脉冲限制和工作温度。",
+      "pitfall": "Reverse-biased 指关断时栅结/控制状态；不代表器件具有反向 C-E 耐压。"
+    },
+    {
+      "symbol": "SCSOA / tSC",
+      "name": "短路安全工作区/耐受时间",
+      "unit": "V / A / µs",
+      "meaning": "指定高压短路条件下受器件自身电流及瞬态温升限制的耐受能力。",
+      "conditions": "仅使用指定母线、栅压、Tj 和短路类型的正式额定/保证值；未列出时视为未保证。",
+      "factors": "VGE、短路电流、直流母线/峰值电压、初始 Tj 与局部热容量。",
+      "reading": "仅使用指定母线、栅压、Tj 和短路类型的正式额定/保证值；未列出时视为未保证。",
+      "pitfall": "不是正常重复工作的时间，也不能从 RBSOA 或额定电流推算。"
+    },
+    {
+      "symbol": "Rth(j-c) / Zth(j-c)",
+      "name": "结-壳热阻/瞬态热阻抗",
+      "unit": "K/W",
+      "meaning": "稳态及随脉冲时间变化的热传递指标，温差基准位于器件结与规定壳面。",
+      "conditions": "分辨 IGBT 芯片与二极管的各自热阻，辨认 Zth 的单次/重复脉冲条件。",
+      "factors": "芯片厚度面积、焊层、底板、热路径、热耦合、封装。",
+      "reading": "分辨 IGBT 芯片与二极管的各自热阻，辨认 Zth 的单次/重复脉冲条件。",
+      "pitfall": "绝不能把 Rth(j-c) 等同于装到散热器后的完整结-环境热阻。"
+    },
+    {
+      "symbol": "ICES / IGES",
+      "name": "集电极截止/栅极漏电流",
+      "unit": "µA / nA",
+      "meaning": "集电极阻断时的泄漏与栅氧相关漏电是两种不同电流。",
+      "conditions": "分别查看对应偏置条件和保证最大值，注意温度尤其影响 ICES。",
+      "factors": "结温、阻断电压、边缘终端、栅氧完整性和污染。",
+      "reading": "分别查看对应偏置条件和保证最大值，注意温度尤其影响 ICES。",
+      "pitfall": "不能用 ICES 推断驱动的稳态输出能力，也不能把反向漏电误作续流电流。"
+    },
+    {
+      "symbol": "VF / IF",
+      "name": "续流二极管正向压降/电流",
+      "unit": "V / A",
+      "meaning": "RC 内部同片二极管在 E→C 方向导通时的正向压降和电流额定；应按原厂声明的门压、温度和测试电流读取。",
+      "conditions": "读 VF(IF,Tj,VGE) 与 IF 额定，检查产品是否针对硬换流、软换流或特殊谐振条件。",
+      "factors": "二极管芯片面积、温度、载流子注入、漂移区和器件散热。",
+      "reading": "读 VF(IF,Tj,VGE) 与 IF 额定，检查产品是否针对硬换流、软换流或特殊谐振条件。",
+      "pitfall": "不要从 IGBT VCE(sat) 代替二极管 VF，也不能把反向导通当作门极可关断的 RB 双向电压阻断开关。"
+    },
+    {
+      "symbol": "trr / Qrr / Irrm",
+      "name": "续流反向恢复时间/电荷/峰值电流",
+      "unit": "ns / nC / A",
+      "meaning": "二极管从正向导通到反向阻断的载流子清除动态，与开关关断拖尾不是同一件事。",
+      "conditions": "检查 IF、VR、di/dt、Tj 及电流方向、积分和恢复终点定义。",
+      "factors": "先前 IF、反向电压、换流 di/dt、Tj、二极管技术、回路寄生。",
+      "reading": "检查 IF、VR、di/dt、Tj 及电流方向、积分和恢复终点定义。",
+      "pitfall": "trr 很短并不自动表示 Qrr 小或软恢复；有二极管符号也不代表具备硬换流能力。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "同片二极管正向特性",
+      "reading": "Figure 24 的横轴 VF、纵轴 IF，标有25/175℃两曲线；Figure 25 则是 VF 对 TJ 且按 IF 分线，说明不同电流处温度趋势不同。不要用单个 VF 拟合整个反向区。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ikd04n60rc2-datasheet-en.pdf",
+      "locator": "p.11 Figure 24；p.12 Figure 25"
+    },
+    {
+      "title": "反向恢复与换流条件",
+      "reading": "原厂二极管动态表在 VR=400V、IF=4A、diF/dt=681 A/µs、Tj=25℃下给出 trr、Qrr、Irrm。图23显示换流电流斜率改变时恢复末端斜率也变；恢复电流是双极注入过程的结果，不能只用‘逆导’判断硬换流损耗。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ikd04n60rc2-datasheet-en.pdf",
+      "locator": "p.5 Diode Characteristic；p.11 Figure 23"
+    },
+    {
+      "title": "开关损耗曲线分温区",
+      "reading": "Figure 13 横轴 TJ、纵轴 Eon/Eoff/Ets，在 VCE=400V、IC=4A、VGE=15/0V、RG=49Ω 的测试条件下典型损耗随温度上升。本型号的表中能量已计入 tail 和二极管恢复影响。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ikd04n60rc2-datasheet-en.pdf",
+      "locator": "p.4–5 Dynamic characteristics；p.9 Figure 13"
+    },
+    {
+      "title": "软、硬换流的不同要求",
+      "reading": "应用笔记以器件电压、电流随时间同时重叠的硬换流与近零电压/近零电流的软换流做比较。RC 产品必须根据该实际工作状态选择；专为软开关优化的器件不可无条件代替硬开关 RC。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2014-01-reverse-conducting-igbt-applicationnotes-en.pdf",
+      "locator": "p.7 §3.1、Figure 5；p.23 §4"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "反向能力（独立于纵向/栅极结构）",
+      "正向控制路径",
+      "反向 E→C",
+      "反向阻断",
+      "用途"
+    ],
+    "rows": [
+      [
+        "普通 IGBT（裸开关）",
+        "G 控制 MOS 沟道并调制双极注入",
+        "无本征可控反向导电路径",
+        "通常没有额定的高反向阻断，须看手册",
+        "单向功率开关"
+      ],
+      [
+        "普通 IGBT + 反并 FWD",
+        "同上，二极管为单独芯片或外部件",
+        "二极管受正向偏置自行导通",
+        "外端受反并二极管钳位，不能作高压双向阻断",
+        "PWM 半桥/全桥续流"
+      ],
+      [
+        "RC-IGBT",
+        "G 控制 IGBT 正向路径；部分产品有门偏置影响二极管特性",
+        "同一硅芯片的集成反向二极管自行导通",
+        "不具有 RB 功能",
+        "体积受限驱动、谐振功率开关"
+      ],
+      [
+        "RB-IGBT",
+        "G 控制 C→E；带反向阻断结和特殊终端",
+        "不将 E→C 当额定导电方向，反向只有漏电及瞬态恢复",
+        "在明确的 VPRM/反向额定范围内能够阻断",
+        "双向开关组合、T型三电平中点钳位"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "换流时反向恢复尖峰过高、桥臂失效",
+      "location": "共用漂移区、二极管发射区、对侧 IGBT",
+      "cause": "将软开关优化的 RC 直接用于强制硬换流，存储少子被迅速抽出使对侧开关 Eon/电流应力增加。"
+    },
+    {
+      "phenomenon": "续流阶段局部过热",
+      "location": "反向导电区域、金属互连、硅片与焊层",
+      "cause": "使用正向 IC 额定替代实际较小的 IF 额定，或忽视同片热耦合和二极管自身 Rth。"
+    },
+    {
+      "phenomenon": "反向时无法维持电压、意外环流",
+      "location": "系统反向电压/换流路径、集成 PN 区",
+      "cause": "误认为 RC 是 RB 或可以关断内置二极管，实际二极管正向导通。"
+    },
+    {
+      "phenomenon": "动态误导通或短路扩展",
+      "location": "栅氧、驱动回流、芯片终端",
+      "cause": "Miller 耦合引发异常开通，硬换流峰值与高结温叠加可能违反实际 SOA。"
+    }
+  ],
+  "models": [
+    {
+      "part": "IKD04N60RC2",
+      "manufacturer": "Infineon",
+      "package": "PG-TO252-3（DPAK）",
+      "revision": "V2.1，2020-09-28",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ikd04n60rc2-datasheet-en.pdf",
+      "locator": "p.1、3–5、9、11–12；原厂明确 RC 硬开关应用。",
+      "specs": [
+        {
+          "symbol": "VCE",
+          "value": "600 V",
+          "kind": "绝对最大额定",
+          "conditions": "p.3；Tvj≥25℃；原厂封装表4A等级不是IC全部条件",
+          "locator": "p.1、3–5、9、11–12；原厂明确 RC 硬开关应用。"
+        },
+        {
+          "symbol": "IC",
+          "value": "8.0 / 5.6 A",
+          "kind": "绝对最大额定",
+          "conditions": "p.3；DC，Tc=25/100℃，受Tvjmax限制",
+          "locator": "p.1、3–5、9、11–12；原厂明确 RC 硬开关应用。"
+        },
+        {
+          "symbol": "IF（集成二极管）",
+          "value": "4.6 / 2.4 A",
+          "kind": "绝对最大额定",
+          "conditions": "p.3；Tc=25/100℃，受Tvjmax限制；明显不同于 IC",
+          "locator": "p.1、3–5、9、11–12；原厂明确 RC 硬开关应用。"
+        },
+        {
+          "symbol": "VCE(sat)",
+          "value": "2.00 / 2.30 V",
+          "kind": "典型 / 最大保证",
+          "conditions": "p.4；IC=4A，VGE=15V，Tvj=25℃",
+          "locator": "p.1、3–5、9、11–12；原厂明确 RC 硬开关应用。"
+        },
+        {
+          "symbol": "VF",
+          "value": "1.90 / 2.20 V",
+          "kind": "典型 / 最大保证",
+          "conditions": "p.4；IF=4A，VGE=0V，Tvj=25℃",
+          "locator": "p.1、3–5、9、11–12；原厂明确 RC 硬开关应用。"
+        },
+        {
+          "symbol": "Qg",
+          "value": "24.0 nC",
+          "kind": "典型",
+          "conditions": "p.4；VCC=480V，IC=4A，VGE=15V，Tvj=25℃",
+          "locator": "p.1、3–5、9、11–12；原厂明确 RC 硬开关应用。"
+        },
+        {
+          "symbol": "Eon / Eoff",
+          "value": "0.10 / 0.04 mJ",
+          "kind": "典型",
+          "conditions": "p.4；VCC=400V，IC=4A，VGE=0/15V，Rg(on/off)=49Ω，Tvj=25℃，按图E；含 tail 和二极管恢复影响",
+          "locator": "p.1、3–5、9、11–12；原厂明确 RC 硬开关应用。"
+        },
+        {
+          "symbol": "trr / Qrr",
+          "value": "80 ns / 148 nC",
+          "kind": "典型",
+          "conditions": "p.5；二极管 VR=400V，IF=4A，diF/dt=681A/µs，Tvj=25℃",
+          "locator": "p.1、3–5、9、11–12；原厂明确 RC 硬开关应用。"
+        },
+        {
+          "symbol": "Rth(j-c)",
+          "value": "4.10 / 10.10 K/W",
+          "kind": "最大保证",
+          "conditions": "p.3；IGBT / 二极管分别标注，参照测试脚注",
+          "locator": "p.1、3–5、9、11–12；原厂明确 RC 硬开关应用。"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Reverse Conducting RC-DA IGBT according to AEC-Q Standard",
+      "url": "https://www.infineon.com/assets/row/public/documents/10/45/infineon-reverse-conducting-rcda-igbt-productbrief-en.pdf",
+      "manufacturer": "Infineon Technologies Austria AG",
+      "revision": "2014-04；B114-H9898-X-X-7600-DB2014-0011",
+      "locator": "p.1 Reverse conducting IGBT construction",
+      "scope": "单片二极管/IGBT结构家族声明及三联图。"
+    },
+    {
+      "title": "Reverse-conducting IGBTs for induction cooking and resonant applications (AN2014-01)",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2014-01-reverse-conducting-igbt-applicationnotes-en.pdf",
+      "manufacturer": "Infineon",
+      "revision": "V3.01，2021-08-24",
+      "locator": "p.7、p.14–15、p.23",
+      "scope": "原厂阐述软硬换流及谐振专用 RC 系列的不同约束。"
+    },
+    {
+      "title": "IKD04N60RC2 Datasheet",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ikd04n60rc2-datasheet-en.pdf",
+      "manufacturer": "Infineon",
+      "revision": "V2.1，2020-09-28",
+      "locator": "p.1、3–5、9、11–12",
+      "scope": "硬开关 RC 型号实际数据、电路符号、封装和特性曲线。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "原资料边界",
+      "reason": "无可确认许可的型号真实芯片剖面/内部三维照片；本页仅提供原厂静态图及图号链接。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "具体元胞掺杂、寿命控制参数、热循环失效阈值等为工艺细节，原厂未在引用手册披露。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "具体料号共用硅区的热耦合矩阵、背面 n 区几何及最坏反向门压特性未公开，不推断。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "软开关系列数据尚未标准化为第二个型号；已提供原厂原理和产品系列资料。"
+    }
+  ],
+  "preserved": "保留原 ID、关联、原始资料、数据及功能；仅补充 V1.3 图解与阅读入口。",
+  "related": [
+    "I01",
+    "I02",
+    "I03",
+    "I05",
+    "P02",
+    "D02",
+    "D03"
+  ]
+}

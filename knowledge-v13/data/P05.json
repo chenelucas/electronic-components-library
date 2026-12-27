@@ -1,0 +1,283 @@
+{
+  "question": "为什么压接式模块对夹紧力如此敏感？",
+  "lead": "主电极与芯片之间用受控机械压力传导电流和热，压力分配、表面接触状态及上下冷却条件决定均流和热阻。",
+  "confusion": "不要把 PressFIT PCB 引脚工艺混淆为压接式芯片互连；夹紧力必须由型号技术文件给出，不能套用普遍数值。",
+  "applications": [
+    {
+      "title": "串联高压功率设备",
+      "role": "按原厂整栈方案实现串联和均压"
+    },
+    {
+      "title": "大功率变流器",
+      "role": "重视多片接触和双面热传递"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/P05-structure.svg",
+      "kind": "structure",
+      "title": "压接式与常见绝缘基板封装：传力与热传递",
+      "caption": "蓝色为夹紧力、橙色为热传递。左为原理层次而非 StakPak 真结构/尺寸；右为一般键合与焊层封装，不覆盖所有先进互连。",
+      "sourceRefs": [
+        "https://www.hitachienergy.com/products-and-solutions/semiconductors/stakpak",
+        "https://www.hitachienergy.com/products-and-solutions/semiconductors",
+        "https://publisher.hitachienergy.com/preview?Action=Launch&DocumentID=5SYA1431&DocumentPartId=&LanguageCode=en"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "主压力电极 C/E、独立 G/辅助信号端；形状与装配按原厂。",
+    "packages": "圆形/矩形压接式；5SNA 2000K450300 为 StakPak K。",
+    "note": "原厂型号表可核对类别、额定与比例；未取得完整型号文件，不能给夹紧力和热阻保证值。"
+  },
+  "id": "P05",
+  "principle": [
+    {
+      "title": "组装压力作用",
+      "body": "在规定夹紧状态下，主电极-芯片间低阻接触能够传导电流和上下热流。没有足够接触压力时不能等同已正确装配的电气额定。"
+    },
+    {
+      "title": "阻断与导通",
+      "body": "芯片本身仍为IGBT：关断时漂移区保持高压，栅极开通后少数载流子注入使C→E导通；压接不改变芯片基本开关机理。"
+    },
+    {
+      "title": "关断与反向",
+      "body": "关断过程中少子清除仍产生尾流；带反并联二极管的配置允许E→C续流；无二极管型号另需外部路径。"
+    },
+    {
+      "title": "串联堆叠和失效",
+      "body": "堆叠有利于连续机械压紧与电气串联。StakPak 原厂指出串联冗余应用中可利用故障后导通短路的特性；不代表任意失效一定成为良性短路或系统可继续安全运行。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VCES",
+      "name": "集射极阻断电压",
+      "unit": "V",
+      "meaning": "单压接开关受控关断时阻断额定。",
+      "conditions": "按具体型数据表实际条件及串联均压核对。",
+      "factors": "结温、电压分配与过冲。",
+      "reading": "按具体型数据表实际条件及串联均压核对。",
+      "pitfall": "串联多个器件电压额定不是无条件相加。"
+    },
+    {
+      "symbol": "IC",
+      "name": "集电极额定电流",
+      "unit": "A",
+      "meaning": "开关位置额定通流；热接触、冷却和均压压力决定可使用范围。",
+      "conditions": "原厂系列表与详细测试条件分别读取。",
+      "factors": "并联芯片、接触、散热及TJ。",
+      "reading": "原厂系列表与详细测试条件分别读取。",
+      "pitfall": "2000A不能在缺失夹紧及散热条件时保证。"
+    },
+    {
+      "symbol": "VCE(sat) / VF",
+      "name": "通态与反向支路压降",
+      "unit": "V",
+      "meaning": "分别衡量IGBT导通和同封装二极管导通。",
+      "conditions": "注意原厂表125℃typ及比例，不等同保证。",
+      "factors": "电流、TJ、压力及器件技术。",
+      "reading": "注意原厂表125℃typ及比例，不等同保证。",
+      "pitfall": "不适用固定导通电阻表述IGBT。"
+    },
+    {
+      "symbol": "Fclamp",
+      "name": "安装夹紧力",
+      "unit": "N / kN",
+      "meaning": "使主功率接触与热界面保持额定接触状态。",
+      "conditions": "必须以具体料号厂家说明为准；系列页缺值则留空。",
+      "factors": "夹紧均匀度、平面、弹簧及热胀。",
+      "reading": "必须以具体料号厂家说明为准；系列页缺值则留空。",
+      "pitfall": "不能用分立封装扭矩代替压接模块总力，也不任意增加压力。"
+    },
+    {
+      "symbol": "RthJC / ZthJC",
+      "name": "结至冷却面的热阻/热阻抗",
+      "unit": "K/W",
+      "meaning": "针对指定双面或单面散热边界的传热指标。",
+      "conditions": "逐侧读取温度边界及测量条件。",
+      "factors": "接触、界面、压力、冷却板。",
+      "reading": "逐侧读取温度边界及测量条件。",
+      "pitfall": "双面散热不意味着热阻就是单面的一半。"
+    },
+    {
+      "symbol": "IGBT:Diode",
+      "name": "芯片配置比例",
+      "unit": "—",
+      "meaning": "厂商配置表用于区分正向开关和反向二极管能力。",
+      "conditions": "例1:1或2:1为型号配置，不推断实际片数。",
+      "factors": "子模块组合与电流职责。",
+      "reading": "例1:1或2:1为型号配置，不推断实际片数。",
+      "pitfall": "比例不是可直接换算的电流额定。"
+    },
+    {
+      "symbol": "Eon/Eoff",
+      "name": "每次切换能量",
+      "unit": "mJ",
+      "meaning": "压接模块亦有开通和少子拖尾损耗。",
+      "conditions": "需具体datasheet图与SOA条件。",
+      "factors": "电流、门极、母线及换流路径。",
+      "reading": "需具体datasheet图与SOA条件。",
+      "pitfall": "压接触点低阻不等于芯片无开关损耗。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "模块布局与压力的关联",
+      "reading": "厂商系列资料明确多并联芯片压力不均是常见压接结构难题，StakPak采用弹簧/框架解决；这里只做结构定性说明，不提供未公开压装曲线。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.hitachienergy.com/products-and-solutions/semiconductors/stakpak",
+      "locator": "产品介绍"
+    },
+    {
+      "title": "同耐压不同配置",
+      "reading": "表内5SNA 2000K450300与5SNA 2000K451300均为4500V/2000A级，但二极管比例和125℃典型压降不同；具体工作电流/条件须详表，不据此排名。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.hitachienergy.com/products-and-solutions/semiconductors/stakpak",
+      "locator": "Part Number table"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "结构",
+      "主电流连接",
+      "主要热路",
+      "应用差别"
+    ],
+    "rows": [
+      [
+        "焊接键合式P01/02",
+        "背面连接层+上表面互连",
+        "多经绝缘基板/底板",
+        "一般逆变和工业模块"
+      ],
+      [
+        "Press-pack",
+        "规定压力接触双电极",
+        "可上下导热，电极可能带电",
+        "串联大功率与高压"
+      ],
+      [
+        "双面冷却焊接模块",
+        "芯片上下连接层/铜夹",
+        "上下冷却板",
+        "紧凑车载模块，不等同压接"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "同堆叠模块温升/电压分配差异",
+      "location": "压接面、弹簧/框架",
+      "cause": "接触压力不足、不均或热胀导致接触电阻变化"
+    },
+    {
+      "phenomenon": "芯片裂纹、阻断恶化",
+      "location": "芯片边缘、接触层",
+      "cause": "压力过度或局部机械应力集中"
+    },
+    {
+      "phenomenon": "串联阀故障后短路或开路",
+      "location": "主电极、故障芯片；具体失效模式依型号及故障能量",
+      "cause": "芯片电气失效与压接后的机械状态交互"
+    }
+  ],
+  "models": [
+    {
+      "part": "5SNA 2000K450300",
+      "manufacturer": "Hitachi Energy",
+      "package": "StakPak K",
+      "revision": "网页未列版次（2026-12-26核查；详细5SYA1431未读取）",
+      "source": "https://www.hitachienergy.com/products-and-solutions/semiconductors/stakpak",
+      "locator": "型号表",
+      "specs": [
+        {
+          "symbol": "VCES",
+          "value": "4500 V",
+          "kind": "厂商系列额定",
+          "conditions": "产品表；详细Tj和测试条件待数据表",
+          "locator": "型号表"
+        },
+        {
+          "symbol": "IC",
+          "value": "2000 A",
+          "kind": "厂商系列额定",
+          "conditions": "产品表；夹紧、冷却条件待数据表",
+          "locator": "型号表"
+        },
+        {
+          "symbol": "VCE(sat)",
+          "value": "3.4 V",
+          "kind": "典型值",
+          "conditions": "125℃，表未给详细电流条件",
+          "locator": "型号表"
+        },
+        {
+          "symbol": "VF",
+          "value": "2.4 V",
+          "kind": "典型值",
+          "conditions": "125℃，表未给详细电流条件",
+          "locator": "型号表"
+        },
+        {
+          "symbol": "IGBT-to-diode ratio",
+          "value": "1:1",
+          "kind": "产品配置",
+          "conditions": "K型壳体",
+          "locator": "型号表"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Press-pack IGBT and diode modules",
+      "url": "https://www.hitachienergy.com/products-and-solutions/semiconductors/stakpak",
+      "manufacturer": "Hitachi Energy",
+      "revision": "网页无版次",
+      "locator": "产品说明、型号表",
+      "scope": "验证StakPak均力、冗余应用、具体型号与125℃typ数据"
+    },
+    {
+      "title": "Power Semiconductors",
+      "url": "https://www.hitachienergy.com/products-and-solutions/semiconductors",
+      "manufacturer": "Hitachi Energy",
+      "revision": "网页无版次",
+      "locator": "StakPak 产品段",
+      "scope": "说明串联应用及故障模式边界"
+    },
+    {
+      "title": "5SNA2000K450300 技术文件入口",
+      "url": "https://publisher.hitachienergy.com/preview?Action=Launch&DocumentID=5SYA1431&DocumentPartId=&LanguageCode=en",
+      "manufacturer": "Hitachi Energy",
+      "revision": "未取得",
+      "locator": "原厂型号下载入口",
+      "scope": "当前页面未返回可读数据表正文，不据此填写数值。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "原资料边界",
+      "reason": "未取得原厂详细数据表PDF（发布器入口仅能打开预览壳）；夹紧力、压力-接触曲线、热阻、切换能量和精确端子图留待核实。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "没有可直接复用的实际压接内部图/爆炸图，不以示意冒充。"
+    }
+  ],
+  "preserved": "保留原 ID、关联、原始资料、数据及功能；仅补充 V1.3 图解与阅读入口。",
+  "related": [
+    "I03",
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "A02",
+    "A03"
+  ]
+}

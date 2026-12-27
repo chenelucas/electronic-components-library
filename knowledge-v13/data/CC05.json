@@ -1,0 +1,245 @@
+{
+  "id": "CC05",
+  "question": "混合电解质分别承担什么作用，和固态、液态如何区分？",
+  "lead": "聚合物提供连续高导电路径，液态电解质充填多孔界面并可参与氧化膜的修复；实际耐压、ESR和耐久是整套材料和系列设计的结果。",
+  "confusion": "混合并非两个独立并联电容，也不必然比任何固态、液态型号都性能更高。",
+  "applications": [
+    {
+      "title": "汽车/工业电源输出",
+      "role": "关注温区、振动及频域纹波"
+    },
+    {
+      "title": "储能设备低压辅源",
+      "role": "兼顾低ESR滤波与寿命要求"
+    },
+    {
+      "title": "PWM驱动电源",
+      "role": "为脉冲电流提供局部缓冲"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/CC05-hybrid-layer.svg",
+      "kind": "structure",
+      "title": "混合铝电解：固液共同作用",
+      "caption": "绿色聚合物通路和蓝色液相是定性示意；氧化膜为介质，液相参与界面接触与修复。",
+      "sourceRefs": [
+        "https://na.industrial.panasonic.com/products/capacitors/aluminum-electrolytic-capacitors/conductive-polymer-hybrid-aluminum-electrolytic",
+        "https://industrial.panasonic.com/ww/products/pt/hybrid-aluminum/models/EEHZA1V101P"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两端，极性明确",
+    "packages": "SMD圆罐、径向等依系列",
+    "note": "注意负极标记及防爆/安装要求。"
+  },
+  "principle": [
+    {
+      "title": "共同接触",
+      "body": "导电聚合物和液态成分共同构成阴极系统，而不是把两种单独电容装在罐内。"
+    },
+    {
+      "title": "液相功能",
+      "body": "液态电解质可润湿微细区域并参与氧化膜修复；功能依厂家化学及构造。"
+    },
+    {
+      "title": "对比",
+      "body": "液态体系主要靠液体离子导电，固态主要靠聚合物，混合把二者结合。即使容量/尺寸相同，耐久和纹波仍需逐系列比较。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "ESR",
+      "name": "等效串联电阻",
+      "unit": "mΩ",
+      "meaning": "交流损耗及纹波分量",
+      "conditions": "频率/温度",
+      "factors": "两类介质导电性、结构",
+      "reading": "注意温度范围内与实际频率的曲线",
+      "pitfall": "不可仅按类别假定低于所有固态件"
+    },
+    {
+      "symbol": "Irms",
+      "name": "允许纹波电流",
+      "unit": "Arms",
+      "meaning": "负荷下热限",
+      "conditions": "频率及温度按规格",
+      "factors": "ESR、芯热、尺寸",
+      "reading": "查额定频温和修正条件",
+      "pitfall": "纹波额定不等于瞬态峰值"
+    },
+    {
+      "symbol": "Leakage",
+      "name": "漏电",
+      "unit": "µA",
+      "meaning": "绝缘条件下持续直流电流",
+      "conditions": "规定施压时点/温度",
+      "factors": "氧化膜、液相及修复",
+      "reading": "核对最大值，不用典型值代替",
+      "pitfall": "低ESR不必然低漏电"
+    },
+    {
+      "symbol": "VR / L",
+      "name": "额定直流电压/耐久",
+      "unit": "V / h",
+      "meaning": "绝缘与规定耐久边界",
+      "conditions": "极性、额定条件、温度",
+      "factors": "材料配比、芯温、密封",
+      "reading": "按系列规定分别核对",
+      "pitfall": "不是“混合”统一寿命"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "温频特性",
+      "reading": "相对常规液体系列，混合可改善低温阻抗与高频纹波性能；具体读原厂系列。",
+      "limit": "不可横向比较不同温度和规格的单数值。",
+      "source": "https://na.industrial.panasonic.com/products/capacitors/aluminum-electrolytic-capacitors/conductive-polymer-hybrid-aluminum-electrolytic",
+      "locator": "Hybrid technology product information"
+    },
+    {
+      "title": "实际型号数据",
+      "reading": "ZA等系列表给出最大ESR、漏电、纹波和温度范围。",
+      "limit": "耐久条件见对应规格；现场寿命仍需实际温度与负荷。",
+      "source": "https://industrial.panasonic.com/tw/products/pt/hybrid-aluminum/models/EEHZA1V101P",
+      "locator": "EEHZA1V101P 型号页"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "体系",
+      "阴极导电",
+      "边界"
+    ],
+    "rows": [
+      [
+        "液态Al",
+        "液态成分",
+        "低温/液体老化"
+      ],
+      [
+        "固态Al",
+        "导电聚合物",
+        "漏电/耐压/聚合物老化"
+      ],
+      [
+        "混合Al",
+        "聚合物与液相",
+        "同时存在材料及密封边界"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "参数劣化",
+      "location": "液态/聚合物及界面",
+      "cause": "热与时间、化学变化"
+    },
+    {
+      "phenomenon": "泄漏/绝缘异常",
+      "location": "氧化膜/密封",
+      "cause": "超压、环境或反极性"
+    },
+    {
+      "phenomenon": "局部过热",
+      "location": "芯或焊点",
+      "cause": "纹波负荷、散热或连接超限"
+    }
+  ],
+  "models": [
+    {
+      "part": "EEHZA1V101P",
+      "manufacturer": "Panasonic",
+      "package": "SMD 8×10.2 mm",
+      "revision": "ZA 原厂在线目录",
+      "source": "https://industrial.panasonic.com/tw/products/pt/hybrid-aluminum/models/EEHZA1V101P",
+      "locator": "产品规格与ZA系列条件",
+      "specs": [
+        {
+          "symbol": "C",
+          "value": "100 µF ±20%",
+          "kind": "型号规格",
+          "conditions": "原厂条件",
+          "locator": "型号页"
+        },
+        {
+          "symbol": "VR",
+          "value": "35 V DC",
+          "kind": "额定",
+          "conditions": "规定温区，极性",
+          "locator": "型号页"
+        },
+        {
+          "symbol": "ESR",
+          "value": "27 mΩ",
+          "kind": "最大",
+          "conditions": "100 kHz",
+          "locator": "型号页"
+        },
+        {
+          "symbol": "Irms",
+          "value": "2300 mArms",
+          "kind": "额定",
+          "conditions": "100 kHz；温度按ZA规格条件",
+          "locator": "型号页"
+        },
+        {
+          "symbol": "Leakage",
+          "value": "35 µA",
+          "kind": "最大",
+          "conditions": "规定施压及测量条件",
+          "locator": "型号页"
+        },
+        {
+          "symbol": "T",
+          "value": "−55…+105°C",
+          "kind": "规格范围",
+          "conditions": "按系列额定条件",
+          "locator": "型号页"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "EEHZA1V101P",
+      "url": "https://industrial.panasonic.com/ww/products/pt/hybrid-aluminum/models/EEHZA1V101P",
+      "manufacturer": "Panasonic",
+      "revision": "在线",
+      "locator": "产品规格",
+      "scope": "额定与封装"
+    },
+    {
+      "title": "EEHZA1V101P 中文资料",
+      "url": "https://industrial.panasonic.com/tw/products/pt/hybrid-aluminum/models/EEHZA1V101P",
+      "manufacturer": "Panasonic",
+      "revision": "在线",
+      "locator": "型号规格",
+      "scope": "额定ESR、纹波与漏电"
+    },
+    {
+      "title": "Conductive Polymer Hybrid Aluminum Electrolytic",
+      "url": "https://na.industrial.panasonic.com/products/capacitors/aluminum-electrolytic-capacitors/conductive-polymer-hybrid-aluminum-electrolytic",
+      "manufacturer": "Panasonic",
+      "revision": "在线",
+      "locator": "技术及产品说明",
+      "scope": "固液混合技术区分"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "真实材料与比例",
+      "reason": "型号内部截面、化学配方及不同材料局部占比未公开；示意不表示配方比例。"
+    }
+  ],
+  "preserved": "现有 cap-parts.mjs 固液混合、电流/频率及瞬态；cap-drawing.mjs 原交互局部剖面及原 cap-math.mjs ripple harmonics transient z；保留已有 GLB、照片/剖面、GIF、计算与实验入口，不改源码。"
+}

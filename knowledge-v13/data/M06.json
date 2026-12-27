@@ -1,0 +1,235 @@
+{
+  "id": "M06",
+  "question": "耗尽型 MOSFET 与增强型的关键差别为什么是零偏状态？",
+  "lead": "耗尽型 n 沟道器件有预先形成的导电沟道，VGS=0 可导通；负门压使电子耗尽、夹断，正门偏通常增加导电能力。",
+  "confusion": "这是绝缘栅，不是 PN 结门极 JFET；其 IDSS 指零偏饱和漏流，与增强型关断漏电名词不同。",
+  "applications": [
+    {
+      "title": "电源启动",
+      "role": "零偏时允许微小启动电流路径"
+    },
+    {
+      "title": "恒流及偏置",
+      "role": "利用耗尽型零偏和关断特性"
+    },
+    {
+      "title": "常开半导体开关",
+      "role": "需把掉电状态设计为已知"
+    }
+  ],
+  "appearance": {
+    "pins": "G/D/S，按具体封装图。DN2540N5-G TO-220；背片连接 D。",
+    "packages": "DN2540 系列 TO-92、SOT-89、TO-220（不可混用引脚）",
+    "note": "关断需要足够负 VGS。"
+  },
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/M06-structure.svg",
+      "kind": "structure",
+      "title": "耗尽型 n-MOS：零偏常开，负偏耗尽",
+      "caption": "绿色为预制 n 型沟道，不是增强型正偏才生成的反型通道；右图紫色表示局部耗尽。箭头为常规电流 D→S。",
+      "sourceRefs": [
+        "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/DN2540-Vertical-DMOS-FET-Data-Sheet-DS20006717.pdf",
+        "https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/AN-D66.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "principle": [
+    {
+      "title": "零偏",
+      "body": "沟道具有电子，因此 n 耗尽型不需要先诱导反型。"
+    },
+    {
+      "title": "负门压",
+      "body": "电场排斥沟道电子导致耗尽，直至规定的截止电流。"
+    },
+    {
+      "title": "正偏与漏极电流",
+      "body": "导通电流随门偏及漏压变化；工作在高 VDS 线性/饱和区时还受热和SOA限制。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "IDSS",
+      "name": "零门源饱和电流",
+      "unit": "mA",
+      "meaning": "耗尽型器件零门偏且进入饱和区域的漏电流。",
+      "conditions": "VGS=0、规定 VDS 与温度。",
+      "factors": "预制沟道掺杂、阈值离散及温度。",
+      "reading": "看原厂最小保证及工作区，不是关栅漏电。",
+      "pitfall": "与增强型表中 IDSS=关栅漏电含义不同。"
+    },
+    {
+      "symbol": "VGS(off)",
+      "name": "关断门压",
+      "unit": "V",
+      "meaning": "负偏耗尽 n 型沟道的规定条件下截止门压。",
+      "conditions": "指定漏电流和漏压。",
+      "factors": "温度、工艺和偏置。",
+      "reading": "按区间中最不利的负电压及可用栅源额定判断。",
+      "pitfall": "不能用品类典型值代替该型号最坏负偏。"
+    },
+    {
+      "symbol": "VDS",
+      "name": "漏源耐压",
+      "unit": "V",
+      "meaning": "截止时 PN 结及漂移区承受反向电压的能力。",
+      "conditions": "VGS=0、指定漏电流，须核对最低温。",
+      "factors": "硅击穿电压通常随温度升高；最低温可能更低。 雪崩电压与电流、脉冲条件有关。",
+      "reading": "读取 V(BR)DSS 最小保证值。Vpk=Vbus,max+过冲。 额定耐压需留寄生过冲、温度、浪涌裕量。",
+      "pitfall": "不能用热态更高的典型耐压代替额定耐压。"
+    },
+    {
+      "symbol": "VGS",
+      "name": "栅源绝对电压",
+      "unit": "V",
+      "meaning": "栅氧允许的电压范围。",
+      "conditions": "静态及瞬态分别核对，正负极性由型号定义。",
+      "factors": "温度和老化影响栅氧可靠性。 寄生 L·di/dt、米勒耦合会抬升/拉低实际 VGS。",
+      "reading": "比较驱动峰值与两端限值。 驱动幅值和钳位设计。",
+      "pitfall": "绝对最大值不是推荐驱动值。"
+    },
+    {
+      "symbol": "RDS(on)",
+      "name": "漏源导通电阻",
+      "unit": "mΩ",
+      "meaning": "充分导通的沟道、漂移区、接触/封装等综合阻抗。",
+      "conditions": "指定 VGS、ID、Tj，常用低占空比脉冲。",
+      "factors": "充分增强时通常正温度系数，低过驱条件需单独核对。 VGS 低、接触电阻、较大电流时会变化。",
+      "reading": "R=VDS/ID；P=Irms²·R(T,VGS)。 导通损耗、并联和热迭代。",
+      "pitfall": "最大值只适用于原测试条件；全周期 RMS 不再乘占空比。"
+    },
+    {
+      "symbol": "SOA",
+      "name": "安全工作区",
+      "unit": "V / A",
+      "meaning": "在给定热边界及脉宽下的电压电流联合限制，可能有热失稳。",
+      "conditions": "指定 Tc、脉宽、单脉冲/重复、VGS。",
+      "factors": "高结温裕度减小。 RDS、芯片局部温升、最大电流、击穿分别约束。",
+      "reading": "沿原厂 SOA 曲线核对，不以额定 V×I 相乘代替。 线性模式、启动、浪涌及脉冲。",
+      "pitfall": "不允许用教学 SOA 曲线作器件选型。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "零门偏输出与关断",
+      "reading": "读 DN2540 输出、转移曲线，区分 0 V 门偏已有电流与负偏截止。",
+      "limit": "IDSS 规格是 TA25°C、VDS25V 下定义；非长期额定。",
+      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/DN2540-Vertical-DMOS-FET-Data-Sheet-DS20006717.pdf",
+      "locator": "p2 及特性章节"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "结构/特性",
+      "主要导通机制",
+      "工程阅读重点"
+    ],
+    "rows": [
+      [
+        "耗尽MOS",
+        "零偏已有沟道",
+        "绝缘栅、负偏关断"
+      ],
+      [
+        "增强MOS",
+        "零偏无反型沟道",
+        "建立反型后导通"
+      ],
+      [
+        "JFET",
+        "PN结栅扩大耗尽区",
+        "栅反偏与门结电流"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "漏源瞬态或热击穿",
+      "location": "漂移区、边缘终止及芯片热路径",
+      "cause": "母线叠加瞬态超压，或超出工作区/热边界。"
+    },
+    {
+      "phenomenon": "门极漏电异常、误导通",
+      "location": "栅介质、门源驱动与漏栅寄生",
+      "cause": "VGS 瞬态、dv/dt 陷入或回流寄生使实际门压超限。"
+    }
+  ],
+  "models": [
+    {
+      "part": "DN2540N5-G",
+      "manufacturer": "Microchip",
+      "package": "TO-220-3",
+      "revision": "DS20006717A，2022",
+      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/DN2540-Vertical-DMOS-FET-Data-Sheet-DS20006717.pdf",
+      "locator": "p1–2、p14订购",
+      "specs": [
+        {
+          "symbol": "BVDSX",
+          "value": "400 V",
+          "kind": "最小值",
+          "conditions": "VGS=−5 V，ID=100 µA",
+          "locator": "p2"
+        },
+        {
+          "symbol": "VGS(off)",
+          "value": "−3.5…−1.5 V",
+          "kind": "最小/最大幅值范围",
+          "conditions": "VDS=25 V，ID=10 µA",
+          "locator": "p2"
+        },
+        {
+          "symbol": "IDSS",
+          "value": "150 mA",
+          "kind": "最小值",
+          "conditions": "VGS=0 V，VDS=25 V",
+          "locator": "p2"
+        },
+        {
+          "symbol": "RDS(on)",
+          "value": "17 / 25 Ω",
+          "kind": "典型/最大",
+          "conditions": "VGS=0 V，ID=120 mA",
+          "locator": "p2"
+        },
+        {
+          "symbol": "VGSS",
+          "value": "±20 V",
+          "kind": "绝对最大",
+          "conditions": "非推荐驱动",
+          "locator": "p2"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "DN2540 原厂规格书",
+      "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/DN2540-Vertical-DMOS-FET-Data-Sheet-DS20006717.pdf",
+      "manufacturer": "Microchip",
+      "revision": "DS20006717A 2022",
+      "locator": "pp1–2,p14",
+      "scope": "型号和封装、零偏/截止"
+    },
+    {
+      "title": "Depletion-mode MOSFET",
+      "url": "https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/AN-D66.pdf",
+      "manufacturer": "Microchip",
+      "revision": "AN-D66",
+      "locator": "p1–2",
+      "scope": "符号、零偏状态与曲线"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实芯片剖面和照片",
+      "reason": "公开原厂参数和技术架构可核对，未获取允许复用的实物内剖、尺寸或曝光条件；教学图不冒充。"
+    }
+  ],
+  "preserved": "本页是 V1.3 核心图文入口；V1.1 MOSFET 专项原有器件资料、交互12曲线、三温、10项计算、模型与状态、关联和链接完全保留，未修改、未复制为另一套工具。"
+}

@@ -1,0 +1,340 @@
+{
+  "id": "EX09",
+  "question": "为什么改绕向会改变共享磁通与相电流纹波？",
+  "lead": "两路绕组共用一个磁路。同名端定义互感极性，不是电源正端。保持外部电流箭头不变，仅交换第二绕组端子，就会改变其产生的共享磁通方向；这对直流偏磁和交流纹波的作用可能正好相反。",
+  "confusion": "两路电流都是正的，并不意味着磁通同向。反向耦合可削弱两路共同直流磁势，但不保证消除两相开关纹波、漏磁、局部饱和或单路停机时的磁通；共模扼流圈、储能耦合电感和变压器即使外观类似也不代表可互换。",
+  "applications": [
+    {
+      "title": "两相交错 Buck / Boost",
+      "role": "利用共享磁路改变两相电感差模/共模响应，降低某些工况的相纹波；不等流工况保留直流偏磁。"
+    },
+    {
+      "title": "SEPIC / Zeta",
+      "role": "两个储能绕组相互耦合，改变纹波和能量分配。"
+    },
+    {
+      "title": "多相电力电子模块",
+      "role": "可减少独立磁件体积及局部磁通，但磁芯和热负荷要同时考虑。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX09-core.svg",
+      "kind": "structure",
+      "title": "同名端和参考电流对照",
+      "caption": "上、下图同视角同参考方向，仅反接第二绕组。磁通箭头为共同磁路贡献而非总体磁密；有气隙的理想双绕组磁路示意。",
+      "sourceRefs": [
+        "https://www.coilcraft.com/ko-kr/edu/series/a-guide-to-coupled-inductors/",
+        "https://www.coilcraft.com/en-us/products/power/coupled-inductors/multi-phase-coupled-inductors/nsc/nsc3113/"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX09-ripple.svg",
+      "kind": "characteristic",
+      "title": "直流平均值与交错纹波分开读",
+      "caption": "不等平均电流示意，两条虚线分别是平均值；瞬时纹波不保证完全等幅。无数值刻度，不是测量或计算结果。",
+      "sourceRefs": [
+        "https://www.coilcraft.com/en-us/products/power/coupled-inductors/multi-phase-coupled-inductors/nsc/nsc3113/",
+        "https://www.coilcraft.com/ko-kr/edu/series/a-guide-to-coupled-inductors/"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "典型四端，每个绕组两端。以同名端符号●定义共用磁通的相位；具体1–4脚映射及同名端必须查看所选型号原理图。示例NSC3113 L1跨1–4，L2跨2–3，L3是指定串接测得的等效量。",
+    "packages": "共享铁氧体磁芯、气隙磁芯、模压屏蔽SMT型、双绕组分立磁芯；工艺不统一。",
+    "note": "主图为两绕组共享磁路教学剖面，不是MSD1260或NSC3113真实芯片/磁芯几何；箭头采用传统电流及各自磁通方向。"
+  },
+  "principle": [
+    {
+      "title": "同名端与正参考",
+      "body": "任意选定环形磁通正方向。定义电流从每绕组的●端流入为正，则两绕组由正电流产生的共享磁通方向相同；离开●端的参考电流使贡献反向。外部端子调换与物理反绕相对于原参考方向效果等价。"
+    },
+    {
+      "title": "直流偏磁",
+      "body": "图A同向安匝叠加；图B相反安匝相抵。仅当绕组匝数和直流电流相应匹配时，共享主磁通才接近抵消。不同MPPT电流、停机/启动或电流不平衡均产生剩余磁通，局部磁柱与漏磁路径仍可能饱和。"
+    },
+    {
+      "title": "交流纹波",
+      "body": "把每路电流分成平均值与相对平均值的变化量。交错控制常令两路纹波相反；同向绕组的交流安匝此时有抵消趋势，反向绕组则有相加趋势。实际相纹波还由漏感、互感、各路施加电压与时序决定，不能仅凭绕向断定总纹波为零。"
+    },
+    {
+      "title": "储能路径",
+      "body": "共享磁路储能受磁材和气隙影响，非共享漏磁路径也存能。具体产品分别给单绕组感量、耦合/漏感或两路特定连接后的等效感量；共模扼流圈则主要用于通过工作电流相消保留共模阻抗。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "L₁/L₂",
+      "name": "单绕组电感",
+      "unit": "µH",
+      "meaning": "另一绕组处于规定条件时，各自的端口等效电感。",
+      "conditions": "测量频率、激励幅度、DC偏置及另一绕组是开路还是其他指定连接。",
+      "factors": "匝数、磁材、气隙与偏置。",
+      "reading": "先认清测量端与连接方式，再读量值和容差。",
+      "pitfall": "不直接当作两路同时工作的有效电感。"
+    },
+    {
+      "symbol": "k",
+      "name": "耦合系数",
+      "unit": "—",
+      "meaning": "共享磁通的耦合紧密程度；带符号互感还取决于同名端参考。",
+      "conditions": "按原厂指定激励和端子条件。",
+      "factors": "磁路与绕组重叠、漏磁。",
+      "reading": "将|k|大小与绕组极性/接法分开。",
+      "pitfall": "高k不是所有交错或SEPIC场合的最优值。"
+    },
+    {
+      "symbol": "Lσ",
+      "name": "漏感",
+      "unit": "µH",
+      "meaning": "未与另一路有效链接的磁通对应的等效电感。",
+      "conditions": "例如L1测量且L2短接，规定频率和偏置。",
+      "factors": "间距、磁路、匝数和连接。",
+      "reading": "不同端口定义、折算侧不可混用。",
+      "pitfall": "漏感并非总是无用：某些拓扑用其控制相纹波或环流。"
+    },
+    {
+      "symbol": "Isat",
+      "name": "饱和电流",
+      "unit": "A",
+      "meaning": "按定义感量下降比例对应的偏置电流。",
+      "conditions": "核对单绕组、两绕组合计或等效连接、温度与下降比例。",
+      "factors": "磁芯、气隙、两路安匝大小方向。",
+      "reading": "NSC3113用L3下降20%；MSD示例以感量下降30%典型、两绕组电流之和。",
+      "pitfall": "不是连续热额定，不同厂型号不能简单比数字。"
+    },
+    {
+      "symbol": "Irms",
+      "name": "温升电流",
+      "unit": "A",
+      "meaning": "指定通流条件下产生规定温升的电流。",
+      "conditions": "单绕组或两路等流、环境温度/PCB等。",
+      "factors": "绕组DCR、AC损耗、热路径。",
+      "reading": "区分单路与双路温升规格。",
+      "pitfall": "Irms不等于Isat；不能把关断一路等效为双路等流。"
+    },
+    {
+      "symbol": "DCR",
+      "name": "绕组直流电阻",
+      "unit": "mΩ",
+      "meaning": "规定温度的端到端铜导体电阻。",
+      "conditions": "直流、指定绕组/接法。",
+      "factors": "线径、长度、温度和焊接。",
+      "reading": "核对每绕组最大值与不同温度。",
+      "pitfall": "不包括高频集肤、邻近或磁芯损耗。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "感量随偏置电流的关系",
+      "reading": "横轴为规格定义的DC偏置电流，纵轴为感量；接近饱和后下降。NSC3113系列L3的特定串接测法与单绕组L1/L2分开。",
+      "limit": "特定型号与接法曲线；不可用于20A/40A不平衡的未验证工作磁通。",
+      "source": "https://www.coilcraft.com/en-us/products/power/coupled-inductors/multi-phase-coupled-inductors/nsc/nsc3113/",
+      "locator": "Performance curves: L vs Current；Specifications 注释2–9"
+    },
+    {
+      "title": "耦合系数、漏感与端口条件",
+      "reading": "对比MSD1260规格表的单绕组感量与短接另一绕组后的漏感。二者反映不同磁通路径。",
+      "limit": "规格不等于任何两相转换器在任意占空比下的纹波抑制。",
+      "source": "https://www.coilcraft.com/en-us/products/power/coupled-inductors/1-1-shielded-coupled/msd/msd1260/msd1260-103/",
+      "locator": "Electrical specifications及Notes 2–8"
+    },
+    {
+      "title": "归一化定性纹波",
+      "reading": "主图附图横轴时间，纵轴两相瞬时参考电流，虚线表示各平均值。视觉上对比分量同向与反向，不提供数值。",
+      "limit": "仅解释符号；不构成电路仿真、波形实测或磁芯选型结果。",
+      "source": "https://www.coilcraft.com/ko-kr/edu/series/a-guide-to-coupled-inductors/",
+      "locator": "Applications / Coupling discussion"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "独立储能电感",
+      "储能耦合电感",
+      "共模扼流圈"
+    ],
+    "rows": [
+      [
+        "磁路",
+        "各自磁芯",
+        "共享磁路+局部漏磁",
+        "共享磁路、两条线路匹配"
+      ],
+      [
+        "互感",
+        "近似可忽略",
+        "利用耦合改变各相电流响应",
+        "期望差模/工作电流磁势抵消，共模相加"
+      ],
+      [
+        "储能",
+        "独立",
+        "共享及非共享磁路均可能储能",
+        "通常不作为DC储能主元件"
+      ],
+      [
+        "敏感工况",
+        "每路偏置独立",
+        "电流不平衡、互感、漏感、局部饱和",
+        "共模电流与差模不平衡"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "一相重载时感量骤降",
+      "location": "共享磁柱、局部漏磁路径",
+      "cause": "直流安匝不平衡使局部或共用磁路达到饱和"
+    },
+    {
+      "phenomenon": "相间串扰或相纹波异常",
+      "location": "绕组同名端及连接",
+      "cause": "外部参考方向变更，互感符号和电路期望相反"
+    },
+    {
+      "phenomenon": "电流不过额定却温升过高",
+      "location": "绕组与磁芯",
+      "cause": "高频纹波、邻近效应、局部磁通和共同底板热耦合使损耗增加"
+    }
+  ],
+  "models": [
+    {
+      "part": "MSD1260-103MLD",
+      "manufacturer": "Coilcraft",
+      "package": "屏蔽双绕组SMT，铁氧体",
+      "revision": "Document 528；原厂在线规格",
+      "source": "https://www.coilcraft.com/en-us/products/power/coupled-inductors/1-1-shielded-coupled/msd/msd1260/msd1260-103/",
+      "locator": "Specifications / notes",
+      "specs": [
+        {
+          "symbol": "L₁/L₂",
+          "value": "10 µH ±20%",
+          "kind": "额定/容差",
+          "conditions": "每绕组，100 kHz，0.1 Vrms，0 ADC",
+          "locator": "Notes 2"
+        },
+        {
+          "symbol": "k",
+          "value": "0.99",
+          "kind": "典型",
+          "conditions": "原厂SEPIC数据表",
+          "locator": "Electrical specifications"
+        },
+        {
+          "symbol": "Lσ",
+          "value": "260 nH",
+          "kind": "表列值",
+          "conditions": "L1，短接L2",
+          "locator": "Notes 5"
+        },
+        {
+          "symbol": "DCR",
+          "value": "60 mΩ",
+          "kind": "最大值",
+          "conditions": "每绕组",
+          "locator": "Notes 3"
+        },
+        {
+          "symbol": "Isat",
+          "value": "7.4 A",
+          "kind": "典型定义",
+          "conditions": "两绕组电流之和；感量较零电流下降30%",
+          "locator": "Notes 6"
+        },
+        {
+          "symbol": "Irms",
+          "value": "2.5 A / 3.5 A",
+          "kind": "参考值",
+          "conditions": "分别两绕组同时等流与仅单绕组；25°C环境温升40°C",
+          "locator": "Notes 7–8"
+        }
+      ]
+    },
+    {
+      "part": "NSC3113-142L",
+      "manufacturer": "Coilcraft",
+      "package": "两相反向耦合模块，铁氧体",
+      "revision": "当地原厂在线规格，无固定版次",
+      "source": "https://www.coilcraft.com/en-us/products/power/coupled-inductors/multi-phase-coupled-inductors/nsc/nsc3113/",
+      "locator": "Specifications / notes 2–10",
+      "specs": [
+        {
+          "symbol": "L3",
+          "value": "1.4 µH ±10%",
+          "kind": "额定/容差",
+          "conditions": "跨2–4；1、3短接，100 kHz 0.1 Vrms 0 ADC",
+          "locator": "Note 2"
+        },
+        {
+          "symbol": "L1/L2",
+          "value": "2.6 µH ±15%",
+          "kind": "额定/容差",
+          "conditions": "分别1–4、2–3端；同测量激励",
+          "locator": "Notes 3–4"
+        },
+        {
+          "symbol": "Isat",
+          "value": "95 A",
+          "kind": "表列值",
+          "conditions": "以L3下降20%为准",
+          "locator": "Note 8"
+        },
+        {
+          "symbol": "DCR",
+          "value": "0.76 mΩ",
+          "kind": "最大值",
+          "conditions": "每绕组",
+          "locator": "Note 5"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Shielded Coupled Inductors MSD1260",
+      "url": "https://www.coilcraft.com/getmedia/79bacbf1-ec2a-4e20-9b30-12448424231b/msd1260.pdf",
+      "manufacturer": "Coilcraft",
+      "revision": "Document 528",
+      "locator": "pp.1–3",
+      "scope": "型号/连接、感量与漏感、温升电流和偏置趋势"
+    },
+    {
+      "title": "MSD1260-103MLD",
+      "url": "https://www.coilcraft.com/en-us/products/power/coupled-inductors/1-1-shielded-coupled/msd/msd1260/msd1260-103/",
+      "manufacturer": "Coilcraft",
+      "revision": "在线原厂规格",
+      "locator": "Specifications & Notes 2–8",
+      "scope": "完整料号、参数和测法"
+    },
+    {
+      "title": "NSC3113 Coupled Inductors",
+      "url": "https://www.coilcraft.com/en-us/products/power/coupled-inductors/multi-phase-coupled-inductors/nsc/nsc3113/",
+      "manufacturer": "Coilcraft",
+      "revision": "在线原厂规格",
+      "locator": "Product details / Specifications / Performance curves",
+      "scope": "确认反向耦合、多相应用、L3接法定义"
+    },
+    {
+      "title": "A Guide to Coupled Inductors",
+      "url": "https://www.coilcraft.com/ko-kr/edu/series/a-guide-to-coupled-inductors/",
+      "manufacturer": "Coilcraft",
+      "revision": "在线技术说明",
+      "locator": "Applications / coupling",
+      "scope": "共享磁路、用途和漏感权衡"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部资料",
+      "reason": "未取得真实内部磁芯剖面或实物照片复用许可；采用独立定性结构图与原厂链接。"
+    },
+    {
+      "kind": "特性资料",
+      "reason": "原厂曲线仅给阅读入口，未数字化或计算20A/40A等异载波形及磁通。"
+    }
+  ],
+  "preserved": "EX09旧版通用磁件内容的CT/罗氏线圈说明不适用于本器件；本页首图、结构、参数和原理用本专项内容覆盖，原JSON、原链接、资产和既有工具仍保留。"
+}

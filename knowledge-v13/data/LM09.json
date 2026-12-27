@@ -1,0 +1,241 @@
+{
+  "id": "LM09",
+  "question": "贴片磁珠为何既有感性又有阻性分量？",
+  "lead": "磁珠以导体穿过高损耗铁氧体结构；低频导通时DCR较小，高频磁化损耗产生等效阻性成分，抑制高频噪声而不同于高Q储能电感。",
+  "confusion": "额定220Ω通常指指定频率的复阻抗，不能用万用表直流测到220Ω；标称最大电流也不代表阻抗在DC偏置下不变。",
+  "applications": [
+    {
+      "title": "MCU/ADC电源",
+      "role": "隔离部分高频供电噪声"
+    },
+    {
+      "title": "辅助电源滤波",
+      "role": "与去耦电容形成低通网络"
+    },
+    {
+      "title": "数字信号线抑制噪声",
+      "role": "型号须适配信号频带，避免高Q耦合振铃"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/LM09-structure.svg",
+      "kind": "structure",
+      "title": "贴片磁珠为何既有感性又有阻性分量？",
+      "caption": "穿过铁氧体的导体与高频磁场，实际多层结构可不同。",
+      "sourceRefs": [
+        "https://www.murata.com/products/productdata/8796738977822/ENFA0005.pdf?1653276712000=",
+        "https://article.murata.com/en-us/article/basics-of-noise-countermeasures-lesson-4",
+        "https://article.murata.com/en-us/article/basics-of-noise-countermeasures-lesson-10"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/LM09-characteristic.svg",
+      "kind": "characteristic",
+      "title": "复阻抗定性读图",
+      "caption": "无数值曲线示意明显的频带/阻性和感性差异；非实际BLM21数据。",
+      "sourceRefs": [
+        "https://www.murata.com/products/productdata/8796738977822/ENFA0005.pdf?1653276712000=",
+        "https://article.murata.com/en-us/article/basics-of-noise-countermeasures-lesson-4",
+        "https://article.murata.com/en-us/article/basics-of-noise-countermeasures-lesson-10"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "典型两端、无极性；内部导体可为单段或多层结构。",
+    "packages": "贴片0402–1206等尺寸，材料有不同宽带/尖锐频响系列。",
+    "note": "简化剖面不是具体Murata微观内部真实图。"
+  },
+  "principle": [
+    {
+      "title": "低频",
+      "body": "电流沿内部低电阻导体流动；频率升高感性分量增加。"
+    },
+    {
+      "title": "噪声频带",
+      "body": "磁性材料高频损耗使R分量成为阻抗的重要部分，将高频能量耗散而非单纯储存。"
+    },
+    {
+      "title": "直流叠加",
+      "body": "DC电流使磁材偏磁；增量磁导率变化会减小有效阻抗，去偏后可能恢复。"
+    },
+    {
+      "title": "寄生和边界",
+      "body": "在非常高频寄生电容和谐振改变阻抗；与电容等连接存在实际信号振铃风险。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "|Z|",
+      "name": "复阻抗幅值",
+      "unit": "Ω",
+      "meaning": "低频/高频呈现感性与损耗分量的合成效果。",
+      "conditions": "规格给指定频率（常100 MHz）、激励条件。",
+      "factors": "铁氧体磁导率及频率、DC偏置。",
+      "reading": "查目标噪声频带的整个Z曲线并分辨R/X。",
+      "pitfall": "100 MHz的阻抗值不是直流电阻，也不是所有频率。"
+    },
+    {
+      "symbol": "R/X",
+      "name": "阻性与电抗分量",
+      "unit": "Ω",
+      "meaning": "R为耗散分量、X为储能电抗；高频时也可能变为容性。",
+      "conditions": "指定频率偏置与温度。",
+      "factors": "材料损耗、磁导和寄生电容。",
+      "reading": "看R、X、|Z|三条曲线的相对趋势。",
+      "pitfall": "不能只看|Z|峰值断言噪声阻尼。"
+    },
+    {
+      "symbol": "DCR",
+      "name": "直流电阻",
+      "unit": "Ω/mΩ",
+      "meaning": "绕组及端电极的直流串联阻值。",
+      "conditions": "指定温度、无高频激励。",
+      "factors": "铜/导体材质、长度、截面及端接。",
+      "reading": "查最大值，不混用典型值；热态通常更大。",
+      "pitfall": "不代表交流等效损耗或磁芯损耗。"
+    },
+    {
+      "symbol": "IR",
+      "name": "额定电流",
+      "unit": "A",
+      "meaning": "允许的指定温升/温度下通流限制。",
+      "conditions": "规格书温度或温升定义。",
+      "factors": "铜损、温度和封装。",
+      "reading": "查温度降额与DC偏置阻抗。",
+      "pitfall": "不是保持零偏阻抗的电流。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "阻抗频率曲线",
+      "reading": "横轴频率，纵轴R/X/|Z|；低频多呈感性，噪声区阻性增强。不同系列峰值位置不同。",
+      "limit": "原厂不同料号曲线与DC叠加条件不能混用。",
+      "source": "https://article.murata.com/en-us/article/basics-of-noise-countermeasures-lesson-4",
+      "locator": "Fig.2–4"
+    },
+    {
+      "title": "阻抗受DC偏置影响",
+      "reading": "横轴频率，纵轴阻抗，不同叠加电流下曲线改变；偏磁可降低高频抑制效果。",
+      "limit": "原厂示例仅对相应型号/电流；示意图没有数值。",
+      "source": "https://article.murata.com/en-us/article/basics-of-noise-countermeasures-lesson-10",
+      "locator": "Fig.1）"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "磁珠",
+      "储能电感",
+      "共模扼流圈"
+    ],
+    "rows": [
+      [
+        "用途",
+        "损耗型高频抑噪",
+        "能量交换/纹波滤波",
+        "共模干扰抑制"
+      ],
+      [
+        "规格重点",
+        "频域Z/R/X与DC偏置",
+        "L/Isat/Irms",
+        "共模阻抗/差模电流"
+      ],
+      [
+        "通路",
+        "通常单导体",
+        "单绕组",
+        "两个或更多耦合绕组"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "噪声抑制减弱",
+      "location": "铁氧体磁体",
+      "cause": "直流偏置造成磁导下降"
+    },
+    {
+      "phenomenon": "信号过冲/欠冲",
+      "location": "磁珠与旁路电容",
+      "cause": "网络谐振与频域阻抗形状"
+    },
+    {
+      "phenomenon": "端头裂纹/发热",
+      "location": "导体端头及陶瓷体",
+      "cause": "弯板应力或过流热损伤"
+    }
+  ],
+  "models": [
+    {
+      "part": "BLM21PG221SN1D",
+      "manufacturer": "Murata",
+      "package": "0805 (2012)",
+      "revision": "JENF243A_0005AE-01",
+      "source": "https://www.murata.com/products/productdata/8796738977822/ENFA0005.pdf?1653276712000=",
+      "locator": "p.1",
+      "specs": [
+        {
+          "symbol": "|Z|",
+          "value": "220 Ω ±25%",
+          "kind": "额定/容差",
+          "conditions": "100 MHz",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "IR",
+          "value": "2 A / 1.25 A",
+          "kind": "额定",
+          "conditions": "环境85°C / 125°C",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "DCR",
+          "value": "0.045 Ω",
+          "kind": "初始最大",
+          "conditions": "原厂p.1；环境试验后另列0.09 Ω",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "BLM21_N系列参考规格",
+      "url": "https://www.murata.com/products/productdata/8796738977822/ENFA0005.pdf?1653276712000=",
+      "manufacturer": "Murata",
+      "revision": "JENF243A_0005AE-01",
+      "locator": "p.1",
+      "scope": "完整料号与温度额定"
+    },
+    {
+      "title": "磁珠抑噪基础",
+      "url": "https://article.murata.com/en-us/article/basics-of-noise-countermeasures-lesson-4",
+      "manufacturer": "Murata",
+      "revision": "在线技术文章",
+      "locator": "Fig.1–4",
+      "scope": "磁珠R/X/Z与频带"
+    },
+    {
+      "title": "磁珠使用注意",
+      "url": "https://article.murata.com/en-us/article/basics-of-noise-countermeasures-lesson-10",
+      "manufacturer": "Murata",
+      "revision": "在线技术文章",
+      "locator": "Fig.1",
+      "scope": "DC叠加及谐振边界"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实结构/图片",
+      "reason": "没有取得可复用真实内部图像授权，提供原厂链接与独立定性结构图。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

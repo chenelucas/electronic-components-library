@@ -1,0 +1,244 @@
+{
+  "id": "LM05",
+  "question": "磁环绕组怎样影响磁通，储能取决于什么？",
+  "lead": "绕组穿过环心，主磁通沿闭合磁环循环；磁材与等效气隙决定磁芯能否在直流偏置下储能。均匀绕线可以减小外部漏磁和局部不均匀。",
+  "confusion": "磁环形状不等于某一材料：粉芯、铁氧体、纳米晶的B-H和损耗差异很大，不能把无气隙高磁导率磁环直接用于大DC储能。",
+  "applications": [
+    {
+      "title": "光伏/PFC Boost",
+      "role": "适用气隙或粉芯磁环储能"
+    },
+    {
+      "title": "低频滤波与大电流扼流",
+      "role": "选择合适磁材与绕组通流"
+    },
+    {
+      "title": "功率模块输入/输出滤波",
+      "role": "紧凑磁路，受热与邻近效应限制"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/LM05-structure.svg",
+      "kind": "structure",
+      "title": "磁环绕组怎样影响磁通，储能取决于什么？",
+      "caption": "穿孔绕线与环形磁路的定性示意；材料及气隙形式按实际型号。",
+      "sourceRefs": [
+        "https://www.we-online.com/components/products/datasheet/760801102.pdf",
+        "https://www.murata.com/en-global/products/inductor/power/overview/feature/power"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/LM05-detail.svg",
+      "kind": "characteristic",
+      "title": "电感随偏置和风速（关系示意）",
+      "caption": "独立定性示意；无原厂数值刻度或拟合。查看列出的原厂资料了解适用条件。",
+      "sourceRefs": [
+        "https://www.we-online.com/components/products/datasheet/760801102.pdf",
+        "https://www.murata.com/en-global/products/inductor/power/overview/feature/power"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两根绕组出线或多个抽头，磁环本身不作为功率接线。",
+    "packages": "绕线磁环、扁线或多股线、径向或固定夹具安装。",
+    "note": "原厂示例中心紧固螺栓仅用于机械稳定，不能假定导电端。"
+  },
+  "principle": [
+    {
+      "title": "磁路",
+      "body": "匝绕环体，绕组的磁势沿环形芯体建立磁通；相比开放工字芯，闭合磁路可减少外部漏磁。"
+    },
+    {
+      "title": "储能磁材",
+      "body": "粉芯颗粒间等效气隙降低有效磁导，改善DC偏置承受；无间隙高磁导环可能在很小DC安匝下饱和。"
+    },
+    {
+      "title": "绕组与热",
+      "body": "绕组分布、孔内拥挤和线长影响DCR/AC损耗。磁芯散热区域和固定结构影响温升；开气隙附近有局部边缘磁场。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "L",
+      "name": "电感量",
+      "unit": "nH/µH",
+      "meaning": "在规定小信号及磁偏置下的储能/端口感量。",
+      "conditions": "原厂指定频率、激励电平、直流偏置。",
+      "factors": "绕组匝数、总磁阻、材料及频率。",
+      "reading": "注明测量条件与容差，可结合偏置曲线。",
+      "pitfall": "标称零偏电感不能当作带负载全温电感。"
+    },
+    {
+      "symbol": "Isat",
+      "name": "饱和电流",
+      "unit": "A",
+      "meaning": "在规定磁偏下电感下降至定义比例时的DC电流。",
+      "conditions": "厂家以10%、20%、30%等定义，温度另有说明。",
+      "factors": "材料、磁路、气隙和初始感量。",
+      "reading": "确认下降比例和曲线温度。",
+      "pitfall": "不是最大连续热电流。"
+    },
+    {
+      "symbol": "IR/Irms",
+      "name": "额定温升电流",
+      "unit": "A",
+      "meaning": "在厂家规定条件产生指定温升的电流。",
+      "conditions": "环境、安装、允许温升、电流波形。",
+      "factors": "绕组/芯体损耗、端接散热。",
+      "reading": "查额定条件、温度降额和气流。",
+      "pitfall": "与Isat不应互相替代。"
+    },
+    {
+      "symbol": "DCR",
+      "name": "直流电阻",
+      "unit": "Ω/mΩ",
+      "meaning": "绕组及端电极的直流串联阻值。",
+      "conditions": "指定温度、无高频激励。",
+      "factors": "铜/导体材质、长度、截面及端接。",
+      "reading": "查最大值，不混用典型值；热态通常更大。",
+      "pitfall": "不代表交流等效损耗或磁芯损耗。"
+    },
+    {
+      "symbol": "Pcore",
+      "name": "磁芯损耗",
+      "unit": "W 或 W/cm³",
+      "meaning": "周期磁化造成磁材内耗；与铜绕组损耗分开。",
+      "conditions": "指定频率、磁通摆幅、偏置、温度、波形。",
+      "factors": "材料、磁滞与涡流。",
+      "reading": "查磁材/器件对应损耗曲线的频率和磁通条件。",
+      "pitfall": "磁芯材料低损耗不等于整颗电感零损耗。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "电感随偏置和风速",
+      "reading": "WE-TORPFC p.2横轴负载电流、纵轴感量及温升；气流改善热额定但不会直接替代磁材饱和定义。",
+      "limit": "气流、风扇位置、芯材及绕组指定；不得推广到任意磁环。",
+      "source": "https://www.we-online.com/components/products/datasheet/760801102.pdf",
+      "locator": "p.2 Typical inductance / Temperature rise"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "磁环粉芯",
+      "高磁导率无气隙环",
+      "工字芯"
+    ],
+    "rows": [
+      [
+        "磁阻",
+        "常分布磁阻",
+        "通常较低",
+        "外部空气明显"
+      ],
+      [
+        "储能用途",
+        "大DC偏置储能",
+        "变压器/共模等依工况",
+        "小型储能/滤波"
+      ],
+      [
+        "漏磁与热",
+        "主环闭合但有局部漏磁",
+        "取决材料",
+        "开放磁路漏磁明显"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "高偏置感量下跌",
+      "location": "磁芯",
+      "cause": "磁通接近饱和"
+    },
+    {
+      "phenomenon": "线圈热点",
+      "location": "环孔与相邻导体",
+      "cause": "紧密绕线、高频邻近损耗"
+    },
+    {
+      "phenomenon": "绝缘受损",
+      "location": "绕组与磁芯安装",
+      "cause": "机械摩擦、过温或外来应力"
+    }
+  ],
+  "models": [
+    {
+      "part": "760801102",
+      "manufacturer": "Würth Elektronik",
+      "package": "WE-TORPFC T43",
+      "revision": "001.001，2023-12-11",
+      "source": "https://www.we-online.com/components/products/datasheet/760801102.pdf",
+      "locator": "p.1–2",
+      "specs": [
+        {
+          "symbol": "L",
+          "value": "510 µH ±20%",
+          "kind": "额定/容差",
+          "conditions": "N1、100 kHz/100 mV",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "IR",
+          "value": "9.8 A",
+          "kind": "最大",
+          "conditions": "N1、ΔT=40 K",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "IR2",
+          "value": "20.8 A",
+          "kind": "最大",
+          "conditions": "N1、ΔT=40 K、4 m/s气流",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Isat",
+          "value": "24 A",
+          "kind": "典型",
+          "conditions": "N1、感量下降小于30%",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "RDC",
+          "value": "55 mΩ",
+          "kind": "最大",
+          "conditions": "N1、20°C",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "WE-TORPFC 760801102规格书",
+      "url": "https://www.we-online.com/components/products/datasheet/760801102.pdf",
+      "manufacturer": "Würth Elektronik",
+      "revision": "001.001，2023-12-11",
+      "locator": "pp.1–2",
+      "scope": "真实环形PFC扼流圈，电流、气流和电感指标；不推断未公开粉末配方"
+    },
+    {
+      "title": "电源线电感结构和选型特征",
+      "url": "https://www.murata.com/en-global/products/inductor/power/overview/feature/power",
+      "manufacturer": "Murata",
+      "revision": "原厂技术页",
+      "locator": "Wire wound / Multilayer",
+      "scope": "储能结构及偏置影响"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实结构/图片",
+      "reason": "没有取得可复用真实内部图像授权，提供原厂链接与独立定性结构图。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

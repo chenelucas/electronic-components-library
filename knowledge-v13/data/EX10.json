@@ -1,0 +1,224 @@
+{
+  "id": "EX10",
+  "question": "共模与差模电流为何在磁芯中相加或相消？",
+  "lead": "两个线路绕组共用磁路。固定同名端，两线工作去回电流方向相反，安匝理想相消；共模干扰相对地同向，安匝相加，共模阻抗增大。",
+  "confusion": "共模扼流圈和储能耦合电感虽都有互感，但功能不同；共模扼流圈的工作差模电流理想不磁化主芯，绕组漏感仍产生差模阻抗。",
+  "applications": [
+    {
+      "title": "逆变器电网EMI入口",
+      "role": "降低相线与中性线同相高频干扰"
+    },
+    {
+      "title": "直流输入EMI",
+      "role": "在正负线共模回路抑制干扰"
+    },
+    {
+      "title": "通信总线",
+      "role": "抑制差分线路共同对地噪声"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX10-structure.svg",
+      "kind": "structure",
+      "title": "共模与差模电流为何在磁芯中相加或相消？",
+      "caption": "相同绕组结构下差模与共模电流、共享磁通对照。",
+      "sourceRefs": [
+        "https://www.coilcraft.com/en-us/resources/application-notes/common-mode-filter-design-guide/",
+        "https://www.coilcraft.com/getmedia/c6d9e4ee-662c-4501-bbc6-9c8c66a985b2/msd1260_cm.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两线路各输入输出端，●表示同名端；接法需按厂家原理图。",
+    "packages": "环形双绕组、四端SMT屏蔽型、多线扼流圈。",
+    "note": "图上共模回流经地/寄生路径，不把同向电流误画为闭合差模。"
+  },
+  "principle": [
+    {
+      "title": "差模",
+      "body": "工作电流沿一线去、另一线回。参考方向相反，磁势抵消，但绕组导体有铜损，局部漏磁与电感差导致剩余磁通。"
+    },
+    {
+      "title": "共模",
+      "body": "两线同方向相对地流过绕组，主磁通叠加，较高共模电感/阻抗抑制噪声。"
+    },
+    {
+      "title": "实际边界",
+      "body": "共模磁通、线电流不平衡、温升和寄生电容限制频带；绕组隔离规格不是任意接线处工作电压。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "ZCM",
+      "name": "共模阻抗",
+      "unit": "Ω/kΩ",
+      "meaning": "同向共模信号对线路看到的阻抗。",
+      "conditions": "共模端接和目标频率、偏置。",
+      "factors": "磁导率、匝数、寄生电容。",
+      "reading": "看频率范围与曲线峰值，不只看一个频点。",
+      "pitfall": "不等于差模阻抗。"
+    },
+    {
+      "symbol": "LCM/LDM",
+      "name": "共模/差模电感",
+      "unit": "µH/mH",
+      "meaning": "两种参考电流方向下的有效磁响应，差模多与漏感有关。",
+      "conditions": "测量端子及模态。",
+      "factors": "耦合系数与漏磁。",
+      "reading": "不同测试模式无法直接换算。",
+      "pitfall": "不能把单线开路电感当成共模或差模全部数据。"
+    },
+    {
+      "symbol": "DCR",
+      "name": "绕组直流电阻",
+      "unit": "Ω",
+      "meaning": "导体及端接直流阻值，在热态一般升高。",
+      "conditions": "指定绕组和温度。",
+      "factors": "线径、长度、温度、过孔/端焊。",
+      "reading": "按每个绕组和温度核对。",
+      "pitfall": "不包含高频集肤、邻近效应及磁芯损耗。"
+    },
+    {
+      "symbol": "Irms",
+      "name": "温升额定电流",
+      "unit": "A",
+      "meaning": "两线通流造成指定温升的电流。",
+      "conditions": "环境、导体线路和散热。",
+      "factors": "端子和绕组DCR。",
+      "reading": "查两线通流或单线条件。",
+      "pitfall": "主磁通抵消不意味着铜损消失。"
+    },
+    {
+      "symbol": "Visol",
+      "name": "绕组绝缘试验电压",
+      "unit": "V RMS/DC",
+      "meaning": "指定绕组间耐压试验值。",
+      "conditions": "规定交流/直流、试验时长和连接。",
+      "factors": "绝缘材料、层间间距、爬电距离。",
+      "reading": "核对完整绝缘标准及实际系统工作要求。",
+      "pitfall": "检测耐压不等于连续工作或加强绝缘等级。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "共模和差模频域",
+      "reading": "共模/差模曲线分别以频率为横轴、阻抗或衰减作纵轴。原厂p.3显示共模阻抗可明显高于差模。",
+      "limit": "指定50Ω参考工况，设备端口阻抗改变衰减。",
+      "source": "https://www.coilcraft.com/getmedia/c6d9e4ee-662c-4501-bbc6-9c8c66a985b2/msd1260_cm.pdf",
+      "locator": "p.3 Impedance & attenuation"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "共模扼流圈",
+      "储能耦合电感"
+    ],
+    "rows": [
+      [
+        "工作磁通",
+        "差模主要抵消",
+        "按设计选择相加/相消"
+      ],
+      [
+        "目的",
+        "共模EMI",
+        "储能与相间纹波"
+      ],
+      [
+        "敏感",
+        "不平衡、寄生和频带",
+        "DC偏置、漏感、动态"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "正常负载下感量下降",
+      "location": "磁芯",
+      "cause": "两线电流不平衡或共模偏磁"
+    },
+    {
+      "phenomenon": "抑噪频段劣化",
+      "location": "绕组寄生电容",
+      "cause": "高频自谐振"
+    },
+    {
+      "phenomenon": "端口过热",
+      "location": "导体和焊端",
+      "cause": "持续RMS电流与DCR发热"
+    }
+  ],
+  "models": [
+    {
+      "part": "MSD1260-103MLD",
+      "manufacturer": "Coilcraft",
+      "package": "屏蔽四端SMT",
+      "revision": "Document 1331，共模规格",
+      "source": "https://www.coilcraft.com/getmedia/c6d9e4ee-662c-4501-bbc6-9c8c66a985b2/msd1260_cm.pdf",
+      "locator": "p.2",
+      "specs": [
+        {
+          "symbol": "ZCM",
+          "value": "10.36 kΩ @19 MHz",
+          "kind": "共模峰值表列",
+          "conditions": "型号特定频率",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "L",
+          "value": "8 µH",
+          "kind": "最小",
+          "conditions": "每绕组、100kHz 0.1Vrms 0ADC",
+          "locator": "Note3"
+        },
+        {
+          "symbol": "Irms",
+          "value": "2.45 A",
+          "kind": "参考",
+          "conditions": "25°C环境温升40°C",
+          "locator": "Note4"
+        },
+        {
+          "symbol": "DCR",
+          "value": "0.060 Ω",
+          "kind": "最大",
+          "conditions": "每绕组",
+          "locator": "Note5"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Common Mode Filter Design Guide",
+      "url": "https://www.coilcraft.com/en-us/resources/application-notes/common-mode-filter-design-guide/",
+      "manufacturer": "Coilcraft",
+      "revision": "在线原厂说明",
+      "locator": "Common and differential mode",
+      "scope": "磁势方向"
+    },
+    {
+      "title": "MSD1260 Common Mode Chokes",
+      "url": "https://www.coilcraft.com/getmedia/c6d9e4ee-662c-4501-bbc6-9c8c66a985b2/msd1260_cm.pdf",
+      "manufacturer": "Coilcraft",
+      "revision": "Doc1331",
+      "locator": "pp.2–3",
+      "scope": "指定型号/模态曲线"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

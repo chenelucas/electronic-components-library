@@ -1,0 +1,394 @@
+{
+  "question": "一个单片双向 GaN 开关为什么有两套独立门源端口？",
+  "lead": "高压示例 IGLT65R110B2 是单片共漏双栅结构，S1、S2 为两端，G1/G2 各有参考源。双向导通/阻断和单向续流分别由两套门偏确定。",
+  "confusion": "不是普通单 MOS 的反并二极管；650V 是该型号 5ms 瞬态绝对最大值，不是连续 650V DC。顶部散热焊盘必须按资料隔离。",
+  "applications": [
+    {
+      "title": "交直流双向断接",
+      "role": "充放电控制，必须按规定方向、瞬态和隔离条件"
+    },
+    {
+      "title": "双向功率变换",
+      "role": "用于需要两个电压极性阻断的开关位置"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/N04-structure.svg",
+      "kind": "structure",
+      "title": "单片共漏双向 GaN：原厂四态与电流方向",
+      "caption": "按 IGLT65R110B2 p13 Table10–11 功能状态重绘：G1 ON/G2 OFF 允许 S2→S1，反态 S1→S2；绿色/橙色均表示传统电流方向。",
+      "sourceRefs": [
+        "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iglt65r110b2-datasheet-en.pdf",
+        "https://www.infineon.com/technology-news/2025/infpss202505-103"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "S1、S2，G1/KS1 对应 S1，G2/KS2 对应 S2；无外部 D 端。",
+    "packages": "IGLT65R110B2：PG-HDSOP-16 / TOLT 顶部散热。",
+    "note": "顶部散热面按原厂要求与所有电气节点隔离；不能当作功率端连接。"
+  },
+  "id": "N04",
+  "principle": [
+    {
+      "title": "G1关 / G2关",
+      "body": "在原厂规定的双向阻断环境中无持续导电通道，可阻断两个方向；仍有电容位移电流和漏电。"
+    },
+    {
+      "title": "G1开 / G2开",
+      "body": "两个通道同时打开，传统电流S1↔S2均可导通；端口导阻是整个器件。"
+    },
+    {
+      "title": "G1开 / G2关",
+      "body": "在原厂单向/二极管模式定义下允许传统电流S2→S1：从关断的S2侧反向沟道经共漏区进入G1正向通道；相反方向受阻。"
+    },
+    {
+      "title": "G1关 / G2开",
+      "body": "允许传统电流S1→S2，反方向受阻。这里是高压共漏双栅特定状态，不代表全部GaN BDS。"
+    },
+    {
+      "title": "换流/关断间隔",
+      "body": "两个参考源电位独立，门端时序及dv/dt可能引起耦合；裸片无硅PN体二极管，但两模式的Qoss及反向沟道损耗非零。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "V_{SS,cont} / V_{SS,trans} / V_{SS,surge}",
+      "name": "源源持续/瞬态/浪涌耐压",
+      "unit": "V 或 VAC",
+      "meaning": "IGLT65R110B2采用源源端电压额定；连续交流值、规定时长瞬态及浪涌不是同一指标。",
+      "conditions": "逐项查原厂额定表；不要把±650V 5ms填成650V连续DC能力。",
+      "factors": "波形、持续时间、门状态、温度和重复条件。",
+      "reading": "逐项查原厂额定表；不要把±650V 5ms填成650V连续DC能力。",
+      "pitfall": "型号名或瞬态耐压不能代替拓扑实际持续阻断值。"
+    },
+    {
+      "symbol": "I_{SS,RMS} / I_{SS,pulse}",
+      "name": "源源连续RMS/脉冲电流",
+      "unit": "A",
+      "meaning": "两个功率端之间指定热边界的有效值和脉冲值。",
+      "conditions": "对比原厂的Tc、脉冲时长、温升和工况电流定义。",
+      "factors": "壳温、Tj、门流、导阻、脉冲条件。",
+      "reading": "对比原厂的Tc、脉冲时长、温升和工况电流定义。",
+      "pitfall": "脉冲电流不等于持续RMS能力。"
+    },
+    {
+      "symbol": "I_{G1}, I_{G2}, V_{GS1},V_{GS2}",
+      "name": "独立门电流/门源偏置",
+      "unit": "mA / V",
+      "meaning": "每个独立 GIT 门极由其本地源参考控制。",
+      "conditions": "检查每门额定，不共用错误源参考；门电流为有符号控制量。",
+      "factors": "p栅、门流、温度、寄生和两源电位。",
+      "reading": "检查每门额定，不共用错误源参考；门电流为有符号控制量。",
+      "pitfall": "两门极均不能简单以一个系统地作为参考，也不套所有BDS是单门的假设。"
+    },
+    {
+      "symbol": "R_{SS(on)}",
+      "name": "源源双向导通电阻",
+      "unit": "mΩ",
+      "meaning": "双门导通时整个源源路径的端口电阻。",
+      "conditions": "按I_SS、I_G和温度核对最大/典型数值。",
+      "factors": "两侧通道、Tj、门流、方向、动态历史。",
+      "reading": "按I_SS、I_G和温度核对最大/典型数值。",
+      "pitfall": "单边通道电阻不是双端总Rss。"
+    },
+    {
+      "symbol": "R_{DS(on),dyn}",
+      "name": "动态导通电阻",
+      "unit": "mΩ / 比值",
+      "meaning": "高压关断后重新开通的有效导通电阻，与静态值可能不同。",
+      "conditions": "读取原厂动态测量条件、测量窗口和恢复时间；有数据时再对比。",
+      "factors": "表面/缓冲层陷阱、关断电压与时长、温度、开通历史。",
+      "reading": "读取原厂动态测量条件、测量窗口和恢复时间；有数据时再对比。",
+      "pitfall": "不能以室温静态Rds代替高压高频动态值，也不代表必定严重。"
+    },
+    {
+      "symbol": "Q_{GSxS}",
+      "name": "指定门极开关电荷",
+      "unit": "nC",
+      "meaning": "在规定另一门状态下的门极电荷。",
+      "conditions": "采用厂家对门x/y分别标注的条件，不把每门电荷或驱动电流混为一谈。",
+      "factors": "另一门的状态、VSS、ISS、门结构、内部耦合。",
+      "reading": "采用厂家对门x/y分别标注的条件，不把每门电荷或驱动电流混为一谈。",
+      "pitfall": "双门器件的Qg不能直接照搬一个普通三端开关。"
+    },
+    {
+      "symbol": "Q_{oss} / C_{oss} / E_{oss}",
+      "name": "源源输出端非线性电荷/电容/储能",
+      "unit": "nC / pF / µJ",
+      "meaning": "按双向开关模式或二极管模式定义的端口电荷和电压关系。",
+      "conditions": "分别选switch与diode模式的原厂曲线，注意坐标。",
+      "factors": "门态、VSS、另一门电流及换流方向。",
+      "reading": "分别选switch与diode模式的原厂曲线，注意坐标。",
+      "pitfall": "无硅体二极管不代表没有Qoss；两个模式数据不可混用。"
+    },
+    {
+      "symbol": "V_{SD,mode}",
+      "name": "单向状态压降（第三象限）",
+      "unit": "V",
+      "meaning": "单门开、另一门关时，允许方向经反向沟道和正向通道通过。",
+      "conditions": "从Table10/11逐状态核对方向与曲线。",
+      "factors": "具体共漏/共源结构、门状态、ISS与Tj。",
+      "reading": "从Table10/11逐状态核对方向与曲线。",
+      "pitfall": "模式表的“diode”不是表示存在硅PN体二极管。"
+    },
+    {
+      "symbol": "dV_{SS}/dt",
+      "name": "源源电压变化率",
+      "unit": "V/ns",
+      "meaning": "外端电压切换的允许最大速度或测试条件。",
+      "conditions": "看原厂定义最大及另一端门状态，配合实际回路验证。",
+      "factors": "布局寄生、共模耦合、驱动隔离、门状态。",
+      "reading": "看原厂定义最大及另一端门状态，配合实际回路验证。",
+      "pitfall": "器件允许速度不是系统EMI或寄生误开通保证。"
+    },
+    {
+      "symbol": "t_{SC} / SOA",
+      "name": "短路耐受与安全工作区",
+      "unit": "µs / A,V",
+      "meaning": "指定母线、栅压、温度等条件的故障耐受范围。",
+      "conditions": "仅采用原厂明确给出的实验条件/保证值，未给出时视为未验证。",
+      "factors": "沟道电流密度、温度、保护速度、封装。",
+      "reading": "仅采用原厂明确给出的实验条件/保证值，未给出时视为未验证。",
+      "pitfall": "SiC/GaN宽禁带材料不意味着通用短路耐量。"
+    },
+    {
+      "symbol": "T_j / R_{θJC}",
+      "name": "结温/结壳热阻",
+      "unit": "°C / K/W",
+      "meaning": "芯片允许结温与规定热流路径的温差关系。",
+      "conditions": "同时看绝对最大Tj、RθJC/瞬态Zθ、实际壳温定义和降额条件。",
+      "factors": "封装、界面热阻、散热路径、瞬态热容。",
+      "reading": "同时看绝对最大Tj、RθJC/瞬态Zθ、实际壳温定义和降额条件。",
+      "pitfall": "不是环境温度，也不能直接把任意RθJA套到不同PCB。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "四个真实门极状态",
+      "reading": "明确两门开双向、两门关双向阻断及单门开的方向；不得以某个固定G状态同时放行两个方向。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iglt65r110b2-datasheet-en.pdf",
+      "locator": "p13 Table10–11"
+    },
+    {
+      "title": "总导通电阻与热态",
+      "reading": "在双门规定门流和ISS下比较25℃与高温Rss，不能以单边估。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iglt65r110b2-datasheet-en.pdf",
+      "locator": "p5 Table5"
+    },
+    {
+      "title": "输出电荷/储能按模式",
+      "reading": "开关模式和二极管模式须分开阅读；厂家分别列出Qoss与Eoss曲线。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iglt65r110b2-datasheet-en.pdf",
+      "locator": "pp5–6 Table6–7；p11 Diag.17–18"
+    },
+    {
+      "title": "连续与短时耐压",
+      "reading": "340VAC连续、±650V/5ms、±850V/1µs的额定定义不同。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iglt65r110b2-datasheet-en.pdf",
+      "locator": "p3 Table2"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "器件",
+      "结构和载流",
+      "栅控与零偏",
+      "反向路径",
+      "特点与用途"
+    ],
+    "rows": [
+      [
+        "单片共漏双栅GaN BDS",
+        "单片两侧2DEG、内部共漏",
+        "独立两门；四状态",
+        "裸GaN反向沟道；双向可控",
+        "AC切换/双向端口，核具体连续额定"
+      ],
+      [
+        "两只离散背靠背Si MOS",
+        "两个芯片、体二极管相反",
+        "单或双驱动随共源/共漏接法",
+        "Si体PN结及通道",
+        "成熟拓扑，Qrr/封装和互连"
+      ],
+      [
+        "单只e-mode GaN",
+        "单一横向结构",
+        "零偏关、单门",
+        "反向沟道，不能凭单管默认双向阻断",
+        "高速单向耐压开关"
+      ],
+      [
+        "其他单片低压BDS",
+        "可能共源或特设单门结构",
+        "以具体产品端口为准",
+        "模式视产品而异",
+        "低压用途，不能套高压双栅表"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "单一方向不能关或不应通",
+      "location": "S1/S2及KS1/KS2、Table10/11",
+      "cause": "G1/G2状态或参考接错，单向模式方向误判"
+    },
+    {
+      "phenomenon": "驱动器或栅极损坏",
+      "location": "IG、VGS、隔离驱动和共模瞬态",
+      "cause": "错误共用地参考造成门流/门压超限"
+    },
+    {
+      "phenomenon": "双向端口阻断失效",
+      "location": "VSS cont/trans/surge、时间及重复条件",
+      "cause": "将650V 5ms额定误当连续电压，或超持续能量边界"
+    },
+    {
+      "phenomenon": "绝缘异常/系统短接",
+      "location": "原厂热焊盘说明、绝缘路径",
+      "cause": "把仅用于热的TOLT焊盘连接电气节点"
+    }
+  ],
+  "models": [
+    {
+      "part": "IGLT65R110B2",
+      "manufacturer": "Infineon",
+      "package": "PG-HDSOP-16 / TOLT",
+      "revision": "Rev.1.2，2026-10-20",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iglt65r110b2-datasheet-en.pdf",
+      "locator": "pp1,3,5–6,13–14",
+      "specs": [
+        {
+          "symbol": "VSS,cont",
+          "value": "340 VAC",
+          "kind": "持续绝对最大值",
+          "conditions": "门关断；非650V连续DC",
+          "locator": "pp1,3,5–6,13–14"
+        },
+        {
+          "symbol": "VSS,trans",
+          "value": "±650 V",
+          "kind": "瞬态绝对最大值",
+          "conditions": "5 ms，VGS=0 V",
+          "locator": "pp1,3,5–6,13–14"
+        },
+        {
+          "symbol": "VSS,surge",
+          "value": "±850 V",
+          "kind": "浪涌绝对最大值",
+          "conditions": "1 µs，VGS=0 V",
+          "locator": "pp1,3,5–6,13–14"
+        },
+        {
+          "symbol": "ISS,RMS",
+          "value": "±14 A / ±6.3 A",
+          "kind": "绝对最大值",
+          "conditions": "Tc=25°C / Tc=125°C",
+          "locator": "pp1,3,5–6,13–14"
+        },
+        {
+          "symbol": "RSS(on)",
+          "value": "110 mΩ typ；140 mΩ max",
+          "kind": "典型/最大",
+          "conditions": "IG=13.6 mA，ISS=4.5 A，Tj=25°C",
+          "locator": "pp1,3,5–6,13–14"
+        },
+        {
+          "symbol": "Qoss",
+          "value": "31.8 nC",
+          "kind": "典型值",
+          "conditions": "switch模式 VGS=0 V，VSS=400 V",
+          "locator": "pp1,3,5–6,13–14"
+        },
+        {
+          "symbol": "IGSS",
+          "value": "13.6 mA",
+          "kind": "单门最大值",
+          "conditions": "Tj=−40…150°C",
+          "locator": "pp1,3,5–6,13–14"
+        },
+        {
+          "symbol": "Tj",
+          "value": "−40…150°C",
+          "kind": "额定范围",
+          "conditions": "见Table2",
+          "locator": "pp1,3,5–6,13–14"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "IGLT65R110B2 Datasheet",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iglt65r110b2-datasheet-en.pdf",
+      "manufacturer": "Infineon",
+      "revision": "Rev.1.2 2026-10-20",
+      "locator": "p1, p3 Table2, p5 Table5, p5–6 Table6–7, p13 Table10–11",
+      "scope": "端口、热焊盘隔离、额定及四态"
+    },
+    {
+      "title": "IGLT65R110B2产品页",
+      "url": "https://www.infineon.com/part/IGLT65R110B2",
+      "manufacturer": "Infineon",
+      "revision": "网页无版次",
+      "locator": "产品说明",
+      "scope": "具体型号"
+    },
+    {
+      "title": "高压共漏GaN BDS结构",
+      "url": "https://www.infineon.com/technology-news/2025/infpss202505-103",
+      "manufacturer": "Infineon",
+      "revision": "2025 网页",
+      "locator": "共漏结构介绍",
+      "scope": "说明不同BDS系统架构"
+    },
+    {
+      "title": "单片双向GaN产品系列",
+      "url": "https://www.infineon.com/products/power/gallium-nitride/gan-bidirectional-switches",
+      "manufacturer": "Infineon",
+      "revision": "网页无版次",
+      "locator": "双向开关系列",
+      "scope": "不同电压和栅结构必须按型号"
+    },
+    {
+      "title": "低压单栅BDS技术参照",
+      "url": "https://www.infineon.com/technology-news/2024/infpss202406-111",
+      "manufacturer": "Infineon",
+      "revision": "2024 网页",
+      "locator": "40V产品说明",
+      "scope": "低压结构不同，非IGLT65R110B2规格"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "原资料边界",
+      "reason": "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "未公开可转载的单片内部剖面、完整内节点尺寸和实际双门布局显微图；仅以原厂实际端口与四态说明结构。未把某个BDS通用化为其他产品。"
+    }
+  ],
+  "preserved": "保留原 ID、关联、原始资料、数据及功能；仅补充 V1.3 图解与阅读入口。",
+  "related": [
+    "N01",
+    "N02",
+    "N03",
+    "S04"
+  ]
+}

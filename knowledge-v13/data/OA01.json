@@ -1,0 +1,242 @@
+{
+  "id": "OA01",
+  "question": "输入共模范围与输出轨到轨标识各约束哪里？",
+  "lead": "输入差分级先处理小差分信号，但两个输入的平均电位必须处于共模范围；输出级的可达电压范围还受电源、负载及温度限制。",
+  "confusion": "RR输入和RR输出是不同规格；比较器用于判决，运放通常在负反馈中线性放大。",
+  "applications": [
+    {
+      "title": "逆变器电压采样",
+      "role": "缓冲/放大模拟信号"
+    },
+    {
+      "title": "电源反馈",
+      "role": "误差信号调节"
+    },
+    {
+      "title": "模拟滤波",
+      "role": "有源滤波及ADC前端"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/OA01-structure.svg",
+      "kind": "structure",
+      "title": "输入共模范围与输出轨到轨标识各约束哪里？",
+      "caption": "黄色区标输入共模电位，绿色区标输出电压与负载，两个范围互不等价。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/lm358.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/OA01-characteristic.svg",
+      "kind": "characteristic",
+      "title": "输入范围与输出削顶是两类约束",
+      "caption": "输出随命令在可用范围内近似线性，到顶/底摆幅发生削顶；即使输出位于范围内，共模超界也不能保证规定精度。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/lm358.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "IN+、IN−、OUT、V+、V−；双运放共享电源。",
+    "packages": "SOIC-8(D)",
+    "note": "LM358B可接近负电源的输入，但不能假定正电源轨输入或输出均可达。"
+  },
+  "principle": [
+    {
+      "title": "差分级",
+      "body": "两输入端的细小差分改变差分对电流；有有限输入共模电位范围。"
+    },
+    {
+      "title": "高增益补偿",
+      "body": "中间放大与补偿使负反馈下可稳定工作，频率上升会降低环路增益。"
+    },
+    {
+      "title": "输出级",
+      "body": "输出级从供电轨拉/灌电流；高端与低端摆幅随负载变化。"
+    },
+    {
+      "title": "负反馈",
+      "body": "外部反馈让差分误差趋近零，仅在线性范围且稳定时成立。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VCM",
+      "name": "输入共模范围",
+      "unit": "V",
+      "meaning": "输入级工作偏置边界",
+      "conditions": "供电、Tj及输入差分",
+      "factors": "输入对偏置与拓扑",
+      "reading": "核VIN±公共电位",
+      "pitfall": "RRIO不保证超电源"
+    },
+    {
+      "symbol": "VOH/VOL",
+      "name": "输出摆幅",
+      "unit": "V",
+      "meaning": "可达输出顶/底端",
+      "conditions": "负载到哪条轨、温度",
+      "factors": "输出级饱和压降",
+      "reading": "看指定负载曲线",
+      "pitfall": "非等于供电轨"
+    },
+    {
+      "symbol": "VOS",
+      "name": "输入失调",
+      "unit": "mV",
+      "meaning": "等效输入误差",
+      "conditions": "指定VCM、供电、温度",
+      "factors": "匹配和热漂",
+      "reading": "看max及漂移",
+      "pitfall": "不能用典型保证精度"
+    },
+    {
+      "symbol": "GBW",
+      "name": "增益带宽",
+      "unit": "MHz",
+      "meaning": "小信号频率响应",
+      "conditions": "闭环增益/补偿",
+      "factors": "内部放大极点",
+      "reading": "看频率和稳定度",
+      "pitfall": "不是大信号速度"
+    },
+    {
+      "symbol": "SR",
+      "name": "转换速率",
+      "unit": "V/µs",
+      "meaning": "大阶跃输出斜率上限",
+      "conditions": "阶跃及负载",
+      "factors": "补偿电流、电容",
+      "reading": "读正负方向",
+      "pitfall": "不等于GBW"
+    },
+    {
+      "symbol": "IB",
+      "name": "输入偏流",
+      "unit": "nA",
+      "meaning": "输入端所需电流",
+      "conditions": "工作点温度",
+      "factors": "输入晶体管/漏电",
+      "reading": "与源阻抗联看",
+      "pitfall": "不应假设0"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "输入和输出范围",
+      "reading": "先核p6共模条件与电气表输出摆幅。",
+      "limit": "靠轨、电源/温度/负载均依型号。",
+      "source": "https://www.ti.com/lit/ds/symlink/lm358.pdf",
+      "locator": "p6 Electrical Characteristics LM358B"
+    },
+    {
+      "title": "开环与大信号",
+      "reading": "小信号频响、相位和大信号阶跃代表不同限制。",
+      "limit": "输出饱和后虚短不再成立。",
+      "source": "https://www.ti.com/lit/ds/symlink/lm358.pdf",
+      "locator": "Typical Characteristics"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "通用运放",
+        "差分级+线性高增益",
+        "负反馈",
+        "VCM/摆幅/稳定性"
+      ],
+      [
+        "RRIO运放",
+        "特定输入/输出结构",
+        "两侧靠轨",
+        "仍读保证余量"
+      ],
+      [
+        "比较器",
+        "阈值判决",
+        "开漏/推挽",
+        "迟滞和延时"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "采样被削顶",
+      "location": "输入级或输出级",
+      "cause": "共模或摆幅超界"
+    },
+    {
+      "phenomenon": "输出震荡",
+      "location": "补偿/反馈",
+      "cause": "容性负载和相位裕量不足"
+    },
+    {
+      "phenomenon": "慢阶跃",
+      "location": "补偿及输出",
+      "cause": "SR限制或过载恢复"
+    }
+  ],
+  "models": [
+    {
+      "part": "LM358BIDR",
+      "manufacturer": "Texas Instruments",
+      "package": "SOIC-8(D)",
+      "revision": "Rev.AB",
+      "source": "https://www.ti.com/lit/ds/symlink/lm358.pdf",
+      "locator": "原厂规格书及订购附录",
+      "specs": [
+        {
+          "symbol": "VOS",
+          "value": "±0.3 typ / ±3 max mV",
+          "kind": "典型/最大",
+          "conditions": "25°C，LM358B指定电气条件",
+          "locator": "p6"
+        },
+        {
+          "symbol": "VCM",
+          "value": "V−至V+减2 V",
+          "kind": "保证工作范围",
+          "conditions": "VS=5–36V，全规定温度",
+          "locator": "p6"
+        },
+        {
+          "symbol": "GBW",
+          "value": "1.2 MHz",
+          "kind": "典型",
+          "conditions": "原厂特性",
+          "locator": "p1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "LM358BIDR规格书",
+      "url": "https://www.ti.com/lit/ds/symlink/lm358.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.AB",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理与实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

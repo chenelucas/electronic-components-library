@@ -1,0 +1,228 @@
+{
+  "id": "EX42",
+  "question": "为什么霍尔位置开关有动作、释放两个不同磁场阈值？",
+  "lead": "磁体相对Hall芯片位置改变磁场强度，Hall开关用两个阈值判决数字状态。磁迟滞可减少阈值附近抖动；外部磁体、敏感轴和极性决定何时触发。",
+  "confusion": "线性Hall直接输出磁场比例值，位置开关只给离散状态；单极、全极和双极锁存响应不是一种。",
+  "applications": [
+    {
+      "title": "门盖和机构位置",
+      "role": "判断磁体是否靠近，减少机械接触磨损。"
+    },
+    {
+      "title": "阀门及执行器",
+      "role": "识别行程或位置状态。"
+    },
+    {
+      "title": "电机转子检测",
+      "role": "某些双极锁存型配合交替磁极获取换相信号。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX42-structure.svg",
+      "kind": "structure",
+      "title": "为什么霍尔位置开关有动作、释放两个不同磁场阈值？",
+      "caption": "磁体、敏感元件和阈值迟滞分工。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/drv5032.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX42-detail.svg",
+      "kind": "characteristic",
+      "title": "磁迟滞曲线",
+      "caption": "单极低有效示意；不代表TI型号阈值的精确比例或温度变化。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/drv5032.pdf"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "VCC/GND/OUT常见三端；开漏输出需外部上拉。",
+    "packages": "SOT-23、TO-92、小型无引脚封装。",
+    "note": "敏感轴位置和磁极符号必须按资料。"
+  },
+  "principle": [
+    {
+      "title": "磁场感应",
+      "body": "Hall元件感知沿敏感轴的磁通密度，而非直接感知距离。"
+    },
+    {
+      "title": "动作、释放与迟滞",
+      "body": "单极开关在指定方向超过BOP动作，降到BRP以下释放；阈值区间保持此前状态。"
+    },
+    {
+      "title": "极性类型",
+      "body": "全极可识别南北两极的幅值；锁存型由一极置位、另一极性复位，零场常可保持。有些芯片的有效输出为低。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "BOP",
+      "name": "磁动作点",
+      "unit": "mT",
+      "meaning": "切换到有效输出的磁场阈值。",
+      "conditions": "磁极、敏感轴、VCC及温度。",
+      "factors": "磁体、Hall及比较器。",
+      "reading": "确认最大/最小保证与对象方向。",
+      "pitfall": "不是触发距离。"
+    },
+    {
+      "symbol": "BRP",
+      "name": "磁释放点",
+      "unit": "mT",
+      "meaning": "恢复到非有效输出的阈值。",
+      "conditions": "明确磁场方向与起始状态。",
+      "factors": "比较器迟滞和温度。",
+      "reading": "结合BOP确认磁场区间。",
+      "pitfall": "不能用BOP代替。"
+    },
+    {
+      "symbol": "BHYS",
+      "name": "磁迟滞",
+      "unit": "mT",
+      "meaning": "动作和释放阈值之间的间隔。",
+      "conditions": "指定响应类型及极性。",
+      "factors": "比较器设计及磁感应灵敏度。",
+      "reading": "看原厂定义而非机械行程。",
+      "pitfall": "磁迟滞不等于机械定位误差。"
+    },
+    {
+      "symbol": "fs",
+      "name": "采样更新频率",
+      "unit": "Hz",
+      "meaning": "周期采样型器件刷新频率。",
+      "conditions": "正常工作或省电模式。",
+      "factors": "内部振荡器和功耗。",
+      "reading": "考虑短时磁场能否被采到。",
+      "pitfall": "并不是模拟输出带宽。"
+    },
+    {
+      "symbol": "OUT",
+      "name": "输出结构",
+      "unit": "—",
+      "meaning": "推挽或开漏逻辑。",
+      "conditions": "指定VCC、负载及有效电平。",
+      "factors": "内置MOS级与外部上拉。",
+      "reading": "核对逻辑兼容和掉电状态。",
+      "pitfall": "开漏高电平本身不会主动驱动。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "磁极响应图",
+      "reading": "TI列出全极与单极开关响应及各阈值。",
+      "limit": "图示不自动适用于锁存产品。",
+      "source": "https://www.ti.com/lit/ds/symlink/drv5032.pdf",
+      "locator": "§7 Device functional modes, magnetic response Figures"
+    },
+    {
+      "title": "采样模式",
+      "reading": "不同版本内置不同更新频率。",
+      "limit": "不能把最低平均电流条件外推至其他版本。",
+      "source": "https://www.ti.com/lit/ds/symlink/drv5032.pdf",
+      "locator": "§3 Description，Device comparison table"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "单极开关",
+      "全极开关",
+      "双极锁存"
+    ],
+    "rows": [
+      [
+        "触发",
+        "一个指定磁极",
+        "任一磁极",
+        "一个磁极"
+      ],
+      [
+        "释放",
+        "同极场减弱",
+        "任一极场减弱",
+        "通常反极场"
+      ],
+      [
+        "零场",
+        "非有效",
+        "非有效",
+        "可维持状态"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "临界处抖动",
+      "location": "磁体相对敏感轴",
+      "cause": "阈值边缘、振动或磁干扰"
+    },
+    {
+      "phenomenon": "靠近却不动作",
+      "location": "磁极及位置",
+      "cause": "方向不符或场强不足"
+    },
+    {
+      "phenomenon": "高速运动漏检",
+      "location": "低功耗采样链",
+      "cause": "磁场脉冲短于刷新机会"
+    }
+  ],
+  "models": [
+    {
+      "part": "DRV5032FBDBZR",
+      "manufacturer": "Texas Instruments",
+      "package": "SOT-23 DBZ 3pin",
+      "revision": "Rev H (2024-12)",
+      "source": "https://www.ti.com/lit/ds/symlink/drv5032.pdf",
+      "locator": "p1; p12 device comparison",
+      "specs": [
+        {
+          "symbol": "VCC",
+          "value": "1.65–5.5 V",
+          "kind": "工作范围",
+          "conditions": "原厂工作供电范围",
+          "locator": "p1"
+        },
+        {
+          "symbol": "BOP,max",
+          "value": "4.8 mT",
+          "kind": "最大",
+          "conditions": "FB全极版本",
+          "locator": "p1/p12"
+        },
+        {
+          "symbol": "fs",
+          "value": "5 Hz",
+          "kind": "版本标称",
+          "conditions": "FB全极、推挽",
+          "locator": "p12"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "DRV5032规格书",
+      "url": "https://www.ti.com/lit/ds/symlink/drv5032.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev H",
+      "locator": "p1, §7 Device functional modes",
+      "scope": "阈值、输出、磁极、采样"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "锁存型型号原文",
+      "reason": "此处DRV5032仅是开关实例；双极锁存型号阈值待补原厂具体数据。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

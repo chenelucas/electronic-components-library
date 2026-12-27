@@ -1,0 +1,255 @@
+{
+  "id": "CC04",
+  "question": "固态铝电解中的导电聚合物改变了哪些特性？",
+  "lead": "介质仍是阳极铝氧化层，但阴极导电介质换为导电聚合物，主要改变ESR、温度特性及老化机制；仍有极性和漏电等限制。",
+  "confusion": "固态不是无极性或无限纹波电流；电压、容值、漏电、耐久必须按具体系列查。",
+  "applications": [
+    {
+      "title": "处理器和同步Buck低压输出",
+      "role": "提供低ESR纹波回路"
+    },
+    {
+      "title": "低压DC/DC二次滤波",
+      "role": "缓解电流脉冲并稳定局部阻抗"
+    },
+    {
+      "title": "控制板电源",
+      "role": "选择较稳定的温度阻抗特性"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/CC04-polymer-al.svg",
+      "kind": "structure",
+      "title": "固态铝电解局部层结构",
+      "caption": "氧化物介质不变；绿色网络表示聚合物阴极导电体系，而非真实微观形貌。",
+      "sourceRefs": [
+        "https://industrial.panasonic.com/ww/products/pt/os-con/models/25SVPF100M",
+        "https://industrial.panasonic.com/cdbs/www-data/pdf/AAB8000/AAB8000C177.pdf#page=2"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两端有极性",
+    "packages": "SMD罐式或径向引线、其他特殊结构",
+    "note": "极性标识、回流焊温度与耐久看厂规。"
+  },
+  "principle": [
+    {
+      "title": "介质",
+      "body": "阳极Al上形成氧化膜储能；替换阴极不表示更换介质为聚合物。"
+    },
+    {
+      "title": "阴极导电",
+      "body": "高导电聚合物可使ESR较低且温度敏感性与液态不同，不需要液态主电解质。"
+    },
+    {
+      "title": "可靠性边界",
+      "body": "仍有漏电、极性、耐压、热、浪涌和材料退化；损耗与寿命不由“固态”二字单独决定。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VR",
+      "name": "额定直流电压",
+      "unit": "V",
+      "meaning": "允许极性下的电场上限",
+      "conditions": "规定温度及端压",
+      "factors": "氧化膜和导电聚合物",
+      "reading": "结合瞬态与规定温度读",
+      "pitfall": "不能无极性使用"
+    },
+    {
+      "symbol": "ESR",
+      "name": "等效串联电阻",
+      "unit": "mΩ",
+      "meaning": "热耗散及阻抗实部",
+      "conditions": "特定频率和温度",
+      "factors": "聚合物导电性、端接",
+      "reading": "在工作频率和温度读，不只看100kHz单点",
+      "pitfall": "低ESR不等于所有瞬态稳定"
+    },
+    {
+      "symbol": "Irms",
+      "name": "允许纹波",
+      "unit": "Arms",
+      "meaning": "持续交流电流带来的热限",
+      "conditions": "频率、温度、原厂条件",
+      "factors": "热路径与ESR",
+      "reading": "按频率修正及温度条件读",
+      "pitfall": "不是开关峰值额定"
+    },
+    {
+      "symbol": "Leakage",
+      "name": "漏电流",
+      "unit": "µA",
+      "meaning": "持续直流下绝缘相关损耗",
+      "conditions": "充电后的规定时点和电压",
+      "factors": "氧化膜、温度、形成过程",
+      "reading": "与液态同规格也可能不同",
+      "pitfall": "不能以ESR推断漏电"
+    },
+    {
+      "symbol": "L",
+      "name": "耐久规格",
+      "unit": "h",
+      "meaning": "规定负荷及温度下的合格期限",
+      "conditions": "依原厂耐久条件",
+      "factors": "芯温、化学与热稳定性",
+      "reading": "查看容量/ESR等测试后允许变化",
+      "pitfall": "不是整机保证年限"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "低温及频率",
+      "reading": "固态通常避免液相低温电导剧变，但必须核对部品曲线和额定。",
+      "limit": "不意味着全部工况ESR恒定。",
+      "source": "https://util01.industrial.panasonic.com/ww/utilities/ds/chr-vw/25SVPF100M",
+      "locator": "25SVPF100M characteristic viewer"
+    },
+    {
+      "title": "纹波与耐久",
+      "reading": "读额定电流的频率温度条件，并与绝缘及寿命边界分开。",
+      "limit": "额定不同的固态与液态不能只比较电流。",
+      "source": "https://industrial.panasonic.com/cdbs/www-data/pdf/AAB8000/AAB8000C177.pdf#page=2",
+      "locator": "SVPF 型号表及系列条件"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "铝电解阴极体系",
+      "低温/高频",
+      "主要注意"
+    ],
+    "rows": [
+      [
+        "液体",
+        "液相离子导电",
+        "液相老化与低温"
+      ],
+      [
+        "固态聚合物",
+        "导电网络",
+        "漏电、电压和耐久"
+      ],
+      [
+        "混合",
+        "聚合物+液相",
+        "具体系列额定和材料退化"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "容量/ESR漂移",
+      "location": "聚合物及界面",
+      "cause": "材料热或环境老化"
+    },
+    {
+      "phenomenon": "绝缘下降",
+      "location": "Al氧化层",
+      "cause": "浪涌、反接或超压"
+    },
+    {
+      "phenomenon": "封装局部过热",
+      "location": "端接及芯",
+      "cause": "纹波、回路或散热异常"
+    }
+  ],
+  "models": [
+    {
+      "part": "25SVPF100M",
+      "manufacturer": "Panasonic",
+      "package": "SMD 8×6.9 mm",
+      "revision": "SVPF 原厂在线目录",
+      "source": "https://industrial.panasonic.com/ww/products/pt/os-con/models/25SVPF100M",
+      "locator": "型号规格及SVPF系列条件",
+      "specs": [
+        {
+          "symbol": "C",
+          "value": "100 µF ±20%",
+          "kind": "型号规格",
+          "conditions": "原厂条件",
+          "locator": "型号页"
+        },
+        {
+          "symbol": "VR",
+          "value": "25 V dc",
+          "kind": "额定",
+          "conditions": "规定温区及极性",
+          "locator": "型号页"
+        },
+        {
+          "symbol": "ESR",
+          "value": "24 mΩ",
+          "kind": "最大",
+          "conditions": "100 kHz，按系列",
+          "locator": "型号及系列表"
+        },
+        {
+          "symbol": "Irms",
+          "value": "3200 mArms",
+          "kind": "额定",
+          "conditions": "100 kHz,105°C",
+          "locator": "规格表"
+        },
+        {
+          "symbol": "Endurance",
+          "value": "5000 h",
+          "kind": "耐久规格",
+          "conditions": "105°C系列条件",
+          "locator": "规格表"
+        },
+        {
+          "symbol": "Leakage",
+          "value": "500 µA",
+          "kind": "最大",
+          "conditions": "按规定电压/测量时点",
+          "locator": "产品页"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "25SVPF100M specification",
+      "url": "https://industrial.panasonic.com/ww/products/pt/os-con/models/25SVPF100M",
+      "manufacturer": "Panasonic",
+      "revision": "在线",
+      "locator": "产品详情",
+      "scope": "规格及封装"
+    },
+    {
+      "title": "SVPF data sheet",
+      "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/AAB8000/AAB8000C177.pdf#page=2",
+      "manufacturer": "Panasonic",
+      "revision": "在线原厂版",
+      "locator": "p.2",
+      "scope": "允许纹波、ESR、耐久"
+    },
+    {
+      "title": "25SVPF100M characteristics",
+      "url": "https://util01.industrial.panasonic.com/ww/utilities/ds/chr-vw/25SVPF100M",
+      "manufacturer": "Panasonic",
+      "revision": "在线",
+      "locator": "型号曲线查看器",
+      "scope": "原厂频温曲线"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "静态曲线授权",
+      "reason": "原厂型号曲线提供阅读链接，未取得复制为本地逐点图的许可；保留原专项曲线/计算器。"
+    }
+  ],
+  "preserved": "现有 cap-parts.mjs 固态铝电解低ESR与瞬态/纹波；cap-drawing.mjs 原交互局部剖面及原 cap-math.mjs transient ripple harmonics z；保留已有 GLB、照片/剖面、GIF、计算与实验入口，不改源码。"
+}

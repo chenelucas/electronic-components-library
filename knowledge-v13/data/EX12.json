@@ -1,0 +1,222 @@
+{
+  "id": "EX12",
+  "question": "金属粉末磁芯为什么能承受较强DC偏磁？",
+  "lead": "磁性金属颗粒表面有非磁性绝缘层，颗粒间形成大量分布磁阻。相比无气隙高磁导磁芯，平均有效磁导更低、磁化随DC偏置常渐进变化。",
+  "confusion": "粉末压制不是纳米晶卷绕也不是单个集中气隙；铁粉、铁硅铝、铁镍系等损耗和偏置性能不同。分布气隙不能说明不会饱和。",
+  "applications": [
+    {
+      "title": "PFC Boost储能",
+      "role": "承受直流负载与叠加纹波"
+    },
+    {
+      "title": "两相耦合/独立功率电感",
+      "role": "借有效磁导保持一定感量"
+    },
+    {
+      "title": "较大纹波滤波",
+      "role": "按磁芯损耗和温升选择牌号"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX12-structure.svg",
+      "kind": "structure",
+      "title": "金属粉末磁芯为什么能承受较强DC偏磁？",
+      "caption": "颗粒、绝缘和共享磁通的定性示意。",
+      "sourceRefs": [
+        "https://www.mag-inc.com/products/powder-cores/kool-mu-cores/learn-more-about-kool-mu-cores",
+        "https://www.mag-inc.com/Media/Magnetics/File-Library/Product%20Literature/Powder%20Core%20Literature/Magnetics-Powder-Core-Shapes-Bulletin-EN.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX12-detail.svg",
+      "kind": "characteristic",
+      "title": "初始磁导不同的偏置趋势",
+      "caption": "定性趋势，不复刻原厂曲线；真实材料图见出处。",
+      "sourceRefs": [
+        "https://www.mag-inc.com/products/powder-cores/kool-mu-cores/learn-more-about-kool-mu-cores",
+        "https://www.mag-inc.com/Media/Magnetics/File-Library/Product%20Literature/Powder%20Core%20Literature/Magnetics-Powder-Core-Shapes-Bulletin-EN.pdf"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "裸芯无电气端；环形及E/U等压制磁芯由外绕组使用。",
+    "packages": "粉末颗粒绝缘、压制和表面涂层；配方依厂家。",
+    "note": "图为颗粒关系，不是显微照片。"
+  },
+  "principle": [
+    {
+      "title": "颗粒及绝缘",
+      "body": "金属颗粒相互电隔离，有助于限制跨颗粒涡流；粒间非磁性空间产生分布磁阻。"
+    },
+    {
+      "title": "直流叠加",
+      "body": "磁阻分布减小平均磁导，随着DC场增强，有效磁导逐步下降，常表现软饱和。"
+    },
+    {
+      "title": "磁损与温度",
+      "body": "不同合金、粒度、绝缘以及波形频率影响磁滞/涡流；同磁导率牌号可能有不同DC偏置、损耗及温漂。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "μi",
+      "name": "初始磁导率",
+      "unit": "—",
+      "meaning": "小信号、接近零偏磁时，材料磁化响应的相对斜率。",
+      "conditions": "规定温度、频率、激励及试样形状。",
+      "factors": "材料、应力、退火、频率。",
+      "reading": "查测量条件与公差；与有效磁导率区分。",
+      "pitfall": "高μi并不保证高频大磁通低损耗。"
+    },
+    {
+      "symbol": "Bs/Bs(T)",
+      "name": "饱和磁通密度或极化",
+      "unit": "T/mT",
+      "meaning": "磁化进入饱和附近时可达到的磁通或极化指标。",
+      "conditions": "磁场H、频率、温度和材料定义。",
+      "factors": "材料及温度。",
+      "reading": "区分饱和极化、指定H下磁通；读随温度变化。",
+      "pitfall": "额定Bs不是允许损耗约束下的工作磁通。"
+    },
+    {
+      "symbol": "Pv/Pcv",
+      "name": "单位体积或质量磁损",
+      "unit": "kW/m³ 或 W/kg",
+      "meaning": "交变磁化时的材料能量损耗功率。",
+      "conditions": "频率、B摆幅/峰值、波形、温度，分质量或体积。",
+      "factors": "磁滞、涡流、动态磁化及材料。",
+      "reading": "只有频率/B/T/单位相同才直接比较。",
+      "pitfall": "单数据点不能外推全频率或直接比较不同单位。"
+    },
+    {
+      "symbol": "AL",
+      "name": "磁芯电感系数",
+      "unit": "nH/匝²",
+      "meaning": "规定磁芯形状和气隙下随匝数的电感特性。",
+      "conditions": "小信号、磁芯配对/气隙和测试绕组。",
+      "factors": "磁路尺寸、磁导率、气隙。",
+      "reading": "按具体磁芯尺寸和公差、偏置修正看。",
+      "pitfall": "它是成品磁芯量，不是材料初始磁导率。"
+    },
+    {
+      "symbol": "μ(Hdc)",
+      "name": "DC偏置下有效磁导率",
+      "unit": "%/—",
+      "meaning": "随直流磁场变化的增量磁响应。",
+      "conditions": "原厂磁场单位、频率、激励、温度。",
+      "factors": "分布气隙、颗粒配方。",
+      "reading": "对照图中初始磁导等级及偏置强度。",
+      "pitfall": "不是指定绕组的饱和电流，需要先识别磁芯和匝数。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "DC偏置磁导",
+      "reading": "Magnetics Fig.1横轴DC磁化场，纵轴相对初始磁导率百分比，Kool Mµ不同初始磁导曲线下降趋势不同。",
+      "limit": "材料数据不能直接替代带绕组器件的实测工作数据；图只做定性。",
+      "source": "https://www.mag-inc.com/Media/Magnetics/File-Library/Product%20Literature/Powder%20Core%20Literature/Magnetics-Powder-Core-Shapes-Bulletin-EN.pdf",
+      "locator": "p.4 Fig.1"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "金属粉末",
+      "集中气隙铁氧体",
+      "纳米晶带材"
+    ],
+    "rows": [
+      [
+        "材料形式",
+        "绝缘颗粒压制",
+        "烧结陶瓷+气隙",
+        "薄带卷绕/切割"
+      ],
+      [
+        "偏磁",
+        "渐降常见",
+        "接近饱和降幅可能大",
+        "取决磁导/间隙和退火"
+      ],
+      [
+        "损耗",
+        "合金频带决定",
+        "低损耗牌号适用高频",
+        "薄带、退火与B/f相关"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "电感衰减",
+      "location": "磁粉磁路",
+      "cause": "直流偏置进入材料感量下降区"
+    },
+    {
+      "phenomenon": "热老化",
+      "location": "颗粒绝缘或粘结",
+      "cause": "过温增加导电/损耗或机械损伤"
+    }
+  ],
+  "models": [
+    {
+      "part": "Kool Mµ 60μ（FeSiAl材料等级）",
+      "manufacturer": "Magnetics",
+      "package": "分布气隙粉末磁芯材料",
+      "revision": "原厂材料说明",
+      "source": "https://www.mag-inc.com/products/powder-cores/kool-mu-cores/learn-more-about-kool-mu-cores",
+      "locator": "Material composition / magnetic properties",
+      "specs": [
+        {
+          "symbol": "合金",
+          "value": "85% Fe / 9% Si / 6% Al",
+          "kind": "厂家材料组成",
+          "conditions": "Kool Mµ家族",
+          "locator": "Material composition"
+        },
+        {
+          "symbol": "μ",
+          "value": "60",
+          "kind": "材料标称等级",
+          "conditions": "非成品AL",
+          "locator": "Permeability family"
+        },
+        {
+          "symbol": "Bs",
+          "value": "10,500 gauss",
+          "kind": "材料表列",
+          "conditions": "原厂未在该段注明H/T条件",
+          "locator": "Learn More"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Learn More About Kool Mµ",
+      "url": "https://www.mag-inc.com/products/powder-cores/kool-mu-cores/learn-more-about-kool-mu-cores",
+      "manufacturer": "Magnetics",
+      "revision": "在线原厂说明",
+      "locator": "Material composition",
+      "scope": "确认材料、分布磁阻与产品等级"
+    },
+    {
+      "title": "Powder Core Shapes Bulletin",
+      "url": "https://www.mag-inc.com/Media/Magnetics/File-Library/Product%20Literature/Powder%20Core%20Literature/Magnetics-Powder-Core-Shapes-Bulletin-EN.pdf",
+      "manufacturer": "Magnetics",
+      "revision": "原厂技术资料",
+      "locator": "p.4 Fig.1",
+      "scope": "不同初始磁导率-DC偏置曲线"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

@@ -1,0 +1,234 @@
+{
+  "id": "H07",
+  "question": "为什么温度检测NTC既受热源影响也会自热？",
+  "lead": "测温NTC把自身温度映射成电阻。其本体通过焊盘、空气或外壳与被测体交换热量；测量电流产生的自热和安装热阻会使本体温度偏离目标。",
+  "confusion": "和浪涌NTC具有相同负温度系数，但测温器件追求低自热和可重复的R–T关系；浪涌器件设计用于明显自热。",
+  "applications": [
+    {
+      "title": "功率器件或磁芯温度",
+      "role": "在附近接触或贴装温度感知元件。"
+    },
+    {
+      "title": "电池温度",
+      "role": "监测电芯或模块表面温度。"
+    },
+    {
+      "title": "整机环境温度",
+      "role": "感知空气、外壳或板温。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/H07-structure.svg",
+      "kind": "structure",
+      "title": "为什么温度检测NTC既受热源影响也会自热？",
+      "caption": "片式陶瓷、电极、焊接及热交换；非实物图。",
+      "sourceRefs": [
+        "https://www.murata.com/en-us/products/thermistor/ntc/overview/basic/characteristic",
+        "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-ntc-2508.ashx?la=en-us"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/H07-detail.svg",
+      "kind": "characteristic",
+      "title": "静态阻值与动态响应",
+      "caption": "仅定性关系，不作为温度换算或响应数据使用。",
+      "sourceRefs": [
+        "https://www.murata.com/en-us/products/thermistor/ntc/overview/basic/characteristic",
+        "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-ntc-2508.ashx?la=en-us"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "二端无极性；部分带引线探头含绝缘与密封。",
+    "packages": "0402/0603等片式、玻封珠、引线探头。",
+    "note": "耐温及绝缘等规格需看封装，不是只看R25。"
+  },
+  "principle": [
+    {
+      "title": "负温度系数",
+      "body": "NTC半导体陶瓷电阻随温度上升而降低；一定温区内B常数约束曲线斜率。"
+    },
+    {
+      "title": "热平衡",
+      "body": "外部热源和本体电功耗同时作用；热传递依接触、PCB、导热胶和空气。"
+    },
+    {
+      "title": "动态温度",
+      "body": "热容量使本体对突然温变有延迟；测温信号是本体电阻而非理想环境温度。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "R25",
+      "name": "25℃标称电阻",
+      "unit": "Ω",
+      "meaning": "参考温度下低自热电阻。",
+      "conditions": "25℃及规定测量电流。",
+      "factors": "陶瓷配方和工艺。",
+      "reading": "看额定阻值及公差。",
+      "pitfall": "不是升温后阻值。"
+    },
+    {
+      "symbol": "B",
+      "name": "B常数",
+      "unit": "K",
+      "meaning": "指定两温点的电阻关系。",
+      "conditions": "例如25/50℃或25/85℃。",
+      "factors": "材料和温区。",
+      "reading": "对应原厂两温点定义。",
+      "pitfall": "不同温对B值不能直接替换。"
+    },
+    {
+      "symbol": "δ",
+      "name": "热耗散常数",
+      "unit": "mW/K",
+      "meaning": "稳态自热改变温度所需功率。",
+      "conditions": "规定安装和环境。",
+      "factors": "封装、焊盘、介质、气流。",
+      "reading": "实际安装可能与元件值不同。",
+      "pitfall": "不是最大耗散功率。"
+    },
+    {
+      "symbol": "τ",
+      "name": "热时间常数",
+      "unit": "s",
+      "meaning": "环境阶跃后达到63.2%温差所需时间。",
+      "conditions": "规定介质与安装。",
+      "factors": "本体热容及等效热阻。",
+      "reading": "用同一安装条件比较。",
+      "pitfall": "不是完全达到目标温度的时间。"
+    },
+    {
+      "symbol": "Iop",
+      "name": "最大测量工作电流",
+      "unit": "mA",
+      "meaning": "限定自热的测温工作电流。",
+      "conditions": "原厂定义的自热偏差。",
+      "factors": "δ、阻值。",
+      "reading": "不要与破坏极限混同。",
+      "pitfall": "不是浪涌电流额定。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "R–T图",
+      "reading": "原厂解释R–T及B常数。",
+      "limit": "斜率和偏差随温区变化。",
+      "source": "https://www.murata.com/en-us/products/thermistor/ntc/overview/basic/characteristic",
+      "locator": "R–T characteristics; Bconstant"
+    },
+    {
+      "title": "热响应与自热",
+      "reading": "原厂热耗散及时间常数图给出了条件。",
+      "limit": "安装后热参数可显著不同。",
+      "source": "https://www.murata.com/en-us/products/thermistor/ntc/overview/basic/characteristic",
+      "locator": "Thermal Dissipation Constant & Thermal Time Constant"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "温度检测NTC",
+      "浪涌限制NTC"
+    ],
+    "rows": [
+      [
+        "热行为",
+        "尽量降低自热",
+        "利用自热降阻"
+      ],
+      [
+        "典型规格",
+        "R25、B、误差、τ",
+        "冷阻、持续电流、能量"
+      ],
+      [
+        "尺寸",
+        "小型/快速响应",
+        "可承受高热应力"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "温度偏高",
+      "location": "元件与热源之间",
+      "cause": "自热、旁边热源、铜箔热传导"
+    },
+    {
+      "phenomenon": "温变跟随过慢",
+      "location": "安装热路",
+      "cause": "封装热容或接触隔热"
+    },
+    {
+      "phenomenon": "阻值突然开路",
+      "location": "片体、焊端",
+      "cause": "裂纹、机械应力或焊接缺陷"
+    }
+  ],
+  "models": [
+    {
+      "part": "NCP18XH103F03RB",
+      "manufacturer": "Murata",
+      "package": "0603",
+      "revision": "原厂2025-08产品表；NRND",
+      "source": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-ntc-2508.ashx?la=en-us",
+      "locator": "0603型号行",
+      "specs": [
+        {
+          "symbol": "R25",
+          "value": "10 kΩ ±1%",
+          "kind": "公称及容差",
+          "conditions": "25℃",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "B25/50",
+          "value": "3380 K ±1%",
+          "kind": "公称及容差",
+          "conditions": "25/50℃",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "B25/85",
+          "value": "3434 K",
+          "kind": "典型",
+          "conditions": "25/85℃",
+          "locator": "型号行"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "NTC基本特性",
+      "url": "https://www.murata.com/en-us/products/thermistor/ntc/overview/basic/characteristic",
+      "manufacturer": "Murata",
+      "revision": "原厂网页",
+      "locator": "R–T、B及热特性",
+      "scope": "定性关系"
+    },
+    {
+      "title": "NTC型号表",
+      "url": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-ntc-2508.ashx?la=en-us",
+      "manufacturer": "Murata",
+      "revision": "2025-08",
+      "locator": "NCP18XH103F03RB",
+      "scope": "公称参数；型号原厂列NRND"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "R–T原始数据",
+      "reason": "未复制型号逐温度阻值表及安装热响应曲线。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

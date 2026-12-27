@@ -1,0 +1,242 @@
+{
+  "id": "EX39",
+  "question": "仪表放大器的输入级、差分级及REF端各有什么作用？",
+  "lead": "高输入阻抗前置级分别接两个模拟输入，受共同增益网络放大小差分；后续精密差分级抵消共同项，REF设置输出零点。输入共模与输出摆幅之间有联合工作区。",
+  "confusion": "普通单运放外电阻差分放大器的阻抗和匹配依外部电阻；电流检测放大器可支持高于供电的共模，仪表放大器未必。",
+  "applications": [
+    {
+      "title": "电桥与应变传感",
+      "role": "放大微弱差分"
+    },
+    {
+      "title": "工业模拟采集",
+      "role": "抑制共同干扰"
+    },
+    {
+      "title": "电压电流小信号调理",
+      "role": "经REF移位送ADC"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX39-structure.svg",
+      "kind": "structure",
+      "title": "仪表放大器的输入级、差分级及REF端各有什么作用？",
+      "caption": "两个前级高阻输入、RG差分调节、匹配差分级及REF独立画出。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/ina826.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX39-characteristic.svg",
+      "kind": "characteristic",
+      "title": "仪表放大器增益与带宽/联合范围",
+      "caption": "较高增益通常使带宽变窄；应同时查输入共模与输出摆幅联合范围，图只说明带宽趋势。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/ina826.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "IN+/IN−、RG、V+/V−、REF及OUT。",
+    "packages": "SOIC-8(D)",
+    "note": "常用三运放结构解释功能；具体输入保护及内部工艺按型号。REF源应按厂家低阻要求。"
+  },
+  "principle": [
+    {
+      "title": "输入前级",
+      "body": "两个高阻输入缓冲/增益级保持传感器负载小，外部RG改变差分增益。"
+    },
+    {
+      "title": "差分级",
+      "body": "精密匹配电阻网络提取前级差值、抑制共同信号。"
+    },
+    {
+      "title": "REF",
+      "body": "后级输出基准决定零差分时的输出位置，REF自身精度和阻抗会影响结果。"
+    },
+    {
+      "title": "边界",
+      "body": "前级内部输出也有供电轨；输入VCM、差分、增益及输出摆幅必须共同允许。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "G / GE",
+      "name": "增益/增益误差",
+      "unit": "V/V / %",
+      "meaning": "差分传输倍数及偏差",
+      "conditions": "Rg、输出范围、Tj",
+      "factors": "匹配与Rg容差",
+      "reading": "读不同G条件",
+      "pitfall": "非单一增益误差"
+    },
+    {
+      "symbol": "CMRR",
+      "name": "共模抑制比",
+      "unit": "dB",
+      "meaning": "抑制共同电位变化能力",
+      "conditions": "频率、增益、源阻抗",
+      "factors": "电阻匹配和输入级",
+      "reading": "读随频率与G曲线",
+      "pitfall": "直流高CMRR不保证动态"
+    },
+    {
+      "symbol": "VCM / VOUT",
+      "name": "联合输入共模及摆幅",
+      "unit": "V",
+      "meaning": "前后级必须均未饱和",
+      "conditions": "电源、增益、输出、REF",
+      "factors": "前级内部摆幅和后级",
+      "reading": "查二维共模/输出范围图",
+      "pitfall": "只核两电源轨会漏判"
+    },
+    {
+      "symbol": "VOS / drift",
+      "name": "失调及漂移",
+      "unit": "µV/µV/°C",
+      "meaning": "等效输入误差",
+      "conditions": "G、温度、配置",
+      "factors": "输入与输出级",
+      "reading": "看分输入/输出误差定义",
+      "pitfall": "非恒定随温度"
+    },
+    {
+      "symbol": "REF",
+      "name": "输出零电平参考",
+      "unit": "V",
+      "meaning": "零 差分输出电平",
+      "conditions": "参考源阻抗、纹波",
+      "factors": "差分级与外部源",
+      "reading": "查REF范围/驱动",
+      "pitfall": "仅设零点不扩大输入共模"
+    },
+    {
+      "symbol": "BW",
+      "name": "带宽",
+      "unit": "Hz",
+      "meaning": "输入到输出的幅频响应",
+      "conditions": "增益及负载",
+      "factors": "内部补偿",
+      "reading": "查各G带宽",
+      "pitfall": "高增益非带宽不变"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "共模-输出联合区域",
+      "reading": "Fig.9等图横轴输出电压，纵轴输入CM，曲线内为工作区；增益及供电影响边界。",
+      "limit": "不把轨到轨输出等价于全区域可用。",
+      "source": "https://www.ti.com/lit/ds/symlink/ina826.pdf",
+      "locator": "p9 Fig.9 ff."
+    },
+    {
+      "title": "增益和带宽",
+      "reading": "p7列G=1/10/100/1000不同带宽，增益提高带宽下降。",
+      "limit": "指定电源、负载和温度。",
+      "source": "https://www.ti.com/lit/ds/symlink/ina826.pdf",
+      "locator": "p7 Electrical Characteristics"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "仪表放大器",
+        "高阻前级+精密差分",
+        "增益/CMRR、REF",
+        "联合VCM/输出"
+      ],
+      [
+        "普通差分运放",
+        "单运放外阻差分",
+        "低成本、外阻决定匹配",
+        "输入阻抗/共模"
+      ],
+      [
+        "CSA",
+        "分流电阻高共模差分",
+        "输入共模可超供电",
+        "PWM抗扰/范围"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "输出贴轨",
+      "location": "前级/输出级",
+      "cause": "共模与输出联合范围不满足"
+    },
+    {
+      "phenomenon": "共模串入信号",
+      "location": "差分级/Rg网络",
+      "cause": "电阻匹配、源阻抗或频率"
+    },
+    {
+      "phenomenon": "零点偏移",
+      "location": "REF",
+      "cause": "参考阻抗/电压误差"
+    }
+  ],
+  "models": [
+    {
+      "part": "INA826AIDR",
+      "manufacturer": "Texas Instruments",
+      "package": "SOIC-8(D)",
+      "revision": "Rev.G，2020-06",
+      "source": "https://www.ti.com/lit/ds/symlink/ina826.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "Gain range",
+          "value": "1…1000 V/V",
+          "kind": "工作范围",
+          "conditions": "INA826，RG设定",
+          "locator": "p7"
+        },
+        {
+          "symbol": "Gain error",
+          "value": "±0.003 typ / ±0.015 max %",
+          "kind": "典型/最大",
+          "conditions": "G=1、VO=±10 V、TA=25°C、VS=±15V、RL=10kΩ、REF=0",
+          "locator": "p7"
+        },
+        {
+          "symbol": "BW",
+          "value": "1 MHz / 60 kHz",
+          "kind": "典型",
+          "conditions": "G=1 / G=100，原厂规定条件",
+          "locator": "p7"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "INA826AIDR原厂规格资料",
+      "url": "https://www.ti.com/lit/ds/symlink/ina826.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.G，2020-06",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

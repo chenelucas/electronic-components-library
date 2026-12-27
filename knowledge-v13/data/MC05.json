@@ -1,0 +1,197 @@
+{
+  "id": "MC05",
+  "question": "CPLD 宏单元与可编程互连怎样组成逻辑？",
+  "lead": "复杂可编程逻辑器件（CPLD）常由多个宏单元、积项逻辑及可配置互连矩阵组成，适于组合译码、确定性状态机和接口胶合。",
+  "confusion": "不是运行程序的MCU；宏单元个数和FPGA的LUT/逻辑单元不同，不能直接换算。",
+  "applications": [
+    {
+      "title": "电源上电时序",
+      "role": "硬件状态机"
+    },
+    {
+      "title": "地址译码",
+      "role": "与/或组合逻辑"
+    },
+    {
+      "title": "多接口互锁",
+      "role": "低独立逻辑延时"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/MC05-main.svg",
+      "kind": "structure",
+      "title": "CPLD 一个宏单元的逻辑路径",
+      "caption": "宏单元积项组合、可选登记及反馈；不同CPLD内部实现不完全相同。",
+      "sourceRefs": [
+        "https://ww1.microchip.com/downloads/en/DeviceDoc/ATF1504AS%28L%29-5V-64-Macrocell-CPLD-Data-Sheet-20006580A.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "VCC/GND、通用I/O、专用CLK/OE、JTAG。",
+    "packages": "PLCC/TQFP。",
+    "note": "编程引脚可复用与专用脚依据具体pinout。"
+  },
+  "principle": [
+    {
+      "title": "积项与宏单元",
+      "body": "可编程连接决定哪些输入参与AND积项，再以OR组成逻辑函数，输出可选触发器保存状态。"
+    },
+    {
+      "title": "可编程互连",
+      "body": "宏单元反馈、输入和输出通过互连矩阵连接，并用共享/独立控制资源决定时钟和输出使能。"
+    },
+    {
+      "title": "配置",
+      "body": "非易失配置型CPLD断电保留逻辑配置；是否支持在线更新依型号。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "MC",
+      "name": "宏单元",
+      "unit": "个",
+      "meaning": "逻辑与寄存资源数量",
+      "conditions": "家族结构",
+      "factors": "积项扩展与反馈",
+      "reading": "查每MC/总MC",
+      "pitfall": "不是等同LUT"
+    },
+    {
+      "symbol": "tPD",
+      "name": "输入到输出传播",
+      "unit": "ns",
+      "meaning": "组合逻辑延时",
+      "conditions": "速度级、路径与负载",
+      "factors": "互连及逻辑级数",
+      "reading": "看测试路径",
+      "pitfall": "不代表所有路径"
+    },
+    {
+      "symbol": "fMAX",
+      "name": "计时逻辑频率",
+      "unit": "MHz",
+      "meaning": "规定寄存器路径速度级",
+      "conditions": "时钟/反馈路径",
+      "factors": "搭建逻辑与布线",
+      "reading": "查级别与条件",
+      "pitfall": "不等于任意设计频率"
+    },
+    {
+      "symbol": "I/O",
+      "name": "引脚逻辑",
+      "unit": "个/V",
+      "meaning": "功能输入输出资源",
+      "conditions": "封装/电源",
+      "factors": "专用脚与输出使能",
+      "reading": "查Pin table",
+      "pitfall": "不能把总脚当可用IO"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "宏单元资源与时延",
+      "reading": "ATF1504AS资料的架构章节说明宏单元和逻辑积项；订购表的tPD/fMAX按档位列。",
+      "limit": "不是任意已配置逻辑的保证时延。",
+      "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATF1504AS%28L%29-5V-64-Macrocell-CPLD-Data-Sheet-20006580A.pdf",
+      "locator": "Architecture, ordering p.34"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "器件",
+      "逻辑组织",
+      "配置"
+    ],
+    "rows": [
+      [
+        "CPLD",
+        "宏单元/积项",
+        "通常非易失"
+      ],
+      [
+        "FPGA",
+        "LUT/FF/布线",
+        "配置类型随系列"
+      ],
+      [
+        "MCU",
+        "CPU执行指令",
+        "程序存储"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "输出逻辑错误",
+      "location": "宏单元或OE",
+      "cause": "积项/极性/三态设置错误"
+    },
+    {
+      "phenomenon": "状态机失步",
+      "location": "时钟/触发器",
+      "cause": "跨时钟域或时序违例"
+    },
+    {
+      "phenomenon": "上电状态不符",
+      "location": "配置存储",
+      "cause": "初始化和输出使能设置不正确"
+    }
+  ],
+  "models": [
+    {
+      "part": "ATF1504AS-10AU44",
+      "manufacturer": "Microchip",
+      "package": "TQFP-44",
+      "revision": "DS20006580A 2021",
+      "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATF1504AS%28L%29-5V-64-Macrocell-CPLD-Data-Sheet-20006580A.pdf",
+      "locator": "p.1、p.16、p.34",
+      "specs": [
+        {
+          "symbol": "Macrocells",
+          "value": "64",
+          "kind": "配置",
+          "conditions": "ATF1504AS",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "tPD1",
+          "value": "10 ns",
+          "kind": "档位额定",
+          "conditions": "-10速度级，测试定义见表",
+          "locator": "p.34"
+        },
+        {
+          "symbol": "fMAX",
+          "value": "125 MHz",
+          "kind": "速度档",
+          "conditions": "-10AU44",
+          "locator": "p.34"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "ATF1504AS/ASL datasheet",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATF1504AS%28L%29-5V-64-Macrocell-CPLD-Data-Sheet-20006580A.pdf",
+      "manufacturer": "Microchip",
+      "revision": "DS20006580A",
+      "locator": "Architecture、pins、ordering p.34",
+      "scope": "宏单元/时延/型号"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "裸片互连",
+      "reason": "未披露真实宏单元物理版图；示意按功能结构。"
+    }
+  ],
+  "preserved": "沿用原 data/MC05.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

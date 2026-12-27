@@ -1,0 +1,236 @@
+{
+  "id": "EX02",
+  "question": "螺杆如何带动滑臂，多圈行程与可重复性有什么区别？",
+  "lead": "多圈微调通过螺杆/传动将多个旋转圈变成较短的滑臂行程，细化手动调节；电气行程、机械转数、接触变化与回差均须分开。",
+  "confusion": "多圈不等于高精度或绝对可重复；初始总电阻容差、每圈位移、滑臂接触与回差各自独立。",
+  "applications": [
+    {
+      "title": "模拟增益",
+      "role": "生产校准"
+    },
+    {
+      "title": "阈值偏置",
+      "role": "小步幅设置参考"
+    },
+    {
+      "title": "补偿网络",
+      "role": "可锁定设定值"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX02-trimmer-screw.svg",
+      "kind": "structure",
+      "title": "螺杆与滑座的细调关系",
+      "caption": "螺杆为通用传动示意，不宣称 T93 内部具体齿数；回差曲线只表达方向差异。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/51026/t93.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "A、B 为阻轨两端，W为触点。",
+    "packages": "小型多圈方形、顶调/侧调直插。",
+    "note": "T93 XA/XB/YA/YB/Z 引脚和控制轴样式各异。"
+  },
+  "principle": [
+    {
+      "title": "螺杆传动",
+      "body": "转动螺杆使滑座缓慢移动，W 连接阻轨的不同位置。"
+    },
+    {
+      "title": "有效圈数",
+      "body": "电气有效变化圈数与机械可转行程不同，超出有效区域可能进入端点联轴打滑。"
+    },
+    {
+      "title": "回差与接触",
+      "body": "齿隙、接触电阻变化和温度使相同机械位置不一定产生同电压。滑臂电流与总轨功耗均有限。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "N_e",
+      "name": "电气圈数",
+      "unit": "turn",
+      "meaning": "有效电阻变化圈数",
+      "conditions": "原厂样式",
+      "factors": "传动与轨长",
+      "reading": "T93 21±2",
+      "pitfall": "不以机械23±5替代"
+    },
+    {
+      "symbol": "CRV",
+      "name": "接触电阻变化",
+      "unit": "%或Ω",
+      "meaning": "滑动接触引起的输出电阻变化",
+      "conditions": "规定操作条件",
+      "factors": "触点与阻轨",
+      "reading": "p.2规格",
+      "pitfall": "不等于角度分辨率"
+    },
+    {
+      "symbol": "R_end",
+      "name": "端点残阻",
+      "unit": "Ω",
+      "meaning": "W到端部仍有非零电阻",
+      "conditions": "端位",
+      "factors": "接触与轨几何",
+      "reading": "典型1Ω",
+      "pitfall": "不是所有样品上限"
+    },
+    {
+      "symbol": "P/R",
+      "name": "额定功率",
+      "unit": "W",
+      "meaning": "阻体耗散随阻值端压共同受限",
+      "conditions": "70℃指定阻值",
+      "factors": "轨道热与电场",
+      "reading": "220kΩ p.3 0.28W",
+      "pitfall": "不能全档使用0.5W"
+    },
+    {
+      "symbol": "I_W",
+      "name": "滑臂最大电流",
+      "unit": "mA",
+      "meaning": "接点通流边界",
+      "conditions": "指定阻值/工况",
+      "factors": "接触面积与温升",
+      "reading": "T93 p.3",
+      "pitfall": "不可由总额定功率单独判断"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "阻值对应额定",
+      "reading": "p.3 220kΩ行最大功率0.28 W、最大端压250V，滑臂电流1.1mA。",
+      "limit": "总系列0.5W并不覆盖高阻值端压限制。",
+      "source": "https://www.vishay.com/docs/51026/t93.pdf",
+      "locator": "p.3"
+    },
+    {
+      "title": "机械与电气行程",
+      "reading": "p.2列21±2与23±5圈、电气/机械分别。",
+      "limit": "不是每转重复定位保证。",
+      "source": "https://www.vishay.com/docs/51026/t93.pdf",
+      "locator": "p.2"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "多圈",
+      "单圈",
+      "固定电阻"
+    ],
+    "rows": [
+      [
+        "调节",
+        "螺杆小位移",
+        "直接旋钮",
+        "无可调"
+      ],
+      [
+        "优势",
+        "便于细分",
+        "快速手调",
+        "稳定、无需触点"
+      ],
+      [
+        "边界",
+        "回差/触点",
+        "角度分辨率",
+        "需更换阻值"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "设定值回退",
+      "location": "螺杆/联轴",
+      "cause": "回差或松动"
+    },
+    {
+      "phenomenon": "读数跳动",
+      "location": "滑臂",
+      "cause": "接触变化"
+    },
+    {
+      "phenomenon": "局部开路",
+      "location": "轨道",
+      "cause": "超额定或磨损"
+    }
+  ],
+  "models": [
+    {
+      "part": "T93XA224KT20",
+      "manufacturer": "Vishay Sfernice",
+      "package": "3/8英寸方形顶/侧样式 XA",
+      "revision": "51026 2025-10-20",
+      "source": "https://www.vishay.com/docs/51026/t93.pdf",
+      "locator": "p.2–4",
+      "specs": [
+        {
+          "symbol": "R",
+          "value": "220 kΩ",
+          "kind": "订货示例",
+          "conditions": "224",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "容差",
+          "value": "±10%",
+          "kind": "标准",
+          "conditions": "K",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "有效电气圈数",
+          "value": "21 ± 2",
+          "kind": "规定",
+          "conditions": "系列",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "机械圈数",
+          "value": "23 ± 5",
+          "kind": "规定",
+          "conditions": "系列",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "最大 P / U / Iw",
+          "value": "0.28W / 250V / 1.1mA",
+          "kind": "型号规格",
+          "conditions": "220kΩ，70℃功率",
+          "locator": "p.3"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "T93 多圈微调",
+      "url": "https://www.vishay.com/docs/51026/t93.pdf",
+      "manufacturer": "Vishay",
+      "revision": "2025-10-20",
+      "locator": "p.2–4",
+      "scope": "电气/机械行程、接触和每阻值限制。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "回差量值",
+      "reason": "手册未提供该订货号精确重复定位曲线，不伪造。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 T93螺杆互动行程；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 trim；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

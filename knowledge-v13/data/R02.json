@@ -1,0 +1,252 @@
+{
+  "id": "R02",
+  "question": "三相桥如何由上、下桥组形成六脉波？",
+  "lead": "上桥组三管分别从U/V/W指向DC+，下桥组三管从DC−返回各相。在连续电流、理想相电压条件下，最高相与最低相轮流组成一对。",
+  "confusion": "三相桥比单相桥多一桥臂，六脉波只表示理想六个换流区间，不表示每只管连续通流。",
+  "applications": [
+    {
+      "title": "三相变频",
+      "role": "AC/DC整流"
+    },
+    {
+      "title": "三相工业电源",
+      "role": "母线建立"
+    },
+    {
+      "title": "UPS",
+      "role": "前端整流"
+    }
+  ],
+  "principle": [
+    {
+      "title": "瞬时路径",
+      "body": "图示U最高、W最低时二者对应的上/下桥管导通。"
+    },
+    {
+      "title": "轮换",
+      "body": "相序决定六个导通组合，连续电流时按每60°轮换。"
+    },
+    {
+      "title": "导通角",
+      "body": "容性母线和源电感会改变换流区间、浪涌与输出纹波。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/R02-six-pulse.svg",
+      "kind": "principle",
+      "title": "三相六管和六组导通关系",
+      "caption": "红路径为一个理想瞬间，六个组合用正端相/负端相写明。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/93565/vs-36mtseries.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "symbol",
+        "characteristic"
+      ]
+    }
+  ],
+  "preserved": "延用已核对原厂参数、型号与参考资料；旧数据、图片资源、锚点与原功能均保留。",
+  "appearance": {
+    "pins": "L1/L2/L3（三相交流，常标 ~）、P/+、N/−（DC 母线）。六只二极管的桥符号相当于三个带上下二极管的桥臂；无中性线端。",
+    "packages": "D-63 插接/焊接桥堆，三相整流螺栓模块及独立六管构造。",
+    "note": "五个功能端子不代表实际针脚一定只有五根；某些模块并联多个接点。按具体型号 pinout 与端子标记连接，壳体绝缘需核对。"
+  },
+  "parameters": [
+    {
+      "symbol": "VRRM",
+      "name": "重复峰值反压（Repetitive peak reverse voltage）",
+      "unit": "V",
+      "meaning": "任一截止二极管承受的重复峰值。",
+      "conditions": "电压代码120",
+      "factors": "三相线间峰压、浪涌和换流。",
+      "reading": "对照产品电压代码，按线电压而非相电压。",
+      "pitfall": "1200 V不能直接等同1200 V三相输入。"
+    },
+    {
+      "symbol": "IO",
+      "name": "平均直流输出电流（Maximum average DC output current）",
+      "unit": "A",
+      "meaning": "完整三相桥输出的平均直流电流。",
+      "conditions": "TC=60℃，120°矩形导通",
+      "factors": "壳温、导通角、负载波形。",
+      "reading": "例如35 A仅在指定TC与120°矩形导通条件。",
+      "pitfall": "不是每相的RMS电流，也不是六芯片额定总和。"
+    },
+    {
+      "symbol": "IFSM",
+      "name": "非重复峰值电流（Non-repetitive surge forward current）",
+      "unit": "A",
+      "meaning": "单次冲击电流能力。",
+      "conditions": "50Hz, 10ms, 无反压重新施加、初始TJ最高; 60Hz, 8.3ms；见p.2测试条件",
+      "factors": "50/60Hz时长、热态与后续反压。",
+      "reading": "同一料号在10ms和8.3ms峰值可不同。",
+      "pitfall": "不适合描述长期整流峰值。"
+    },
+    {
+      "symbol": "I²t",
+      "name": "熔断热量指标（Fusing integral）",
+      "unit": "A²s",
+      "meaning": "冲击电流平方的时间积累指标，供配合保护。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "脉冲持续时间、初始温度、反压。",
+      "reading": "与原厂规定单次波形、熔断保护曲线对应。",
+      "pitfall": "不是任意脉冲都可按同一常数换算。"
+    },
+    {
+      "symbol": "VFM",
+      "name": "瞬时正向压降（Maximum forward voltage）",
+      "unit": "V",
+      "meaning": "导电结在指定电流下的端电压。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "电流、结温、导体。",
+      "reading": "区分每芯片与整桥。",
+      "pitfall": "整桥同样是两只串联压降。"
+    },
+    {
+      "symbol": "RthJC",
+      "name": "结壳热阻（Junction-to-case thermal resistance）",
+      "unit": "K/W",
+      "meaning": "结温与壳温差按规定耗散口径表示。",
+      "conditions": "DC操作，按整桥总损耗",
+      "factors": "六芯片耦合、导通条件与封装。",
+      "reading": "例如VS-36MT系列按整个桥总损耗的DC操作定义。",
+      "pitfall": "不能把整桥热阻当作单二极管热阻。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "壳温允许值随输出变化",
+      "reading": "横轴总输出电流、纵轴最大壳温，120°矩形导通。电流越大热负荷越高，允许壳温越低。",
+      "limit": "典型曲线不是极限保证；按标注工况使用。",
+      "source": "https://www.vishay.com/docs/93565/vs-36mtseries.pdf",
+      "locator": "p.2–3 Fig.1–2"
+    },
+    {
+      "title": "前向冲击与热口径",
+      "reading": "资料分别给出50Hz和60Hz一次非重复浪涌；波形时间不同导致峰值不同。RthJC按整桥热损定义。",
+      "limit": "典型曲线不是极限保证；按标注工况使用。",
+      "source": "https://www.vishay.com/docs/93565/vs-36mtseries.pdf",
+      "locator": "p.1–2 Major ratings / Thermal data"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "结构",
+      "控制",
+      "输出与换流",
+      "典型限制"
+    ],
+    "rows": [
+      [
+        "单相桥",
+        "自然",
+        "2脉波、2对",
+        "单相输入"
+      ],
+      [
+        "三相六脉波桥",
+        "自然",
+        "最高/最低相，6脉波",
+        "不可主动功率调节"
+      ],
+      [
+        "三相全控SCR桥",
+        "门极触发",
+        "六脉波可调",
+        "自然换流/触发限制"
+      ],
+      [
+        "三相有源整流器",
+        "PWM开关",
+        "双向及控制输入电流",
+        "需控制和保护"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "输出6脉波退化并有三相电流不平衡",
+      "location": "交流端、单二极管",
+      "cause": "缺相或一只整流芯片/连接开路"
+    },
+    {
+      "phenomenon": "母线短路/输入熔断",
+      "location": "芯片边缘与内部连线",
+      "cause": "反向尖峰、浪涌或热过载击穿一个或多个结"
+    },
+    {
+      "phenomenon": "三相相同电流但桥体局部热点",
+      "location": "端子接点与封装热界面",
+      "cause": "芯片间热路不均、局部接触电阻或散热问题"
+    }
+  ],
+  "models": [
+    {
+      "part": "VS-36MT120",
+      "manufacturer": "Vishay",
+      "package": "D-63",
+      "revision": "2019-01-15",
+      "source": "https://www.vishay.com/docs/93565/vs-36mtseries.pdf",
+      "locator": "p.1–3",
+      "specs": [
+        {
+          "symbol": "VRRM",
+          "value": "1200 V",
+          "kind": "绝对最大额定值",
+          "conditions": "电压代码120",
+          "locator": "p.1–3"
+        },
+        {
+          "symbol": "IO",
+          "value": "35 A",
+          "kind": "最大平均输出电流",
+          "conditions": "TC=60℃，120°矩形导通",
+          "locator": "p.1–3"
+        },
+        {
+          "symbol": "IFSM",
+          "value": "475 A",
+          "kind": "非重复峰值",
+          "conditions": "50Hz, 10ms, 无反压重新施加、初始TJ最高",
+          "locator": "p.1–3"
+        },
+        {
+          "symbol": "IFSM",
+          "value": "500 A",
+          "kind": "非重复峰值",
+          "conditions": "60Hz, 8.3ms；见p.2测试条件",
+          "locator": "p.1–3"
+        },
+        {
+          "symbol": "RthJC",
+          "value": "1.35 K/W",
+          "kind": "最大值",
+          "conditions": "DC操作，按整桥总损耗",
+          "locator": "p.1–3"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "VS-26MT, VS-36MT series",
+      "url": "https://www.vishay.com/docs/93565/vs-36mtseries.pdf",
+      "manufacturer": "Vishay",
+      "revision": "2019-01-15",
+      "locator": "p.1–3，Fig.1–2",
+      "scope": "六二极管产品、降额与电流额定"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "未公开/待补",
+      "reason": "未取得允许直接转载的三相桥内部真实剖面；提供官方资料链接。"
+    },
+    {
+      "kind": "未公开/待补",
+      "reason": "无该型号Qrr或三相缺相动态恢复曲线，不编造。"
+    }
+  ]
+}

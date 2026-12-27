@@ -1,0 +1,230 @@
+{
+  "id": "FU02",
+  "question": "陶瓷管和填料如何参与灭弧，分断能力为何仍看具体型号？",
+  "lead": "高分断熔断器常用耐热陶瓷管和石英填料限制弧道、吸收热并帮助恢复绝缘。是否填充及可分断电流必须依具体型号。",
+  "confusion": "陶瓷管可承热但不必是高分断设计；玻璃与陶瓷外壳都需要读原厂Ibreak、AC/DC和认证。",
+  "applications": [
+    {
+      "title": "交流输入",
+      "role": "较高预期短路电流支路"
+    },
+    {
+      "title": "电源模块",
+      "role": "局部支路保护"
+    },
+    {
+      "title": "工业电源",
+      "role": "熔断保护"
+    }
+  ],
+  "principle": [
+    {
+      "title": "通流",
+      "body": "电流由端帽与内部熔体承担。"
+    },
+    {
+      "title": "熔化和电弧",
+      "body": "熔体达到熔化条件形成断口，电弧未灭之前故障仍通流；填料抑制弧道和吸热。"
+    },
+    {
+      "title": "最终断开",
+      "body": "达到电流中断及绝缘恢复后才完成分断；AC额定不可当DC额定。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/FU02-ceramic-arc.svg",
+      "kind": "principle",
+      "title": "陶瓷高分断型通流和弧道",
+      "caption": "填料为常见高分断结构说明，不确认216内部配方。",
+      "sourceRefs": [
+        "https://www.littelfuse.com/assetdocs/littelfuse_fuse_216_datasheet.pdf?assetguid=69cb9c39-1497-4ecc-b09a-c0168520688e#page=2"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两金属帽或引线，无极性",
+    "packages": "5×20mm、6.3×32mm等",
+    "note": "不透明壳不能仅靠肉眼判断熔断与否。"
+  },
+  "parameters": [
+    {
+      "symbol": "In",
+      "name": "额定电流",
+      "unit": "A",
+      "meaning": "规定条件下持续电流额定",
+      "conditions": "环境温度和安装",
+      "factors": "熔体热平衡、端子散热",
+      "reading": "1.6A的额定与动作区间见系列表。",
+      "pitfall": "不是等于In立即熔断。"
+    },
+    {
+      "symbol": "Un",
+      "name": "额定电压",
+      "unit": "V",
+      "meaning": "分断后须承受的最高规定系统电压",
+      "conditions": "AC/DC、恢复电压、频率或L/R",
+      "factors": "灭弧与绝缘",
+      "reading": "216 1.6A为1500A@250Vac；认证不同可能有差异。",
+      "pitfall": "AC与DC分断不能直接互换。"
+    },
+    {
+      "symbol": "Ibreak",
+      "name": "分断能力",
+      "unit": "A / kA",
+      "meaning": "规定电压下可安全中断的预期故障电流",
+      "conditions": "原厂指定AC/DC、时间常数及认证",
+      "factors": "弧压、熔体、外壳及填料",
+      "reading": "216 1.6A为1500A@250Vac；认证不同可能有差异。",
+      "pitfall": "不是额定工作电流或熔断电流。"
+    },
+    {
+      "symbol": "R / ΔV",
+      "name": "冷态电阻及压降",
+      "unit": "Ω / mV",
+      "meaning": "端到端电阻及通流压降",
+      "conditions": "冷态测试电流或额定电流",
+      "factors": "熔体截面、端子、温升",
+      "reading": "冷阻与额定压降不可互换。",
+      "pitfall": "冷态电阻不等于热态压降。"
+    },
+    {
+      "symbol": "I²t",
+      "name": "熔化或总分断电流平方时间",
+      "unit": "A²s",
+      "meaning": "熔化阶段或完整分断阶段的电流平方时间量",
+      "conditions": "电流幅值、类型及初始温度",
+      "factors": "陶瓷、填料、弧长与热",
+      "reading": "原厂p.2列熔化I²t，条件注明10倍额定。",
+      "pitfall": "预弧I²t与总I²t不可混用。"
+    },
+    {
+      "symbol": "t-I",
+      "name": "时间电流特性",
+      "unit": "s",
+      "meaning": "在指定电流水平下的熔断时间范围或典型曲线",
+      "conditions": "电流倍数、初温和负载历史",
+      "factors": "熔体质量、热传递、热容",
+      "reading": "原厂系列动作时间和平均曲线。",
+      "pitfall": "从典型曲线不可读作绝对保证边界。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "分断与熔化阶段",
+      "reading": "216表列1.6A的1500A@250VAC、标称熔化I²t、额定压降。",
+      "limit": "分断能力不是熔体瞬时开路电流；认证差异请查证书。",
+      "source": "https://www.littelfuse.com/assetdocs/littelfuse_fuse_216_datasheet.pdf?assetguid=69cb9c39-1497-4ecc-b09a-c0168520688e#page=2",
+      "locator": "p.2"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "机制或结构",
+      "有利条件",
+      "使用限制"
+    ],
+    "rows": [
+      [
+        "陶瓷高分断型",
+        "耐热外壳，常见填料",
+        "限制电弧",
+        "规格认证依型号"
+      ],
+      [
+        "玻璃低分断型",
+        "可视熔丝",
+        "便于检查",
+        "预期故障电流限制"
+      ],
+      [
+        "直流螺栓熔断器",
+        "长弧道/多狭颈设计",
+        "较高电压直流",
+        "分断范围与时间常数"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "壳体开裂或持续弧",
+      "location": "管内、端帽",
+      "cause": "故障超过认证分断范围"
+    },
+    {
+      "phenomenon": "端部过热",
+      "location": "端帽、接触夹",
+      "cause": "接触电阻或实际温度超过热条件"
+    }
+  ],
+  "models": [
+    {
+      "part": "021601.6MXP",
+      "manufacturer": "Littelfuse",
+      "package": "5×20mm陶瓷管",
+      "revision": "216 datasheet GD.2022-06-16",
+      "source": "https://www.littelfuse.com/assetdocs/littelfuse_fuse_216_datasheet.pdf?assetguid=69cb9c39-1497-4ecc-b09a-c0168520688e#page=2",
+      "locator": "p.2",
+      "specs": [
+        {
+          "symbol": "In",
+          "value": "1.6 A",
+          "kind": "额定",
+          "conditions": "F快断",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "Un/Ibreak",
+          "value": "250 VAC / 1500 A",
+          "kind": "额定",
+          "conditions": "AC分断；认证可能有差异",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "R",
+          "value": "0.1112 Ω",
+          "kind": "标称冷态",
+          "conditions": "原厂表",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "熔化 I²t",
+          "value": "1.005 A²s",
+          "kind": "标称",
+          "conditions": "10×额定条件备注",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "ΔV",
+          "value": "600 mV",
+          "kind": "最大",
+          "conditions": "额定电流",
+          "locator": "p.2"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "216 5×20 fast-acting high-breaking fuse",
+      "url": "https://www.littelfuse.com/assetdocs/littelfuse_fuse_216_datasheet.pdf?assetguid=69cb9c39-1497-4ecc-b09a-c0168520688e#page=2",
+      "manufacturer": "Littelfuse",
+      "revision": "216 datasheet GD.2022-06-16",
+      "locator": "p.2",
+      "scope": "电流、分断、压降及I²t"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料边界",
+      "reason": "确切内部填料剂型未公开；结构示意不作为型号实物图。"
+    }
+  ],
+  "preserved": "新增独立资料与原创教学图；不覆盖原数据、3D/图片、实验室、计算或目录ID。"
+}

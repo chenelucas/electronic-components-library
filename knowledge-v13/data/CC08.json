@@ -1,0 +1,254 @@
+{
+  "id": "CC08",
+  "question": "聚合物钽与二氧化锰钽的阴极和失效表现有什么不同？",
+  "lead": "阳极仍为多孔钽、介质Ta₂O₅，阴极改为导电聚合物，通常减小ESR并改变阴极反应与故障严重性；并不消除短路或热损坏。",
+  "confusion": "不要把“聚合物”看作无极性、绝无短路或无需电压降额；也不能将低ESR理解为浪涌电流不限。",
+  "applications": [
+    {
+      "title": "SoC/处理器电源",
+      "role": "低ESR和容量密度支撑负载瞬变"
+    },
+    {
+      "title": "低压DC/DC滤波",
+      "role": "降低指定频率纹波阻抗"
+    },
+    {
+      "title": "紧凑控制板",
+      "role": "节省高度和面积但关注额定温区、漏电"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/CC08-polymer-vs-mno2.svg",
+      "kind": "structure",
+      "title": "相同介质、不同阴极",
+      "caption": "两块局部孔壁结构采用共同的Ta和Ta₂O₅，分别由无机MnO₂与聚合物导电接触。故障风险说明为机制对照而非可靠性统计。",
+      "sourceRefs": [
+        "https://www.kyocera-avx.com/news/solid-tantalum-capacitors-mno2-vs-polymer-cathodes-for-optimal-performance-in-high-reliability-military-space-applications/",
+        "https://www.kyocera-avx.com/resources/high-reliability-solid-tantalum-capacitors/",
+        "https://industrial.panasonic.com/content/data/CP/PDF/POSCAP/S_POSCAP_TPE_E.pdf#page=4"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "正负两端，有极性",
+    "packages": "模压贴片多壳号；如D2E低高度系列",
+    "note": "正极标识及回流条件看具体型号。"
+  },
+  "principle": [
+    {
+      "title": "材料变化",
+      "body": "聚合物进入多孔钽及氧化物界面取代MnO₂阴极，不更换Ta₂O₅介质。"
+    },
+    {
+      "title": "ESR与电流",
+      "body": "阴极高导电性使低ESR设计成为可能；额定纹波、源阻抗和安装散热仍有边界。"
+    },
+    {
+      "title": "失效差异",
+      "body": "减少MnO₂氧化性反应，但短路后持续供能仍可能过热；聚合物也受环境湿度、氧化或温度影响。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "ESR",
+      "name": "等效串联电阻",
+      "unit": "mΩ",
+      "meaning": "频域损耗和端口阻抗",
+      "conditions": "规定频率及温度",
+      "factors": "聚合物接触与结构",
+      "reading": "实际频谱和曲线，重视最大值",
+      "pitfall": "不是永远不发热"
+    },
+    {
+      "symbol": "VR",
+      "name": "额定电压",
+      "unit": "V",
+      "meaning": "Ta₂O₅绝缘边界",
+      "conditions": "规定温度和极性",
+      "factors": "膜厚、缺陷、界面",
+      "reading": "依据系列电压降额与浪涌条件",
+      "pitfall": "不沿用MnO₂类别的固定降额值"
+    },
+    {
+      "symbol": "Leakage",
+      "name": "漏电",
+      "unit": "µA",
+      "meaning": "稳态待机电流的一部分",
+      "conditions": "规定施压时间及温度",
+      "factors": "介质、加工及温度",
+      "reading": "核对最大保证及待机预算",
+      "pitfall": "聚合物低ESR不表示低漏电"
+    },
+    {
+      "symbol": "Irms",
+      "name": "允许纹波",
+      "unit": "Arms",
+      "meaning": "指定频率下持续热负荷限值",
+      "conditions": "频率和温度（或温升）按型号",
+      "factors": "ESR、尺寸与热路径",
+      "reading": "读型号表温度、频率及修正",
+      "pitfall": "不等于短路冲击能力"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "频率及温度",
+      "reading": "参考同型号原厂曲线工具的阻抗和ESR，选择具体温度条件。",
+      "limit": "其他聚合物部品曲线不能替换该型号。",
+      "source": "https://util01.industrial.panasonic.com/ww/utilities/ds/chr-vw/6TPE100MI",
+      "locator": "6TPE100MI characteristic viewer"
+    },
+    {
+      "title": "失效机制",
+      "reading": "原厂讨论MnO₂与polymer不同的阴极及过流后热风险。",
+      "limit": "不能据类别保证短路安全，持续供能仍危险。",
+      "source": "https://www.kyocera-avx.com/news/solid-tantalum-capacitors-mno2-vs-polymer-cathodes-for-optimal-performance-in-high-reliability-military-space-applications/",
+      "locator": "Cathode comparison"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "体系",
+      "典型ESR侧重",
+      "注意"
+    ],
+    "rows": [
+      [
+        "MnO₂钽",
+        "通常较高",
+        "氧化性故障和浪涌"
+      ],
+      [
+        "聚合物钽",
+        "可更低",
+        "漏电、环境、热和电压"
+      ],
+      [
+        "聚合物铝",
+        "同类低ESR思路",
+        "Al氧化物、不同额定结构"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "短路",
+      "location": "Ta₂O₅缺陷",
+      "cause": "过压、反向或浪涌"
+    },
+    {
+      "phenomenon": "ESR漂移",
+      "location": "聚合物阴极",
+      "cause": "湿度、氧化、温度及界面变化"
+    },
+    {
+      "phenomenon": "局部过热",
+      "location": "焊端、聚合物",
+      "cause": "纹波超限或短路后持续供电"
+    }
+  ],
+  "models": [
+    {
+      "part": "6TPE100MI",
+      "manufacturer": "Panasonic",
+      "package": "D2E，7.3×4.3×1.8 mm",
+      "revision": "TPE 原厂在线型号与系列表",
+      "source": "https://industrial.panasonic.com/tw/products/pt/poscap/models/6TPE100MI",
+      "locator": "6TPE100MI 型号页；TPE p.4",
+      "specs": [
+        {
+          "symbol": "C",
+          "value": "100 µF ±20%",
+          "kind": "型号规格",
+          "conditions": "原厂条件",
+          "locator": "产品页"
+        },
+        {
+          "symbol": "VR",
+          "value": "6.3 V",
+          "kind": "额定",
+          "conditions": "规定温度和极性",
+          "locator": "产品页"
+        },
+        {
+          "symbol": "ESR",
+          "value": "18 mΩ",
+          "kind": "最大",
+          "conditions": "100 kHz",
+          "locator": "TPE 表"
+        },
+        {
+          "symbol": "Irms",
+          "value": "2800 mArms",
+          "kind": "额定",
+          "conditions": "45°C，100 kHz",
+          "locator": "型号页/TPE 表"
+        },
+        {
+          "symbol": "Leakage",
+          "value": "63 µA",
+          "kind": "最大",
+          "conditions": "指定测量条件",
+          "locator": "TPE 表"
+        },
+        {
+          "symbol": "Endurance",
+          "value": "2000 h",
+          "kind": "耐久规格",
+          "conditions": "105°C 系列条件",
+          "locator": "型号页"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "6TPE100MI",
+      "url": "https://industrial.panasonic.com/tw/products/pt/poscap/models/6TPE100MI",
+      "manufacturer": "Panasonic",
+      "revision": "在线",
+      "locator": "产品规格",
+      "scope": "型号及封装"
+    },
+    {
+      "title": "POSCAP TPE datasheet",
+      "url": "https://industrial.panasonic.com/content/data/CP/PDF/POSCAP/S_POSCAP_TPE_E.pdf#page=4",
+      "manufacturer": "Panasonic",
+      "revision": "原厂TPE版",
+      "locator": "p.4",
+      "scope": "电气特性及额定"
+    },
+    {
+      "title": "Cap characteristic viewer",
+      "url": "https://util01.industrial.panasonic.com/ww/utilities/ds/chr-vw/6TPE100MI",
+      "manufacturer": "Panasonic",
+      "revision": "在线",
+      "locator": "型号选择",
+      "scope": "频温特性"
+    },
+    {
+      "title": "MnO₂ vs Polymer Cathodes",
+      "url": "https://www.kyocera-avx.com/news/solid-tantalum-capacitors-mno2-vs-polymer-cathodes-for-optimal-performance-in-high-reliability-military-space-applications/",
+      "manufacturer": "KYOCERA AVX",
+      "revision": "2019",
+      "locator": "技术文章",
+      "scope": "阴极与故障对照"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "失效表现概率",
+      "reason": "未获得具体型号环境寿命/短路统计；仅解释材料机制，无定量失效率。"
+    }
+  ],
+  "preserved": "现有 cap-parts.mjs 聚合物钽波形与原储能/浪涌/阻抗说明；cap-drawing.mjs 原交互局部剖面及原 cap-math.mjs transient surge ripple z；保留已有 GLB、照片/剖面、GIF、计算与实验入口，不改源码。"
+}

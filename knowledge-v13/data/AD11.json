@@ -1,0 +1,225 @@
+{
+  "id": "AD11",
+  "question": "并联基准的REF与阴极K怎样共同维持电压？",
+  "lead": "并联基准不是串联供电器。外部供电经电阻到阴极节点，内部把REF和目标比较，调节从K到A的吸收电流，实现节点稳压。",
+  "confusion": "普通齐纳靠结击穿；TL431类靠内部参考、误差放大与分流输出，可调但需足够阴极电流且有稳定区要求。",
+  "applications": [
+    {
+      "title": "反激副边反馈",
+      "role": "调光耦LED电流"
+    },
+    {
+      "title": "精密钳位",
+      "role": "控制节点电压"
+    },
+    {
+      "title": "电源阈值监测",
+      "role": "形成可调参考节点"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/AD11-structure.svg",
+      "kind": "structure",
+      "title": "并联基准的REF与阴极K怎样共同维持电压？",
+      "caption": "实际橙色分流方向 K→A，REF是高阻检测输入，外部R为必要限流。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/tl431.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/AD11-characteristic.svg",
+      "kind": "characteristic",
+      "title": "并联基准分流的反馈方向",
+      "caption": "REF偏高时增加K→A分流，限流电阻上压降增大；REF偏低时减小分流。阴极电流不足则无法维持节点。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/tl431.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "K阴极为吸流端，A阳极为参考地，REF为反馈检测端；具体排列查型号(TL432可能不同)。",
+    "packages": "SOT-23-3(DBZ)",
+    "note": "外部需限流；REF接K可得到近内部基准电压，分压可提高VKA。"
+  },
+  "principle": [
+    {
+      "title": "外部限流",
+      "body": "VIN经R串到K，电流在负载支路与基准分流支路分配。"
+    },
+    {
+      "title": "反馈检测",
+      "body": "REF读取K侧分压；与内部参考比较。"
+    },
+    {
+      "title": "分流调节",
+      "body": "REF偏高使内部K→A吸流增加，从而使R上压降增大、K节点下降；反之亦然。"
+    },
+    {
+      "title": "稳定边界",
+      "body": "阴极电流不足、VKA超限或阴极电容进入不稳定区时不能保证稳压。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VREF",
+      "name": "参考电压",
+      "unit": "V",
+      "meaning": "REF与A间目标",
+      "conditions": "IKA、VKA、TA",
+      "factors": "内部修调",
+      "reading": "看等级与温度",
+      "pitfall": "不是K固定值"
+    },
+    {
+      "symbol": "IKA(min/max)",
+      "name": "阴极调节电流",
+      "unit": "mA",
+      "meaning": "要求的分流电流区间",
+      "conditions": "VKA、TA",
+      "factors": "内部输出级",
+      "reading": "核最小调节/最大耗散",
+      "pitfall": "不能只看负载电流"
+    },
+    {
+      "symbol": "VKA",
+      "name": "阴阳极工作电压",
+      "unit": "V",
+      "meaning": "并联节点可调范围",
+      "conditions": "外部反馈与电流",
+      "factors": "晶体管耐压",
+      "reading": "查推荐与绝对极限",
+      "pitfall": "非低压LDO压差"
+    },
+    {
+      "symbol": "IREF",
+      "name": "REF输入电流",
+      "unit": "µA",
+      "meaning": "流入检测端的偏流",
+      "conditions": "温度、VKA、IKA",
+      "factors": "输入级",
+      "reading": "反馈分压误差有影响",
+      "pitfall": "非0"
+    },
+    {
+      "symbol": "ZKA / CL",
+      "name": "动态阻抗/稳定性",
+      "unit": "Ω/F",
+      "meaning": "小信号扰动及容性负载稳定边界",
+      "conditions": "频率、IKA、VKA",
+      "factors": "内部环路",
+      "reading": "看原厂稳定区图",
+      "pitfall": "有电容不一定稳定"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "阴极电流与参考",
+      "reading": "电气表把VREF、IREF、IKA与工况绑定。",
+      "limit": "不能把典型最小调节电流作为全温保证。",
+      "source": "https://www.ti.com/lit/ds/symlink/tl431.pdf",
+      "locator": "§6 Electrical Characteristics"
+    },
+    {
+      "title": "容性负载稳定边界",
+      "reading": "查对应VKA和IKA的稳定区及CL定义。",
+      "limit": "不要套其它431厂牌或变种图。",
+      "source": "https://www.ti.com/lit/ds/symlink/tl431.pdf",
+      "locator": "Typical characteristics / stability boundary"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "TL431类",
+        "误差放大+分流",
+        "可调K节点",
+        "最小IKA/稳定性"
+      ],
+      [
+        "普通齐纳",
+        "结击穿",
+        "固定标称",
+        "动态阻抗/温飘"
+      ],
+      [
+        "串联参考",
+        "供电→OUT",
+        "输出源电流",
+        "输入余量和输出能力"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "节点拉不住",
+      "location": "K-A分流",
+      "cause": "阴极电流不足或负载夺电流"
+    },
+    {
+      "phenomenon": "反馈振荡",
+      "location": "K端电容/内部环路",
+      "cause": "进入原厂规定不稳定区"
+    },
+    {
+      "phenomenon": "输出过高",
+      "location": "REF/电阻网络",
+      "cause": "反馈断开或接错"
+    }
+  ],
+  "models": [
+    {
+      "part": "TL431BIDBZR",
+      "manufacturer": "Texas Instruments",
+      "package": "SOT-23-3(DBZ)",
+      "revision": "Rev.S",
+      "source": "https://www.ti.com/lit/ds/symlink/tl431.pdf",
+      "locator": "原厂规格书及订购附录",
+      "specs": [
+        {
+          "symbol": "VREF",
+          "value": "2.495 V",
+          "kind": "典型标称",
+          "conditions": "TL431系列标准参考点",
+          "locator": "§6.12 TL431BI，指定IKA/VKA"
+        },
+        {
+          "symbol": "Adjustable VKA",
+          "value": "VREF至36 V",
+          "kind": "范围",
+          "conditions": "具体电流/耗散约束",
+          "locator": "p1 Features"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "TL431BIDBZR规格书",
+      "url": "https://www.ti.com/lit/ds/symlink/tl431.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.S",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理与实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

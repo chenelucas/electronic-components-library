@@ -1,0 +1,264 @@
+{
+  "id": "EX37",
+  "question": "浪涌 NTC 冷态、热态和快速重启时的限流差异来自哪里？",
+  "lead": "冷态 NTC 电阻较高抑制首次浪涌；持续电流自热使其电阻下降以减少损耗。断电后冷却有时间常数，立刻重启可能还处于低阻态，限流减弱。",
+  "confusion": "浪涌型NTC与测温小信号NTC共享负温度系数但目标与热容量不同；它不是熔断器、也不等于每次启动都回到 R25。",
+  "applications": [
+    {
+      "title": "输入整流",
+      "role": "启动电容充电限流"
+    },
+    {
+      "title": "辅源启动",
+      "role": "抑制瞬态峰值"
+    },
+    {
+      "title": "频繁重启",
+      "role": "需核实热历史限制"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX37-ntc-start-states.svg",
+      "kind": "principle",
+      "title": "冷启动、热稳态、热重启三态",
+      "caption": "颜色仅表示温度状态，未模拟电流或温度。热态R与冷却时间按环境和具体料号。",
+      "sourceRefs": [
+        "https://www.tdk-electronics.tdk.com/inf/50/db/icl_16/S237.pdf",
+        "https://www.tdk-electronics.tdk.com/en/373562/tech-library/articles/applications-cases/applications-cases/always-on-the-safe-side/761864"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "principle"
+      ]
+    },
+    {
+      "path": "assets/knowledge-v13/EX37-ntc-cooling.svg",
+      "kind": "characteristic",
+      "title": "热状态与冷却恢复定性",
+      "caption": "左冷启、持续自热阻值下降；切断后缓慢回升，短间隔重启时仍低。无时间或电阻数值。",
+      "sourceRefs": [
+        "https://www.tdk-electronics.tdk.com/inf/50/db/icl_16/S237.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两端无极性，引线型圆片。",
+    "packages": "浪涌限流 NTC 圆片；不同热容量。",
+    "note": "S237 订货号说明 R25、额定最大电流、允许充电电容与冷却热常数。"
+  },
+  "principle": [
+    {
+      "title": "冷态限流",
+      "body": "半导体氧化物在低温时载流子较少、阻值较高，初次启动产生较大压降。"
+    },
+    {
+      "title": "热稳态",
+      "body": "通电自热提高温度，阻值降低，因此持续损耗与冷态阻值不同。"
+    },
+    {
+      "title": "热重启",
+      "body": "断电后热容量释放缓慢；短间隔尚未恢复到冷态，限流能力变弱。额定电流与冷却条件、浪涌能量限制互相独立。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "R25",
+      "name": "25℃冷阻",
+      "unit": "Ω",
+      "meaning": "初始冷态阻值",
+      "conditions": "25℃低自热",
+      "factors": "材料和容差",
+      "reading": "按型号表",
+      "pitfall": "不能表示热状态"
+    },
+    {
+      "symbol": "Imax",
+      "name": "最大连续电流",
+      "unit": "A",
+      "meaning": "持续通流额定",
+      "conditions": "原厂温区和安装",
+      "factors": "热平衡",
+      "reading": "S237 p.4 0–25℃列",
+      "pitfall": "高环境温度另降额"
+    },
+    {
+      "symbol": "Rmin",
+      "name": "最小热态电阻",
+      "unit": "Ω",
+      "meaning": "指定最大持续电流下的热态参考值",
+      "conditions": "Imax/25℃",
+      "factors": "自热和热损失",
+      "reading": "p.4按料号",
+      "pitfall": "不是每个负载的热阻"
+    },
+    {
+      "symbol": "Ctest",
+      "name": "允许测试电容",
+      "unit": "µF",
+      "meaning": "规定电网条件的浪涌额定数据",
+      "conditions": "230/110VAC对应条件",
+      "factors": "热容量与初始温度",
+      "reading": "p.4区分电压",
+      "pitfall": "不是任意带电电容或热重启保证"
+    },
+    {
+      "symbol": "τth",
+      "name": "冷却时间常数",
+      "unit": "s",
+      "meaning": "指定环境下温度衰减的时间尺度",
+      "conditions": "静止空气原厂条件",
+      "factors": "尺寸、热容量、通风",
+      "reading": "S237≈90s典型",
+      "pitfall": "一个时间常数不等于完全冷却"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "热态与冷态",
+      "reading": "S237 p.4 区分R25和 Imax、25℃下Rmin，p.2给冷却时间常数约值。",
+      "limit": "不同电流、温度、通风条件下实际状态不同。",
+      "source": "https://www.tdk-electronics.tdk.com/inf/50/db/icl_16/S237.pdf",
+      "locator": "p.2,4"
+    },
+    {
+      "title": "冷却与重启",
+      "reading": "NTC 限流的冷态高阻/热态低阻机制；重复启动取决于热历史。",
+      "limit": "不能使用单次浪涌表代替热重启保证。",
+      "source": "https://www.tdk-electronics.tdk.com/en/373562/tech-library/articles/applications-cases/applications-cases/always-on-the-safe-side/761864",
+      "locator": "原厂技术说明"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "浪涌NTC",
+      "固定限流电阻",
+      "陶瓷PTC"
+    ],
+    "rows": [
+      [
+        "温阻",
+        "热后低阻",
+        "近恒阻",
+        "转变区高阻"
+      ],
+      [
+        "优点",
+        "冷启限流、热态损耗低",
+        "限流可预测",
+        "自热后限制电流"
+      ],
+      [
+        "限制",
+        "热重启低阻",
+        "持续损耗",
+        "带载热平衡"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "热重启浪涌",
+      "location": "NTC本体",
+      "cause": "初始温度高、阻值低"
+    },
+    {
+      "phenomenon": "开裂",
+      "location": "圆片",
+      "cause": "过冲或温度冲击"
+    },
+    {
+      "phenomenon": "持续损耗偏高",
+      "location": "本体/引脚",
+      "cause": "超持续电流或安装散热变化"
+    }
+  ],
+  "models": [
+    {
+      "part": "B57237S0509M000",
+      "manufacturer": "TDK",
+      "package": "S237 圆片引线",
+      "revision": "2026-05-19 版b",
+      "source": "https://www.tdk-electronics.tdk.com/inf/50/db/icl_16/S237.pdf",
+      "locator": "p.2,4",
+      "specs": [
+        {
+          "symbol": "R25",
+          "value": "5 Ω",
+          "kind": "额定",
+          "conditions": "25℃",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "容差",
+          "value": "±20%",
+          "kind": "保证范围",
+          "conditions": "S237",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "Imax",
+          "value": "5 A",
+          "kind": "额定",
+          "conditions": "0–25℃",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "Rmin",
+          "value": "0.125 Ω",
+          "kind": "规定条件",
+          "conditions": "Imax,25℃",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "Ctest",
+          "value": "700 µF / 2800 µF",
+          "kind": "规定条件",
+          "conditions": "230VAC /110VAC",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "τth",
+          "value": "约90s",
+          "kind": "典型近似",
+          "conditions": "空气冷却",
+          "locator": "p.2"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "S237 浪涌NTC",
+      "url": "https://www.tdk-electronics.tdk.com/inf/50/db/icl_16/S237.pdf",
+      "manufacturer": "TDK",
+      "revision": "2026-05-19 b",
+      "locator": "p.2–4",
+      "scope": "准确料号、冷热态、连续电流及允许电容。"
+    },
+    {
+      "title": "TDK 浪涌原理说明",
+      "url": "https://www.tdk-electronics.tdk.com/en/373562/tech-library/articles/applications-cases/applications-cases/always-on-the-safe-side/761864",
+      "manufacturer": "TDK",
+      "revision": "2016",
+      "locator": "NTC与PTC说明",
+      "scope": "冷热机制区别。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "真实热重启曲线",
+      "reason": "未公开所选装机冷却时间与阻值全曲线；定性图不用于设计计算。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 S237原页面与冷/热态原工具；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 ntc；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

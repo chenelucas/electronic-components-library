@@ -146,3 +146,14 @@ export async function devicePage(d,h){
  const related=f.section('pk-related','关联器件',[...new Set([...list(pk.related),...list(d.related)])].map(h.entry).filter(Boolean).join('')||f.empty('暂无关联条目。'));
  return title+appearance+structure+working+parameters+characteristics+strengths+failures+comparisons+models+related;
 }
+
+// Independent package route; classification entries are not additional device IDs.
+export function packagePage(id,db,h,supplement){
+ const f=factory(h),p=list(db?.packages).find(x=>x.id===id);
+ if(!p)return f.section('package-missing','未找到封装',f.empty('封装编号无效。'));
+ const related=Object.entries(db.byDevice||{}).filter(([did,ids])=>list(ids).includes(id)&&did!==db.allOn).map(([did])=>h.entry(did)).filter(Boolean);
+ const extra=list(supplement?.packages||supplement).find(q=>q.id===id),newFigures=list(extra?.figures).filter(a=>typeof a.path==='string'&&/^assets\/[A-Za-z0-9_./%-]+$/.test(a.path)&&!a.path.includes('..'));
+ const images=newFigures.map(a=>'<figure class="k13-figure"><div class="k13-image"><img loading="lazy" src="./'+f.E(a.path)+'" alt="'+f.E(a.title)+'"></div><figcaption><strong>'+f.E(a.title)+'</strong> '+f.E(a.dataType)+f.para(a.caption)+'<button data-k13-image="'+f.E(a.path)+'" data-k13-title="'+f.E(a.title)+'" class="k13-enlarge">放大查看</button></figcaption></figure>').join('');
+ return '<article class="k13-page k13-package-item"><section class="panel" id="pkg-'+f.E(id)+'"><div class="k13-eyebrow">功率半导体 / 功率封装 · 独立索引（不计器件 ID）</div><h1>'+f.E(p.name)+'</h1>'+f.para(p.formal)+'<div class="k13-two"><div>'+f.dl(keysForPack.map(([k,v])=>[k,p[v]]))+'</div><div>'+(images||illustration(p))+'</div></div>'+f.para(extra?.lead||extra?.notes)+f.dl([['补充热路径',extra?.thermal||'见以上热路径'],['补充裸露金属电位',extra?.metal||'见型号资料'],['补充驱动回路',extra?.driver||'见典型图'],['装配与替代边界',extra?.boundary||'按原厂尺寸、引脚和热路逐项核对']])+'</section>'+f.section('pkg-difference','同类封装区别',Array.isArray(extra?.comparison)&&extra.comparison.length?f.bullets(extra.comparison,'')+f.table(['封装','主要散热面','驱动回流','裸露金属电位'],list(db.packages).map(z=>[z.name,z.heat,z.driver,z.metal])):extra?.comparison?.headers?f.table(extra.comparison.headers,extra.comparison.rows):f.table(['封装','主要散热面','驱动回流','裸露金属电位'],list(db.packages).map(z=>[z.name,z.heat,z.driver,z.metal])))+f.section('pkg-references','原厂资料与封装边界',f.refs([...list(p.references),...list(extra?.references)])+f.bullets([...list(db.gaps),...list(extra?.gaps).map(g=>g.reason||g)],'暂无补充缺口'))+f.section('pkg-related','关联器件及散热材料',related.join('')+'<h3>基板与导热界面</h3>'+list(db.relatedMaterials).map(h.entry).join('')+'<h3>全部11类</h3><div class="k13-package-links">'+list(db.packages).map(z=>'<a href="#package-'+f.E(z.id)+'">'+f.E(z.name)+'</a>').join('')+'</div><p class="caption muted">旧压接式 IGBT 模块入口仍保留：'+h.entry(db.allOn)+'</p>')+'</article>';
+}
+

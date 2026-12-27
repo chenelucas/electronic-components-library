@@ -1,0 +1,218 @@
+{
+  "id": "RE08",
+  "question": "水泥封装内部可能是什么电阻体，为什么不能由外壳断言无感？",
+  "lead": "陶瓷壳与绝缘填料封装阻体用于散热和机械保护，内部可为线绕芯或电阻膜芯；无感必须依据具体系列的芯体及绕制，不能由白色外壳判定。",
+  "confusion": "水泥是外壳/填料维度，线绕与膜式是芯体维度；相同外壳下可装普通或低感绕制。",
+  "applications": [
+    {
+      "title": "预充",
+      "role": "较大短时耗散的电源支路"
+    },
+    {
+      "title": "泄放",
+      "role": "母线能量耗散"
+    },
+    {
+      "title": "辅助负载",
+      "role": "连续功率按壳温降额"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/RE08-cement-cores.svg",
+      "kind": "structure",
+      "title": "相同陶瓷壳，两种芯体",
+      "caption": "左侧面对完整电阻丝缠绕，右侧为连续电阻膜切槽示意；外观相似，非真实厂商剖面。",
+      "sourceRefs": [
+        "https://yageogroup.com/content/datasheet/asset/file/yageo-sqp_nsp_datasheet"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两个功率端，无极性。",
+    "packages": "方形陶瓷壳轴向/立式等。",
+    "note": "SQP 普通、NSP 低感；具体芯体查阻值段和订货的 W/M/B。"
+  },
+  "principle": [
+    {
+      "title": "外壳",
+      "body": "陶瓷/填料耐热绝缘并限制机械冲击；不能判断内部电阻材料。"
+    },
+    {
+      "title": "内芯",
+      "body": "低阻/高阻段可能分别线绕与膜式；同一外壳的寄生受绕法和端头影响。"
+    },
+    {
+      "title": "热扩散",
+      "body": "发热芯经填料传外壳再散热，内部热点可在壳温变化前出现；额定依环境也依安装。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Core",
+      "name": "芯体类型",
+      "unit": "—",
+      "meaning": "线绕、膜式或厂家明确替代",
+      "conditions": "阻值段及订货",
+      "factors": "功率档、材料",
+      "reading": "p.5 逐行查范围",
+      "pitfall": "白壳不等同无感"
+    },
+    {
+      "symbol": "P",
+      "name": "连续功率",
+      "unit": "W",
+      "meaning": "热平衡额定",
+      "conditions": "SQP500 40℃",
+      "factors": "壳体、安装、气流",
+      "reading": "选该型号曲线",
+      "pitfall": "不同尺寸参考温度不同"
+    },
+    {
+      "symbol": "L",
+      "name": "寄生电感",
+      "unit": "nH/μH",
+      "meaning": "瞬态磁链",
+      "conditions": "实际端端工况",
+      "factors": "芯体绕向",
+      "reading": "NSP 是低感标识，仍需型号数据",
+      "pitfall": "不是零感"
+    },
+    {
+      "symbol": "Umax",
+      "name": "连续端压",
+      "unit": "V",
+      "meaning": "绝缘/膜场强上限",
+      "conditions": "受功率和电压档约束",
+      "factors": "内部涂层和外部距离",
+      "reading": "p.5 SQP500",
+      "pitfall": "不能用外壳耐压代替"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "按阻值段选芯体",
+      "reading": "SQP500 线绕范围0.015～130Ω，膜式150Ω～1MΩ；B 可由原厂配置。",
+      "limit": "22Ω位于标准线绕范围，所选具体 B 订货最终由供应商确认。",
+      "source": "https://yageogroup.com/content/datasheet/asset/file/yageo-sqp_nsp_datasheet",
+      "locator": "p.2,5"
+    },
+    {
+      "title": "温度降额",
+      "reading": "SQP300–10A 对应40℃起额定条件，不可直接套 SQP100/200。",
+      "limit": "图终点不等于所有安装情况下可承受温度。",
+      "source": "https://yageogroup.com/content/datasheet/asset/file/yageo-sqp_nsp_datasheet",
+      "locator": "p.4 Temperature curve"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "SQP线绕",
+      "SQP膜式",
+      "NSP低感"
+    ],
+    "rows": [
+      [
+        "芯体",
+        "绕丝",
+        "阻膜",
+        "低感结构"
+      ],
+      [
+        "壳",
+        "陶瓷填充",
+        "同类陶瓷填充",
+        "同类"
+      ],
+      [
+        "限制",
+        "可能显著 L",
+        "膜脉冲与槽热点",
+        "低感仍有寄生"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "局部裂纹",
+      "location": "填料/壳体",
+      "cause": "热循环与应力"
+    },
+    {
+      "phenomenon": "阻体开路",
+      "location": "内芯",
+      "cause": "负荷过热"
+    },
+    {
+      "phenomenon": "附近元件温升",
+      "location": "壳表面",
+      "cause": "热扩散及布置"
+    }
+  ],
+  "models": [
+    {
+      "part": "SQP500JB-22R",
+      "manufacturer": "YAGEO",
+      "package": "5W轴向陶瓷壳",
+      "revision": "2026-04-10 V.5",
+      "source": "https://yageogroup.com/content/datasheet/asset/file/yageo-sqp_nsp_datasheet",
+      "locator": "p.2,5",
+      "specs": [
+        {
+          "symbol": "R",
+          "value": "22 Ω",
+          "kind": "订货示例",
+          "conditions": "B bulk",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "容差",
+          "value": "±5%",
+          "kind": "档位",
+          "conditions": "J",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "P40",
+          "value": "5 W",
+          "kind": "额定",
+          "conditions": "40℃",
+          "locator": "p.5"
+        },
+        {
+          "symbol": "Umax",
+          "value": "350 V",
+          "kind": "最大",
+          "conditions": "SQP500，另受功率限制",
+          "locator": "p.5"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "SQP/NSP 水泥电阻",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/yageo-sqp_nsp_datasheet",
+      "manufacturer": "YAGEO",
+      "revision": "2026-04-10 V.5",
+      "locator": "p.2–5",
+      "scope": "线绕/膜芯范围及热降额。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "具体芯体",
+      "reason": "B 订货允许多种工艺，若需锁定线绕/金属氧化物应确认 W/M 选项。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 SQP/NSP 水泥壳分解示意；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 heat/pulse/dc；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

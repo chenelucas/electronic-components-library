@@ -1,0 +1,218 @@
+{
+  "id": "MM04",
+  "question": "SRAM为何不用刷新，却在掉电后丢失？",
+  "lead": "典型静态RAM位单元由两级互相反馈的反相器组成二稳态；只要供电高于保持条件，两种状态可稳定保持，不须周期刷新。存取晶体管在字线选通时连接位线。",
+  "confusion": "静态不等于非易失；备用保持电压与正常访问电压不同。ECC SRAM可纠正某些软错误，但不是Flash。",
+  "applications": [
+    {
+      "title": "控制算法",
+      "role": "运行时状态及采样缓存"
+    },
+    {
+      "title": "实时通信",
+      "role": "网络或采样环形队列"
+    },
+    {
+      "title": "FPGA",
+      "role": "外扩工作缓冲或内部块RAM对照"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/MM04-main.svg",
+      "kind": "structure",
+      "title": "6T SRAM：交叉耦合二稳态",
+      "caption": "反相器为CMOS二晶体管功能块；加两访问管即典型6T单元；真实ECC产品还有冗余与校验逻辑。",
+      "sourceRefs": [
+        "https://www.issi.com/WW/pdf/61-64WV5128EDBLL.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "异步并行A[n]、DQ[n]、CE、OE、WE、电源；同步/串行SRAM的IO不同。",
+    "packages": "TSOP、BGA、SOIC等",
+    "note": "输入时序、I/O方向和高阻时刻决定多芯片总线能否无冲突切换。"
+  },
+  "principle": [
+    {
+      "title": "二稳态保持",
+      "body": "反相器输出相互作为输入，Q与反Q维持相反状态，理想时无需刷新，但电源中断会失去状态。"
+    },
+    {
+      "title": "读取",
+      "body": "预充位线后使字线有效；感测放大器比较两位线差值，锁存原状态。"
+    },
+    {
+      "title": "写入",
+      "body": "写驱动强制两位线为相反电平，在WL选通时翻转二稳态；驱动释放后保持新值。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "tAA",
+      "name": "地址访问时间",
+      "unit": "ns",
+      "meaning": "地址有效到数据有效的最长时间",
+      "conditions": "指定速度等级、负载、VCC",
+      "factors": "译码、位线长度",
+      "reading": "同时满足CE/OE建立时序",
+      "pitfall": "所有访问只看tAA"
+    },
+    {
+      "symbol": "tWC",
+      "name": "写周期时间",
+      "unit": "ns",
+      "meaning": "完成一次写总线所需最短周期",
+      "conditions": "WE/CE控制方式",
+      "factors": "单元翻转、数据setup/hold",
+      "reading": "分开地址、数据最短要求",
+      "pitfall": "写周期与EEPROM ms级机制相同"
+    },
+    {
+      "symbol": "VDD",
+      "name": "访问/保持电压",
+      "unit": "V",
+      "meaning": "正常访问与备用保持供电要求",
+      "conditions": "电压等级和待机模式",
+      "factors": "器件工艺、温度",
+      "reading": "查独立retention表",
+      "pitfall": "达到保持电压即可正常读写"
+    },
+    {
+      "symbol": "ISB",
+      "name": "待机电流",
+      "unit": "µA/mA",
+      "meaning": "CE无效时消耗电流",
+      "conditions": "输入电平、温度",
+      "factors": "漏电及内部ECC逻辑",
+      "reading": "典型与最大分开",
+      "pitfall": "静态等于0电流"
+    },
+    {
+      "symbol": "Soft error",
+      "name": "软错误",
+      "unit": "rate",
+      "meaning": "非永久位翻转风险",
+      "conditions": "粒子环境、ECC模式",
+      "factors": "单元噪声容限",
+      "reading": "核对ECC粒度和输出指示",
+      "pitfall": "有ECC就完全不会丢数据"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "异步读/写时序",
+      "reading": "读数据有效由地址、CE、OE中最晚条件决定；写数据必须满足WE/CE控制的建立和保持。",
+      "limit": "时序速度等级不能从典型波形目测。",
+      "source": "https://www.issi.com/WW/pdf/61-64WV5128EDBLL.pdf",
+      "locator": "Read Cycle / Write Cycle, p.5–10"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "存储",
+      "刷新",
+      "掉电",
+      "写入"
+    ],
+    "rows": [
+      [
+        "SRAM",
+        "无需",
+        "丢失",
+        "直接"
+      ],
+      [
+        "DRAM",
+        "需要",
+        "丢失",
+        "行访问"
+      ],
+      [
+        "EEPROM",
+        "无需",
+        "保持",
+        "内部擦写"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "总线电流异常",
+      "location": "DQ方向",
+      "cause": "OE切换与主机写驱动重叠"
+    },
+    {
+      "phenomenon": "低压复位后内容变化",
+      "location": "保持供电",
+      "cause": "跌到保持条件以下"
+    },
+    {
+      "phenomenon": "高温偶发错字",
+      "location": "存取时序/软错误",
+      "cause": "时序裕量或ECC范围不足"
+    }
+  ],
+  "models": [
+    {
+      "part": "IS61WV5128EDBLL-10TLI",
+      "manufacturer": "ISSI",
+      "package": "TSOP-II",
+      "revision": "原厂PDF（Ordering Information）",
+      "source": "https://www.issi.com/WW/pdf/61-64WV5128EDBLL.pdf",
+      "locator": "p.1,3,11",
+      "specs": [
+        {
+          "symbol": "Organization",
+          "value": "512K×8",
+          "kind": "原厂组织",
+          "conditions": "单芯片",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "VDD",
+          "value": "2.4–3.6 V",
+          "kind": "规定工作范围",
+          "conditions": "10ns等级",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "Speed grade",
+          "value": "10 ns",
+          "kind": "原厂订货等级",
+          "conditions": "10TLI",
+          "locator": "p.11"
+        },
+        {
+          "symbol": "ECC",
+          "value": "单字节1bit",
+          "kind": "原厂功能说明",
+          "conditions": "数据表ECC功能；具体错误类型限制另查",
+          "locator": "p.3"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "IS61/64WV5128EDBLL 数据手册",
+      "url": "https://www.issi.com/WW/pdf/61-64WV5128EDBLL.pdf",
+      "manufacturer": "ISSI",
+      "revision": "原厂PDF",
+      "locator": "p.1–11",
+      "scope": "读写时序、ECC与订货规格"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "芯片真实6T显微图",
+      "reason": "没有发现可合法复用的该型号微结构；图仅通用功能解释"
+    }
+  ],
+  "preserved": "沿用原 data/MM04.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

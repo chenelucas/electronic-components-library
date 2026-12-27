@@ -1,0 +1,207 @@
+{
+  "id": "MC01",
+  "question": "MCU 内核、存储、ADC、比较器和定时器怎样关联到引脚复用？",
+  "lead": "微控制器（Microcontroller Unit）把执行程序的CPU、片上非易失存储、RAM与片上外设组合在同一芯片。核心读写寄存器配置外设；硬件触发链可绕过CPU逐次软件干预。",
+  "confusion": "与MPU不同，MCU通常自带程序存储、面向实时I/O；同一引脚复用表中的ADC、GPIO、TIM并不表示任意功能可以同时接通。",
+  "applications": [
+    {
+      "title": "数字电源",
+      "role": "ADC采样与定时器PWM"
+    },
+    {
+      "title": "继电器/风扇控制",
+      "role": "GPIO与时序管理"
+    },
+    {
+      "title": "储能保护",
+      "role": "片上比较器触发定时器关断"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/MC01-main.svg",
+      "kind": "structure",
+      "title": "从引脚到数字控制外设",
+      "caption": "示意CPU配置寄存器与硬件事件链；模拟输入和数字复用各有开关条件。",
+      "sourceRefs": [
+        "https://www.st.com/resource/en/datasheet/stm32g431cb.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "VDD/VSS、VDDA/VSSA、RESET/时钟、GPIO与AF/模拟端；每型号的管脚支持表决定可用功能。",
+    "packages": "LQFP、QFN、BGA等。",
+    "note": "模拟模式不等于数字AF；同引脚路由、外设间内部连接应查手册。"
+  },
+  "principle": [
+    {
+      "title": "内核与存储",
+      "body": "Flash保持程序，SRAM保存运行数据。CPU经总线读取指令、外设寄存器；DMA在硬件事件下搬运数据。"
+    },
+    {
+      "title": "引脚复用",
+      "body": "GPIO配置为数字输入/输出、AF或模拟模式，AF映射定时器/UART等。ADC和比较器可共享物理端口，但联通关系须查具体MUX表。"
+    },
+    {
+      "title": "实时路径",
+      "body": "定时器可触发ADC，结果由DMA送入存储；比较器可硬件连接TIM break，使PWM保护不必等软件。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "fCPU",
+      "name": "内核时钟",
+      "unit": "MHz",
+      "meaning": "每秒核心时钟数",
+      "conditions": "电压/温度和Flash等待周期",
+      "factors": "PLL、总线分频",
+      "reading": "查时钟树与额定",
+      "pitfall": "不是指令吞吐保证"
+    },
+    {
+      "symbol": "Flash/SRAM",
+      "name": "程序/数据容量",
+      "unit": "KB",
+      "meaning": "非易失与易失存储",
+      "conditions": "型号容量后缀",
+      "factors": "片上存储分区/ECC",
+      "reading": "分别核对有效空间",
+      "pitfall": "RAM掉电不保持"
+    },
+    {
+      "symbol": "ADC RES/Fs",
+      "name": "ADC位数/采样率",
+      "unit": "bit/MSPS",
+      "meaning": "分辨率与转换吞吐",
+      "conditions": "ADC时钟、采样时间、源阻抗",
+      "factors": "参考电压/采样电容",
+      "reading": "读特定配置",
+      "pitfall": "不等于精度"
+    },
+    {
+      "symbol": "AF",
+      "name": "端口复用",
+      "unit": "—",
+      "meaning": "把GPIO pad连接到具体外设",
+      "conditions": "封装针脚/AF编号",
+      "factors": "寄存器、模拟开关",
+      "reading": "表格逐 pin 对照",
+      "pitfall": "不能选择不存在的AF"
+    },
+    {
+      "symbol": "TIM",
+      "name": "定时器资源",
+      "unit": "bit/通道",
+      "meaning": "计数比较、PWM捕获",
+      "conditions": "时钟、计数模式",
+      "factors": "硬件触发与break",
+      "reading": "查外设互连接口",
+      "pitfall": "高时钟不代表同数量高分辨率通道"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "ADC与比较器硬件连接",
+      "reading": "G431数据表把模拟资源、比较器可触发中断/定时器break分别描述；AF表给出允许的物理映射。",
+      "limit": "定性功能关系；未承诺实际故障关断延时。",
+      "source": "https://www.st.com/resource/en/datasheet/stm32g431cb.pdf",
+      "locator": "p.1–2、p.32、Pinouts/AF表"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "器件",
+      "主要资源",
+      "执行模式"
+    ],
+    "rows": [
+      [
+        "MCU",
+        "片内程序存储和外设",
+        "软件+专用外设"
+      ],
+      [
+        "DSP",
+        "乘加和数据通路",
+        "流处理与实时算法"
+      ],
+      [
+        "MPU",
+        "缓存与外部DDR",
+        "通用应用/OS"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "采样值异常",
+      "location": "ADC输入MUX",
+      "cause": "引脚模式或采样源阻抗不合要求"
+    },
+    {
+      "phenomenon": "PWM无输出",
+      "location": "GPIO AF与定时器",
+      "cause": "错误复用或break仍有效"
+    },
+    {
+      "phenomenon": "随机复位",
+      "location": "电源/时钟/看门狗",
+      "cause": "供电跌落、时钟异常或软件失步"
+    }
+  ],
+  "models": [
+    {
+      "part": "STM32G431CBT6",
+      "manufacturer": "STMicroelectronics",
+      "package": "LQFP48",
+      "revision": "DS12589 Rev.6",
+      "source": "https://www.st.com/resource/en/datasheet/stm32g431cb.pdf",
+      "locator": "p.1–2, p.32, Ordering information",
+      "specs": [
+        {
+          "symbol": "fCPU",
+          "value": "170 MHz",
+          "kind": "最大工作频率",
+          "conditions": "G431xB，规定供电时钟",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Flash/RAM",
+          "value": "128 KB /32 KB",
+          "kind": "配置",
+          "conditions": "xB型号",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "ADC",
+          "value": "2×12-bit",
+          "kind": "功能配置",
+          "conditions": "家族片上资源",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "STM32G431CB datasheet",
+      "url": "https://www.st.com/resource/en/datasheet/stm32g431cb.pdf",
+      "manufacturer": "ST",
+      "revision": "DS12589 Rev.6",
+      "locator": "Features, analog sections, AF table",
+      "scope": "片上功能、端口和配置"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "内部物理图",
+      "reason": "原厂未提供具体硅片微观连线；使用独立功能层级图。"
+    }
+  ],
+  "preserved": "沿用原 data/MC01.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

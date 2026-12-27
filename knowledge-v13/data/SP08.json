@@ -1,0 +1,280 @@
+{
+  "id": "SP08",
+  "question": "半导体放电管的折返导通与TVS钳位有什么区别？",
+  "lead": "两端半导体保护晶闸管超过触发电压VS时再生导通，端电压下降至较低VT并保持，外部电流低于IH才关断。",
+  "confusion": "TVS雪崩钳位的电压随电流增加；SIDACtor具有触发折返及维持条件，不能用TVS的VC判据。",
+  "applications": [
+    {
+      "title": "通信线",
+      "role": "浪涌折返保护"
+    },
+    {
+      "title": "工业信号接口",
+      "role": "大瞬态泄放"
+    },
+    {
+      "title": "电话/DSL",
+      "role": "线路过压防护"
+    }
+  ],
+  "principle": [
+    {
+      "title": "阻断",
+      "body": "正常电压不越VDRM，只有漏电。"
+    },
+    {
+      "title": "折返",
+      "body": "越过VS后内部再生进入低阻状态；电压下降并非输入浪涌消失。"
+    },
+    {
+      "title": "复位",
+      "body": "低于IH及恢复条件后重新阻断。电源可维持足够电流时可能保持导通。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/SP08-principle.svg",
+      "kind": "principle",
+      "title": "双向端口与晶闸管再生导通机理",
+      "caption": "功能层次示意：两个相反电流方向，不假定具体型号由两颗独立裸片组成。原厂规格决定开关和保持条件。",
+      "sourceRefs": [
+        "https://www.littelfuse.com/~/media/electronics/datasheets/sidactors/littelfuse_sidactor_do_214_datasheet.pdf.pdf#page=2"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "principle",
+        "structure"
+      ]
+    },
+    {
+      "path": "assets/knowledge-v13/SP08-snapback.svg",
+      "kind": "characteristic",
+      "title": "SIDACtor折返与TVS定性伏安对照",
+      "caption": "图仅正向半边；实际双向型号按厂家两极性额定。",
+      "sourceRefs": [
+        "https://www.littelfuse.com/~/media/electronics/datasheets/sidactors/littelfuse_sidactor_do_214_datasheet.pdf.pdf#page=2",
+        "https://www.littelfuse.com/products/overvoltage-protection/sidactor-protection-thyristors/connectivity-sidactor-protection-thyristors/pxxx0sxl/p2300sclrp-e"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两端T/R或A/B，指定双向型可对称",
+    "packages": "DO-214AA/SMB、通孔及多通道阵列",
+    "note": "不是三端门极晶闸管；核对单、双向及线路端。"
+  },
+  "parameters": [
+    {
+      "symbol": "VDRM",
+      "name": "重复断态电压",
+      "unit": "V",
+      "meaning": "仍保证阻断的电压范围",
+      "conditions": "规定IDRM与温度",
+      "factors": "结结构",
+      "reading": "应高于线路正常峰值",
+      "pitfall": "不等于VS。"
+    },
+    {
+      "symbol": "VS",
+      "name": "开关电压",
+      "unit": "V",
+      "meaning": "触发折返的峰值电压",
+      "conditions": "规定电流波形",
+      "factors": "速度、温度",
+      "reading": "原厂最大触发值",
+      "pitfall": "不是低阻导通端压。"
+    },
+    {
+      "symbol": "VT",
+      "name": "导通电压",
+      "unit": "V",
+      "meaning": "折返后指定主电流下端压",
+      "conditions": "IT、温度",
+      "factors": "晶闸管导通",
+      "reading": "查VT条件",
+      "pitfall": "不是TVS的VC。"
+    },
+    {
+      "symbol": "IH",
+      "name": "维持电流",
+      "unit": "mA",
+      "meaning": "维持锁定导通的最小电流边界",
+      "conditions": "温度与厂家定义",
+      "factors": "再生注入",
+      "reading": "低于IH方可能关断",
+      "pitfall": "不可由VS估计。"
+    },
+    {
+      "symbol": "IPP",
+      "name": "冲击峰流",
+      "unit": "A",
+      "meaning": "特定脉冲下浪涌能力",
+      "conditions": "8/20、10/1000等",
+      "factors": "热及结构",
+      "reading": "系列C与其他系列不同",
+      "pitfall": "不是持续通流。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "V-I折返",
+      "reading": "原厂图给VDRM、VS、VT及IH位置，导通后电压较低。",
+      "limit": "定性示意不能代替动态测试规格。",
+      "source": "https://www.littelfuse.com/~/media/electronics/datasheets/sidactors/littelfuse_sidactor_do_214_datasheet.pdf.pdf#page=2",
+      "locator": "p.3 V-I Characteristics"
+    },
+    {
+      "title": "温度影响",
+      "reading": "归一化VS与IH对温度曲线独立给出。",
+      "limit": "相对曲线非绝对保证。",
+      "source": "https://www.littelfuse.com/~/media/electronics/datasheets/sidactors/littelfuse_sidactor_do_214_datasheet.pdf.pdf#page=2",
+      "locator": "p.3"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "机制或结构",
+      "有利条件",
+      "使用限制"
+    ],
+    "rows": [
+      [
+        "SIDACtor",
+        "半导体再生折返",
+        "低导通压降",
+        "续流和IH"
+      ],
+      [
+        "TVS",
+        "结雪崩钳位",
+        "无需保持条件",
+        "箝位压随电流增加"
+      ],
+      [
+        "GDT",
+        "气体电离折返",
+        "较低电容和大浪涌",
+        "冲击击穿及续流"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "故障后长通",
+      "location": "晶闸管保持通路",
+      "cause": "电源持续供电高于IH"
+    },
+    {
+      "phenomenon": "短路或漏电超标",
+      "location": "芯片",
+      "cause": "浪涌或持续热越限"
+    }
+  ],
+  "models": [
+    {
+      "part": "P2300SCLRP-E",
+      "manufacturer": "Littelfuse",
+      "package": "DO-214AA",
+      "revision": "原厂当前产品页（未标版本）",
+      "source": "https://www.littelfuse.com/products/overvoltage-protection/sidactor-protection-thyristors/connectivity-sidactor-protection-thyristors/pxxx0sxl/p2300sclrp-e",
+      "locator": "Specifications",
+      "specs": [
+        {
+          "symbol": "VDRM",
+          "value": "190 V",
+          "kind": "页面额定",
+          "conditions": "双向断态型号；详细保证条件另查",
+          "locator": "产品标题/Specifications"
+        },
+        {
+          "symbol": "VS",
+          "value": "260 V",
+          "kind": "页面列值",
+          "conditions": "T-R，具体波形按系列资料",
+          "locator": "Specifications"
+        },
+        {
+          "symbol": "IPP",
+          "value": "400 A",
+          "kind": "页面列值",
+          "conditions": "8/20µs",
+          "locator": "Specifications"
+        },
+        {
+          "symbol": "C0",
+          "value": "70 pF",
+          "kind": "最大",
+          "conditions": "2V T-R",
+          "locator": "Specifications"
+        }
+      ]
+    },
+    {
+      "part": "P2300SCLRP",
+      "manufacturer": "Littelfuse",
+      "package": "DO-214AA",
+      "revision": "SIDACtor DO-214AA 数据表，2020-01-13",
+      "source": "https://www.littelfuse.com/~/media/electronics/datasheets/sidactors/littelfuse_sidactor_do_214_datasheet.pdf.pdf#page=2",
+      "locator": "p.2 electrical parameters",
+      "specs": [
+        {
+          "symbol": "VDRM",
+          "value": "190 V",
+          "kind": "额定",
+          "conditions": "断态",
+          "locator": "p.2 electrical parameters"
+        },
+        {
+          "symbol": "VS",
+          "value": "260 V",
+          "kind": "最大",
+          "conditions": "原厂定义",
+          "locator": "p.2 electrical parameters"
+        },
+        {
+          "symbol": "IH",
+          "value": "150 mA",
+          "kind": "最小",
+          "conditions": "原厂指定条件",
+          "locator": "p.2 electrical parameters"
+        },
+        {
+          "symbol": "IPP",
+          "value": "400 A",
+          "kind": "最小额定",
+          "conditions": "系列C，8/20µs，−40…85°C",
+          "locator": "p.2 Surge ratings"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "SIDACtor DO-214AA baseband protection",
+      "url": "https://www.littelfuse.com/~/media/electronics/datasheets/sidactors/littelfuse_sidactor_do_214_datasheet.pdf.pdf#page=2",
+      "manufacturer": "Littelfuse",
+      "revision": "SIDACtor DO-214AA 数据表，2020-01-13",
+      "locator": "p.2–3",
+      "scope": "型号参数、脉冲波形、折返伏安与温度特性"
+    },
+    {
+      "title": "P2300SCLRP-E product page",
+      "url": "https://www.littelfuse.com/products/overvoltage-protection/sidactor-protection-thyristors/connectivity-sidactor-protection-thyristors/pxxx0sxl/p2300sclrp-e",
+      "manufacturer": "Littelfuse",
+      "revision": "当前公开页面",
+      "locator": "Specifications",
+      "scope": "当前对应产品后缀及产品属性"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料边界",
+      "reason": "当前产品后缀-E与旧表P2300SCLRP区别应保留；不将旧表保证值自动套新后缀。"
+    }
+  ],
+  "preserved": "新增独立资料与原创教学图；不覆盖原数据、3D/图片、实验室、计算或目录ID。"
+}

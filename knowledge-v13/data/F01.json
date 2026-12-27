@@ -1,0 +1,232 @@
+{
+  "id": "F01",
+  "question": "TVS的反向工作、击穿、钳位电压分别对应曲线哪里？",
+  "lead": "VRWM是持续工作反压，VBR是在规定小测试电流下进入击穿的电压，VC是在指定脉冲峰值电流下的最大钳位电压。",
+  "confusion": "稳压二极管DS03强调稳压误差和动态电阻；TVS强调指定浪涌下的箝位能力和反向工作范围。",
+  "applications": [
+    {
+      "title": "电源口",
+      "role": "感性断电瞬态钳位"
+    },
+    {
+      "title": "逆变器控制板",
+      "role": "低压电源轨防浪涌"
+    },
+    {
+      "title": "接口",
+      "role": "ESD和短脉冲保护"
+    }
+  ],
+  "principle": [
+    {
+      "title": "反偏高阻",
+      "body": "正常电压低于VRWM，只有规定范围漏电。"
+    },
+    {
+      "title": "雪崩及钳位",
+      "body": "超过击穿后，脉冲电流通过TVS泄放；实际端电压升高，VC对应指定IPP与波形。"
+    },
+    {
+      "title": "双向形式",
+      "body": "双向TVS在两极性均可反偏钳位；单向型另一方向为普通正向导通。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/F01-clamping.svg",
+      "kind": "characteristic",
+      "title": "TVS反向I–V及三个电压位置",
+      "caption": "原理图无数值刻度；VC随测试波形与脉冲电流变化。",
+      "sourceRefs": [
+        "https://www.st.com/resource/en/datasheet/smbj33ca.pdf#page=3"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "symbol",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "单向A/K；双向型无极性方向要求，但仍查封装标识。",
+    "packages": "SMB、SMA/SMC、SOD、阵列封装",
+    "note": "后缀A和CA的单/双向定义见实际原厂系列。"
+  },
+  "parameters": [
+    {
+      "symbol": "VRWM",
+      "name": "反向工作电压",
+      "unit": "V",
+      "meaning": "正常工况允许反向电压",
+      "conditions": "指定温度、漏电限制",
+      "factors": "结结构、最大工作电压",
+      "reading": "选正常峰值含偏差",
+      "pitfall": "不是击穿电压。"
+    },
+    {
+      "symbol": "VBR",
+      "name": "击穿电压",
+      "unit": "V",
+      "meaning": "指定小反向测试电流的端电压",
+      "conditions": "IT和Tj",
+      "factors": "工艺容差、温度",
+      "reading": "查范围",
+      "pitfall": "不是实际浪涌最大电压。"
+    },
+    {
+      "symbol": "VC",
+      "name": "钳位电压",
+      "unit": "V",
+      "meaning": "规定浪涌电流下的峰值端压",
+      "conditions": "IPP、波形和温度",
+      "factors": "动态电阻、电流、寄生",
+      "reading": "读取10/1000或8/20对应列",
+      "pitfall": "不能将不同波形的VC混用。"
+    },
+    {
+      "symbol": "IPP",
+      "name": "峰值脉冲电流",
+      "unit": "A",
+      "meaning": "给定瞬态的峰值电流能力",
+      "conditions": "波形、温度、重复条件",
+      "factors": "结面积与热",
+      "reading": "与VC成组读取",
+      "pitfall": "不是连续电流。"
+    },
+    {
+      "symbol": "PPP",
+      "name": "峰值脉冲功率",
+      "unit": "W",
+      "meaning": "规定脉冲能力",
+      "conditions": "10/1000等指定波形",
+      "factors": "热容量和结温",
+      "reading": "600W和4kW对应不同波形",
+      "pitfall": "不是持续功耗。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "反向I-V",
+      "reading": "VRWM处低漏电，VBR在IT处，VC需按照对应脉冲IPP。",
+      "limit": "定性示意不替代实测曲线。",
+      "source": "https://www.st.com/resource/en/datasheet/smbj33ca.pdf#page=3",
+      "locator": "p.3 electrical characteristics"
+    },
+    {
+      "title": "脉冲能力",
+      "reading": "10/1000 µs与8/20 µs分别有VC和IPP列。",
+      "limit": "不跨波形直接比较同一电流耐量。",
+      "source": "https://www.st.com/resource/en/datasheet/smbj33ca.pdf#page=3",
+      "locator": "p.3 electrical characteristics"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "机制或结构",
+      "有利条件",
+      "使用限制"
+    ],
+    "rows": [
+      [
+        "TVS",
+        "雪崩钳位",
+        "快速、低残压",
+        "脉冲能量与热"
+      ],
+      [
+        "MOV",
+        "陶瓷晶界非线性",
+        "浪涌能力",
+        "长期漏电与老化"
+      ],
+      [
+        "GDT",
+        "气体弧光折返",
+        "高通流、低电容",
+        "续流及冲击击穿"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "异常短路",
+      "location": "雪崩区",
+      "cause": "超过规定脉冲能量或过压"
+    },
+    {
+      "phenomenon": "钳位高于保护目标",
+      "location": "端子及回路",
+      "cause": "高IPP和寄生过冲"
+    },
+    {
+      "phenomenon": "温升或漏电异常",
+      "location": "主结",
+      "cause": "持续过压非瞬态"
+    }
+  ],
+  "models": [
+    {
+      "part": "SMBJ33A",
+      "manufacturer": "STMicroelectronics",
+      "package": "SMB",
+      "revision": "DS1283 Rev14，2026-04",
+      "source": "https://www.st.com/resource/en/datasheet/smbj33ca.pdf#page=3",
+      "locator": "p.3 electrical characteristics",
+      "specs": [
+        {
+          "symbol": "VRWM",
+          "value": "33 V",
+          "kind": "额定工作",
+          "conditions": "反向",
+          "locator": "p.3 electrical characteristics"
+        },
+        {
+          "symbol": "VBR",
+          "value": "36.7…38.6 V",
+          "kind": "保证范围",
+          "conditions": "IT=1mA",
+          "locator": "p.3 electrical characteristics"
+        },
+        {
+          "symbol": "VC",
+          "value": "53.3 V",
+          "kind": "最大",
+          "conditions": "10/1000µs，IPP11.8A",
+          "locator": "p.3 electrical characteristics"
+        },
+        {
+          "symbol": "VC",
+          "value": "69.7 V",
+          "kind": "最大",
+          "conditions": "8/20µs，IPP57A",
+          "locator": "p.3 electrical characteristics"
+        },
+        {
+          "symbol": "IR",
+          "value": "0.2 / 1 µA",
+          "kind": "最大",
+          "conditions": "VRWM，25/85°C",
+          "locator": "p.3 electrical characteristics"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "SMBJxxA/CA 600W TVS",
+      "url": "https://www.st.com/resource/en/datasheet/smbj33ca.pdf#page=3",
+      "manufacturer": "STMicroelectronics",
+      "revision": "DS1283 Rev14，2026-04",
+      "locator": "p.1、p.3",
+      "scope": "单/双向封装、峰值脉冲与实参"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料边界",
+      "reason": "未获该型号实物内部剖面；各版数据（尤其IPP）应保留当前版本。"
+    }
+  ],
+  "preserved": "沿用原TVS资料、既有计算/实验室和资源；新增DS1283 Rev14对应原厂实参条件；独立知识数据不覆盖旧记录。"
+}

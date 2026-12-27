@@ -1,0 +1,238 @@
+{
+  "id": "EX06",
+  "question": "反激变压器在哪个阶段储能、哪个阶段传能？",
+  "lead": "反激磁件本质是有储能需求的耦合电感。开关导通时原边磁势建立、次级整流反偏；关断时原边电压反转，副边导通，储存在磁路中的能量释放。",
+  "confusion": "同一磁件有原副匝比，并不意味着电能始终像正激变压器那样同时从原边传给副边。反激允许磁通有偏置，气隙和励磁电感很关键。",
+  "applications": [
+    {
+      "title": "低功率隔离辅助电源",
+      "role": "磁件存能/释放实现隔离DC供电"
+    },
+    {
+      "title": "多路隔离输出",
+      "role": "在释放阶段向各次级提供能量"
+    },
+    {
+      "title": "反激工业供电",
+      "role": "在DCM或CCM状态反复建立与转移磁能"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX06-structure.svg",
+      "kind": "structure",
+      "title": "反激变压器在哪个阶段储能、哪个阶段传能？",
+      "caption": "同一气隙磁芯，两状态箭头显示原边建立磁通和副边释放能量。",
+      "sourceRefs": [
+        "https://www.we-online.com/components/products/datasheet/750311660.pdf",
+        "https://www.tdk-electronics.tdk.com/download/531536/badc7640e8213233c951b4540e3745e2/pdf-applicationnotes.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "原边P，副边S，可有辅助反馈/供电绕组；同名端及整流器方向要匹配。",
+    "packages": "EE/EFD/EP/PQ、平面等气隙磁件；具体封装不固定。",
+    "note": "双状态示意为相对极性，不提供实际控制时序或完整应用线路。"
+  },
+  "principle": [
+    {
+      "title": "开关导通",
+      "body": "原边电流建立磁通，在带气隙磁路中储能；绕组点标与次级整流方向使次级截止。"
+    },
+    {
+      "title": "开关关断",
+      "body": "原边电流由开关支路移走，感应极性翻转，次级电流释放先前磁能；次级电流导致磁通降低。"
+    },
+    {
+      "title": "DCM/CCM差别",
+      "body": "DCM每周期磁化电流可退至零；CCM则留有磁通和电流偏置。二者都需合适磁芯、气隙与伏秒平衡。"
+    },
+    {
+      "title": "寄生边界",
+      "body": "原副不完全耦合形成漏感，开关关断时该能量邻近路径变化会形成过压；不能把漏感当作预计全部反激储能。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Lm",
+      "name": "励磁电感",
+      "unit": "µH/mH",
+      "meaning": "主磁通路径对应的感量，反映建立磁通所需电流。",
+      "conditions": "指定绕组、开路/指定连接、频率及偏置。",
+      "factors": "磁材、匝数、气隙。",
+      "reading": "核对测量端口；不同温度和偏置可能变化。",
+      "pitfall": "不是漏感或额定功率。"
+    },
+    {
+      "symbol": "Np:Ns",
+      "name": "绕组匝比",
+      "unit": "—",
+      "meaning": "原副绕组匝数比，表示磁耦合下的电压/电流转换关系。",
+      "conditions": "定义原副绕组、串并联接法及同名端。",
+      "factors": "匝数及配置。",
+      "reading": "查看具体内部接线与各绕组标识。",
+      "pitfall": "不是任意负载下固定输出电压。"
+    },
+    {
+      "symbol": "Isat",
+      "name": "饱和电流",
+      "unit": "A",
+      "meaning": "原方指定电感下降比例下的电流。",
+      "conditions": "频率、偏置、温度、下降比例。",
+      "factors": "气隙、磁材、匝数。",
+      "reading": "查看定义及偏置特性。",
+      "pitfall": "不是最大允许峰值或无损耗电流。"
+    },
+    {
+      "symbol": "Lσ",
+      "name": "漏感",
+      "unit": "µH",
+      "meaning": "未与另一绕组完全链接的磁通对应的等效电感。",
+      "conditions": "按指定绕组测量、另一绕组短接等条件。",
+      "factors": "层间位置、窗口、绕组间距及排列。",
+      "reading": "确认折算侧和连接条件，比较型号时条件一致。",
+      "pitfall": "不等于励磁电感，也不总是越小越适合所有谐振拓扑。"
+    },
+    {
+      "symbol": "DCR",
+      "name": "绕组直流电阻",
+      "unit": "Ω",
+      "meaning": "导体及端接直流阻值，在热态一般升高。",
+      "conditions": "指定绕组和温度。",
+      "factors": "线径、长度、温度、过孔/端焊。",
+      "reading": "按每个绕组和温度核对。",
+      "pitfall": "不包含高频集肤、邻近效应及磁芯损耗。"
+    },
+    {
+      "symbol": "Visol",
+      "name": "绕组绝缘试验电压",
+      "unit": "V RMS/DC",
+      "meaning": "指定绕组间耐压试验值。",
+      "conditions": "规定交流/直流、试验时长和连接。",
+      "factors": "绝缘材料、层间间距、爬电距离。",
+      "reading": "核对完整绝缘标准及实际系统工作要求。",
+      "pitfall": "检测耐压不等于连续工作或加强绝缘等级。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "规格中的励磁/漏感区别",
+      "reading": "WE-FLYLT p.1列350 µH原边感量及4.5 µH max漏感，另有偏置下降定义；两量测量和物理路径不同。",
+      "limit": "此型号适用特定功率和频率场景，资料不是实际仿真。",
+      "source": "https://www.we-online.com/components/products/datasheet/750311660.pdf",
+      "locator": "p.1 Electrical properties"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "反激储能",
+      "正激/桥式变压"
+    ],
+    "rows": [
+      [
+        "传能",
+        "交替存储和释放",
+        "理想原副同时传能"
+      ],
+      [
+        "气隙",
+        "通常有显著储能磁阻",
+        "通常按励磁需求选择"
+      ],
+      [
+        "主要参数",
+        "Lm/Isat/漏感",
+        "匝比/磁通/漏感"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "关断过压",
+      "location": "漏感和绕组",
+      "cause": "漏感能量无法瞬间消失"
+    },
+    {
+      "phenomenon": "磁芯饱和或电流骤升",
+      "location": "磁芯/气隙",
+      "cause": "负载偏置与伏秒条件越界"
+    },
+    {
+      "phenomenon": "次级输出异常",
+      "location": "绕向/端接",
+      "cause": "同名端或整流连接不匹配"
+    }
+  ],
+  "models": [
+    {
+      "part": "750311660",
+      "manufacturer": "Würth Elektronik",
+      "package": "WE-FLYLT EP7",
+      "revision": "003.001，2022-11-10",
+      "source": "https://www.we-online.com/components/products/datasheet/750311660.pdf",
+      "locator": "p.1",
+      "specs": [
+        {
+          "symbol": "Lm",
+          "value": "350 µH ±10%",
+          "kind": "额定/容差",
+          "conditions": "N1 100 kHz 100 mV",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Np:Ns",
+          "value": "6:3:1",
+          "kind": "标称",
+          "conditions": "N1:N2:N3",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Isat",
+          "value": "0.52 A",
+          "kind": "典型",
+          "conditions": "N1感量下降<20%",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Lσ",
+          "value": "4.5 µH",
+          "kind": "最大",
+          "conditions": "N1 100 kHz 100 mV",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "WE-FLYLT 750311660规格书",
+      "url": "https://www.we-online.com/components/products/datasheet/750311660.pdf",
+      "manufacturer": "Würth Elektronik",
+      "revision": "003.001，2022-11-10",
+      "locator": "p.1",
+      "scope": "确认反激类型及实际绕组额定"
+    },
+    {
+      "title": "Ferrites and accessories – Application notes",
+      "url": "https://www.tdk-electronics.tdk.com/download/531536/badc7640e8213233c951b4540e3745e2/pdf-applicationnotes.pdf",
+      "manufacturer": "TDK Electronics",
+      "revision": "原厂应用说明",
+      "locator": "Power magnetics",
+      "scope": "气隙磁芯与功率磁件一般机理"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

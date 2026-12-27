@@ -1,0 +1,258 @@
+{
+  "id": "EX05",
+  "question": "高频绕组的主磁通、漏磁和寄生电容各来自哪里？",
+  "lead": "高频变压器利用绕组共同链合的主磁通传递能量，同时局部未链合的磁通表现为漏感，原副导体隔绝缘相邻产生绕组间电容。三者受结构影响但不是一个量。",
+  "confusion": "高频电源变压器不是专为储能的反激磁件，也不同于脉冲信号变压器；不同拓扑对漏感需求不同。",
+  "applications": [
+    {
+      "title": "DAB/SRC/LLC",
+      "role": "高频隔离与电压变换，部分漏感可成为谐振元件"
+    },
+    {
+      "title": "隔离补充电源",
+      "role": "较高频率和紧凑磁芯实现电能传递"
+    },
+    {
+      "title": "储能PCS辅助变换器",
+      "role": "原副绝缘、热路和共模耦合的重要磁件"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX05-structure.svg",
+      "kind": "structure",
+      "title": "高频绕组的主磁通、漏磁和寄生电容各来自哪里？",
+      "caption": "三种寄生来源的同一剖面定性图；原副介质无直接导电。",
+      "sourceRefs": [
+        "https://www.coilcraft.com/en-us/products/transformers/power-transformers/isolation/da230x/da2303-al/",
+        "https://www.tdk-electronics.tdk.com/download/531536/badc7640e8213233c951b4540e3745e2/pdf-applicationnotes.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX05-detail.svg",
+      "kind": "characteristic",
+      "title": "原厂绕组测法（关系示意）",
+      "caption": "独立定性示意；无原厂数值刻度或拟合。查看列出的原厂资料了解适用条件。",
+      "sourceRefs": [
+        "https://www.coilcraft.com/en-us/products/transformers/power-transformers/isolation/da230x/da2303-al/",
+        "https://www.tdk-electronics.tdk.com/download/531536/badc7640e8213233c951b4540e3745e2/pdf-applicationnotes.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "P、S及可选辅助绕组，各有点标；具体多绕组或抽头按型号图接线。",
+    "packages": "EE、ETD、PQ、EFD、平面或绕线磁芯。",
+    "note": "主图把原副结构分隔，箭头只是磁通路径概念。"
+  },
+  "principle": [
+    {
+      "title": "主磁通",
+      "body": "共同穿过各绕组的磁通沿磁芯循环，使原副电压建立关联。"
+    },
+    {
+      "title": "漏磁",
+      "body": "绕组未完全重叠、空间分隔或窗口几何使部分磁通只耦合一侧，形成漏感。"
+    },
+    {
+      "title": "绕组间电容",
+      "body": "导体在介质两侧构成寄生电容；即使电气隔离，也可随高频共模电压变化产生位移电流。"
+    },
+    {
+      "title": "热、频率和结构取舍",
+      "body": "接近或交错绕组通常降低漏感但可能增加Cps；高频铜损、磁损及绝缘/热环境须分开理解。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Np:Ns",
+      "name": "绕组匝比",
+      "unit": "—",
+      "meaning": "原副绕组匝数比，表示磁耦合下的电压/电流转换关系。",
+      "conditions": "定义原副绕组、串并联接法及同名端。",
+      "factors": "匝数及配置。",
+      "reading": "查看具体内部接线与各绕组标识。",
+      "pitfall": "不是任意负载下固定输出电压。"
+    },
+    {
+      "symbol": "Lm",
+      "name": "励磁电感",
+      "unit": "µH/mH",
+      "meaning": "主磁通路径对应的感量，反映建立磁通所需电流。",
+      "conditions": "指定绕组、开路/指定连接、频率及偏置。",
+      "factors": "磁材、匝数、气隙。",
+      "reading": "核对测量端口；不同温度和偏置可能变化。",
+      "pitfall": "不是漏感或额定功率。"
+    },
+    {
+      "symbol": "Lσ",
+      "name": "漏感",
+      "unit": "µH",
+      "meaning": "未与另一绕组完全链接的磁通对应的等效电感。",
+      "conditions": "按指定绕组测量、另一绕组短接等条件。",
+      "factors": "层间位置、窗口、绕组间距及排列。",
+      "reading": "确认折算侧和连接条件，比较型号时条件一致。",
+      "pitfall": "不等于励磁电感，也不总是越小越适合所有谐振拓扑。"
+    },
+    {
+      "symbol": "Cps",
+      "name": "绕组间电容",
+      "unit": "pF",
+      "meaning": "由相邻绕组导体和绝缘层形成的寄生耦合。",
+      "conditions": "指定端口、频率和连接方式。",
+      "factors": "重叠面积、间距、介电材料、屏蔽。",
+      "reading": "对照原厂电容/共模特性数据。",
+      "pitfall": "隔离直流不等于高频位移电流为零。"
+    },
+    {
+      "symbol": "DCR",
+      "name": "绕组直流电阻",
+      "unit": "Ω",
+      "meaning": "导体及端接直流阻值，在热态一般升高。",
+      "conditions": "指定绕组和温度。",
+      "factors": "线径、长度、温度、过孔/端焊。",
+      "reading": "按每个绕组和温度核对。",
+      "pitfall": "不包含高频集肤、邻近效应及磁芯损耗。"
+    },
+    {
+      "symbol": "Visol",
+      "name": "绕组绝缘试验电压",
+      "unit": "V RMS/DC",
+      "meaning": "指定绕组间耐压试验值。",
+      "conditions": "规定交流/直流、试验时长和连接。",
+      "factors": "绝缘材料、层间间距、爬电距离。",
+      "reading": "核对完整绝缘标准及实际系统工作要求。",
+      "pitfall": "检测耐压不等于连续工作或加强绝缘等级。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "原厂绕组测法",
+      "reading": "DA2303将感量最小值、漏感最大值、同名端和伏秒分列；漏感规定原边串联、短接副边。",
+      "limit": "示例铁氧体变压器未给完整磁通分布、Cps，不能由漏感估算。",
+      "source": "https://www.coilcraft.com/en-us/products/transformers/power-transformers/isolation/da230x/da2303-al/",
+      "locator": "Electrical specifications notes 3–7"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "高频电能变压器",
+      "反激变压器",
+      "脉冲变压器"
+    ],
+    "rows": [
+      [
+        "核心作用",
+        "电能直接耦合",
+        "分阶段存能/释能",
+        "信号脉冲/隔离"
+      ],
+      [
+        "磁路",
+        "按伏秒与耦合设计",
+        "常有用于储能的气隙",
+        "高Lm和波形传递"
+      ],
+      [
+        "寄生重点",
+        "漏感、Cps、铜损",
+        "漏感、偏磁",
+        "边沿、下垂、磁复位"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "换流尖峰",
+      "location": "漏磁路径与绕组",
+      "cause": "漏感能量及快速电流变化"
+    },
+    {
+      "phenomenon": "共模噪声",
+      "location": "原副间介质",
+      "cause": "Cps位移电流"
+    },
+    {
+      "phenomenon": "热失效",
+      "location": "磁芯/绕组",
+      "cause": "高频磁损和导体邻近损耗"
+    }
+  ],
+  "models": [
+    {
+      "part": "DA2303-ALD",
+      "manufacturer": "Coilcraft",
+      "package": "隔离变压器SMT",
+      "revision": "在线原厂规格",
+      "source": "https://www.coilcraft.com/en-us/products/transformers/power-transformers/isolation/da230x/da2303-al/",
+      "locator": "Specifications Notes 3–7",
+      "specs": [
+        {
+          "symbol": "Lm",
+          "value": "45.6 µH",
+          "kind": "最小",
+          "conditions": "4–3端500 kHz 0.5 Vrms 0 ADC",
+          "locator": "Note3"
+        },
+        {
+          "symbol": "Lσ",
+          "value": "1.00 µH",
+          "kind": "最大",
+          "conditions": "原边串联，副边短接",
+          "locator": "Note5"
+        },
+        {
+          "symbol": "Np:Ns",
+          "value": "1:1.5",
+          "kind": "标称",
+          "conditions": "按内部接线",
+          "locator": "Table"
+        },
+        {
+          "symbol": "V·t",
+          "value": "34.4 V·µs",
+          "kind": "额定",
+          "conditions": "原边4–1且2/3相连",
+          "locator": "Note6"
+        },
+        {
+          "symbol": "Visol",
+          "value": "2500 Vrms",
+          "kind": "试验",
+          "conditions": "原副1分钟",
+          "locator": "Note7"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "DA2303-ALD原厂隔离变压器",
+      "url": "https://www.coilcraft.com/en-us/products/transformers/power-transformers/isolation/da230x/da2303-al/",
+      "manufacturer": "Coilcraft",
+      "revision": "在线规格",
+      "locator": "Specifications / schematic",
+      "scope": "型号核对、端子测法"
+    },
+    {
+      "title": "Ferrites and accessories – Application notes",
+      "url": "https://www.tdk-electronics.tdk.com/download/531536/badc7640e8213233c951b4540e3745e2/pdf-applicationnotes.pdf",
+      "manufacturer": "TDK Electronics",
+      "revision": "原厂应用资料",
+      "locator": "磁芯形状与应用",
+      "scope": "高频铁氧体结构、磁路与平面磁件"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

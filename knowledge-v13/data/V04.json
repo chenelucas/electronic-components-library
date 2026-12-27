@@ -1,0 +1,239 @@
+{
+  "id": "V04",
+  "question": "光耦栅极驱动中的光路和功率输出级分别承担什么？",
+  "lead": "输入LED把PWM转换为光，光电接收IC隔离恢复状态；输出推挽驱动由输出本地VCC/VEE供能，光线本身不搬运门极驱动功率。",
+  "confusion": "普通晶体管光耦以CTR表示光电流放大，光耦栅驱动含专用接收整形、欠压保护和功率级。",
+  "applications": [
+    {
+      "title": "工业IGBT逆变器",
+      "role": "隔离控制开关"
+    },
+    {
+      "title": "储能变换级",
+      "role": "跨电位传PWM"
+    },
+    {
+      "title": "高压MOS桥臂",
+      "role": "门极充放电"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/V04-structure.svg",
+      "kind": "structure",
+      "title": "光耦栅极驱动中的光路和功率输出级分别承担什么？",
+      "caption": "黄色为光路；输出VCC/VEE经上拉下拉控制门极。光路不表示电源穿过屏障。",
+      "sourceRefs": [
+        "https://docs.broadcom.com/wcs-public/products/data-sheets--technical-specifications/data-sheet/734/432/av02-1275en-ds-acpl-312t-24mar2011.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/V04-characteristic.svg",
+      "kind": "characteristic",
+      "title": "光耦驱动延时与独立欠压",
+      "caption": "IF导通经光接收整形后驱动输出；本地VCC欠压后，UVLO按型号拉低/禁用输出。",
+      "sourceRefs": [
+        "https://docs.broadcom.com/wcs-public/products/data-sheets--technical-specifications/data-sheet/734/432/av02-1275en-ds-acpl-312t-24mar2011.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "输入A/K；输出VCC/VEE/VO, NC需依具体引脚图。",
+    "packages": "DIP-8",
+    "note": "输入需LED电流，输出侧去耦独立；输出保护不是所有产品通用。"
+  },
+  "principle": [
+    {
+      "title": "发光",
+      "body": "正向LED电流产生光，电输入域保持与输出域隔离。"
+    },
+    {
+      "title": "光电接收",
+      "body": "接收IC探测光信号并整形，阈值和延时不同于CTR型光耦。"
+    },
+    {
+      "title": "驱动",
+      "body": "功率输出级从本地VCC拉电流、向VEE灌电流完成栅充放。"
+    },
+    {
+      "title": "保护",
+      "body": "ACPL-312T有UVLO，隔离、CMR、门峰值和LED电流均需按额定条件核对。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "IF",
+      "name": "LED驱动电流",
+      "unit": "mA",
+      "meaning": "光发射输入控制量",
+      "conditions": "温度/VF/阈值",
+      "factors": "LED、老化及限流",
+      "reading": "读IF ON阈值及最大额定",
+      "pitfall": "并非输出门电流"
+    },
+    {
+      "symbol": "IOH / IOL",
+      "name": "峰值拉/灌电流",
+      "unit": "A",
+      "meaning": "对门极电容短时充/放电能力",
+      "conditions": "供电、测试脉宽/负载",
+      "factors": "输出阻抗、驱动温度",
+      "reading": "同时读source/sink及动态输出阻抗",
+      "pitfall": "不得当成持续输出电流"
+    },
+    {
+      "symbol": "UVLO",
+      "name": "欠压锁定",
+      "unit": "V",
+      "meaning": "低供电时禁止驱动输出",
+      "conditions": "每个供电域上升/下降",
+      "factors": "阈值、温度、供电纹波",
+      "reading": "读迟滞和恢复行为",
+      "pitfall": "不负责功率管过流"
+    },
+    {
+      "symbol": "tPD / tr / tf",
+      "name": "传播延时/上升下降时间",
+      "unit": "ns",
+      "meaning": "命令传输及输出级速度",
+      "conditions": "指定输入、负载、供电",
+      "factors": "逻辑链、输出级及门极负载",
+      "reading": "分别查正负沿和条件",
+      "pitfall": "典型速度不是时序保证"
+    },
+    {
+      "symbol": "CMR / VISO",
+      "name": "共模抗扰/隔离耐压",
+      "unit": "kV/µs / V RMS",
+      "meaning": "隔离逻辑与电气屏障不同指标",
+      "conditions": "VCM、状态及耐压时长",
+      "factors": "光接收、寄生电容、封装",
+      "reading": "分别查CMR及认证",
+      "pitfall": "短时耐压非长期工作"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "发光/驱动边界",
+      "reading": "p1功能描述明确LED与独立功率输出IC。",
+      "limit": "LED输入不向门极提供能量。",
+      "source": "https://docs.broadcom.com/wcs-public/products/data-sheets--technical-specifications/data-sheet/734/432/av02-1275en-ds-acpl-312t-24mar2011.pdf",
+      "locator": "p1 Description"
+    },
+    {
+      "title": "CMR及输出",
+      "reading": "给出峰值I、CMR和最大传播速度，附规定共模条件。",
+      "limit": "实际门极速度还依负载。",
+      "source": "https://docs.broadcom.com/wcs-public/products/data-sheets--technical-specifications/data-sheet/734/432/av02-1275en-ds-acpl-312t-24mar2011.pdf",
+      "locator": "p1 Features及电气表"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "光耦栅驱",
+        "LED→接收→功率级",
+        "独立输出VCC/VEE",
+        "光老化/LED阈值"
+      ],
+      [
+        "磁/容隔离驱动",
+        "电磁调制→接收→功率级",
+        "输出域独立",
+        "CMTI/认证"
+      ],
+      [
+        "CTR光耦",
+        "LED+光晶体管",
+        "电流输出",
+        "通常没有专用栅驱动级"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "光信号丢失",
+      "location": "LED/接收阈值",
+      "cause": "输入电流不足或老化"
+    },
+    {
+      "phenomenon": "启动输出异常",
+      "location": "VCC/VEE",
+      "cause": "输出侧供电不满足UVLO"
+    },
+    {
+      "phenomenon": "错误输出",
+      "location": "屏障/共模",
+      "cause": "超过规定CMR条件"
+    }
+  ],
+  "models": [
+    {
+      "part": "ACPL-312T-000E",
+      "manufacturer": "Broadcom",
+      "package": "DIP-8",
+      "revision": "AV02-1275EN，2011-03-24",
+      "source": "https://docs.broadcom.com/wcs-public/products/data-sheets--technical-specifications/data-sheet/734/432/av02-1275en-ds-acpl-312t-24mar2011.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "Iout peak",
+          "value": "2.0 A",
+          "kind": "最小峰值",
+          "conditions": "原厂特性非连续",
+          "locator": "p1"
+        },
+        {
+          "symbol": "CMR",
+          "value": "25 kV/µs",
+          "kind": "最小",
+          "conditions": "VCM=1500 V",
+          "locator": "p1"
+        },
+        {
+          "symbol": "VCC",
+          "value": "15–30 V",
+          "kind": "工作范围",
+          "conditions": "输出侧独立供电",
+          "locator": "p1"
+        },
+        {
+          "symbol": "Switching speed",
+          "value": "500 ns",
+          "kind": "最大",
+          "conditions": "规定开关条件",
+          "locator": "p1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "ACPL-312T-000E原厂规格资料",
+      "url": "https://docs.broadcom.com/wcs-public/products/data-sheets--technical-specifications/data-sheet/734/432/av02-1275en-ds-acpl-312t-24mar2011.pdf",
+      "manufacturer": "Broadcom",
+      "revision": "AV02-1275EN，2011-03-24",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

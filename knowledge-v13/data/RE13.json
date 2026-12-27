@@ -1,0 +1,236 @@
+{
+  "id": "RE13",
+  "question": "独立、共端与匹配网络怎样接线，阻值精度与比例跟踪有什么区别？",
+  "lead": "独立阵列的每个阻体两端均可独立引出；共端阵列将各阻体一端内部相连。匹配网络是对阻值比例误差、温度跟踪和漂移的专门规定，并不必然决定接线拓扑。",
+  "confusion": "“排阻”是多个阻体的封装形式，“匹配”是比例/温漂特性；共端与独立均需端口图核对。",
+  "applications": [
+    {
+      "title": "并行上拉",
+      "role": "共端阵列简化多路偏置"
+    },
+    {
+      "title": "精密分压",
+      "role": "匹配比值及温漂"
+    },
+    {
+      "title": "模拟差分",
+      "role": "多个阻体同基片跟踪"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/RE13-network-topologies.svg",
+      "kind": "principle",
+      "title": "独立、共端、比例匹配对照",
+      "caption": "第三图绘出外部两组分压的功能关系，非 ACAS 内部固定接线；ACAS0612 实际四个单元独立。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/28751/acasprec.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "principle",
+        "symbol"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "独立对或共端；实际引脚来自规格书。",
+    "packages": "SIP/DIP、片式电阻阵列或薄膜精密网络。",
+    "note": "ACAS0612 4×0603 独立，TP 两对阻值不同；非示意图中共端产品。"
+  },
+  "principle": [
+    {
+      "title": "独立和共端",
+      "body": "独立型每阻体两端外引，适合灵活组网；公共端内部连接以节省引出。"
+    },
+    {
+      "title": "比例跟踪",
+      "body": "同片薄膜与相似的温度环境可降低相对误差。初始绝对容差、相对匹配、绝对TCR和相对TCR是不同参数。"
+    },
+    {
+      "title": "热耦合",
+      "body": "相邻单元自热共享基板，可使温度相关但非完全一致；核对单元与整包功率，精密模式额定更低。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Topology",
+      "name": "接线拓扑",
+      "unit": "—",
+      "meaning": "独立/共端/内部比值网络",
+      "conditions": "原厂引脚电路",
+      "factors": "封装内部互连",
+      "reading": "ACAS p.2 isolated",
+      "pitfall": "不依外观判接线"
+    },
+    {
+      "symbol": "Tol_abs",
+      "name": "绝对容差",
+      "unit": "%",
+      "meaning": "每单元相对自身标称偏差",
+      "conditions": "标称条件",
+      "factors": "修调",
+      "reading": "S级±0.1%",
+      "pitfall": "与相对匹配不混"
+    },
+    {
+      "symbol": "Tol_rel",
+      "name": "相对匹配",
+      "unit": "%",
+      "meaning": "依据厂家定义的阵列内相对偏差",
+      "conditions": "同阵列定义",
+      "factors": "共基片与修调",
+      "reading": "查原厂 medial axis 定义",
+      "pitfall": "匹配并非两个独立保证的简单平均"
+    },
+    {
+      "symbol": "TCR_rel",
+      "name": "跟踪温漂",
+      "unit": "ppm/K",
+      "meaning": "阵列内阻值温漂差异",
+      "conditions": "共同温区与定义",
+      "factors": "温度梯度、自热",
+      "reading": "S档±15 ppm/K",
+      "pitfall": "非绝对±25 ppm/K"
+    },
+    {
+      "symbol": "P_element/P_package",
+      "name": "单元/整包功率",
+      "unit": "W",
+      "meaning": "阻体和整个封装的耗散边界",
+      "conditions": "标准/精密模式",
+      "factors": "基片热耦合",
+      "reading": "p.2两种模式",
+      "pitfall": "不能将单元额定直接求和当整包额定"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "匹配等级",
+      "reading": "S/T/U分别给绝对TCR和相对跟踪，等级与阻值范围绑定。",
+      "limit": "相对容差定义需照厂家；不能当分压总误差的保证。",
+      "source": "https://www.vishay.com/docs/28751/acasprec.pdf",
+      "locator": "p.3 TCR and resistance range"
+    },
+    {
+      "title": "精密/标准耗散",
+      "reading": "p.2 表为两种工作模式，p.5 温度降额。",
+      "limit": "精密模式不能直接使用标准功率。",
+      "source": "https://www.vishay.com/docs/28751/acasprec.pdf",
+      "locator": "p.2,5"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "独立",
+      "共端",
+      "匹配"
+    ],
+    "rows": [
+      [
+        "内部接法",
+        "各电阻独立",
+        "一端公共",
+        "可独立或互连"
+      ],
+      [
+        "优点",
+        "灵活",
+        "节省端子",
+        "比例稳定可明确规格"
+      ],
+      [
+        "限制",
+        "焊点/引脚数",
+        "共端电流与耦合",
+        "单元温差和厂家定义"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "比例失准",
+      "location": "局部自热单元",
+      "cause": "热梯度影响跟踪"
+    },
+    {
+      "phenomenon": "通道开路",
+      "location": "端电极",
+      "cause": "焊点断裂或膜损伤"
+    },
+    {
+      "phenomenon": "误接线",
+      "location": "公共端/独立脚",
+      "cause": "未核对实际内部拓扑"
+    }
+  ],
+  "models": [
+    {
+      "part": "ACASA1100S2200P500",
+      "manufacturer": "Vishay",
+      "package": "ACAS 0612 4×0603",
+      "revision": "Doc28751 2013-04-12",
+      "source": "https://www.vishay.com/docs/28751/acasprec.pdf",
+      "locator": "p.1–3",
+      "specs": [
+        {
+          "symbol": "R1/R4；R2/R3",
+          "value": "110Ω；220Ω",
+          "kind": "订货示例",
+          "conditions": "TP，独立",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "绝对/相对容差",
+          "value": "±0.1% / ±0.05%",
+          "kind": "等级 S",
+          "conditions": "按厂家匹配定义",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "绝对/相对TCR",
+          "value": "±25 / ±15 ppm/K",
+          "kind": "等级 S",
+          "conditions": "跟踪按原厂",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "标准单元/整包",
+          "value": "0.1 / 0.3 W",
+          "kind": "额定",
+          "conditions": "70℃标准模式",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "精密单元/整包",
+          "value": "0.032 / 0.1 W",
+          "kind": "额定",
+          "conditions": "70℃精密模式；漂移表给AE条件",
+          "locator": "p.2"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "ACAS 0612 Precision",
+      "url": "https://www.vishay.com/docs/28751/acasprec.pdf",
+      "manufacturer": "Vishay",
+      "revision": "2013-04-12",
+      "locator": "p.1–5",
+      "scope": "隔离四单元、TP/AE、匹配定义及额定模式。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "共端型号数据",
+      "reason": "共端图仅为拓扑对照；未选定具体共端型号，不为其填写脚号。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 ACAS0612独立结构与比例跟踪工具；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 ratio/drift；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

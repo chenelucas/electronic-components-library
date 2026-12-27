@@ -1,0 +1,244 @@
+{
+  "id": "FU09",
+  "question": "PPTC为何进入高阻态但未必完全断开，恢复受什么影响？",
+  "lead": "导电颗粒分散于聚合物中，冷态导电网络相连；过流自热促使聚合物膨胀、导电路径被切断大部分，阻值大幅增加。仍可能有热维持电流，冷却后逐步恢复。",
+  "confusion": "普通一次性熔断器断口灭弧后开路；PPTC限流且有残余电流。陶瓷PTC是另一材料机制，不应混为同一种聚合物。",
+  "applications": [
+    {
+      "title": "低压电子接口",
+      "role": "暂态过流限制"
+    },
+    {
+      "title": "低压负载",
+      "role": "短时故障限流"
+    },
+    {
+      "title": "辅助电源",
+      "role": "降低反复更换熔体"
+    }
+  ],
+  "principle": [
+    {
+      "title": "冷态",
+      "body": "导电填料颗粒形成贯通网络，端到端电阻低。"
+    },
+    {
+      "title": "高阻",
+      "body": "自热超过材料转变区，聚合物体积变化使导电路径断续；不保证电隔离。"
+    },
+    {
+      "title": "冷却恢复",
+      "body": "故障移除/供电降低后温度下降，路径逐渐重建，动作后电阻可能与初值不同。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/FU09-pptc-network.svg",
+      "kind": "structure",
+      "title": "PPTC冷热两状态导电网络",
+      "caption": "独立定性图，无尺寸比例和电阻刻度。",
+      "sourceRefs": [
+        "https://www.bourns.com/docs/product-datasheets/mf-r.pdf#page=1"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两电极、非极性",
+    "packages": "径向引线、贴片、带引线片体等",
+    "note": "预留热膨胀和散热空间，实际装配影响动作。"
+  },
+  "parameters": [
+    {
+      "symbol": "Ihold",
+      "name": "保持电流",
+      "unit": "A",
+      "meaning": "指定温度下不进入高阻的电流",
+      "conditions": "原厂23°C等环境",
+      "factors": "温度、散热",
+      "reading": "MF-R110 1.10A@23°C",
+      "pitfall": "不是全温度固定。"
+    },
+    {
+      "symbol": "Itrip",
+      "name": "动作电流",
+      "unit": "A",
+      "meaning": "指定条件下转入高阻的电流",
+      "conditions": "原厂23°C等环境",
+      "factors": "热容量、温度",
+      "reading": "MF-R110 2.2A@23°C",
+      "pitfall": "不是达到即刻完全断路。"
+    },
+    {
+      "symbol": "Vmax / Imax",
+      "name": "最大电压和故障电流",
+      "unit": "V / A",
+      "meaning": "允许故障电压及最大电流条件",
+      "conditions": "指定保护条件",
+      "factors": "内部热与材料极限",
+      "reading": "30 V、40A为该型号上限",
+      "pitfall": "不是持续载流额定。"
+    },
+    {
+      "symbol": "Rmin/Rmax",
+      "name": "初始低态电阻",
+      "unit": "Ω",
+      "meaning": "原始23°C阻值离散",
+      "conditions": "未动作及规定安装",
+      "factors": "材料及工艺",
+      "reading": "初始0.10…0.18Ω",
+      "pitfall": "不是高阻状态。"
+    },
+    {
+      "symbol": "R1max",
+      "name": "动作后电阻上限",
+      "unit": "Ω",
+      "meaning": "厂家规定恢复后时间的最大阻值",
+      "conditions": "1小时，23°C",
+      "factors": "热历史及恢复",
+      "reading": "MF-R110 0.27Ω",
+      "pitfall": "不等于导通热态或动作瞬间电阻。"
+    },
+    {
+      "symbol": "ttrip",
+      "name": "规定触发时间",
+      "unit": "s",
+      "meaning": "给定过流条件的最大动作时间",
+      "conditions": "规定电流、Vmax、温度",
+      "factors": "热容和环境",
+      "reading": "5.5A时6.6s最大",
+      "pitfall": "不推广到任意过流。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "热状态",
+      "reading": "高阻状态仍有功耗；原厂MF-R110 tripped power typ0.70W（23°C）。",
+      "limit": "不能推断所有供电下相同热维持电流。",
+      "source": "https://www.bourns.com/docs/product-datasheets/mf-r.pdf#page=1",
+      "locator": "p.1 Electrical characteristics"
+    },
+    {
+      "title": "恢复与温度",
+      "reading": "原厂初始与动作后1小时电阻分列；散热、聚合物膨胀受限会影响恢复。",
+      "limit": "不能代替一次性电气隔离。",
+      "source": "https://www.bourns.com/docs/product-datasheets/mf-r.pdf#page=1",
+      "locator": "p.1–2及告诫"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "机制或结构",
+      "有利条件",
+      "使用限制"
+    ],
+    "rows": [
+      [
+        "PPTC",
+        "聚合物导电网络热态高阻",
+        "可降温恢复",
+        "仍有残流、性能受温度"
+      ],
+      [
+        "陶瓷PTC",
+        "晶界势垒温度突变",
+        "热敏限流",
+        "不同材料和热特性"
+      ],
+      [
+        "一次性保险丝",
+        "熔体熔化及灭弧",
+        "故障后开路",
+        "需更换"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "高阻后仍通电发热",
+      "location": "聚合物与端电极",
+      "cause": "持续故障供电维持高阻态"
+    },
+    {
+      "phenomenon": "不能恢复到初始电阻",
+      "location": "导电颗粒网络",
+      "cause": "热历史、材料受应力或超额定"
+    }
+  ],
+  "models": [
+    {
+      "part": "MF-R110",
+      "manufacturer": "Bourns",
+      "package": "径向MF-R",
+      "revision": "MF-R 系列，原厂当前PDF",
+      "source": "https://www.bourns.com/docs/product-datasheets/mf-r.pdf#page=1",
+      "locator": "p.1",
+      "specs": [
+        {
+          "symbol": "Vmax/Imax",
+          "value": "30 V / 40 A",
+          "kind": "额定最大",
+          "conditions": "指定故障极限",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Ihold/Itrip",
+          "value": "1.10 / 2.20 A",
+          "kind": "规格",
+          "conditions": "23°C",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "R初始",
+          "value": "0.10…0.18 Ω",
+          "kind": "保证范围",
+          "conditions": "23°C",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "R1max",
+          "value": "0.27 Ω",
+          "kind": "最大",
+          "conditions": "动作后1小时，23°C",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "ttrip",
+          "value": "6.6 s",
+          "kind": "最大",
+          "conditions": "5.5A，23°C",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "tripped power",
+          "value": "0.70 W",
+          "kind": "典型",
+          "conditions": "23°C",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Bourns MF-R series PPTC",
+      "url": "https://www.bourns.com/docs/product-datasheets/mf-r.pdf#page=1",
+      "manufacturer": "Bourns",
+      "revision": "MF-R 系列，原厂当前PDF",
+      "locator": "p.1–2、使用限制",
+      "scope": "额定、初阻、保持/动作电流与恢复条件"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料边界",
+      "reason": "具体聚合物材料、颗粒尺度未公开，仅原理示意；不承诺动作后完全断路。"
+    }
+  ],
+  "preserved": "新增独立资料与原创教学图；不覆盖原数据、3D/图片、实验室、计算或目录ID。"
+}

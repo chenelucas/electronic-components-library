@@ -1,0 +1,211 @@
+{
+  "id": "EX19",
+  "question": "数字Buffer为什么不改变逻辑，却能提高驱动能力？",
+  "lead": "数字缓冲器重建输入的高低逻辑并由输出级驱动负载；非反相Buffer通常由两级反相门实现同相输出。具有三态功能的缓冲器通过输出使能进入高阻状态。",
+  "confusion": "Buffer并不保证自动电平转换，也不是模拟电压跟随器；高阻态不是逻辑0，未被驱动的总线还需其他来源定义状态。",
+  "applications": [
+    {
+      "title": "MCU接口",
+      "role": "提高低速逻辑驱动或分离负载"
+    },
+    {
+      "title": "共享数字总线",
+      "role": "三态控制决定单一驱动者"
+    },
+    {
+      "title": "门控状态",
+      "role": "将逻辑扇出和驱动能力与控制脚分离"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX19-main.svg",
+      "kind": "structure",
+      "title": "三态Buffer：同相传递与Z状态",
+      "caption": "功能级显示反相两次+使能真值；真实内部输出使能实现不固定。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/sn74lvc1g125.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "A、Y、VCC、GND，三态版本另有/OE或OE。",
+    "packages": "SOT23、SC70、X2SON、TSSOP/SOIC多门等",
+    "note": "使能有效极性、断电高阻Ioff、输入允许电压逐产品查证。"
+  },
+  "principle": [
+    {
+      "title": "输入判决",
+      "body": "输入级把逻辑电压判为高低状态，驱动内部中间级。两次反相恢复原数字逻辑。"
+    },
+    {
+      "title": "推挽级",
+      "body": "高位由上拉管源电流，低位由下拉管灌电流；输出并非理想电压源。"
+    },
+    {
+      "title": "三态",
+      "body": "使能关闭时上下输出管关断，输出高阻，只剩漏电及寄生电容。适用于共享总线，避免两个驱动同时使能。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VIH/VIL",
+      "name": "逻辑门限",
+      "unit": "V",
+      "meaning": "保证被识别为高/低的输入电压",
+      "conditions": "供电、温度",
+      "factors": "逻辑家族及输入结构",
+      "reading": "留噪声裕量",
+      "pitfall": "把门限等同阈值中心"
+    },
+    {
+      "symbol": "VOH/VOL",
+      "name": "输出保证值",
+      "unit": "V",
+      "meaning": "规定IOH/IOL下保证的输出电平",
+      "conditions": "负载/VCC/温度",
+      "factors": "驱动管导通电阻",
+      "reading": "按实际电流核对",
+      "pitfall": "高电平必定=VCC"
+    },
+    {
+      "symbol": "tpd",
+      "name": "传播延迟",
+      "unit": "ns",
+      "meaning": "输入边沿到相应输出边沿时间",
+      "conditions": "指定CL、VCC、阈值",
+      "factors": "负载、温度",
+      "reading": "最大值预算",
+      "pitfall": "典型值可保证"
+    },
+    {
+      "symbol": "IOZ/Ioff",
+      "name": "高阻/断电漏电",
+      "unit": "µA",
+      "meaning": "三态输出或断电端口残余电流",
+      "conditions": "使能与供电条件",
+      "factors": "保护结构",
+      "reading": "Ioff与IOZ分开核查",
+      "pitfall": "高阻就是断开继电器"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "真值与时序",
+      "reading": "/OE=0时Y跟随A；/OE=1时Y高阻。使能/关断转换时间和传播延迟为独立指标。",
+      "limit": "不代表模拟线性增益1或理想零时间。",
+      "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g125.pdf",
+      "locator": "Function Table / Switching Characteristics"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "逻辑",
+      "边界"
+    ],
+    "rows": [
+      [
+        "Buffer",
+        "Y=A",
+        "恢复/驱动"
+      ],
+      [
+        "三态Buffer",
+        "Y=A或Z",
+        "总线释放"
+      ],
+      [
+        "Inverter",
+        "Y=¬A",
+        "反相"
+      ],
+      [
+        "Level shifter",
+        "按逻辑域转换",
+        "两侧供电/容限"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "总线异常发热",
+      "location": "输出使能",
+      "cause": "多个输出同时不同态"
+    },
+    {
+      "phenomenon": "不能稳定拉低负载",
+      "location": "输出级",
+      "cause": "超过IOL保证条件"
+    },
+    {
+      "phenomenon": "关机仍被反向供电",
+      "location": "输入/输出保护",
+      "cause": "未满足Ioff及允许电压"
+    }
+  ],
+  "models": [
+    {
+      "part": "SN74LVC1G125DBVR",
+      "manufacturer": "Texas Instruments",
+      "package": "SOT23-5",
+      "revision": "原厂在线数据手册",
+      "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g125.pdf",
+      "locator": "Features / Function and Pin Table",
+      "specs": [
+        {
+          "symbol": "VCC",
+          "value": "1.65–5.5 V",
+          "kind": "规定工作范围",
+          "conditions": "器件电源",
+          "locator": "Features"
+        },
+        {
+          "symbol": "/OE",
+          "value": "低有效",
+          "kind": "原厂真值",
+          "conditions": "输出三态",
+          "locator": "Function Table"
+        },
+        {
+          "symbol": "IO",
+          "value": "三态输出",
+          "kind": "原厂功能",
+          "conditions": "DBVR一个通道",
+          "locator": "Features"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "SN74LVC1G125 data sheet",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g125.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "在线",
+      "locator": "Function Table/Features",
+      "scope": "输出状态与逻辑电平"
+    },
+    {
+      "title": "SN74LVC1G125DBVR订货页",
+      "url": "https://www.ti.com/product/SN74LVC1G125/part-details/SN74LVC1G125DBVR",
+      "manufacturer": "Texas Instruments",
+      "revision": "在线",
+      "locator": "Package",
+      "scope": "SOT23-5料号"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实负载波形",
+      "reason": "本图只给真值不画伪实测转换延时"
+    }
+  ],
+  "preserved": "沿用原 data/EX19.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

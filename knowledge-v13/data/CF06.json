@@ -1,0 +1,265 @@
+{
+  "id": "CF06",
+  "question": "Y 类电容怎样形成共模回路，为什么必须核对隔离位置和认证子类？",
+  "lead": "Y类从电源导体接到PE/机壳参考或在明确允许的绝缘边界，提供受控高频共模回路；同时也会增加容性泄漏电流。",
+  "confusion": "不能用X类或未认证的高耐压普通器件跨越防触电的边界；Y2并不自动满足强化或双重绝缘场景。",
+  "applications": [
+    {
+      "title": "光储逆变器/PCS入口",
+      "role": "共模电流向机壳参考受控回流"
+    },
+    {
+      "title": "隔离DCDC/反激",
+      "role": "满足绝缘类别前提下控制原副边共模"
+    },
+    {
+      "title": "有PE的工控设备",
+      "role": "兼顾滤波、接地及允许泄漏电流"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/CF06-y-return.svg",
+      "kind": "principle",
+      "title": "共模回流与隔离边界两种位置",
+      "caption": "左两根导线同向噪声经CY返回PE（跨线无实点表示不相接）。右为原副边容性回流位置示意，能否跨接取决于绝缘设计及证书。",
+      "sourceRefs": [
+        "https://www.tdk-electronics.tdk.com/download/3107126/7f30b0110a521bb506ace36f0c56af5c/pdf-technical-information.pdf#page=10",
+        "https://www.tdk-electronics.tdk.com/inf/20/20/ds/Y2_B32032_036.pdf#page=17",
+        "https://webstore.iec.ch/en/publication/108455"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两端，无极性",
+    "packages": "认证薄膜、圆片陶瓷或安全贴片器件",
+    "note": "核对Y1/Y2、VAC和部品认证；爬电/电气间距及安装属于系统要求。"
+  },
+  "principle": [
+    {
+      "title": "共模分流",
+      "body": "L/N相对PE同向高频扰动通过CY形成受控回流。"
+    },
+    {
+      "title": "绝缘边界",
+      "body": "当跨原副边或可触及部件，介质失效可能损害绝缘防护，必须按位置选择对应Y子类及证书。"
+    },
+    {
+      "title": "泄漏与滤波矛盾",
+      "body": "CY增大可能改善一部分共模阻抗，但增大工频及高频容性电流。实际容量受设备法规、保护接地和实际拓扑约束。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Class Y",
+      "name": "安全子类",
+      "unit": "—",
+      "meaning": "触电防护相关连接类别",
+      "conditions": "设备绝缘和标准版次及证书",
+      "factors": "结构、位置及认证",
+      "reading": "确认需要的Y1/Y2要求",
+      "pitfall": "Y2不自动代替更高要求"
+    },
+    {
+      "symbol": "VAC",
+      "name": "交流额定",
+      "unit": "V RMS",
+      "meaning": "持续端压资格",
+      "conditions": "频率温度和认证",
+      "factors": "介质、封装",
+      "reading": "按实际规定位置和频率读取",
+      "pitfall": "VDC或耐压试验不等于持续AC"
+    },
+    {
+      "symbol": "C / tol",
+      "name": "容量及允差",
+      "unit": "nF/%",
+      "meaning": "共模阻抗及泄漏贡献",
+      "conditions": "规定频温及容差",
+      "factors": "介质、尺寸与老化",
+      "reading": "选型兼顾滤波和允许漏电",
+      "pitfall": "并非越大越好"
+    },
+    {
+      "symbol": "Impulse / Insulation",
+      "name": "冲击及绝缘",
+      "unit": "V",
+      "meaning": "瞬态及防护隔离边界",
+      "conditions": "安全标准和适用证书",
+      "factors": "材料结构、端距、包封",
+      "reading": "与整机绝缘类别一起核对",
+      "pitfall": "X不能替代Y"
+    },
+    {
+      "symbol": "Leakage",
+      "name": "系统泄漏电流",
+      "unit": "A",
+      "meaning": "流至PE或可触及参考的电流",
+      "conditions": "电源网络、频谱及整机标准",
+      "factors": "CY、电压及共模频谱",
+      "reading": "按实际网络与标准评估",
+      "pitfall": "单颗额定不能保证整机泄漏合规"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "共模及泄漏",
+      "reading": "Y系列说明讨论接至机壳的共模分流与交流漏电要求。",
+      "limit": "整机允许泄漏取决于拓扑和标准，不给通用固定值。",
+      "source": "https://www.tdk-electronics.tdk.com/inf/20/20/ds/Y2_B32032_036.pdf#page=17",
+      "locator": "p.17 Y/ground"
+    },
+    {
+      "title": "允许AC电流",
+      "reading": "B32021H/J3–B32026H/J3系列曲线按容量和频率给出许可。",
+      "limit": "另须满足实际温度、波形及证书条件。",
+      "source": "https://www.tdk-electronics.tdk.com/inf/20/20/ds/y2_b32021_026_hj.pdf#page=10",
+      "locator": "p.10 permissible AC current"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "位置",
+      "限制"
+    ],
+    "rows": [
+      [
+        "X类",
+        "L–N/相–相",
+        "差模，不代替Y"
+      ],
+      [
+        "Y类",
+        "线到PE或批准的隔离边界",
+        "共模及触电防护"
+      ],
+      [
+        "普通电容",
+        "功能滤波",
+        "不得代替所需安规类别"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "滤波效果不足",
+      "location": "选型和回流布局",
+      "cause": "频带阻抗不匹配或回路寄生"
+    },
+    {
+      "phenomenon": "泄漏超限",
+      "location": "CY及系统连接",
+      "cause": "容量、频谱、误差超许可"
+    },
+    {
+      "phenomenon": "绝缘风险",
+      "location": "介质/端距/认证",
+      "cause": "错误子类、超压或间距不满足"
+    }
+  ],
+  "models": [
+    {
+      "part": "B32021H3102M000",
+      "manufacturer": "TDK",
+      "package": "MKP径向盒式，13×4×9 mm，间距10 mm",
+      "revision": "原厂在线型号表",
+      "source": "https://www.tdk-electronics.tdk.com/en/3191402/products/product-catalog/film-capacitors/emi-suppression-capacitors/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32021%2A%22%7D",
+      "locator": "型号行与H/J系列",
+      "specs": [
+        {
+          "symbol": "C",
+          "value": "1 nF ±20%",
+          "kind": "型号规格",
+          "conditions": "M容差码",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "VAC",
+          "value": "300 V RMS AC",
+          "kind": "额定",
+          "conditions": "Y2规定条件",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "Class",
+          "value": "Y2",
+          "kind": "安规分类",
+          "conditions": "对应型号认证",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "Tmax",
+          "value": "125°C",
+          "kind": "规格上限",
+          "conditions": "核对认证温度与系列工作条件",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "THB",
+          "value": "40°C / 93%RH / 330 VAC / 1000 h",
+          "kind": "规定试验条件",
+          "conditions": "型号目录",
+          "locator": "型号行"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "B32021H3102M000",
+      "url": "https://www.tdk-electronics.tdk.com/en/3191402/products/product-catalog/film-capacitors/emi-suppression-capacitors/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32021%2A%22%7D",
+      "manufacturer": "TDK",
+      "revision": "在线",
+      "locator": "型号",
+      "scope": "额定、Y2、THB"
+    },
+    {
+      "title": "Y2 B32021H/J3–B32026H/J3",
+      "url": "https://www.tdk-electronics.tdk.com/inf/20/20/ds/y2_b32021_026_hj.pdf#page=10",
+      "manufacturer": "TDK",
+      "revision": "2024/03",
+      "locator": "p.10",
+      "scope": "允许AC电流"
+    },
+    {
+      "title": "Y2 application guidance",
+      "url": "https://www.tdk-electronics.tdk.com/inf/20/20/ds/Y2_B32032_036.pdf#page=17",
+      "manufacturer": "TDK",
+      "revision": "在线",
+      "locator": "p.17",
+      "scope": "共模及泄漏关系"
+    },
+    {
+      "title": "EMC technical information",
+      "url": "https://www.tdk-electronics.tdk.com/download/3107126/7f30b0110a521bb506ace36f0c56af5c/pdf-technical-information.pdf#page=10",
+      "manufacturer": "TDK",
+      "revision": "在线",
+      "locator": "p.10",
+      "scope": "X/Y区别"
+    },
+    {
+      "title": "IEC 60384-14:2023+AMD1:2025",
+      "url": "https://webstore.iec.ch/en/publication/108455",
+      "manufacturer": "IEC",
+      "revision": "2023+2025",
+      "locator": "Scope",
+      "scope": "安全及电源连接电容的标准"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "整机适用性",
+      "reason": "未针对某一具体系统判定Y子类、触电泄漏数值及证书覆盖，需要核对实际设备标准。"
+    }
+  ],
+  "preserved": "现有 cap-parts.mjs Y类对地、共模与原始工具；cap-drawing.mjs 原交互局部剖面及原 cap-math.mjs line cm；保留已有 GLB、照片/剖面、GIF、计算与实验入口，不改源码。"
+}

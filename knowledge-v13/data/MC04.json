@@ -1,0 +1,205 @@
+{
+  "id": "MC04",
+  "question": "SoC 是何种集成维度，和 MCU、MPU 的分类为何可能重叠？",
+  "lead": "片上系统（System on Chip）指在单芯片内集成多个系统功能块，如处理器、存储、接口及无线/加速单元。它描述集成维度，不是与MCU/MPU互斥的核心架构。",
+  "confusion": "一个无线MCU也可以是SoC；芯片集成了RF不等于内置完整天线、所有协议软件或整机电源。",
+  "applications": [
+    {
+      "title": "无线电池监测",
+      "role": "CPU与2.4GHz射频协同"
+    },
+    {
+      "title": "设备互联",
+      "role": "片上通信/安全加速"
+    },
+    {
+      "title": "便携监控",
+      "role": "存储、采样和低功耗管理"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/MC04-main.svg",
+      "kind": "structure",
+      "title": "无线 SoC：多个系统功能同芯片",
+      "caption": "nRF52840类别示意：核心与射频/外设共享片上互连但各司其职。",
+      "sourceRefs": [
+        "https://infocenter.nordicsemi.com/pdf/nRF52840_PS_v1.0.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "电源域、RF端、GPIO、时钟、调试SWD和接口；实际封装引脚依据厂商表。",
+    "packages": "QFN、aQFN、WLCSP、BGA。",
+    "note": "无线端仍可能需匹配、外部天线与系统设计。"
+  },
+  "principle": [
+    {
+      "title": "集成处理与访存",
+      "body": "处理核运行代码，片内存储与DMA/总线互联；非所有SoC都有同样多核。"
+    },
+    {
+      "title": "无线与外设",
+      "body": "射频收发负责物理信号，协议由控制器/软件等部分处理；PPI等事件通路连接外设。"
+    },
+    {
+      "title": "分类交叉",
+      "body": "MCU强调控制用途，MPU强调处理与系统存储，SoC描述集成程度，因此可共存。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Core",
+      "name": "计算核心",
+      "unit": "核/MHz",
+      "meaning": "执行应用和协议",
+      "conditions": "型号与模式",
+      "factors": "核心架构",
+      "reading": "看CPU/加速器清单",
+      "pitfall": "SoC不保证多核"
+    },
+    {
+      "symbol": "Flash/RAM",
+      "name": "片内存储",
+      "unit": "KB/MB",
+      "meaning": "保存代码和运行状态",
+      "conditions": "具体型、保留模式",
+      "factors": "总线与分区",
+      "reading": "分别读",
+      "pitfall": "不是外部总内存"
+    },
+    {
+      "symbol": "RF",
+      "name": "射频接口",
+      "unit": "GHz/Mbps",
+      "meaning": "无线物理层",
+      "conditions": "协议/调制/功率",
+      "factors": "匹配/天线",
+      "reading": "分模式读链路数据",
+      "pitfall": "协议支持与芯片链路能力不同"
+    },
+    {
+      "symbol": "Power domains",
+      "name": "电源管理",
+      "unit": "V",
+      "meaning": "独立管理电源与睡眠",
+      "conditions": "供电拓扑",
+      "factors": "唤醒/保持",
+      "reading": "看VDD与VDDH定义",
+      "pitfall": "不能把5.5V施加所有电源脚"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "系统互连",
+      "reading": "产品规范§4说明64MHz Cortex-M4、片内Flash/RAM及AHB互联；EasyDMA允许部分外设直接访问RAM。",
+      "limit": "功能图不代表微观结构或无线系统性能。",
+      "source": "https://infocenter.nordicsemi.com/pdf/nRF52840_PS_v1.0.pdf",
+      "locator": "Feature list, §4.2 p.19"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "分类维度",
+      "可否同时成立"
+    ],
+    "rows": [
+      [
+        "MCU",
+        "控制/片内存储",
+        "可为SoC"
+      ],
+      [
+        "MPU",
+        "处理/外存与OS",
+        "可为SoC"
+      ],
+      [
+        "SoC",
+        "系统功能集成",
+        "可含MCU/MPU或其它核"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "无线距离差",
+      "location": "RF端/匹配",
+      "cause": "未按具体频段端口配置"
+    },
+    {
+      "phenomenon": "外设读取错误",
+      "location": "DMA/事件互连",
+      "cause": "内存缓冲和外设配置不匹配"
+    },
+    {
+      "phenomenon": "睡眠状态丢数据",
+      "location": "电源域",
+      "cause": "未配置RAM保留"
+    }
+  ],
+  "models": [
+    {
+      "part": "nRF52840-QIAA",
+      "manufacturer": "Nordic Semiconductor",
+      "package": "aQFN73",
+      "revision": "Product Spec v1.0 2018-03-16",
+      "source": "https://infocenter.nordicsemi.com/pdf/nRF52840_PS_v1.0.pdf",
+      "locator": "Feature list, §4.2；QIAA硬件章节",
+      "specs": [
+        {
+          "symbol": "Core",
+          "value": "64 MHz Cortex-M4+FPU",
+          "kind": "配置",
+          "conditions": "CPU频率",
+          "locator": "p.ii,§4"
+        },
+        {
+          "symbol": "Flash/RAM",
+          "value": "1 MB /256 kB",
+          "kind": "配置",
+          "conditions": "片内",
+          "locator": "p.ii"
+        },
+        {
+          "symbol": "Radio",
+          "value": "2.4 GHz",
+          "kind": "功能",
+          "conditions": "BLE/IEEE 802.15.4等模式",
+          "locator": "Feature list"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "nRF52840 PS",
+      "url": "https://infocenter.nordicsemi.com/pdf/nRF52840_PS_v1.0.pdf",
+      "manufacturer": "Nordic",
+      "revision": "v1.0",
+      "locator": "Feature list, §4, hardware",
+      "scope": "SoC功能块与数据"
+    },
+    {
+      "title": "nRF52840 product",
+      "url": "https://www.nordicsemi.com/Products/nRF52840",
+      "manufacturer": "Nordic",
+      "revision": "产品网页",
+      "locator": "Key features",
+      "scope": "生命周期及技术定位"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实内部布局",
+      "reason": "片上功能结构可核；裸片面积及晶体管级未披露。"
+    }
+  ],
+  "preserved": "沿用原 data/MC04.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

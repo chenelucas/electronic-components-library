@@ -1,0 +1,140 @@
+{
+  "sources": [
+    {
+      "id": "P04",
+      "fileTitle": "Infineon IGBT-Modul.jpg",
+      "path": "assets/knowledge-v13/PHOTO-P04.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Infineon_IGBT-Modul.jpg",
+      "assetURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Infineon_IGBT-Modul.jpg/960px-Infineon_IGBT-Modul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "artist": "Leonrosenbaum",
+      "license": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）",
+      "sha256": "639290cd26fde353437ac7dd3dd61b867359ba00458412c427d9fe036465aef5",
+      "bytes": 143605
+    },
+    {
+      "id": "D04",
+      "fileTitle": "Jilin Sino-Microelectronics HBR2010E-0194.jpg",
+      "path": "assets/knowledge-v13/PHOTO-D04.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Jilin_Sino-Microelectronics_HBR2010E-0194.jpg",
+      "assetURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Jilin_Sino-Microelectronics_HBR2010E-0194.jpg/960px-Jilin_Sino-Microelectronics_HBR2010E-0194.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "artist": "Raimond Spekking",
+      "license": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）",
+      "sha256": "2acdce6ad930271272915570e92aae83f114b7f9498781bfcbfc34c65838fe58",
+      "bytes": 138527
+    },
+    {
+      "id": "OC01",
+      "fileTitle": "TLP621 bipolar transistor optocouple.jpg",
+      "path": "assets/knowledge-v13/PHOTO-OC01.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:TLP621_bipolar_transistor_optocouple.jpg",
+      "assetURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/TLP621_bipolar_transistor_optocouple.jpg/960px-TLP621_bipolar_transistor_optocouple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "artist": "Retired electrician",
+      "license": "CC0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）",
+      "sha256": "4a6bb7216c92c19240f325b252c6a3e00bb11724706b2c5bdf2776837e6da3a9",
+      "bytes": 105227
+    },
+    {
+      "id": "LM05",
+      "fileTitle": "Toroidal inductor.jpg",
+      "path": "assets/knowledge-v13/PHOTO-LM05.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Toroidal_inductor.jpg",
+      "assetURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Toroidal_inductor.jpg/960px-Toroidal_inductor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "artist": "Peripitus",
+      "license": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）",
+      "sha256": "6165669e92fe3f10ab935821111696a3882e028d07c0732fc592baa1bad63815",
+      "bytes": 97218
+    },
+    {
+      "id": "CP01",
+      "fileTitle": "Comparators stuuf.jpg",
+      "path": "assets/knowledge-v13/PHOTO-CP01.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Comparators_stuuf.jpg",
+      "assetURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Comparators_stuuf.jpg/960px-Comparators_stuuf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "artist": "Stuuf",
+      "license": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）",
+      "sha256": "0137cd3cb6d132af74a61a098c3bf48f4cb67a4ef4491ccf58f13cb206e58fbf",
+      "bytes": 324598
+    },
+    {
+      "id": "EX07",
+      "fileTitle": "Planar Transformer.jpg",
+      "path": "assets/knowledge-v13/PHOTO-EX07.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Planar_Transformer.jpg",
+      "assetURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Planar_Transformer.jpg/960px-Planar_Transformer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "artist": "Binarysequence",
+      "license": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）",
+      "sha256": "3a5dd172608896e3516a7acb249ec66ee7a234cb367155abe0d5e343b15e567a",
+      "bytes": 96785
+    },
+    {
+      "id": "EX32",
+      "fileTitle": "Electronic component crystals.jpg",
+      "path": "assets/knowledge-v13/PHOTO-EX32.jpg",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Electronic_component_crystals.jpg",
+      "assetURL": "https://upload.wikimedia.org/wikipedia/commons/6/65/Electronic_component_crystals.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "artist": "FDominec",
+      "license": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）",
+      "sha256": "e6141fa60ffe8ade0e8219082829091105cd0319ee3a787e29c8443b4de63599",
+      "bytes": 21699
+    },
+    {
+      "id": "EX35",
+      "fileTitle": "SMD Cystal Oscillator TCXO.png",
+      "path": "assets/knowledge-v13/PHOTO-EX35.png",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:SMD_Cystal_Oscillator_TCXO.png",
+      "assetURL": "https://upload.wikimedia.org/wikipedia/commons/2/2c/SMD_Cystal_Oscillator_TCXO.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "artist": "Appaloosa",
+      "license": "CC BY 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）",
+      "sha256": "b860de553fe2e7218c8fe4a82f6bfb0f25b7fe19bdd360dff8ee799d07a751a1",
+      "bytes": 301930
+    }
+  ],
+  "unavailable": [
+    {
+      "id": "H04",
+      "title": "Current-transformer-11 hg.jpg",
+      "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach (f15f938)"
+    },
+    {
+      "id": "H01",
+      "title": "Shunt resistor.JPG",
+      "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach (f15f938)"
+    },
+    {
+      "id": "FU01",
+      "title": "Different Types of 5x20 Fuses.jpg",
+      "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach (f15f938)"
+    },
+    {
+      "id": "FU02",
+      "title": "Different Types of 5x20 Fuses.jpg",
+      "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach (f15f938)"
+    },
+    {
+      "id": "EX33",
+      "title": "Crystal oscillator 32.000 MHz.jpg",
+      "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach (f15f938)"
+    },
+    {
+      "id": "C02",
+      "title": "Electronic-Component-Elec-Capacitors.jpg",
+      "reason": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach (f15f938)"
+    }
+  ]
+}

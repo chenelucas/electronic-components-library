@@ -1,0 +1,268 @@
+{
+  "id": "M05",
+  "question": "P 沟道为何特别适合简单的高边开关？",
+  "lead": "源极接正电源时，G 贴近 S 即关断，G 拉向较低电位使 VGS 为负形成空穴反型沟道。驱动简单，但同面积性能往往弱于 n 沟道。",
+  "confusion": "门压参考必定是源极而不是地；P 沟道内置二极管方向 D→S。正母线不能直接由门接地等同于安全驱动。",
+  "applications": [
+    {
+      "title": "低压辅源负载开关",
+      "role": "简化高边门驱"
+    },
+    {
+      "title": "输入反接保护",
+      "role": "需区分体二极管方向"
+    },
+    {
+      "title": "低压驱动和电源路径",
+      "role": "权衡导阻、压差和门压"
+    }
+  ],
+  "appearance": {
+    "pins": "G、D、S。IRF4905PbF TO-220 背片为 D；按原厂图核对引脚。",
+    "packages": "TO-220、SO-8、DPAK 等。",
+    "note": "P 沟道所有带符号源漏规格按原厂条件理解，不用 N 沟道正值套用。"
+  },
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/M05-structure.svg",
+      "kind": "structure",
+      "title": "P沟道高边开关：门压以源极为参考",
+      "caption": "教学拓扑。上方为源 S、下方 D，体二极管从 D→S；橙色为高边导通常规电流 S→D。明确门源绝对额定限制。",
+      "sourceRefs": [
+        "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf4905-datasheet-en.pdf",
+        "https://www.infineon.com/assets/row/public/documents/24/42/infineon-designing-with-power-mosfets-applicationnotes-en.pdf",
+        "https://www.infineon.com/products/power/mosfet/p-channel"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "principle": [
+    {
+      "title": "空穴形成沟道",
+      "body": "n 体区表面负门偏吸引空穴，建立 p 沟道。"
+    },
+    {
+      "title": "高边关断与开通",
+      "body": "G=S 则 VGS≈0，拉低 G 相对 S 得负 VGS。"
+    },
+    {
+      "title": "反向",
+      "body": "P 沟道体二极管从 D→S；防反接连接方向和负载开关可能不同。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "RDS(on)",
+      "name": "漏源导通电阻",
+      "unit": "mΩ",
+      "meaning": "充分导通的沟道、漂移区、接触/封装等综合阻抗。",
+      "conditions": "指定 VGS、ID、Tj，常用低占空比脉冲。",
+      "factors": "充分增强时通常正温度系数，低过驱条件需单独核对。 VGS 低、接触电阻、较大电流时会变化。",
+      "reading": "R=VDS/ID；P=Irms²·R(T,VGS)。 导通损耗、并联和热迭代。",
+      "pitfall": "最大值只适用于原测试条件；全周期 RMS 不再乘占空比。"
+    },
+    {
+      "symbol": "Coss",
+      "name": "输出电容",
+      "unit": "pF",
+      "meaning": "小信号 Cds+Cgd，随阻断电压显著变化。",
+      "conditions": "零栅压、指定漏源电压和交流频率。",
+      "factors": "温度影响器件内部结及动态损耗。 低 VDS 时尤其非线性；超结会急变。",
+      "reading": "Coss=dQoss/dVDS；能量为 ∫V·C(V)dV。 谐振、换流、ZVS 及硬开通。",
+      "pitfall": "不能以单点 Coss×V 代 Qoss 或 ½CossV² 代 Eoss。"
+    },
+    {
+      "symbol": "Qg",
+      "name": "总栅电荷",
+      "unit": "nC",
+      "meaning": "从规定关断栅压升到指定导通栅压所需的电荷。",
+      "conditions": "规定 VDD、ID、VGS 终点。",
+      "factors": "温度通过跨导、平台和寄生影响。 负载、漏压、驱动幅值改变电荷。",
+      "reading": "Qg=∫Igdt；0V驱动 P≈Qg·Vdrive·fs。 驱动电源功耗预算。",
+      "pitfall": "同次开、关循环不能把 Qg 乘 2；负压驱动需完整跨幅 Qg。"
+    },
+    {
+      "symbol": "Qgd",
+      "name": "栅漏米勒电荷",
+      "unit": "nC",
+      "meaning": "漏源电压转换阶段相关栅电荷。",
+      "conditions": "规定漏压、漏电流、栅驱动终点。",
+      "factors": "平台及器件电容随温度变化。 换流电压区间影响 Qgd。",
+      "reading": "tMiller≈Qgd/Ig(plateau)。 驱动电阻、开关电压变化率。",
+      "pitfall": "平台电荷不等于总 Qg。"
+    },
+    {
+      "symbol": "SOA",
+      "name": "安全工作区",
+      "unit": "V / A",
+      "meaning": "在给定热边界及脉宽下的电压电流联合限制，可能有热失稳。",
+      "conditions": "指定 Tc、脉宽、单脉冲/重复、VGS。",
+      "factors": "高结温裕度减小。 RDS、芯片局部温升、最大电流、击穿分别约束。",
+      "reading": "沿原厂 SOA 曲线核对，不以额定 V×I 相乘代替。 线性模式、启动、浪涌及脉冲。",
+      "pitfall": "不允许用教学 SOA 曲线作器件选型。"
+    },
+    {
+      "symbol": "RθJC",
+      "name": "结到壳热阻",
+      "unit": "K/W",
+      "meaning": "稳态结温到指定壳温参考点的热阻。",
+      "conditions": "指定壳参考点、均匀发热等测试条件。",
+      "factors": "材料热导率可变化。 边界散热、热源位置和多芯片影响。",
+      "reading": "ΔT=Pchip·RθJC。 从测量壳温估算结温。",
+      "pitfall": "不把结壳热阻与结环境热阻串联。"
+    },
+    {
+      "symbol": "VGS(th)",
+      "name": "负门极阈值",
+      "unit": "V",
+      "meaning": "相对 S 的负门压诱导空穴反型。",
+      "conditions": "VDS=VGS、规定负漏流及温度。",
+      "factors": "门结构与结温；门源电位差。",
+      "reading": "比较门压绝对值及保证导阻条件。",
+      "pitfall": "不是相对地电压，也不等于低导阻驱动电压。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "输出和转移",
+      "reading": "按负门、负漏流方向读取特性，实际导通看保证 RDS。",
+      "limit": "原厂曲线典型，不能从−Vth推低导阻。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf4905-datasheet-en.pdf",
+      "locator": "pp3–4"
+    },
+    {
+      "title": "高边对比",
+      "reading": "同面积的 p 沟道迁移率和导阻通常不如 n 沟道。",
+      "limit": "门极保护仍要检查负偏极限。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-designing-with-power-mosfets-applicationnotes-en.pdf",
+      "locator": "p19 N/P 极性比较"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "结构/特性",
+      "主要导通机制",
+      "工程阅读重点"
+    ],
+    "rows": [
+      [
+        "P增强",
+        "负VGS、空穴沟道",
+        "高边驱动简单，导阻权衡"
+      ],
+      [
+        "N增强",
+        "正VGS、电子沟道",
+        "高边需源极以上门压"
+      ],
+      [
+        "耗尽",
+        "零门压已导通",
+        "上电默认状态不同"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "漏源瞬态或热击穿",
+      "location": "漂移区、边缘终止及芯片热路径",
+      "cause": "母线叠加瞬态超压，或超出工作区/热边界。"
+    },
+    {
+      "phenomenon": "门极漏电异常、误导通",
+      "location": "栅介质、门源驱动与漏栅寄生",
+      "cause": "VGS 瞬态、dv/dt 陷入或回流寄生使实际门压超限。"
+    }
+  ],
+  "models": [
+    {
+      "part": "IRF4905PbF",
+      "manufacturer": "Infineon",
+      "package": "TO-220",
+      "revision": "Rev.2.2，2026-07-23",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf4905-datasheet-en.pdf",
+      "locator": "pp1–2",
+      "specs": [
+        {
+          "symbol": "V(BR)DSS",
+          "value": "−55 V",
+          "kind": "最小击穿幅值",
+          "conditions": "VGS=0 V，ID=−250 µA",
+          "locator": "p2"
+        },
+        {
+          "symbol": "ID",
+          "value": "−74 A / −52 A",
+          "kind": "最大额定",
+          "conditions": "TC=25/100°C，VGS=−10V；依热边界",
+          "locator": "p1"
+        },
+        {
+          "symbol": "RDS(on)",
+          "value": "20 mΩ",
+          "kind": "最大",
+          "conditions": "VGS=−10 V，ID=−38 A，Tj=25°C，脉冲",
+          "locator": "p2"
+        },
+        {
+          "symbol": "VGS(th)",
+          "value": "−2.0…−4.0 V",
+          "kind": "阈值范围",
+          "conditions": "VDS=VGS，ID=−250 µA",
+          "locator": "p2"
+        },
+        {
+          "symbol": "VGSS",
+          "value": "±20 V",
+          "kind": "绝对最大值",
+          "conditions": "非推荐门电压",
+          "locator": "p1"
+        },
+        {
+          "symbol": "RθJC",
+          "value": "0.75 K/W",
+          "kind": "最大",
+          "conditions": "结到壳",
+          "locator": "p1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "IRF4905PbF 数据表",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf4905-datasheet-en.pdf",
+      "manufacturer": "Infineon",
+      "revision": "Rev.2.2 2026-07-23",
+      "locator": "pp1–4",
+      "scope": "型号原厂参数"
+    },
+    {
+      "title": "设计功率 MOSFET",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-designing-with-power-mosfets-applicationnotes-en.pdf",
+      "manufacturer": "Infineon",
+      "revision": "应用手册",
+      "locator": "p19",
+      "scope": "P/N 沟道与体二极管方向"
+    },
+    {
+      "title": "P沟道应用技术",
+      "url": "https://www.infineon.com/products/power/mosfet/p-channel",
+      "manufacturer": "Infineon",
+      "revision": "网页",
+      "locator": "P-channel 工作与应用",
+      "scope": "高边门控"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实芯片剖面和照片",
+      "reason": "公开原厂参数和技术架构可核对，未获取允许复用的实物内剖、尺寸或曝光条件；教学图不冒充。"
+    }
+  ],
+  "preserved": "本页是 V1.3 核心图文入口；V1.1 MOSFET 专项原有器件资料、交互12曲线、三温、10项计算、模型与状态、关联和链接完全保留，未修改、未复制为另一套工具。"
+}

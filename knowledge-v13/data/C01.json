@@ -1,0 +1,238 @@
+{
+  "id": "C01",
+  "question": "直流母线电容的卷芯、喷金端面与低电感端子怎样连接？",
+  "lead": "卷绕的两组错边金属化薄膜分别接到相对喷金端面；宽而短的端面引出与紧耦合正负端子缩小电流环路。",
+  "confusion": "直流母线是应用类别，并不意味着内部材料、卷芯数量或ESL固定；这里聚焦金属化PP母线薄膜结构。",
+  "applications": [
+    {
+      "title": "逆变器直流母线",
+      "role": "缓冲开关脉动能量和局部高频母线纹波"
+    },
+    {
+      "title": "储能PCS直流链路",
+      "role": "就近降低功率模块高di/dt引起的端压突变"
+    },
+    {
+      "title": "电驱逆变器母线",
+      "role": "与整机母排和冷却布局共同组成低电感电流环路"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/C01-end-spray.svg",
+      "kind": "structure",
+      "title": "错边卷芯与端面引出",
+      "caption": "蓝/绿为分别引出的两电极，金色为薄膜介质；宽端子靠近回流路径。单卷芯是典型示意而非该型号的内部实拍。",
+      "sourceRefs": [
+        "https://www.tdk-electronics.tdk.com/inf/20/20/ds/MKP_B32774M_778M.pdf#page=16",
+        "https://www.tdk-electronics.tdk.com/download/530754/76160cdb800cf40be24ef767fe5082bb/pdf-generaltechnicalinformation.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两功率端子，通常无极性",
+    "packages": "盒式引线、模块用插针或螺栓/母排端子",
+    "note": "容量及端接方式按图纸；薄膜结构仅是母线类型中的一类。"
+  },
+  "principle": [
+    {
+      "title": "错边卷绕",
+      "body": "电极A在左侧露出，B在右侧露出；介质把电极隔开。"
+    },
+    {
+      "title": "喷金与自愈",
+      "body": "卷芯两端金属喷镀将多层边缘并联；局部击穿蒸发薄金属可能恢复绝缘，但持续损伤会消耗有效电极。"
+    },
+    {
+      "title": "低电感并非电容单体属性",
+      "body": "并联芯/端面宽连接可缩短路径，最终开关尖峰还受PCB、母排和功率模块寄生量影响。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "C",
+      "name": "额定电容量",
+      "unit": "µF",
+      "meaning": "母线可交换的局部电荷储量",
+      "conditions": "规定频率、温度和小信号",
+      "factors": "介质、有效面积、老化",
+      "reading": "以实际母线电压波动需要读容量，检查允差与频率",
+      "pitfall": "不等同持续工作电流"
+    },
+    {
+      "symbol": "VR",
+      "name": "额定直流电压",
+      "unit": "V",
+      "meaning": "长期承受的直流端压",
+      "conditions": "原厂规定温度、寿命/条件",
+      "factors": "介质厚度、场强、温度",
+      "reading": "额定及工作电压随温度的曲线分别读取",
+      "pitfall": "不把峰值浪涌额定当长期额定"
+    },
+    {
+      "symbol": "Irms",
+      "name": "允许纹波电流",
+      "unit": "Arms",
+      "meaning": "交流分量造成热限的能力",
+      "conditions": "指定频率与环境/壳温",
+      "factors": "ESR、端子、热路径、谐波",
+      "reading": "按实际频谱和安装温度看数据表",
+      "pitfall": "非允许任意波形的峰值电流"
+    },
+    {
+      "symbol": "ESR/ESL",
+      "name": "等效串联电阻/电感",
+      "unit": "mΩ/nH",
+      "meaning": "耗散及快速变化电流的寄生端压",
+      "conditions": "规定频率与测量位置",
+      "factors": "卷芯、喷金、连接及引线",
+      "reading": "ESR看频温，ESL看端接及实际布置",
+      "pitfall": "厂家ESL不含整机换流环路"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "频率与纹波热限",
+      "reading": "在数据表同一温度和频率读Irms与ESR，频谱不同不能直接同比。",
+      "limit": "曲线不代替端子温升及模块实际布局。",
+      "source": "https://www.tdk-electronics.tdk.com/inf/20/20/ds/MKP_B32774M_778M.pdf#page=16",
+      "locator": "p.16 型号行；额定电流/ESR/ESL 列"
+    },
+    {
+      "title": "额定电压/温度",
+      "reading": "区分VR与Vop以及工作环境或壳温定义。",
+      "limit": "适用边界取原厂系列条件。",
+      "source": "https://www.tdk-electronics.tdk.com/inf/20/20/ds/MKP_B32774M_778M.pdf#page=16",
+      "locator": "工作电压与THB条件"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "典型结构",
+      "首要边界"
+    ],
+    "rows": [
+      [
+        "金属化PP母线",
+        "错边卷芯+喷金",
+        "纹波热、局部电感"
+      ],
+      [
+        "铝电解母线",
+        "氧化膜+液态电解质",
+        "极性、寿命和纹波"
+      ],
+      [
+        "脉冲薄膜",
+        "加强端接/膜结构",
+        "脉冲峰值及dV/dt"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "端子局部过热",
+      "location": "喷金及端子",
+      "cause": "持续纹波或接触/热路径异常"
+    },
+    {
+      "phenomenon": "电容量衰减",
+      "location": "金属化电极",
+      "cause": "重复自愈、潮湿腐蚀等减少有效面积"
+    },
+    {
+      "phenomenon": "外壳开裂或绝缘损坏",
+      "location": "封装/介质",
+      "cause": "过压、温升、机械或环境超限"
+    }
+  ],
+  "models": [
+    {
+      "part": "B32778M4107J000",
+      "manufacturer": "TDK",
+      "package": "径向盒式，35×50×57.5 mm",
+      "revision": "原厂在线版，数据表p.16",
+      "source": "https://www.tdk-electronics.tdk.com/inf/20/20/ds/MKP_B32774M_778M.pdf#page=16",
+      "locator": "B32778M4107+000 型号行；J=±5%",
+      "specs": [
+        {
+          "symbol": "C",
+          "value": "100 µF",
+          "kind": "型号额定",
+          "conditions": "订货码J，±5%",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "VR",
+          "value": "450 V DC",
+          "kind": "额定",
+          "conditions": "85°C",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "Irms",
+          "value": "26.5 Arms",
+          "kind": "最大",
+          "conditions": "70°C，10 kHz",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "ESR",
+          "value": "3.5 mΩ",
+          "kind": "典型",
+          "conditions": "70°C，10 kHz",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "ESL",
+          "value": "15 nH",
+          "kind": "典型",
+          "conditions": "该型号表列",
+          "locator": "型号行"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "DC link MKP B32774M–778M",
+      "url": "https://www.tdk-electronics.tdk.com/inf/20/20/ds/MKP_B32774M_778M.pdf#page=16",
+      "manufacturer": "TDK",
+      "revision": "在线原厂版",
+      "locator": "p.16",
+      "scope": "型号、工作条件、ESR/ESL与电流"
+    },
+    {
+      "title": "DC link catalog",
+      "url": "https://www.tdk-electronics.tdk.com/en/3191480/products/product-catalog/film-capacitors/capacitors-for-dc-link/search-results-deltacap-capacitors",
+      "manufacturer": "TDK",
+      "revision": "原厂在线",
+      "locator": "目录按订货码查询",
+      "scope": "外形、订货容差"
+    },
+    {
+      "title": "Film capacitors general technical information",
+      "url": "https://www.tdk-electronics.tdk.com/download/530754/76160cdb800cf40be24ef767fe5082bb/pdf-generaltechnicalinformation.pdf",
+      "manufacturer": "TDK",
+      "revision": "在线技术文档",
+      "locator": "Construction / loss",
+      "scope": "薄膜结构与边界"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "型号专属内部结构",
+      "reason": "明确的卷芯数量、实际喷金及母排细节未公开确认；主图只解释连接原理。"
+    }
+  ],
+  "preserved": "现有 cap-parts.mjs DC link 母线能量/纹波/频率说明；cap-drawing.mjs 原交互局部剖面及原 cap-math.mjs energy harmonics ripple slope z；保留已有 GLB、照片/剖面、GIF、计算与实验入口，不改源码。"
+}

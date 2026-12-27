@@ -1,0 +1,279 @@
+{
+  "question": "六个 IGBT 如何形成三相桥？模块 NTC 能代表每颗结温吗？",
+  "lead": "三个互相独立的上下管支路共用直流母线，中点分别 U/V/W。每个受控管有反并二极管，小信号参考发射极及对应驱动各自独立。",
+  "confusion": "NTC 随安装位置与热传递变化，它不是其中六颗芯片实时结温，更不能代替短脉冲安全工作区。",
+  "applications": [
+    {
+      "title": "三相电机逆变",
+      "role": "三个相电压可独立调制"
+    },
+    {
+      "title": "光储三相 PCS",
+      "role": "共享母线及耦合热路径"
+    },
+    {
+      "title": "工业变频器",
+      "role": "需各桥臂门极及温度保护"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/P04-structure.svg",
+      "kind": "structure",
+      "title": "三相桥：U/V/W 与独立温测路径",
+      "caption": "左图每相一组上/下开关和反并二极管；右图定性标温测与结温间的热延迟，未按实际尺寸。",
+      "sourceRefs": [
+        "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf",
+        "https://www.infineon.com/assets/row/public/documents/60/42/infineon-an2011-05-igbt-modules-explanation-applicationnotes-en.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "直流 P/N、交流 U/V/W、六组栅-发射极、NTC 端（若内置）。",
+    "packages": "FS75R12KT4_B11：EconoPACK 2，PressFIT。",
+    "note": "具体 NTC 端口与绝缘条件看原厂 p8；不可将 NTC 读数直接认定 Tj。"
+  },
+  "id": "P04",
+  "principle": [
+    {
+      "title": "各相开关",
+      "body": "对于U相，上管导通将U靠近P，下管将U靠近N；V/W同理，线电压取相间差。"
+    },
+    {
+      "title": "给定电流组合",
+      "body": "若U相向负载流出，而V相电流回模块，且U上管和V下管导通，传统电流 P→U上→负载U至V→V下→N；第三相按其实际电流和开关状态处理。"
+    },
+    {
+      "title": "零矢量与死区",
+      "body": "三上或三下同态时理想线电压为零但相电流仍流，经有源和二极管组合闭合；单相上下同时开通仍绝对禁止。"
+    },
+    {
+      "title": "感性负载续流与再生",
+      "body": "开关关闭后，电流方向决定上/下二极管从相端至P或从N至相端导通，电机/并网电感储能可回母线。"
+    },
+    {
+      "title": "热监视",
+      "body": "NTC值随温度变化，用于模块热状态辅助保护；热点可能远高于传感位置，不能替代Tj信息。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VCES / ICnom",
+      "name": "单位置阻断与额定电流",
+      "unit": "V / A",
+      "meaning": "每位置在指定壳温、结温下的最大/额定。",
+      "conditions": "示例75A按TC=95℃。",
+      "factors": "三相波形、PWM、温升和端子。",
+      "reading": "示例75A按TC=95℃。",
+      "pitfall": "不能据75A直接声明三相相电流或模块整体450A。"
+    },
+    {
+      "symbol": "VCE(sat) / VF",
+      "name": "IGBT/二极管压降",
+      "unit": "V",
+      "meaning": "三相不同方向的导电路径压降。",
+      "conditions": "分别查IGBT与diode特性。",
+      "factors": "温度、电流、栅极。",
+      "reading": "分别查IGBT与diode特性。",
+      "pitfall": "同一相电流并不始终流经IGBT。"
+    },
+    {
+      "symbol": "Eon/Eoff/Erec",
+      "name": "切换/恢复能量",
+      "unit": "mJ",
+      "meaning": "三相每个桥臂事件在给定换流条件的能量。",
+      "conditions": "看条件与每事件归属。",
+      "factors": "负载功率因数、PWM、门阻和TJ。",
+      "reading": "看条件与每事件归属。",
+      "pitfall": "不是固定每相持续损耗。"
+    },
+    {
+      "symbol": "RthJC / ZthJC",
+      "name": "稳态和瞬态结壳热阻",
+      "unit": "K/W",
+      "meaning": "给各IGBT或二极管到壳体的热约束。",
+      "conditions": "阅读每颗芯片与模块整体的区别。",
+      "factors": "六开关共同封装、冷却和负荷时间。",
+      "reading": "阅读每颗芯片与模块整体的区别。",
+      "pitfall": "不同相可存在不同结温。"
+    },
+    {
+      "symbol": "RNTC / B",
+      "name": "热敏电阻与B值",
+      "unit": "Ω / K",
+      "meaning": "感知传感器所在位置温度；B描述温阻敏感性。",
+      "conditions": "查指定温度范围和容差。",
+      "factors": "环境/基板热响应与测量功率。",
+      "reading": "查指定温度范围和容差。",
+      "pitfall": "NTC输出不是即时TJ，不能用它直接证明短路安全。"
+    },
+    {
+      "symbol": "VISOL / pinout",
+      "name": "绝缘试验与针脚连接",
+      "unit": "kV / —",
+      "meaning": "底板和端子隔离与多个并接引脚的定义。",
+      "conditions": "确认原厂内接图与机械装配说明。",
+      "factors": "PressFIT/焊接、材料、间距。",
+      "reading": "确认原厂内接图与机械装配说明。",
+      "pitfall": "同外形或针数并非互换。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "三温通态曲线/额定",
+      "reading": "原厂p.2列出75A、VGE=15V条件下，25/125/150°C的典型通态压降，热态损耗显著不同。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf",
+      "locator": "p.2 Characteristic values"
+    },
+    {
+      "title": "温度传感器",
+      "reading": "NTC电阻随温度下降的趋势；数据表的NTC栏用于静态温度换算，不给单芯片瞬态结温。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf",
+      "locator": "NTC-Thermistor p.3、R-T典型曲线 p.7"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "拓扑",
+      "主输出",
+      "控制",
+      "特征"
+    ],
+    "rows": [
+      [
+        "半桥",
+        "1相中点",
+        "2开关",
+        "外部拼接三相"
+      ],
+      [
+        "全桥",
+        "2个中点",
+        "4开关",
+        "单相差模输出"
+      ],
+      [
+        "三相六管桥",
+        "U/V/W",
+        "6开关",
+        "三相主动调制"
+      ],
+      [
+        "三相整流桥R02",
+        "P/N",
+        "无栅",
+        "自然整流不可控"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "某相电流失衡或保护触发",
+      "location": "相腿、辅助针",
+      "cause": "该相上/下管、续流二极管或栅极连接断开"
+    },
+    {
+      "phenomenon": "桥臂直通导致母线短路",
+      "location": "同相上下IGBT",
+      "cause": "互补PWM故障、驱动串扰与错误参考地"
+    },
+    {
+      "phenomenon": "NTC正常但相腿过温",
+      "location": "键合层、陶瓷附近热点",
+      "cause": "局部芯片损耗偏高或热接触不均，传感器有延迟"
+    }
+  ],
+  "models": [
+    {
+      "part": "FS75R12KT4_B11",
+      "manufacturer": "Infineon",
+      "package": "EconoPACK 2, PressFIT",
+      "revision": "3.0, 2013-11-04",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf",
+      "locator": "p.1–2,8",
+      "specs": [
+        {
+          "symbol": "VCES",
+          "value": "1200 V",
+          "kind": "最大额定",
+          "conditions": "Tvj=25℃",
+          "locator": "p.1–2,8"
+        },
+        {
+          "symbol": "ICnom",
+          "value": "75 A",
+          "kind": "额定",
+          "conditions": "TC=95℃,Tvjmax=175℃",
+          "locator": "p.1–2,8"
+        },
+        {
+          "symbol": "ICRM",
+          "value": "150 A",
+          "kind": "重复峰值",
+          "conditions": "tp=1ms",
+          "locator": "p.1–2,8"
+        },
+        {
+          "symbol": "VCE(sat)",
+          "value": "1.85 / 2.15 V",
+          "kind": "典型 / 最大",
+          "conditions": "75A,15V,Tvj=25℃",
+          "locator": "p.1–2,8"
+        },
+        {
+          "symbol": "QG",
+          "value": "0.57 µC",
+          "kind": "典型",
+          "conditions": "VGE=-15~15V",
+          "locator": "p.1–2,8"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "FS75R12KT4_B11 datasheet",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf",
+      "manufacturer": "Infineon",
+      "revision": "3.0 2013-11-04",
+      "locator": "p.1–8",
+      "scope": "额定参数、三相桥和NTC端子"
+    },
+    {
+      "title": "Industrial IGBT modules technical information",
+      "url": "https://www.infineon.com/assets/row/public/documents/60/42/infineon-an2011-05-igbt-modules-explanation-applicationnotes-en.pdf",
+      "manufacturer": "Infineon",
+      "revision": "AN2011-05 V1.2, 2015-11",
+      "locator": "p.7模块命名",
+      "scope": "半桥、全桥、六管配置"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "原资料边界",
+      "reason": "真实裸片排布与NTC相对每芯片的位置未披露。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "本版没有与具体应用对应的三相相电流热耦合保证；不能由每管75A直接推系统。"
+    }
+  ],
+  "preserved": "保留原 ID、关联、原始资料、数据及功能；仅补充 V1.3 图解与阅读入口。",
+  "related": [
+    "I03",
+    "P01",
+    "P02",
+    "P03",
+    "R02",
+    "P07",
+    "A02",
+    "A03"
+  ]
+}

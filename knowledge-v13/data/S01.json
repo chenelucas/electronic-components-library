@@ -1,0 +1,373 @@
+{
+  "question": "平面 SiC 的沟道为什么在表面，却能从芯片底面走电流？",
+  "lead": "栅在表面诱导反型电子通道，连接源区与两体区之间的 JFET 窄区；纵向漂移区承压。高压、短沟道和低电阻来自 SiC 材料与器件设计共同作用。",
+  "confusion": "不要把体二极管的续流能力当成沟道的导通电阻，也不能由外观判断平面栅。",
+  "applications": [
+    {
+      "title": "光伏 Boost",
+      "role": "高压快开关，兼顾硬开关损耗"
+    },
+    {
+      "title": "储能 DC/DC",
+      "role": "桥臂双向电流，第三象限换流"
+    },
+    {
+      "title": "充电及辅助电源",
+      "role": "关注漏感尖峰和栅压裕量"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/S01-structure.svg",
+      "kind": "structure",
+      "title": "平面 SiC：反型沟道 → JFET区 → 漂移区",
+      "caption": "绿色标记反型沟道，橙色箭头为常规电流正向的局部路径（完整方向为 D→S）；右侧区分反向沟道与PN体二极管。RDS温度趋势不含原厂定量数据。",
+      "sourceRefs": [
+        "https://www.rohm.com/products/sic-power-devices/sic-mosfet/sct2080ke-product",
+        "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/common/sic_appli-e.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle",
+        "characteristic"
+      ]
+    }
+  ],
+  "id": "S01",
+  "appearance": {
+    "pins": "常见G、D、S三端；带驱动Kelvin源的产品另引KS。SCT2080KE的1=G，2=D，3=S。",
+    "packages": "TO-247N、TO-247-4及表贴功率封装；按具体型号。",
+    "note": "漏极背面金属及封装热路径与电气绝缘要按尺寸图确认，不能从外观判断内部结构。"
+  },
+  "principle": [
+    {
+      "title": "正向关断",
+      "body": "VDS为正，VGS低于有效门槛，反型层消失，漂移区耗尽承压；漏电及电容电流仍存在。"
+    },
+    {
+      "title": "正向导通",
+      "body": "合适正栅压建立n型沟道，电子S→沟道→漂移层→D，传统电流D→S。"
+    },
+    {
+      "title": "反向死区",
+      "body": "VGS关断且VSD正向足够高，S→D传统电流走体PN结；电子、空穴的分布不等于全程单一载流子。"
+    },
+    {
+      "title": "同步反向导通",
+      "body": "置正栅压可让反向电流优先通过低阻沟道；实际按体二极管与通道电压决定。"
+    },
+    {
+      "title": "开关过渡",
+      "body": "米勒电荷与非线性输出电荷、对管恢复、共源回路影响dv/dt和过冲。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "V_{DS,max}",
+      "name": "漏源耐压",
+      "unit": "V",
+      "meaning": "关断状态下的漏源耐压上限。",
+      "conditions": "查看绝对最大额定值、击穿的测试电流与栅偏置、推荐母线裕量。",
+      "factors": "结温、端电场结构及实际过冲。",
+      "reading": "查看绝对最大额定值、击穿的测试电流与栅偏置、推荐母线裕量。",
+      "pitfall": "不能把绝对最大值作为推荐连续工作母线或雪崩允许值。"
+    },
+    {
+      "symbol": "I_D / I_{DM}",
+      "name": "连续/脉冲漏极电流",
+      "unit": "A",
+      "meaning": "指定热边界和脉宽下的额定端电流。",
+      "conditions": "在额定表中核对Tc/Tj、脉宽、SOA和实际动态应力。",
+      "factors": "热阻、壳温、封装载流、占空比、SOA。",
+      "reading": "在额定表中核对Tc/Tj、脉宽、SOA和实际动态应力。",
+      "pitfall": "封装额定或理论电流均不等于可长期工作峰值。"
+    },
+    {
+      "symbol": "V_{GS} / V_{GS,abs}",
+      "name": "门极电压及绝对极限",
+      "unit": "V",
+      "meaning": "工作驱动与栅氧允许极限彼此独立。",
+      "conditions": "区分推荐驱动、电压绝对最大值及暂态限制。",
+      "factors": "栅氧场、温度、回路过冲与栅源寄生电感。",
+      "reading": "区分推荐驱动、电压绝对最大值及暂态限制。",
+      "pitfall": "不能以氧化层绝对最大值作为正常驱动设定。"
+    },
+    {
+      "symbol": "V_{GS(th)}",
+      "name": "栅阈值",
+      "unit": "V",
+      "meaning": "指定极小漏电流条件下的门槛。",
+      "conditions": "看测试ID、VDS、温度以及Rds在实际门压的保证值。",
+      "factors": "温度、体区、界面陷阱、器件分布。",
+      "reading": "看测试ID、VDS、温度以及Rds在实际门压的保证值。",
+      "pitfall": "门槛不等于完全导通驱动电压。"
+    },
+    {
+      "symbol": "R_{DS(on)}",
+      "name": "导通电阻",
+      "unit": "mΩ",
+      "meaning": "指定门压及电流下的端子电阻。",
+      "conditions": "核实典型/最大值和指定VGS、ID、结温，再看温度曲线。",
+      "factors": "沟道、JFET区、漂移层、接触、温度与封装。",
+      "reading": "核实典型/最大值和指定VGS、ID、结温，再看温度曲线。",
+      "pitfall": "低温或典型值不是全部运行场景的保证。"
+    },
+    {
+      "symbol": "Q_g / Q_{gd}",
+      "name": "总栅电荷/米勒电荷",
+      "unit": "nC",
+      "meaning": "指定开关轨迹中驱动器须搬运的电荷及其中的米勒段。",
+      "conditions": "以Qg曲线和相应VDS、ID、目标驱动电压为条件；比较同工况。",
+      "factors": "母线、负载、门压、寄生与门漏电容。",
+      "reading": "以Qg曲线和相应VDS、ID、目标驱动电压为条件；比较同工况。",
+      "pitfall": "总Qg不是电容常数，也不等于全部开关损耗。"
+    },
+    {
+      "symbol": "C_{oss}, Q_{oss}, E_{oss}",
+      "name": "输出电容、输出电荷、储能",
+      "unit": "pF / nC / µJ",
+      "meaning": "输出端非线性电容、电荷/储能的不同描述；数据随端电压变化。",
+      "conditions": "分别寻找C-V、Q-V、E-V曲线及栅状态；三者不能用一点的Coss直接替代。",
+      "factors": "耗尽区、电压、结构、温度、测量法。",
+      "reading": "分别寻找C-V、Q-V、E-V曲线及栅状态；三者不能用一点的Coss直接替代。",
+      "pitfall": "不能因为Qrr为零就把Qoss或换流损耗视作零。"
+    },
+    {
+      "symbol": "V_{SD} / Q_{rr}",
+      "name": "反向导通压降/恢复电荷",
+      "unit": "V / nC",
+      "meaning": "反向电流通道的压降及关断恢复所涉及端电荷。",
+      "conditions": "看测量方向、门压、IF、di/dt和母线，区别位移电流与少子贡献。",
+      "factors": "栅状态、体PN结/沟道、温度、di/dt与输出电容。",
+      "reading": "看测量方向、门压、IF、di/dt和母线，区别位移电流与少子贡献。",
+      "pitfall": "SiC MOSFET仍有体二极管，不可把Qrr视为必然零。"
+    },
+    {
+      "symbol": "E_{on}, E_{off}",
+      "name": "开通/关断能量",
+      "unit": "µJ",
+      "meaning": "指定双脉冲条件下一次开关过渡的能量。",
+      "conditions": "按原厂E-I/E-Rg曲线及测试条件阅读，软开关不能直接套用硬开关图。",
+      "factors": "母线、负载、电感、温度、门阻、共源电感、对管与死区。",
+      "reading": "按原厂E-I/E-Rg曲线及测试条件阅读，软开关不能直接套用硬开关图。",
+      "pitfall": "不是恒定损耗，也不是Eoss或Qg的同义词。"
+    },
+    {
+      "symbol": "t_{SC} / SOA",
+      "name": "短路耐受与安全工作区",
+      "unit": "µs / A,V",
+      "meaning": "指定母线、栅压、温度等条件的故障耐受范围。",
+      "conditions": "仅采用原厂明确给出的实验条件/保证值，未给出时视为未验证。",
+      "factors": "沟道电流密度、温度、保护速度、封装。",
+      "reading": "仅采用原厂明确给出的实验条件/保证值，未给出时视为未验证。",
+      "pitfall": "SiC/GaN宽禁带材料不意味着通用短路耐量。"
+    },
+    {
+      "symbol": "T_j / R_{θJC}",
+      "name": "结温/结壳热阻",
+      "unit": "°C / K/W",
+      "meaning": "芯片允许结温与规定热流路径的温差关系。",
+      "conditions": "同时看绝对最大Tj、RθJC/瞬态Zθ、实际壳温定义和降额条件。",
+      "factors": "封装、界面热阻、散热路径、瞬态热容。",
+      "reading": "同时看绝对最大Tj、RθJC/瞬态Zθ、实际壳温定义和降额条件。",
+      "pitfall": "不是环境温度，也不能直接把任意RθJA套到不同PCB。"
+    },
+    {
+      "symbol": "I_{DSS} / I_{GSS}",
+      "name": "漏极与栅极漏电",
+      "unit": "µA",
+      "meaning": "关断漏源及栅介质泄漏的上限。",
+      "conditions": "按数据表的最高温及电压试验条件核实。",
+      "factors": "结温、漏压、栅压、电场缺陷。",
+      "reading": "按数据表的最高温及电压试验条件核实。",
+      "pitfall": "小电流通态额定不能代替高温漏电限值。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "导通电阻–栅压与结温",
+      "reading": "SCT2080KE的门压与结温影响电阻；12V并非该器件18V测试的同等导通条件。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct2080ke-e.pdf",
+      "locator": "p8 Fig.12–14"
+    },
+    {
+      "title": "非线性端口电容",
+      "reading": "用Crss/Coss/Ciss随VDS变化判断米勒耦合及输出电荷模型的适用范围。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct2080ke-e.pdf",
+      "locator": "p9 Fig.15"
+    },
+    {
+      "title": "开关能量与体二极管",
+      "reading": "结合开关测试条件、VSD及反向恢复曲线阅读；不能将典型点泛化。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct2080ke-e.pdf",
+      "locator": "p10 Fig.19–20；p11 Fig.22–23"
+    },
+    {
+      "title": "开尔文源与共源寄生",
+      "reading": "功率电流回路源电感会改变实际VGS，四端Kelvin可减弱反馈。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/common/sic_appli-e.pdf",
+      "locator": "p26–27 Fig.3-22, 24, 25"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "器件",
+      "结构和载流",
+      "栅控与零偏",
+      "反向路径",
+      "特点与用途"
+    ],
+    "rows": [
+      [
+        "平面SiC MOSFET",
+        "表面沟道+垂直漂移区",
+        "常关、氧化物栅",
+        "体PN二极管及已开通沟道",
+        "高压开关/软开关桥"
+      ],
+      [
+        "双沟槽SiC MOSFET",
+        "纵向侧壁沟道+栅沟槽屏蔽",
+        "常关；各代门压不同",
+        "体PN二极管及沟道",
+        "缩小单元间距但关注局部电场"
+      ],
+      [
+        "SiC JFET",
+        "PN结耗尽控制、无控制栅氧",
+        "原生常开较常见，具体产品确认",
+        "主要经沟道，非普通MOS体二极管",
+        "故障限流或级联高压级"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "栅漏异常、门槛漂移",
+      "location": "VGSS推荐/绝对值、门阻、Kelvin源、温度",
+      "cause": "VGS过冲/负偏超限或栅介质及界面长期应力"
+    },
+    {
+      "phenomenon": "重复换流峰值过大",
+      "location": "IF、di/dt、死区、Qrr、Qoss",
+      "cause": "体二极管与Qoss换流及回路寄生共同造成电流尖峰"
+    },
+    {
+      "phenomenon": "损耗或结温超预期",
+      "location": "Rds(T)、热路径、实际门压",
+      "cause": "用25℃典型Rds替代热态保证值，或把散热器温度当Tc"
+    },
+    {
+      "phenomenon": "故障瞬时短路破坏",
+      "location": "tSC、SOA、测量消隐及VDS",
+      "cause": "保护延迟与原厂短路耐量窗口不匹配"
+    }
+  ],
+  "models": [
+    {
+      "part": "SCT2080KE / SCT2080KEGC11",
+      "manufacturer": "ROHM",
+      "package": "TO-247N",
+      "revision": "Rev.001，2021-03-29",
+      "source": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct2080ke-e.pdf",
+      "locator": "pp1–3 额定值、电气特性",
+      "specs": [
+        {
+          "symbol": "VDSS",
+          "value": "1200 V",
+          "kind": "绝对最大值",
+          "conditions": "关断，见额定表",
+          "locator": "pp1–3 额定值、电气特性"
+        },
+        {
+          "symbol": "RDS(on)",
+          "value": "80 mΩ typ；117 mΩ max",
+          "kind": "典型值/最大值",
+          "conditions": "VGS=18 V，ID=10 A，Tj=25 °C",
+          "locator": "pp1–3 额定值、电气特性"
+        },
+        {
+          "symbol": "VGS(th)",
+          "value": "1.6–4.0 V；2.8 V typ",
+          "kind": "最小/最大/典型值",
+          "conditions": "ID=4.4 mA、VDS=VGS、25°C",
+          "locator": "pp1–3 额定值、电气特性"
+        },
+        {
+          "symbol": "Qg",
+          "value": "106 nC",
+          "kind": "典型值",
+          "conditions": "VGS=18 V，VDD=400 V，ID=10 A，Ta=25°C",
+          "locator": "pp1–3 额定值、电气特性"
+        },
+        {
+          "symbol": "VGSS",
+          "value": "−6～+22 V",
+          "kind": "直流绝对最大值",
+          "conditions": "并非推荐驱动范围",
+          "locator": "pp1–3 额定值、电气特性"
+        },
+        {
+          "symbol": "Tj",
+          "value": "175 °C",
+          "kind": "绝对最大值",
+          "conditions": "结温上限",
+          "locator": "pp1–3 额定值、电气特性"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "产品型号与技术类别",
+      "url": "https://www.rohm.com/products/sic-power-devices/sic-mosfet/sct2080ke-product",
+      "manufacturer": "ROHM",
+      "revision": "网页未标版次",
+      "locator": "产品特点/订购型号",
+      "scope": "二代平面型号"
+    },
+    {
+      "title": "SCT2080KE datasheet",
+      "url": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct2080ke-e.pdf",
+      "manufacturer": "ROHM",
+      "revision": "Rev.001 2021-03-29",
+      "locator": "pp1–3，8–11",
+      "scope": "型号数值和典型曲线"
+    },
+    {
+      "title": "SiC Power Devices and Modules",
+      "url": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/common/sic_appli-e.pdf",
+      "manufacturer": "ROHM",
+      "revision": "No.63AN102E Rev.003 2020.11",
+      "locator": "p15–16，p23，p26–27",
+      "scope": "平面/沟槽及封装回路资料"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "原资料边界",
+      "reason": "无明确允许本地转载的原厂芯片微观照片/内部真实3D资产，现提供资料定位；封装模型不代表芯片结构。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "未以任何典型曲线冒充跨批次、跨温度保证参数；未明确公开的耐短路和雪崩能力列为未知。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "没有该型号的原厂可转载剖面照片；不将技术代际示意当作精确生产尺寸。"
+    }
+  ],
+  "preserved": "保留原 ID、关联、原始资料、数据及功能；仅补充 V1.3 图解与阅读入口。",
+  "related": [
+    "S02",
+    "S03",
+    "S04",
+    "D05",
+    "M01"
+  ]
+}

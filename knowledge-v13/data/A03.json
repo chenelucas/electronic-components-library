@@ -1,0 +1,262 @@
+{
+  "id": "A03",
+  "question": "导热垫的k值高，为什么装上去的热阻不一定更低？",
+  "lead": "固体表面看似平坦，微观真实接触面积有限，空气空隙阻碍热流。导热界面材料（TIM）填补缝隙，形成更连续的热路径；装配热阻取决于TIM本体、厚度和两侧接触界面。",
+  "confusion": "导热系数是材料属性，不是装配热阻；硬而高k的垫片未必比低k但顺应性更好的薄界面材料效果好。导热不是电绝缘保证，压力不能任意增加。",
+  "applications": [
+    {
+      "title": "MOSFET/IGBT顶部或底部散热",
+      "role": "填充器件外壳和散热器间隙。"
+    },
+    {
+      "title": "功率模块与冷板",
+      "role": "改善基板至冷板的界面热传导。"
+    },
+    {
+      "title": "多器件不同高度区域",
+      "role": "顺应尺寸公差和表面不平整。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/A03-structure.svg",
+      "kind": "structure",
+      "title": "导热垫的k值高，为什么装上去的热阻不一定更低？",
+      "caption": "同一粗糙表面在干式接触和TIM填充后的热通路对照，不是微观照片。",
+      "sourceRefs": [
+        "https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-gap-pad-tgp-1500/112217IB.html",
+        "https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-gap-pad-tgp-hc3000/112215IB.html"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/A03-detail.svg",
+      "kind": "characteristic",
+      "title": "厚度与接触压力影响",
+      "caption": "固定其他条件的概念关系，不代表指定型号实测曲线。",
+      "sourceRefs": [
+        "https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-gap-pad-tgp-1500/112217IB.html",
+        "https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-gap-pad-tgp-hc3000/112215IB.html"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "无电气引脚，位于两待传热表面之间；有些为绝缘垫，有些为导电材料。",
+    "packages": "硅脂、凝胶、软导热垫、相变材料及导热薄膜。",
+    "note": "材料软硬度、厚度和电绝缘应按型号分类。"
+  },
+  "principle": [
+    {
+      "title": "微观接触",
+      "body": "固体粗糙表面真实接触是离散微点；空气缝隙降低热传导，TIM通过润湿或变形填补。"
+    },
+    {
+      "title": "材料本体与界面",
+      "body": "热流依次跨越上接触界面、TIM本体和下接触界面；厚度增大会增加相同材料本体热阻。"
+    },
+    {
+      "title": "顺应与电性能",
+      "body": "一定范围内压缩可改善接触；填料或硅基体既影响硬度也影响导热，某些金属型TIM导电，无法用k值判断电绝缘。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "k",
+      "name": "导热系数",
+      "unit": "W/(m·K)",
+      "meaning": "材料的导热能力，反映单位温度梯度的热流密度。",
+      "conditions": "温度、方向、材料状态和测试方法。",
+      "factors": "组成、孔隙率、界面与温度。",
+      "reading": "区分材料值与整个结构热阻。",
+      "pitfall": "较高k不能单独保证更低装配热阻。"
+    },
+    {
+      "symbol": "Zth",
+      "name": "热阻/面积比热阻",
+      "unit": "K/W 或 K·cm²/W",
+      "meaning": "规定面积和条件下的热传导阻碍，可能含界面项。",
+      "conditions": "厚度、压紧力、面积、温度、测试方法。",
+      "factors": "接触、材料、厚度、表面。",
+      "reading": "核对单位、有无面积归一及测试条件。",
+      "pitfall": "材料k与装配热阻不能互换。"
+    },
+    {
+      "symbol": "BLT",
+      "name": "界面层厚度",
+      "unit": "mm/µm",
+      "meaning": "装配后TIM实际厚度。",
+      "conditions": "规定机械压力与间隙公差。",
+      "factors": "材料顺应性和挤出。",
+      "reading": "区分供货厚度和使用厚度。",
+      "pitfall": "越薄不必然填满所有空隙。"
+    },
+    {
+      "symbol": "Hardness",
+      "name": "硬度/压缩性能",
+      "unit": "Shore等",
+      "meaning": "材料对形变的抵抗能力。",
+      "conditions": "规定硬度方法及压缩状态。",
+      "factors": "填料比例、基体、温度。",
+      "reading": "不同硬度尺度不能直接比较。",
+      "pitfall": "软不自动表示高导热或高耐压。"
+    },
+    {
+      "symbol": "VBD",
+      "name": "击穿电压/绝缘性能",
+      "unit": "V/kV",
+      "meaning": "在指定试验条件下的绝缘能力。",
+      "conditions": "厚度、压力、缺陷、湿度和电极。",
+      "factors": "材料、填料、空隙和压损。",
+      "reading": "核对应用所需工作绝缘等级。",
+      "pitfall": "导热材料不必绝缘；单片击穿数据不等于系统工作电压。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "厚度、压力与界面",
+      "reading": "Henkel原厂产品说明低模量以及顺应和界面改善。",
+      "limit": "需要指定厚度及接触压力才能比较热阻。",
+      "source": "https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-gap-pad-tgp-hc3000/112215IB.html",
+      "locator": "Product Overview and Features"
+    },
+    {
+      "title": "TGP1500材料属性",
+      "reading": "系列提供导热系数、可选标准厚度和绝缘属性。",
+      "limit": "导热系数不替代装配条件下的热阻。",
+      "source": "https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-gap-pad-tgp-1500/112217IB.html",
+      "locator": "Technical data"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "导热脂/凝胶",
+      "软导热垫",
+      "相变材料"
+    ],
+    "rows": [
+      [
+        "顺应性",
+        "通常好",
+        "填充较大公差",
+        "温度相关"
+      ],
+      [
+        "装配厚度",
+        "可很薄",
+        "按间隙选厚度",
+        "受相变及接触条件"
+      ],
+      [
+        "主要关注",
+        "泵出、干涸",
+        "压缩、应力与回弹",
+        "工作温区和界面形成"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "热点温度偏高",
+      "location": "界面和垫片",
+      "cause": "空隙、过厚、污染或接触不足"
+    },
+    {
+      "phenomenon": "热阻随时间增加",
+      "location": "界面材料",
+      "cause": "干涸、迁移、永久变形或老化"
+    },
+    {
+      "phenomenon": "电气隔离失效",
+      "location": "被压损或破坏的垫片",
+      "cause": "局部穿刺、击穿或不适用导电材料"
+    }
+  ],
+  "models": [
+    {
+      "part": "BERGQUIST GAP PAD TGP 1500（系列）",
+      "manufacturer": "Henkel",
+      "package": "硅基热界面软垫",
+      "revision": "原厂产品页",
+      "source": "https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-gap-pad-tgp-1500/112217IB.html",
+      "locator": "Details / Technical",
+      "specs": [
+        {
+          "symbol": "k",
+          "value": "1.5 W/(m·K)",
+          "kind": "系列列值",
+          "conditions": "产品描述，非成品装配热阻",
+          "locator": "Overview"
+        },
+        {
+          "symbol": "厚度",
+          "value": "0.508–5.08 mm",
+          "kind": "标准供货范围",
+          "conditions": "系列选项",
+          "locator": "Technical"
+        },
+        {
+          "symbol": "电性能",
+          "value": "绝缘型",
+          "kind": "原厂产品属性",
+          "conditions": "实际耐压和厚度见规格书",
+          "locator": "Overview"
+        }
+      ]
+    },
+    {
+      "part": "BERGQUIST GAP PAD TGP HC3000（系列）",
+      "manufacturer": "Henkel",
+      "package": "玻纤增强绝缘热垫",
+      "revision": "原厂产品页",
+      "source": "https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-gap-pad-tgp-hc3000/112215IB.html",
+      "locator": "Details/ Technical",
+      "specs": [
+        {
+          "symbol": "k",
+          "value": "3.0 W/(m·K)",
+          "kind": "原厂系列列值",
+          "conditions": "材料",
+          "locator": "Overview"
+        },
+        {
+          "symbol": "厚度",
+          "value": "0.508–3.175 mm",
+          "kind": "标准供货范围",
+          "conditions": "系列选项",
+          "locator": "Technical"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "TGP 1500产品资料",
+      "url": "https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-gap-pad-tgp-1500/112217IB.html",
+      "manufacturer": "Henkel",
+      "revision": "原厂系列产品页面",
+      "locator": "Overview & Technical",
+      "scope": "材料热导及厚度"
+    },
+    {
+      "title": "TGP HC3000产品资料",
+      "url": "https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-gap-pad-tgp-hc3000/112215IB.html",
+      "manufacturer": "Henkel",
+      "revision": "原厂系列产品页面",
+      "locator": "Overview & Technical",
+      "scope": "低压顺应、界面和导热系数"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "热阻数字化及实际力学",
+      "reason": "未复制厂家压力-热阻曲线和压缩-老化曲线；具体单片料号随厚度、尺寸变化。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

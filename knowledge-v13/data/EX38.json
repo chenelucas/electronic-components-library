@@ -1,0 +1,227 @@
+{
+  "id": "EX38",
+  "question": "小信号开关管的结电容和存储电荷如何影响切换？",
+  "lead": "平面PN小信号开关管的目标是快速切换和低寄生，通常结面积较小。反向电压变化引起结电容电流；先前导通注入的存储电荷还会造成恢复。",
+  "confusion": "快恢复功率整流管与小信号管均可追求速度，但额定电流、脉冲和结电容用途不同，不能互换。",
+  "applications": [
+    {
+      "title": "模拟信号",
+      "role": "高速限幅与切换"
+    },
+    {
+      "title": "数字信号",
+      "role": "钳位和逻辑保护"
+    },
+    {
+      "title": "低电流脉冲",
+      "role": "转向及整流"
+    }
+  ],
+  "principle": [
+    {
+      "title": "结构",
+      "body": "原厂1N4148明确平面工艺及玻璃封装；内部精确结形状未公布。"
+    },
+    {
+      "title": "电容",
+      "body": "小结面积有利降低结电容，反偏增加时耗尽层扩张。"
+    },
+    {
+      "title": "恢复",
+      "body": "少子存储及测量阈值决定trr，不能将4ns规格推广至不同IF/IR。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX38-small-signal.svg",
+      "kind": "structure",
+      "title": "玻璃封装示意与短恢复换流",
+      "caption": "图不按外观比例；原厂指定换流IF、IR、终点及负载。",
+      "sourceRefs": [
+        "https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "A、K（玻璃管色环/图标识K）",
+    "packages": "DO35/SOD27、SOD123、SOT23等",
+    "note": "同封装的双管、普通整流或肖特基型号需从标识区分。"
+  },
+  "parameters": [
+    {
+      "symbol": "Cd",
+      "name": "二极管电容",
+      "unit": "pF",
+      "meaning": "反偏相关的结电容",
+      "conditions": "VR与频率",
+      "factors": "结面积、耗尽区",
+      "reading": "1MHz、0V时看最大值",
+      "pitfall": "非恒定电容。"
+    },
+    {
+      "symbol": "trr",
+      "name": "反向恢复时间",
+      "unit": "ns",
+      "meaning": "正向切至反向至指定终点的时间",
+      "conditions": "IF、IR、RL及电流阈值",
+      "factors": "少子存储与外电路",
+      "reading": "1N4148的4ns仅用于原厂指定条件",
+      "pitfall": "不意味着全工况零恢复。"
+    },
+    {
+      "symbol": "VRRM",
+      "name": "重复峰值反压",
+      "unit": "V",
+      "meaning": "反向重复阻断限制",
+      "conditions": "额定表",
+      "factors": "工艺与结温",
+      "reading": "100V是指定型号上限",
+      "pitfall": "不表示承受任意浪涌。"
+    },
+    {
+      "symbol": "VF",
+      "name": "正向压降",
+      "unit": "V",
+      "meaning": "指定正向电流下端电势",
+      "conditions": "IF、Tj",
+      "factors": "注入、温度",
+      "reading": "10mA的最大值不能用于200mA",
+      "pitfall": "不是固定0.7V。"
+    },
+    {
+      "symbol": "IR",
+      "name": "反向漏电",
+      "unit": "nA / µA",
+      "meaning": "反偏漏电",
+      "conditions": "VR、Tj",
+      "factors": "温度和表面",
+      "reading": "高温曲线与常温表分开",
+      "pitfall": "不等于恢复电流。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "电容与反压",
+      "reading": "Fig6给Cd随VR下降的典型关系，1MHz且25°C。",
+      "limit": "非每个样品保证曲线。",
+      "source": "https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf",
+      "locator": "p.5 Fig6"
+    },
+    {
+      "title": "恢复时序",
+      "reading": "Fig7明确切换与终点波形条件。",
+      "limit": "不同电流和终点不能直接比较。",
+      "source": "https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf",
+      "locator": "p.6 Fig7"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "机制或结构",
+      "有利条件",
+      "使用限制"
+    ],
+    "rows": [
+      [
+        "小信号PN",
+        "小结面积和平面PN",
+        "信号高速切换",
+        "电流与功耗有限"
+      ],
+      [
+        "功率快恢复PN",
+        "大电流储存寿命优化",
+        "功率换流",
+        "C与Qrr通常不同"
+      ],
+      [
+        "小信号肖特基",
+        "金属半导体势垒",
+        "少子恢复弱",
+        "漏电与耐压边界"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "信号变慢",
+      "location": "结电容与回路寄生",
+      "cause": "节点时间常数和存储电荷"
+    },
+    {
+      "phenomenon": "开关短路或漏电",
+      "location": "PN结",
+      "cause": "过反压、过电流或高温"
+    }
+  ],
+  "models": [
+    {
+      "part": "1N4148",
+      "manufacturer": "NXP / Nexperia archive",
+      "package": "SOD27 (DO-35)",
+      "revision": "NXP 2004-08-10",
+      "source": "https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf",
+      "locator": "p.2–3",
+      "specs": [
+        {
+          "symbol": "VRRM",
+          "value": "100 V",
+          "kind": "额定最大",
+          "conditions": "原厂限制表",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "IF",
+          "value": "200 mA",
+          "kind": "额定最大",
+          "conditions": "FR4，10mm引线，按Fig2降额",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "Cd",
+          "value": "4 pF",
+          "kind": "最大",
+          "conditions": "VR=0V，f=1MHz，Tj25°C",
+          "locator": "p.3 Electrical characteristics"
+        },
+        {
+          "symbol": "trr",
+          "value": "4 ns",
+          "kind": "最大",
+          "conditions": "IF=10mA切至IR=60mA，RL100Ω，终点IR=1mA，Tj25°C",
+          "locator": "p.3 Electrical characteristics"
+        },
+        {
+          "symbol": "VF",
+          "value": "1 V",
+          "kind": "最大",
+          "conditions": "IF=10mA，Tj25°C",
+          "locator": "p.3 Electrical characteristics"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "1N4148/1N4448 high-speed diodes",
+      "url": "https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf",
+      "manufacturer": "NXP / Nexperia归档",
+      "revision": "NXP 2004-08-10",
+      "locator": "p.2–6",
+      "scope": "结构、电气、恢复及电容曲线"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料边界",
+      "reason": "该原厂档案为历史规格，示例用于解释参数，不是当前采购推荐；量产状态应看当前产品页。"
+    }
+  ],
+  "preserved": "新增独立资料与原创教学图；不覆盖原数据、3D/图片、实验室、计算或目录ID。"
+}

@@ -1,0 +1,223 @@
+{
+  "id": "EX16",
+  "question": "AC固态继电器为何可以过零开启，关断却要等电流归零？",
+  "lead": "交流SSR通常由输入隔离、触发控制和交流功率开关组成。双向可控硅或反并联SCR一旦触发，电流超过保持条件时撤掉门极仍会继续导通；交流电流自然过零才关断。",
+  "confusion": "过零开启检测的是负载回路电压接近零；关断条件主要是负载电流降到保持阈值以下。感性负载的电压与电流零点不一定重合。",
+  "applications": [
+    {
+      "title": "交流加热",
+      "role": "按整周通断调节热功率"
+    },
+    {
+      "title": "交流负载",
+      "role": "低频静音开关"
+    },
+    {
+      "title": "控制器隔离",
+      "role": "逻辑端驱动交流负载功率路径"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX16-main.svg",
+      "kind": "structure",
+      "title": "零交越AC SSR：开通电压零点与电流归零",
+      "caption": "电阻负载理想时序示意，撤销控制发生在电流半周内；感性负载i/v相移时两零点不同。",
+      "sourceRefs": [
+        "https://www.ia.omron.com/support/guide/31/classifications.html"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "输入+/−或AC控制端，负载两端；模块可能有散热底板及保护件。",
+    "packages": "螺钉端子模块、PCB SSR等",
+    "note": "交流SSR存在漏电，关断输出不是机械隔离；散热底板、安装条件和绝缘等级按型号。"
+  },
+  "principle": [
+    {
+      "title": "隔离与触发",
+      "body": "输入LED调制隔离耦合器，零过压型延迟到线电压接近零点再触发；随机开启型可在其他相角触发。"
+    },
+    {
+      "title": "自然关断",
+      "body": "可控硅类输出只在电流低于保持条件后退出自持导通；控制关闭不代表输出即时断电。"
+    },
+    {
+      "title": "漏电和热",
+      "body": "断态器件及RC缓冲可漏电，导通产生半导体压降与热；负载电流不足时也可能不能可靠维持导通。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Vload / Iload",
+      "name": "额定负载电压/电流",
+      "unit": "V/A",
+      "meaning": "指定交流负载允许条件",
+      "conditions": "散热器、环境温度、负载类型",
+      "factors": "TRIAC/SCR热限制",
+      "reading": "看带/不带散热器分别额定",
+      "pitfall": "铭牌10A任意散热均成立"
+    },
+    {
+      "symbol": "VON",
+      "name": "导通压降",
+      "unit": "V",
+      "meaning": "负载电流下输出两端压降",
+      "conditions": "指定电流、温度",
+      "factors": "可控硅通态特性",
+      "reading": "结合热路径",
+      "pitfall": "按MOS Ron模型替代所有SSR"
+    },
+    {
+      "symbol": "IOFF",
+      "name": "断态漏电",
+      "unit": "mA",
+      "meaning": "关断仍存在的电流",
+      "conditions": "负载电压、频率、RC",
+      "factors": "半导体漏电/缓冲",
+      "reading": "核对小负载误动",
+      "pitfall": "关断即安全断开"
+    },
+    {
+      "symbol": "Iinrush",
+      "name": "浪涌能力",
+      "unit": "A",
+      "meaning": "规定单周期峰值承受能力",
+      "conditions": "波形、时间、初温",
+      "factors": "器件热容与结温",
+      "reading": "看重复脉冲限制",
+      "pitfall": "150A可持续"
+    },
+    {
+      "symbol": "tON/tOFF",
+      "name": "开启/释放时间",
+      "unit": "ms",
+      "meaning": "控制变化到负载作用",
+      "conditions": "工频、触发策略、负载",
+      "factors": "零点等待/自持",
+      "reading": "区分电压与电流零点",
+      "pitfall": "撤门极即断"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "零点与导通波形",
+      "reading": "过零型等待电压接近零，撤控制后维持至电流过零；图以电阻负载示意。",
+      "limit": "变压器等磁性负载过零接入仍可能有磁通偏置浪涌，不能泛称无浪涌。",
+      "source": "https://www.ia.omron.com/support/guide/31/classifications.html",
+      "locator": "Zero cross function"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "开通",
+      "关断"
+    ],
+    "rows": [
+      [
+        "零交越AC SSR",
+        "靠电压零点",
+        "电流低于保持值"
+      ],
+      [
+        "随机AC SSR",
+        "命令时触发，受电压/门极约束",
+        "电流低于保持值"
+      ],
+      [
+        "MOSFET SSR",
+        "受栅极控制",
+        "栅极放电后阻断"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "关断小负载仍亮",
+      "location": "漏电/RC",
+      "cause": "输出漏电大于负载所需电流"
+    },
+    {
+      "phenomenon": "负载不能正常关断",
+      "location": "输出级/负载",
+      "cause": "保持电流、器件短路或dv/dt导致误触发"
+    },
+    {
+      "phenomenon": "运行高温损坏",
+      "location": "热路径",
+      "cause": "未安装规定散热器或过额定负载"
+    }
+  ],
+  "models": [
+    {
+      "part": "G3NA-210B-UTU DC5-24",
+      "manufacturer": "Omron",
+      "package": "交流SSR螺钉端子",
+      "revision": "官方在线系列规格",
+      "source": "https://www.ia.omron.com/products/family/992/specification.html",
+      "locator": "Ratings (Output) / Characteristics",
+      "specs": [
+        {
+          "symbol": "Iload",
+          "value": "0.1–10 A",
+          "kind": "规定范围",
+          "conditions": "40℃，指定散热器",
+          "locator": "Output"
+        },
+        {
+          "symbol": "Iload",
+          "value": "0.1–4 A",
+          "kind": "规定范围",
+          "conditions": "40℃，无散热器",
+          "locator": "Output"
+        },
+        {
+          "symbol": "Isurge",
+          "value": "150 A",
+          "kind": "单周期额定",
+          "conditions": "60 Hz，1 cycle",
+          "locator": "Output"
+        },
+        {
+          "symbol": "VON",
+          "value": "1.6 Vrms",
+          "kind": "最大值",
+          "conditions": "G3NA-210B交流组适用条件",
+          "locator": "Characteristics"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "G3NA 原厂规格表",
+      "url": "https://www.ia.omron.com/products/family/992/specification.html",
+      "manufacturer": "Omron",
+      "revision": "在线",
+      "locator": "Ratings / Characteristics",
+      "scope": "散热、浪涌、漏电及动作"
+    },
+    {
+      "title": "SSR类型及过零功能",
+      "url": "https://www.ia.omron.com/support/guide/31/classifications.html",
+      "manufacturer": "Omron",
+      "revision": "在线",
+      "locator": "Zero cross",
+      "scope": "开通/控制类型"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "该型号内部输出器件精确拓扑",
+      "reason": "原厂功能资料可判断可控硅类一般原理，不伪造内部显微/具体反并联布局"
+    }
+  ],
+  "preserved": "沿用原 data/EX16.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

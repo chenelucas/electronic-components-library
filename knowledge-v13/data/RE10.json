@@ -1,0 +1,236 @@
+{
+  "id": "RE10",
+  "question": "高压电阻为何要单独关注工作电压、表面路径及电压系数？",
+  "lead": "高压阻膜与几何长度拉长内部分压路径，但持续端压仍受电场、耗散与表面绝缘共同制约；高阻值测量时电压系数和表面漏电可能造成额外误差。",
+  "confusion": "高压电阻不是一般高阻值电阻；工作端压、短时脉冲、对环境绝缘和 PCB 爬电四个约束互不替代。",
+  "applications": [
+    {
+      "title": "直流母线取样",
+      "role": "高阻分压链"
+    },
+    {
+      "title": "高压泄放",
+      "role": "低功率长路径耗散"
+    },
+    {
+      "title": "隔离电路高压节点",
+      "role": "仅用相匹配的额定系列"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/RE10-high-voltage-path.svg",
+      "kind": "structure",
+      "title": "内外路径与电压系数",
+      "caption": "膜内电位图和 VCR 正/负趋势仅为概念，不是 VR25 曲线；PCB 爬电距离需按实际绝缘设计。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/28907/vr25vr37vr68.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "轴向两个端子无极性。",
+    "packages": "高压轴向、专用高压片式等。",
+    "note": "VR25/37/68 全系列电压不同；100kΩ示例不能直接长期施加本系列端压上限，功率也约束。"
+  },
+  "principle": [
+    {
+      "title": "膜内电位",
+      "body": "长而连续阻膜分担电位差，槽与端部需控制局部电场。"
+    },
+    {
+      "title": "外部绝缘",
+      "body": "表面污损及湿度使高阻测量出现并联漏电；距离、材料、污染条件决定爬电。"
+    },
+    {
+      "title": "电压系数",
+      "body": "电阻可能随施加电场强度而变；与温漂不同，测量数据需对应指定电压/阻值。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Umax",
+      "name": "最大连续端压",
+      "unit": "V",
+      "meaning": "规定工作电压的绝对上限",
+      "conditions": "AC RMS/DC、功率同时",
+      "factors": "膜电场及封装",
+      "reading": "VR25 1600V 上限",
+      "pitfall": "不能忽略0.25W限制"
+    },
+    {
+      "symbol": "VCR",
+      "name": "电压系数",
+      "unit": "ppm/V",
+      "meaning": "端压变化导致阻值变化",
+      "conditions": "指定两电压与温度",
+      "factors": "阻层电场/材料",
+      "reading": "需要型号专门数据",
+      "pitfall": "VR25手册未明示不可假定"
+    },
+    {
+      "symbol": "Uins",
+      "name": "绝缘耐压",
+      "unit": "V",
+      "meaning": "规定电气端对外部环境耐压",
+      "conditions": "指定时间与电极",
+      "factors": "材料与界面",
+      "reading": "p.1 1min 条件",
+      "pitfall": "非端端持续耐压"
+    },
+    {
+      "symbol": "Creepage",
+      "name": "爬电距离",
+      "unit": "mm",
+      "meaning": "绝缘表面的最短路径",
+      "conditions": "整机污染、材料和工作电压",
+      "factors": "PCB布局/器件表面",
+      "reading": "以适用安全标准和实物为准",
+      "pitfall": "不能用示意图量尺寸"
+    },
+    {
+      "symbol": "ΔR/R",
+      "name": "稳定性",
+      "unit": "%",
+      "meaning": "规定负荷后的相对偏移",
+      "conditions": "温度、端压、时长",
+      "factors": "湿热及膜损伤",
+      "reading": "查原厂规格表",
+      "pitfall": "与瞬时VCR分开"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "端压与阻值",
+      "reading": "VR25/37/68 的最大工作电压各异，并要按功率限制；高阻时表面漏电影响更大。",
+      "limit": "不能把最高端压无条件作为任意阻值工作点。",
+      "source": "https://www.vishay.com/docs/28907/vr25vr37vr68.pdf",
+      "locator": "p.1 technical specs"
+    },
+    {
+      "title": "脉冲与长期负荷",
+      "reading": "拓展阅读原厂 pulse loading 图与负载稳定性表。",
+      "limit": "脉冲/耐压不代替额定连续电压。",
+      "source": "https://www.vishay.com/docs/28907/vr25vr37vr68.pdf",
+      "locator": "Functional performance plots"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "高压金属釉膜",
+      "普通金属膜",
+      "多只串联网络"
+    ],
+    "rows": [
+      [
+        "主目标",
+        "高端间电压",
+        "阻值稳定",
+        "分担端压"
+      ],
+      [
+        "关注",
+        "VCR、沿面路径",
+        "TCR、功率",
+        "分压及寄生耦合"
+      ],
+      [
+        "限制",
+        "材料和安装条件",
+        "未认证高压不可替代",
+        "每只电压分配非必然相等"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "偏阻",
+      "location": "膜/表面",
+      "cause": "电压系数或受潮漏电"
+    },
+    {
+      "phenomenon": "击穿",
+      "location": "封装表面及端头",
+      "cause": "局部过高场强"
+    },
+    {
+      "phenomenon": "不可逆漂移",
+      "location": "膜槽",
+      "cause": "超功率/能量"
+    }
+  ],
+  "models": [
+    {
+      "part": "VR25000001003FA100",
+      "manufacturer": "Vishay",
+      "package": "VR25 0207 轴向",
+      "revision": "Doc28907 2025-06-03",
+      "source": "https://www.vishay.com/docs/28907/vr25vr37vr68.pdf",
+      "locator": "p.1–2",
+      "specs": [
+        {
+          "symbol": "R",
+          "value": "100 kΩ",
+          "kind": "订货示例",
+          "conditions": "1003",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "容差",
+          "value": "±1%",
+          "kind": "档位",
+          "conditions": "F",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "P70",
+          "value": "0.25 W",
+          "kind": "额定",
+          "conditions": "VR25",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Umax",
+          "value": "1600 V",
+          "kind": "最大",
+          "conditions": "同时满足耗散",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "TCR",
+          "value": "≤ ±200 ppm/K",
+          "kind": "上限",
+          "conditions": "规定温区",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "VR25/VR37/VR68 高压金属釉膜电阻",
+      "url": "https://www.vishay.com/docs/28907/vr25vr37vr68.pdf",
+      "manufacturer": "Vishay",
+      "revision": "2025-06-03",
+      "locator": "p.1–3和功能图",
+      "scope": "工作电压与膜/端面结构、订货。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "VCR 数据",
+      "reason": "VR 系列选定手册未列明 VCR 数值，本轮只呈现物理含义。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 VR 系列高压端压与表面路径示意；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 dc/drift/pulse；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

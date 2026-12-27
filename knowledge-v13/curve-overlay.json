@@ -1,0 +1,1144 @@
+{
+  "D01": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-D01-surge.svg",
+        "kind": "characteristic",
+        "title": "非重复方波浪涌随脉宽变化",
+        "caption": "1N4007 · TA=25°C；非重复方波，不是半正弦或持续脉冲 · Vishay 88503 Rev 29-Apr-2020 p.1 额定表。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "sourceRefs": [
+          "https://www.vishay.com/docs/88503/1n4001.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "绝对额定最大",
+            "points": [
+              [
+                1,
+                45
+              ],
+              [
+                2,
+                35
+              ],
+              [
+                5,
+                30
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "非重复方波浪涌随脉宽变化",
+        "reading": "同一初温与方波下，脉宽增加，允许的峰值降低；不能与另一波形或重复脉冲直接比较。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "source": "https://www.vishay.com/docs/88503/1n4001.pdf",
+        "locator": "Vishay 88503 Rev 29-Apr-2020 p.1 额定表"
+      }
+    ]
+  },
+  "D02": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-D02-leak.svg",
+        "kind": "characteristic",
+        "title": "高温反向漏电",
+        "caption": "1N4937 · 额定直流反压；原厂电气特性表 · onsemi 1N4933/D p.2 Electrical characteristics。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "sourceRefs": [
+          "https://www.onsemi.com/download/data-sheet/pdf/1n4933-d.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "典型",
+            "points": [
+              [
+                25,
+                1
+              ],
+              [
+                100,
+                50
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "最大",
+            "points": [
+              [
+                25,
+                5
+              ],
+              [
+                100,
+                100
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "高温反向漏电",
+        "reading": "典型和保证最大分别列出；从25℃到100℃漏电显著变化，不能只按25℃评估。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/1n4933-d.pdf",
+        "locator": "onsemi 1N4933/D p.2 Electrical characteristics"
+      }
+    ]
+  },
+  "D03": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-D03-vf.svg",
+        "kind": "characteristic",
+        "title": "超快 PN 正向压降随温度",
+        "caption": "STTH8R06D · IF=8A；原厂静态表 · ST DocID7688 Rev.8 p.2 Table 4。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "sourceRefs": [
+          "https://www.st.com/resource/en/datasheet/stth8r06.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "最大",
+            "points": [
+              [
+                25,
+                2.9
+              ],
+              [
+                125,
+                1.8
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "典型（仅125°C）",
+            "points": [
+              [
+                125,
+                1.4
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "超快 PN 正向压降随温度",
+        "reading": "在相同电流点，原厂给出常温/热态最大表值不同。125℃有典型值而25℃未列，不补造。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "source": "https://www.st.com/resource/en/datasheet/stth8r06.pdf",
+        "locator": "ST DocID7688 Rev.8 p.2 Table 4"
+      }
+    ]
+  },
+  "D04": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-D04-ir.svg",
+        "kind": "characteristic",
+        "title": "肖特基反偏漏电与温度",
+        "caption": "STPS10L60D · VR=VRRM=60V；tp=5ms，δ<2%；350µA写为0.35mA · ST DS1593 Rev.5 p.2 静态表。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "sourceRefs": [
+          "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "最大",
+            "points": [
+              [
+                25,
+                0.35
+              ],
+              [
+                125,
+                95
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "典型（仅125°C）",
+            "points": [
+              [
+                125,
+                65
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      },
+      {
+        "path": "assets/knowledge-v13/VERIFIED-D04-vf.svg",
+        "kind": "characteristic",
+        "title": "低正向压降的温度差异",
+        "caption": "STPS10L60D · IF=10A；tp=380µs，δ<2% · ST DS1593 Rev.5 p.2 静态表。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "sourceRefs": [
+          "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "最大",
+            "points": [
+              [
+                25,
+                0.6
+              ],
+              [
+                125,
+                0.56
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "典型（仅125°C）",
+            "points": [
+              [
+                125,
+                0.48
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "肖特基反偏漏电与温度",
+        "reading": "高温最大漏电从0.35 mA升至95 mA，显示漏电热边界为何重要。不是每颗器件必然达到此值。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "source": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+        "locator": "ST DS1593 Rev.5 p.2 静态表"
+      },
+      {
+        "title": "低正向压降的温度差异",
+        "reading": "和上图漏电一起阅读：通态压降低并不说明高温反向损耗也低。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "source": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+        "locator": "ST DS1593 Rev.5 p.2 静态表"
+      }
+    ]
+  },
+  "D05": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-D05-qc.svg",
+        "kind": "characteristic",
+        "title": "结电容总电荷随反压",
+        "caption": "STPSC6H065D · 原厂 Fig.10 典型曲线；400V表4精确典型点 · ST DS9064 Rev.9 p.5 Fig.10；p.3 Table 4。 人工读取原厂典型图的少量点，存在读图误差；实测及保证值不由此推断。",
+        "sourceRefs": [
+          "https://www.st.com/resource/en/datasheet/stpsc6h065.pdf"
+        ],
+        "dataType": "B · 原厂曲线稀疏读点（近似）",
+        "verifiedPoints": [
+          {
+            "label": "Fig.10 近似（±0.5nC）",
+            "points": [
+              [
+                50,
+                5.5
+              ],
+              [
+                100,
+                8
+              ],
+              [
+                200,
+                12
+              ],
+              [
+                300,
+                15.2
+              ]
+            ],
+            "kind": "B"
+          },
+          {
+            "label": "表4典型（400V）",
+            "points": [
+              [
+                400,
+                18
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      },
+      {
+        "path": "assets/knowledge-v13/VERIFIED-D05-vf.svg",
+        "kind": "characteristic",
+        "title": "SiC 肖特基的正向压降温度对照",
+        "caption": "STPSC6H065D · IF=6A；tp=500µs，δ<2% · ST DS9064 Rev.9 p.2 Table 3。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "sourceRefs": [
+          "https://www.st.com/resource/en/datasheet/stpsc6h065.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "典型",
+            "points": [
+              [
+                25,
+                1.56
+              ],
+              [
+                150,
+                1.98
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "最大",
+            "points": [
+              [
+                25,
+                1.75
+              ],
+              [
+                150,
+                2.5
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "结电容总电荷随反压",
+        "reading": "即使常规少子恢复很弱，给结电容换电荷仍需要电流。Qcj 不是 PN 少子存储的同义词。",
+        "limit": "人工读取原厂典型图的少量点，存在读图误差；实测及保证值不由此推断。",
+        "source": "https://www.st.com/resource/en/datasheet/stpsc6h065.pdf",
+        "locator": "ST DS9064 Rev.9 p.5 Fig.10；p.3 Table 4"
+      },
+      {
+        "title": "SiC 肖特基的正向压降温度对照",
+        "reading": "同一6A条件下示例族的压降随温度升高；不得泛化到所有电流点或所有SiC。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "source": "https://www.st.com/resource/en/datasheet/stpsc6h065.pdf",
+        "locator": "ST DS9064 Rev.9 p.2 Table 3"
+      }
+    ]
+  },
+  "D06": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-D06-vf.svg",
+        "kind": "characteristic",
+        "title": "场效应整流器 VF 温度对照",
+        "caption": "FERD20H100STS · IF=10A；tp=380µs，δ<2%；两A端并接（原厂Table 3） · ST DS11526 Rev.4 p.2 Table 3。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "sourceRefs": [
+          "https://www.st.com/resource/en/datasheet/ferd20h100s.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "典型",
+            "points": [
+              [
+                25,
+                0.58
+              ],
+              [
+                125,
+                0.55
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "最大",
+            "points": [
+              [
+                25,
+                0.655
+              ],
+              [
+                125,
+                0.605
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "场效应整流器 VF 温度对照",
+        "reading": "此型号在10A的两温压降变化较小；不能用这一结果证明所有场效应整流器在任何工况优于肖特基。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "source": "https://www.st.com/resource/en/datasheet/ferd20h100s.pdf",
+        "locator": "ST DS11526 Rev.4 p.2 Table 3"
+      }
+    ]
+  },
+  "I02": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-I02-vce.svg",
+        "kind": "characteristic",
+        "title": "NPT IGBT 的导通压降",
+        "caption": "HGTG11N120CND · IC=11A，VGE=15V；原厂条件为壳温TC · onsemi HGTG11N120CND/D Apr 2026 Rev.3 p.3 Electrical characteristics。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "sourceRefs": [
+          "https://www.onsemi.com/download/data-sheet/pdf/hgtg11n120cnd-d.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "典型",
+            "points": [
+              [
+                25,
+                2.1
+              ],
+              [
+                150,
+                2.9
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "最大",
+            "points": [
+              [
+                25,
+                2.4
+              ],
+              [
+                150,
+                3.5
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "NPT IGBT 的导通压降",
+        "reading": "两个指定壳温下典型/最大导通压降不同；不是结温曲线，不可用作直接的动态均流保证。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/hgtg11n120cnd-d.pdf",
+        "locator": "onsemi HGTG11N120CND/D Apr 2026 Rev.3 p.3 Electrical characteristics"
+      }
+    ]
+  },
+  "S01": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-S01-rds.svg",
+        "kind": "characteristic",
+        "title": "平面 SiC MOSFET 导通电阻温度对照",
+        "caption": "SCT2080KE · VGS=18V，ID=10A；脉冲条件 · ROHM SCT2080KE Rev.001 2021-03-29 p.3 电气特性。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "sourceRefs": [
+          "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct2080ke-e.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "典型",
+            "points": [
+              [
+                25,
+                80
+              ],
+              [
+                125,
+                125
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "最大（仅25°C）",
+            "points": [
+              [
+                25,
+                117
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "平面 SiC MOSFET 导通电阻温度对照",
+        "reading": "在指定驱动、电流条件下观察热态典型导阻；125℃无最大保证。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "source": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct2080ke-e.pdf",
+        "locator": "ROHM SCT2080KE Rev.001 2021-03-29 p.3 电气特性"
+      }
+    ]
+  },
+  "S02": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-S02-rds.svg",
+        "kind": "characteristic",
+        "title": "沟槽 SiC MOSFET 热态导通电阻",
+        "caption": "SCT3040KL · VGS=18V，ID=20A；脉冲条件 · ROHM SCT3040KL Rev.006 2022-11-13 p.2 电气特性。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "sourceRefs": [
+          "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct3040kl-e.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "典型",
+            "points": [
+              [
+                25,
+                40
+              ],
+              [
+                150,
+                68
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "最大（仅25°C）",
+            "points": [
+              [
+                25,
+                52
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "沟槽 SiC MOSFET 热态导通电阻",
+        "reading": "温度升高典型导阻增加；与平面MOS型号比较需同时统一电流、栅压、芯片面积和额定电压。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "source": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct3040kl-e.pdf",
+        "locator": "ROHM SCT3040KL Rev.006 2022-11-13 p.2 电气特性"
+      }
+    ]
+  },
+  "S03": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-S03-rds.svg",
+        "kind": "characteristic",
+        "title": "常开 SiC JFET 对栅压、温度的导通响应",
+        "caption": "UJ3N120070K3S · ID=10A；VGS=0V/2V各自列示，正门压须遵守该器件限制 · onsemi UJ3N120070K3S/D Rev.3 June 2025 p.3 静态表。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "sourceRefs": [
+          "https://www.onsemi.com/download/data-sheet/pdf/uj3n120070k3s-d.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "VGS=0V 典型",
+            "points": [
+              [
+                25,
+                70
+              ],
+              [
+                175,
+                154
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "VGS=+2V 典型",
+            "points": [
+              [
+                25,
+                63
+              ],
+              [
+                175,
+                139
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "VGS=0V 最大，仅25°C",
+            "points": [
+              [
+                25,
+                90
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "常开 SiC JFET 对栅压、温度的导通响应",
+        "reading": "零偏 JFET 已导通，正栅偏能进一步减小此指定工况的导阻；不代表通用允许的门压。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/uj3n120070k3s-d.pdf",
+        "locator": "onsemi UJ3N120070K3S/D Rev.3 June 2025 p.3 静态表"
+      }
+    ]
+  },
+  "S04": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-S04-rds.svg",
+        "kind": "characteristic",
+        "title": "SiC Cascode 导通电阻温度对照",
+        "caption": "UF3C120040K4S · VGS=12V，ID=40A · onsemi UF3C120040K4S/D p.2 静态表。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "sourceRefs": [
+          "https://www.onsemi.com/download/data-sheet/pdf/uf3c120040k4s-d.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "典型",
+            "points": [
+              [
+                25,
+                35
+              ],
+              [
+                125,
+                56
+              ],
+              [
+                175,
+                73
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "最大（仅25°C）",
+            "points": [
+              [
+                25,
+                45
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "SiC Cascode 导通电阻温度对照",
+        "reading": "Cascode 外部驱动是低压硅MOS栅；总导阻随温度变化。不能拿裸JFET的0V门压条件套用。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "source": "https://www.onsemi.com/download/data-sheet/pdf/uf3c120040k4s-d.pdf",
+        "locator": "onsemi UF3C120040K4S/D p.2 静态表"
+      }
+    ]
+  },
+  "P02": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-P02-vce.svg",
+        "kind": "characteristic",
+        "title": "半桥模块 IGBT 导通压降",
+        "caption": "FF300R12KT4 · IC=300A，VGE=15V；公开资料标Preliminary，限于该版本 · Infineon FF300R12KT4 p.1 Characteristic Values。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "sourceRefs": [
+          "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "典型",
+            "points": [
+              [
+                25,
+                1.75
+              ],
+              [
+                125,
+                2.05
+              ],
+              [
+                150,
+                2.1
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "最大（仅25°C）",
+            "points": [
+              [
+                25,
+                2.15
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "半桥模块 IGBT 导通压降",
+        "reading": "同一模块上/下管导通值按规格条件给出；热态典型值不能直接作为最大保证。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "source": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf",
+        "locator": "Infineon FF300R12KT4 p.1 Characteristic Values"
+      }
+    ]
+  },
+  "P04": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-P04-vce.svg",
+        "kind": "characteristic",
+        "title": "三相桥模块单管导通压降",
+        "caption": "FS75R12KT4_B11 · IC=75A，VGE=15V · Infineon FS75R12KT4_B11 p.2 Characteristic Values。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "sourceRefs": [
+          "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "典型",
+            "points": [
+              [
+                25,
+                1.85
+              ],
+              [
+                125,
+                2.15
+              ],
+              [
+                150,
+                2.25
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "最大（仅25°C）",
+            "points": [
+              [
+                25,
+                2.15
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "三相桥模块单管导通压降",
+        "reading": "每个IGBT的指定压降条件并不是三相整机的导通损耗。模块温度和电流分配仍由电路决定。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；连线不代表精确曲线或额定保证。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf",
+        "locator": "Infineon FS75R12KT4_B11 p.2 Characteristic Values"
+      }
+    ]
+  },
+  "P07": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-P07-rds.svg",
+        "kind": "characteristic",
+        "title": "全 SiC 模块 RDS(on) 随温度/门压",
+        "caption": "FF6MR12W2M1H_B11 · ID=150A，VGS=15/18V；按原厂典型图近似取点 · Infineon FF6MR12W2M1H_B11 Rev.1.10 2025-03-14 p.8 上左图。 人工读取原厂典型图的少量点，存在读图误差；实测及保证值不由此推断。",
+        "sourceRefs": [
+          "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ff6mr12w2m1h-b11-datasheet-en.pdf"
+        ],
+        "dataType": "B · 原厂曲线稀疏读点（近似）",
+        "verifiedPoints": [
+          {
+            "label": "VGS=15V 典型（近似）",
+            "points": [
+              [
+                25,
+                6.5
+              ],
+              [
+                75,
+                7.7
+              ],
+              [
+                125,
+                9.7
+              ],
+              [
+                175,
+                12.5
+              ]
+            ],
+            "kind": "B"
+          },
+          {
+            "label": "VGS=18V 典型（近似）",
+            "points": [
+              [
+                25,
+                5.4
+              ],
+              [
+                75,
+                6.6
+              ],
+              [
+                125,
+                8.8
+              ],
+              [
+                175,
+                11.5
+              ]
+            ],
+            "kind": "B"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "全 SiC 模块 RDS(on) 随温度/门压",
+        "reading": "在这款模块的指定电流和温度下，门压与热态导阻共同影响通态；读点精度约±0.2mΩ。",
+        "limit": "人工读取原厂典型图的少量点，存在读图误差；实测及保证值不由此推断。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ff6mr12w2m1h-b11-datasheet-en.pdf",
+        "locator": "Infineon FF6MR12W2M1H_B11 Rev.1.10 2025-03-14 p.8 上左图"
+      }
+    ]
+  },
+  "N01": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-N01-rds.svg",
+        "kind": "characteristic",
+        "title": "增强型 p-GaN 的热态导阻",
+        "caption": "IGLD65R080D2 · IG=18mA、ID=5.5A；器件规定的门流是测试条件，不等于通用推荐 · Infineon IGLD65R080D2 Rev.1.0 p.6 Table 4。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；线条只辅助阅读，不能替代原厂完整曲线。",
+        "sourceRefs": [
+          "https://www.infineon.com/assets/row/public/documents/24/49/infineon-igld65r080d2-datasheet-en.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "典型",
+            "points": [
+              [
+                25,
+                80
+              ],
+              [
+                150,
+                170
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "最大（仅25°C）",
+            "points": [
+              [
+                25,
+                100
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "增强型 p-GaN 的热态导阻",
+        "reading": "热态导阻增加；该电流注入型门极的导通状态应同时看门流和端口限制。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；线条只辅助阅读，不能替代原厂完整曲线。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-igld65r080d2-datasheet-en.pdf",
+        "locator": "Infineon IGLD65R080D2 Rev.1.0 p.6 Table 4"
+      }
+    ]
+  },
+  "N03": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-N03-rds.svg",
+        "kind": "characteristic",
+        "title": "Cascode GaN 有效导通电阻",
+        "caption": "TP65H030G4PWS · VGS=12V，ID=30A；原厂动态测量定义和脚注；动态导阻测试按脚注1和Fig.17/18指定条件 · Renesas TP65H030G4PWS Rev.2.01 2026-06-29 p.5 脚注1，p.9 Fig.17/18。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；线条只辅助阅读，不能替代原厂完整曲线。不可推广为任意动态应力历史下的导阻保证。",
+        "sourceRefs": [
+          "https://www.renesas.com/en/document/dst/tp65h030g4pws-datasheet?r=498611"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "典型",
+            "points": [
+              [
+                25,
+                30
+              ],
+              [
+                150,
+                62
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "最大（仅25°C）",
+            "points": [
+              [
+                25,
+                37
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "Cascode GaN 有效导通电阻",
+        "reading": "有效导阻的测试定义与静态芯片导阻不同；温度及历史应力均需按原厂口径解释。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；线条只辅助阅读，不能替代原厂完整曲线。不可推广为任意动态应力历史下的导阻保证。",
+        "source": "https://www.renesas.com/en/document/dst/tp65h030g4pws-datasheet?r=498611",
+        "locator": "Renesas TP65H030G4PWS Rev.2.01 2026-06-29 p.5 脚注1，p.9 Fig.17/18"
+      }
+    ]
+  },
+  "N04": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-N04-rss.svg",
+        "kind": "characteristic",
+        "title": "双向 GaN 两源端间通态电阻",
+        "caption": "IGLT65R110B2 · switch mode；IGS=13.6mA，ISS=4.5A；门极设置参见原厂状态表 · Infineon IGLT65R110B2 Rev.1.2 2026-10-20 p.5 Table 5。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；线条只辅助阅读，不能替代原厂完整曲线。",
+        "sourceRefs": [
+          "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iglt65r110b2-datasheet-en.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "典型",
+            "points": [
+              [
+                25,
+                110
+              ],
+              [
+                150,
+                230
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "最大（仅25°C）",
+            "points": [
+              [
+                25,
+                140
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "双向 GaN 两源端间通态电阻",
+        "reading": "该数据为两个源端之间的导通电阻，不是单向MOS漏源电阻；必须先明确双栅状态。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；线条只辅助阅读，不能替代原厂完整曲线。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iglt65r110b2-datasheet-en.pdf",
+        "locator": "Infineon IGLT65R110B2 Rev.1.2 2026-10-20 p.5 Table 5"
+      }
+    ]
+  },
+  "P01": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-P01-vce.svg",
+        "kind": "characteristic",
+        "title": "单开关模块 VCE(sat) 热态对照",
+        "caption": "FZ400R12KE4 · IC=400A，VGE=15V；公开原厂资料标 Preliminary Data（初步资料） · Infineon FZ400R12KE4 Rev.2.2 2013-11-04, Preliminary Data p.2。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；线条只辅助阅读，不能替代原厂完整曲线。初步资料并不等于现行最终规格保证。",
+        "sourceRefs": [
+          "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fz400r12ke4-datasheet-cn.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "典型",
+            "points": [
+              [
+                25,
+                1.75
+              ],
+              [
+                125,
+                2
+              ],
+              [
+                150,
+                2.05
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "最大（仅25°C）",
+            "points": [
+              [
+                25,
+                2.1
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "单开关模块 VCE(sat) 热态对照",
+        "reading": "在额定指定电流附近，模块特定典型通态电压随温度变化；内部并联芯片不等于可以把此值拆分为单芯片数据。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；线条只辅助阅读，不能替代原厂完整曲线。初步资料并不等于现行最终规格保证。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fz400r12ke4-datasheet-cn.pdf",
+        "locator": "Infineon FZ400R12KE4 Rev.2.2 2013-11-04, Preliminary Data p.2"
+      }
+    ]
+  },
+  "P03": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-P03-vce.svg",
+        "kind": "characteristic",
+        "title": "全桥 IGBT 模块单开关导通压降",
+        "caption": "F4-150R17ME4_B11 · IC=150A，VGE=15V · Infineon F4-150R17ME4_B11 Rev.1.20 p.4 Table 4。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；线条只辅助阅读，不能替代原厂完整曲线。",
+        "sourceRefs": [
+          "https://www.infineon.com/assets/row/public/documents/24/49/infineon-f4-150r17me4-b11-datasheet-en.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "典型",
+            "points": [
+              [
+                25,
+                1.95
+              ],
+              [
+                125,
+                2.35
+              ],
+              [
+                150,
+                2.45
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "最大（仅25°C）",
+            "points": [
+              [
+                25,
+                2.3
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "全桥 IGBT 模块单开关导通压降",
+        "reading": "这是单开关条件的表值；全桥哪两只器件通流由调制、负载电流和续流状态决定。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；线条只辅助阅读，不能替代原厂完整曲线。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-f4-150r17me4-b11-datasheet-en.pdf",
+        "locator": "Infineon F4-150R17ME4_B11 Rev.1.20 p.4 Table 4"
+      }
+    ]
+  },
+  "P08": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/VERIFIED-P08-vce.svg",
+        "kind": "characteristic",
+        "title": "混合 SiC 模块中 IGBT 通态压降",
+        "caption": "DF80R07W1H5FP_B11 · IC=20A，VGE=15V；IGBT部分，不是SiC Boost二极管参数 · Infineon DF80R07W1H5FP_B11 p.2 Characteristic Values。 仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；线条只辅助阅读，不能替代原厂完整曲线。",
+        "sourceRefs": [
+          "https://www.infineon.com/assets/row/public/documents/24/49/infineon-df80r07w1h5fp-b11-datasheet-cn.pdf"
+        ],
+        "dataType": "A · 原厂表数据（离散点）",
+        "verifiedPoints": [
+          {
+            "label": "典型",
+            "points": [
+              [
+                25,
+                1.4
+              ],
+              [
+                125,
+                1.45
+              ],
+              [
+                150,
+                1.5
+              ]
+            ],
+            "kind": "A"
+          },
+          {
+            "label": "最大（仅25°C）",
+            "points": [
+              [
+                25,
+                1.72
+              ]
+            ],
+            "kind": "A"
+          }
+        ]
+      }
+    ],
+    "characteristics": [
+      {
+        "title": "混合 SiC 模块中 IGBT 通态压降",
+        "reading": "混合模块的 IGBT 通态不因反并/Boost支路材料而变成 SiC MOSFET 导阻模型。两材料的参数需分别读取。",
+        "limit": "仅展示原厂在所列条件下的离散表点，未指定最大值处不补造；线条只辅助阅读，不能替代原厂完整曲线。",
+        "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-df80r07w1h5fp-b11-datasheet-cn.pdf",
+        "locator": "Infineon DF80R07W1H5FP_B11 p.2 Characteristic Values"
+      }
+    ]
+  }
+}

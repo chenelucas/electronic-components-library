@@ -1,0 +1,170 @@
+{
+  "P04": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/PHOTO-P04.jpg",
+        "kind": "photo",
+        "title": "Infineon FS450R12KE4 模块拆解实拍",
+        "caption": "非本条 FF/FS75 代表料号；可见实际芯片、内部互连及模块封装，不能由照片推断具体元胞。 作者：Leonrosenbaum / CC BY-SA 3.0（via Wikimedia Commons）；Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）。",
+        "sourceRefs": [
+          "https://commons.wikimedia.org/wiki/File:Infineon_IGBT-Modul.jpg",
+          "https://creativecommons.org/licenses/by-sa/3.0"
+        ],
+        "dataType": "真实实物照片（开放许可）",
+        "attribution": "Leonrosenbaum",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Infineon_IGBT-Modul.jpg",
+        "downloadURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Infineon_IGBT-Modul.jpg/960px-Infineon_IGBT-Modul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sha256": "639290cd26fde353437ac7dd3dd61b867359ba00458412c427d9fe036465aef5"
+      }
+    ]
+  },
+  "D04": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/PHOTO-D04.jpg",
+        "kind": "photo",
+        "title": "HBR2010E 肖特基二极管实物",
+        "caption": "TO-220 型封装实际照片；不是 STPS10L60D，内部势垒结构及电气指标以原厂型号资料为准。 作者：Raimond Spekking / CC BY-SA 4.0（via Wikimedia Commons）；Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）。",
+        "sourceRefs": [
+          "https://commons.wikimedia.org/wiki/File:Jilin_Sino-Microelectronics_HBR2010E-0194.jpg",
+          "https://creativecommons.org/licenses/by-sa/4.0"
+        ],
+        "dataType": "真实实物照片（开放许可）",
+        "attribution": "Raimond Spekking",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Jilin_Sino-Microelectronics_HBR2010E-0194.jpg",
+        "downloadURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Jilin_Sino-Microelectronics_HBR2010E-0194.jpg/960px-Jilin_Sino-Microelectronics_HBR2010E-0194.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sha256": "2acdce6ad930271272915570e92aae83f114b7f9498781bfcbfc34c65838fe58"
+      }
+    ]
+  },
+  "OC01": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/PHOTO-OC01.jpg",
+        "kind": "photo",
+        "title": "TLP621 晶体管输出光耦实物",
+        "caption": "DIP 光耦外观，非所有光耦统一引脚或隔离指标。 作者：Retired electrician / CC0（via Wikimedia Commons）；Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）。",
+        "sourceRefs": [
+          "https://commons.wikimedia.org/wiki/File:TLP621_bipolar_transistor_optocouple.jpg",
+          "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        ],
+        "dataType": "真实实物照片（开放许可）",
+        "attribution": "Retired electrician",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:TLP621_bipolar_transistor_optocouple.jpg",
+        "downloadURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/TLP621_bipolar_transistor_optocouple.jpg/960px-TLP621_bipolar_transistor_optocouple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sha256": "4a6bb7216c92c19240f325b252c6a3e00bb11724706b2c5bdf2776837e6da3a9"
+      }
+    ]
+  },
+  "LM05": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/PHOTO-LM05.jpg",
+        "kind": "photo",
+        "title": "磁环电感外观实拍",
+        "caption": "可见环形磁芯与绕组，材料或气隙细节不能仅从颜色推断。 作者：Peripitus / CC BY-SA 4.0（via Wikimedia Commons）；Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）。",
+        "sourceRefs": [
+          "https://commons.wikimedia.org/wiki/File:Toroidal_inductor.jpg",
+          "https://creativecommons.org/licenses/by-sa/4.0"
+        ],
+        "dataType": "真实实物照片（开放许可）",
+        "attribution": "Peripitus",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Toroidal_inductor.jpg",
+        "downloadURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Toroidal_inductor.jpg/960px-Toroidal_inductor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sha256": "6165669e92fe3f10ab935821111696a3882e028d07c0732fc592baa1bad63815"
+      }
+    ]
+  },
+  "CP01": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/PHOTO-CP01.jpg",
+        "kind": "photo",
+        "title": "比较器芯片 DIP 外观实拍",
+        "caption": "数种比较器封装，仅用于识别实物；不同料号引脚、输出类型及阈值条件各异。 作者：Stuuf / CC BY-SA 3.0（via Wikimedia Commons）；Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）。",
+        "sourceRefs": [
+          "https://commons.wikimedia.org/wiki/File:Comparators_stuuf.jpg",
+          "https://creativecommons.org/licenses/by-sa/3.0"
+        ],
+        "dataType": "真实实物照片（开放许可）",
+        "attribution": "Stuuf",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Comparators_stuuf.jpg",
+        "downloadURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Comparators_stuuf.jpg/960px-Comparators_stuuf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sha256": "0137cd3cb6d132af74a61a098c3bf48f4cb67a4ef4491ccf58f13cb206e58fbf"
+      }
+    ]
+  },
+  "EX07": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/PHOTO-EX07.jpg",
+        "kind": "photo",
+        "title": "PCB 绕组平面变压器实拍",
+        "caption": "侧面可见 PCB 层叠与磁芯，图为自定义样件，不作为具体工艺参数。 作者：Binarysequence / CC BY-SA 4.0（via Wikimedia Commons）；Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）。",
+        "sourceRefs": [
+          "https://commons.wikimedia.org/wiki/File:Planar_Transformer.jpg",
+          "https://creativecommons.org/licenses/by-sa/4.0"
+        ],
+        "dataType": "真实实物照片（开放许可）",
+        "attribution": "Binarysequence",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Planar_Transformer.jpg",
+        "downloadURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Planar_Transformer.jpg/960px-Planar_Transformer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "sha256": "3a5dd172608896e3516a7acb249ec66ee7a234cb367155abe0d5e343b15e567a"
+      }
+    ]
+  },
+  "EX32": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/PHOTO-EX32.jpg",
+        "kind": "photo",
+        "title": "多种无源石英晶体实物",
+        "caption": "金属封装与不同频率标记的实物；不等于带供电的有源振荡器。 作者：FDominec / CC BY-SA 3.0（via Wikimedia Commons）；Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）。",
+        "sourceRefs": [
+          "https://commons.wikimedia.org/wiki/File:Electronic_component_crystals.jpg",
+          "https://creativecommons.org/licenses/by-sa/3.0/"
+        ],
+        "dataType": "真实实物照片（开放许可）",
+        "attribution": "FDominec",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Electronic_component_crystals.jpg",
+        "downloadURL": "https://upload.wikimedia.org/wikipedia/commons/6/65/Electronic_component_crystals.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "sha256": "e6141fa60ffe8ade0e8219082829091105cd0319ee3a787e29c8443b4de63599"
+      }
+    ]
+  },
+  "EX35": {
+    "figures": [
+      {
+        "path": "assets/knowledge-v13/PHOTO-EX35.png",
+        "kind": "photo",
+        "title": "26MHz 温补压控晶振实物",
+        "caption": "TCVCXO 是 TCXO 的可控频率子类，不把压控端当成所有 TCXO 的必备项。 作者：Appaloosa / CC BY 3.0（via Wikimedia Commons）；Wikimedia 提供的展示尺寸（保持图像内容；无二次改绘）。",
+        "sourceRefs": [
+          "https://commons.wikimedia.org/wiki/File:SMD_Cystal_Oscillator_TCXO.png",
+          "https://creativecommons.org/licenses/by/3.0"
+        ],
+        "dataType": "真实实物照片（开放许可）",
+        "attribution": "Appaloosa",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:SMD_Cystal_Oscillator_TCXO.png",
+        "downloadURL": "https://upload.wikimedia.org/wikipedia/commons/2/2c/SMD_Cystal_Oscillator_TCXO.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "sha256": "b860de553fe2e7218c8fe4a82f6bfb0f25b7fe19bdd360dff8ee799d07a751a1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "id": "OC08",
+  "question": "数字隔离器为何要两侧独立供电？",
+  "lead": "逻辑状态由调制信号跨介质屏障传递，接收器在另一侧本地电源下恢复电平；两边参考地相互浮动。",
+  "confusion": "隔离驱动器有功率栅输出；信号隔离也不等于电源隔离。",
+  "applications": [
+    {
+      "title": "逆变器采样板",
+      "role": "隔离SPI或状态位"
+    },
+    {
+      "title": "工业通信收发器",
+      "role": "控制器与总线逻辑域分开"
+    },
+    {
+      "title": "跨电位板卡",
+      "role": "传递逻辑但保持地隔离"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/OC08-structure.svg",
+      "kind": "structure",
+      "title": "数字隔离器为何要两侧独立供电？",
+      "caption": "蓝色为逻辑；橙色虚线表示调制跨屏障。输入域和接收域供电/GND均独立。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/iso7741.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/OC08-characteristic.svg",
+      "kind": "characteristic",
+      "title": "失去输入侧电源后的默认输出",
+      "caption": "ISO7741F类正常传递逻辑；在输出域仍供电的前提下，输入域失效时F后缀输出低；非F后缀按原厂默认规则。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/iso7741.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "VCC1/GND1、VCC2/GND2、IN/OUT通道；ISO7741为3正1反方向，F后缀默认低。",
+    "packages": "DW 宽体SOIC-16",
+    "note": "供电脚和方向按型号和封装查，不跨屏障接地。"
+  },
+  "principle": [
+    {
+      "title": "发送",
+      "body": "输入经过编码/调制，以电容耦合将状态/刷新传至另一域。"
+    },
+    {
+      "title": "接收",
+      "body": "接收器由VCC2供能并整形成数字输出；DC输入可通过调制保持信息。"
+    },
+    {
+      "title": "默认输出",
+      "body": "当远端供电或信号丢失时由具体芯片默认规则决定高/低；ISO7741F在满足本侧供电时默认低。"
+    },
+    {
+      "title": "共模干扰",
+      "body": "两地快速跃迁导致屏障位移电流，CMTI说明指定斜率下逻辑可靠；认证、持续工作电压另查。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VISO/VIOWM",
+      "name": "隔离耐压/工作电压",
+      "unit": "V RMS",
+      "meaning": "短时试验与长期屏障电压",
+      "conditions": "规定时长/绝缘等级",
+      "factors": "介质、距离、温度",
+      "reading": "查认证及工作条件",
+      "pitfall": "不可互代"
+    },
+    {
+      "symbol": "CMTI",
+      "name": "共模瞬态抗扰度",
+      "unit": "kV/µs",
+      "meaning": "隔离两侧斜率抗扰",
+      "conditions": "VCM/输入状态",
+      "factors": "隔离电容/解调",
+      "reading": "读min与正负沿",
+      "pitfall": "不等于耐压"
+    },
+    {
+      "symbol": "tPD",
+      "name": "传播延时",
+      "unit": "ns",
+      "meaning": "逻辑边沿延迟",
+      "conditions": "电源、负载与温度",
+      "factors": "调制/恢复和缓冲",
+      "reading": "对比上/下降、失配",
+      "pitfall": "不能只看速率"
+    },
+    {
+      "symbol": "Data rate",
+      "name": "数据速率",
+      "unit": "Mb/s",
+      "meaning": "可传输的逻辑变化能力",
+      "conditions": "输入波形及供电",
+      "factors": "信号链带宽",
+      "reading": "查最小脉宽",
+      "pitfall": "速率非传播延时"
+    },
+    {
+      "symbol": "Default",
+      "name": "故障默认状态",
+      "unit": "H/L",
+      "meaning": "输入侧故障后输出状态",
+      "conditions": "本侧供电正常",
+      "factors": "具体后缀与使能",
+      "reading": "看默认表",
+      "pitfall": "非所有型号默认低"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "CMTI定义",
+      "reading": "读输入高/低固定状态及V_CM、斜率；规格不是任意波形。",
+      "limit": "持续隔离工作额定另查。",
+      "source": "https://www.ti.com/lit/ds/symlink/iso7741.pdf",
+      "locator": "p17 Electrical Characteristics / Fig.6-4"
+    },
+    {
+      "title": "信号与失电",
+      "reading": "原厂功能表区分输入有效/失电及输出侧电源。",
+      "limit": "输出域自身没供电不能承诺逻辑有效。",
+      "source": "https://www.ti.com/lit/ds/symlink/iso7741.pdf",
+      "locator": "Feature description/Function table"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "数字隔离",
+        "跨介质编码",
+        "逻辑输出",
+        "两侧供电"
+      ],
+      [
+        "光耦",
+        "光传递",
+        "晶体管或逻辑输出",
+        "发光与接收结构"
+      ],
+      [
+        "隔离栅驱动",
+        "隔离逻辑+功率输出",
+        "驱动能量本地供给",
+        "峰值电流/UVLO"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "误码",
+      "location": "接收/参考地",
+      "cause": "共模斜率或供电扰动"
+    },
+    {
+      "phenomenon": "故障态相反",
+      "location": "型号/配置",
+      "cause": "默认高低后缀选错"
+    },
+    {
+      "phenomenon": "隔离失效",
+      "location": "屏障/PCB",
+      "cause": "工作或浪涌应力超限"
+    }
+  ],
+  "models": [
+    {
+      "part": "ISO7741FDWR",
+      "manufacturer": "Texas Instruments",
+      "package": "DW 宽体SOIC-16",
+      "revision": "Rev.K",
+      "source": "https://www.ti.com/lit/ds/symlink/iso7741.pdf",
+      "locator": "原厂规格书及订购附录",
+      "specs": [
+        {
+          "symbol": "CMTI",
+          "value": "85 min / 100 typ kV/µs",
+          "kind": "最小/典型",
+          "conditions": "VCM=1200 V，VI=VCCI或0 V；对应供电条件",
+          "locator": "p17"
+        },
+        {
+          "symbol": "通道方向",
+          "value": "3正/1反",
+          "kind": "型号结构",
+          "conditions": "ISO7741系列",
+          "locator": "p1/端口表"
+        },
+        {
+          "symbol": "默认输出",
+          "value": "低",
+          "kind": "型号功能",
+          "conditions": "F后缀，输入侧信号/供电未有效且输出域正常",
+          "locator": "Function table"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "ISO7741FDWR规格书",
+      "url": "https://www.ti.com/lit/ds/symlink/iso7741.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.K",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理与实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

@@ -1,0 +1,204 @@
+{
+  "id": "EX41",
+  "question": "信号继电器与功率继电器为何在微小负载下表现不同？",
+  "lead": "信号继电器使用较小电磁机构、适合低信号切换的触点材料和几何形式。贵金属覆层、叉接触点等有助稳定低电流低电压接触；功率触点更侧重电弧、接触压力与热。",
+  "confusion": "负载越小并非所有继电器越可靠：表面薄膜和微接触可能使低能量信号无法有效导通。额定通流不代表最小适用负载。",
+  "applications": [
+    {
+      "title": "模拟采样",
+      "role": "稳定选择小信号/高阻采样通道"
+    },
+    {
+      "title": "仪表切换",
+      "role": "量程、回路测量与测试矩阵"
+    },
+    {
+      "title": "通信与控制",
+      "role": "低电流信号连通/断开"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX41-main.svg",
+      "kind": "structure",
+      "title": "信号继电器：双触点低能量通路",
+      "caption": "左图为叉接触通路，右图放大接触位置示意，未声称展示G6K真实截面或材料厚度。",
+      "sourceRefs": [
+        "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "线圈两端；一或多组NO/NC/COM；高频型号还有接地/屏蔽等。",
+    "packages": "小型SMT、PCB穿孔、密封式、专用RF布局",
+    "note": "需查触点材料、最低适用负载、环境、热电势及高频触点参数。"
+  },
+  "principle": [
+    {
+      "title": "微负载接触",
+      "body": "触点表面膜可能在微小电流下表现为高接触电阻；低电平专用材料及几何减少这一风险。"
+    },
+    {
+      "title": "叉接点",
+      "body": "两处接触可提供冗余通路，但仍受污染、机械磨损及过负载损害。贵金属表面不是用于承受任意大电弧。"
+    },
+    {
+      "title": "低信号限制",
+      "body": "热电势、泄漏、寄生电容及接触弹跳影响精密/高频测量；信号继电器、RF继电器和功率继电器各自有专用指标。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Min load",
+      "name": "最小适用负载",
+      "unit": "V/A",
+      "meaning": "低能量触点接触可靠性参考",
+      "conditions": "统计判据、动作频率、环境",
+      "factors": "材料及污染",
+      "reading": "区分参考值与保证条件",
+      "pitfall": "最大额定以下都等效"
+    },
+    {
+      "symbol": "Rcontact",
+      "name": "接触电阻",
+      "unit": "Ω",
+      "meaning": "触点闭合的电压降/电流比",
+      "conditions": "指定测试电流、电压",
+      "factors": "表面膜、力、磨损",
+      "reading": "初始值与寿命末值区分",
+      "pitfall": "典型初值代表微负载所有工况"
+    },
+    {
+      "symbol": "Vthermal",
+      "name": "热电势",
+      "unit": "µV",
+      "meaning": "接触不同材料及温差引起偏置",
+      "conditions": "温差、测试时间",
+      "factors": "材料、线圈热",
+      "reading": "精密测量选择专用低EMF",
+      "pitfall": "毫欧接触就没有偏置"
+    },
+    {
+      "symbol": "Carry vs switch",
+      "name": "通流与切换",
+      "unit": "A",
+      "meaning": "持续闭合与有载开闭不同限制",
+      "conditions": "电压、负载种类、温度",
+      "factors": "接触热与电弧",
+      "reading": "查成对额定",
+      "pitfall": "2A通流即任意2A开断"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "微负载失效率",
+      "reading": "原厂G6K参考P级10µA/10mV，测定120次/min且以50Ω判据；该数值不是每次切换保证。",
+      "limit": "实际污染、频率和环境会改变，不能把该参考值当绝对最小工作阈值。",
+      "source": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf",
+      "locator": "p.3 Characteristics *3 / p.4 Engineering Data"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "触点重点",
+      "应用"
+    ],
+    "rows": [
+      [
+        "信号继电器",
+        "低电平接触、泄漏、热电势",
+        "测量/信号"
+      ],
+      [
+        "功率继电器",
+        "较大负载通断、热、弧蚀",
+        "一般功率"
+      ],
+      [
+        "RF继电器",
+        "阻抗、插损、隔离",
+        "高频路径"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "微电流间歇开路",
+      "location": "触点",
+      "cause": "表面膜/污染与接触力导致不导通"
+    },
+    {
+      "phenomenon": "敏感测量零点偏移",
+      "location": "接点热电势",
+      "cause": "线圈温升形成温差"
+    },
+    {
+      "phenomenon": "小信号继电器寿命异常",
+      "location": "触点",
+      "cause": "曾切换高能量负载破坏贵金属接触层"
+    }
+  ],
+  "models": [
+    {
+      "part": "G6K-2F-Y DC5",
+      "manufacturer": "Omron",
+      "package": "SMT外L DPDT",
+      "revision": "G6K原厂英文目录",
+      "source": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf",
+      "locator": "p.2–3 Ratings / footnotes",
+      "specs": [
+        {
+          "symbol": "Rcontact",
+          "value": "100 mΩ",
+          "kind": "初始最大",
+          "conditions": "10mA、1VDC，压降法",
+          "locator": "p.3 *1"
+        },
+        {
+          "symbol": "Min load",
+          "value": "10 µA / 10 mVDC",
+          "kind": "P级参考值",
+          "conditions": "120次/min，50Ω判据，非全工况保证",
+          "locator": "p.3 *3"
+        },
+        {
+          "symbol": "Contact load",
+          "value": "0.3A/125VAC；1A/30VDC",
+          "kind": "额定负载",
+          "conditions": "电阻性",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "Contact",
+          "value": "Ag（Au合金接触）",
+          "kind": "原厂材料",
+          "conditions": "叉接触点",
+          "locator": "p.3"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "G6K series surface mounting relay",
+      "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf",
+      "manufacturer": "Omron",
+      "revision": "原厂英文PDF",
+      "locator": "p.2–4",
+      "scope": "微负载、叉接触、P级参考条件"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实际热电势和RF曲线",
+      "reason": "当前产品资料未给本条具体测试条件的低EMF/RF曲线，不能将普遍影响量化为保证值"
+    }
+  ],
+  "preserved": "沿用原 data/EX41.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

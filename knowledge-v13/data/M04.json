@@ -1,0 +1,275 @@
+{
+  "id": "M04",
+  "question": "超结为什么能让高耐压器件降低漂移电阻？",
+  "lead": "P/N 交替柱在关断时从横向互相耗尽，电荷平衡使高压漂移区可以使用更高掺杂、减小电阻；导通时 n 柱承载纵向电流。",
+  "confusion": "超结说的是漂移区电荷组织，不是栅极形状；RDS(on) 的改善不代表反向恢复和 Eoss 线性、为零。",
+  "applications": [
+    {
+      "title": "高压光储辅助电源",
+      "role": "高压导通和开关损耗折中"
+    },
+    {
+      "title": "PFC及高频 DC/DC",
+      "role": "需按位置审核体二极管与 Eoss"
+    }
+  ],
+  "appearance": {
+    "pins": "G、D、S；功率或散热端与辅助源参照具体封装图。",
+    "packages": "TO-220、TO-247、TO-252、表贴功率封装等。",
+    "note": "外形相似不代表相同栅技术。"
+  },
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/M04-structure.svg",
+      "kind": "structure",
+      "title": "超结硅 MOSFET：漂移区 P/N 柱，而非新的栅极名字",
+      "caption": "据原厂 CoolMOS C7 技术说明，柱形结构为定性；IPW65R041CFD7 为原厂确认 650V SJ。蓝色箭头仅表示耗尽方向而非电流。",
+      "sourceRefs": [
+        "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+        "https://www.infineon.com/assets/row/public/documents/24/42/infineon-application-note-600v-coolmos-c7-applicationnotes-en.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "principle": [
+    {
+      "title": "导通",
+      "body": "N 柱构成主要纵向电流通路。"
+    },
+    {
+      "title": "关断",
+      "body": "P/N柱横向耗尽，纵向电场形状可改善耐压与电阻折中。"
+    },
+    {
+      "title": "关键非线性",
+      "body": "电压驱动耗尽层变化使 Coss/Eoss 非线性，硬开关反向换流需核对。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VDS",
+      "name": "漏源耐压",
+      "unit": "V",
+      "meaning": "截止时 PN 结及漂移区承受反向电压的能力。",
+      "conditions": "VGS=0、指定漏电流，须核对最低温。",
+      "factors": "硅击穿电压通常随温度升高；最低温可能更低。 雪崩电压与电流、脉冲条件有关。",
+      "reading": "读取 V(BR)DSS 最小保证值。Vpk=Vbus,max+过冲。 额定耐压需留寄生过冲、温度、浪涌裕量。",
+      "pitfall": "不能用热态更高的典型耐压代替额定耐压。"
+    },
+    {
+      "symbol": "VGS(th)",
+      "name": "栅源阈值电压",
+      "unit": "V",
+      "meaning": "沟道在指定微小电流下开始出现，不代表充分导通。",
+      "conditions": "VDS=VGS、指定微小 ID。",
+      "factors": "硅增强型典型阈值随温度升高降低。 阈值测量电流、体偏置和工艺有影响。",
+      "reading": "读 min/typ/max，按测试条件比较。 误导通、驱动幅值及过零分析。",
+      "pitfall": "不能以阈值作为低 RDS(on) 的驱动电压。"
+    },
+    {
+      "symbol": "RDS(on)",
+      "name": "漏源导通电阻",
+      "unit": "mΩ",
+      "meaning": "充分导通的沟道、漂移区、接触/封装等综合阻抗。",
+      "conditions": "指定 VGS、ID、Tj，常用低占空比脉冲。",
+      "factors": "充分增强时通常正温度系数，低过驱条件需单独核对。 VGS 低、接触电阻、较大电流时会变化。",
+      "reading": "R=VDS/ID；P=Irms²·R(T,VGS)。 导通损耗、并联和热迭代。",
+      "pitfall": "最大值只适用于原测试条件；全周期 RMS 不再乘占空比。"
+    },
+    {
+      "symbol": "Coss",
+      "name": "输出电容",
+      "unit": "pF",
+      "meaning": "小信号 Cds+Cgd，随阻断电压显著变化。",
+      "conditions": "零栅压、指定漏源电压和交流频率。",
+      "factors": "温度影响器件内部结及动态损耗。 低 VDS 时尤其非线性；超结会急变。",
+      "reading": "Coss=dQoss/dVDS；能量为 ∫V·C(V)dV。 谐振、换流、ZVS 及硬开通。",
+      "pitfall": "不能以单点 Coss×V 代 Qoss 或 ½CossV² 代 Eoss。"
+    },
+    {
+      "symbol": "Qg",
+      "name": "总栅电荷",
+      "unit": "nC",
+      "meaning": "从规定关断栅压升到指定导通栅压所需的电荷。",
+      "conditions": "规定 VDD、ID、VGS 终点。",
+      "factors": "温度通过跨导、平台和寄生影响。 负载、漏压、驱动幅值改变电荷。",
+      "reading": "Qg=∫Igdt；0V驱动 P≈Qg·Vdrive·fs。 驱动电源功耗预算。",
+      "pitfall": "同次开、关循环不能把 Qg 乘 2；负压驱动需完整跨幅 Qg。"
+    },
+    {
+      "symbol": "Qgd",
+      "name": "栅漏米勒电荷",
+      "unit": "nC",
+      "meaning": "漏源电压转换阶段相关栅电荷。",
+      "conditions": "规定漏压、漏电流、栅驱动终点。",
+      "factors": "平台及器件电容随温度变化。 换流电压区间影响 Qgd。",
+      "reading": "tMiller≈Qgd/Ig(plateau)。 驱动电阻、开关电压变化率。",
+      "pitfall": "平台电荷不等于总 Qg。"
+    },
+    {
+      "symbol": "Qrr",
+      "name": "反向恢复电荷",
+      "unit": "nC",
+      "meaning": "已正向导通的 PN 结被反偏时抽取的电荷。",
+      "conditions": "规定 IF、VR、di/dt、Tj、测量窗口。",
+      "factors": "高温往往储存电荷增多，具体结构另核。 正向电流、换向速度和电压变化显著。",
+      "reading": "Qrr=∫|Ireverse|dt（定义按原厂）。 开通额外电流、损耗、EMI。",
+      "pitfall": "不能在已含恢复的 Eon 上重复叠加；V×Qrr 仅估算能量预算。"
+    },
+    {
+      "symbol": "SOA",
+      "name": "安全工作区",
+      "unit": "V / A",
+      "meaning": "在给定热边界及脉宽下的电压电流联合限制，可能有热失稳。",
+      "conditions": "指定 Tc、脉宽、单脉冲/重复、VGS。",
+      "factors": "高结温裕度减小。 RDS、芯片局部温升、最大电流、击穿分别约束。",
+      "reading": "沿原厂 SOA 曲线核对，不以额定 V×I 相乘代替。 线性模式、启动、浪涌及脉冲。",
+      "pitfall": "不允许用教学 SOA 曲线作器件选型。"
+    },
+    {
+      "symbol": "RθJC",
+      "name": "结到壳热阻",
+      "unit": "K/W",
+      "meaning": "稳态结温到指定壳温参考点的热阻。",
+      "conditions": "指定壳参考点、均匀发热等测试条件。",
+      "factors": "材料热导率可变化。 边界散热、热源位置和多芯片影响。",
+      "reading": "ΔT=Pchip·RθJC。 从测量壳温估算结温。",
+      "pitfall": "不把结壳热阻与结环境热阻串联。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "漏压与输出电荷",
+      "reading": "SJ 耗尽过程影响 Coss、Eoss；同一 VDS 条件比较原厂表图。",
+      "limit": "不能用高温典型 700V 当保证额定650V。",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+      "locator": "p5 表3及对应曲线"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "结构/特性",
+      "主要导通机制",
+      "工程阅读重点"
+    ],
+    "rows": [
+      [
+        "普通漂移Si",
+        "均匀低掺杂漂移区",
+        "高耐压常伴随较大电阻"
+      ],
+      [
+        "SJ Si",
+        "P/N柱电荷平衡",
+        "低导阻、非线性 Coss 和恢复"
+      ],
+      [
+        "SiC",
+        "不同材料临界电场",
+        "门驱、热、成本"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "漏源瞬态或热击穿",
+      "location": "漂移区、边缘终止及芯片热路径",
+      "cause": "母线叠加瞬态超压，或超出工作区/热边界。"
+    },
+    {
+      "phenomenon": "门极漏电异常、误导通",
+      "location": "栅介质、门源驱动与漏栅寄生",
+      "cause": "VGS 瞬态、dv/dt 陷入或回流寄生使实际门压超限。"
+    }
+  ],
+  "models": [
+    {
+      "part": "IPW65R041CFD7",
+      "manufacturer": "Infineon",
+      "package": "PG-TO247-3",
+      "revision": "Rev.2.1 · 2020-08-12",
+      "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+      "locator": "此型号规格书明确为650V 超结(SJ)。原厂 CoolMOS C7 技术资料对比平面与超结 P/N 柱结构，非此型号剖片。",
+      "specs": [
+        {
+          "symbol": "VDS",
+          "value": "650 V",
+          "kind": "最小",
+          "conditions": "VGS=0 V，ID=1 mA，25°C耐压；不用最高温的700 V代替；Tj=25°C",
+          "locator": "p5"
+        },
+        {
+          "symbol": "VGS(th)",
+          "value": "3.5 / 4 / 4.5 V",
+          "kind": "最小/典型/最大",
+          "conditions": "VDS=VGS，ID=1.24 mA；Tj=25°C",
+          "locator": "p5"
+        },
+        {
+          "symbol": "RDS(on)",
+          "value": "34 / 41 mΩ",
+          "kind": "典型/最大",
+          "conditions": "VGS=10 V，ID=24.8 A；Tj=25°C",
+          "locator": "p5"
+        },
+        {
+          "symbol": "Coss",
+          "value": "75 pF",
+          "kind": "典型",
+          "conditions": "VGS=0 V，VDS=400 V，f=250 kHz；Tj=25°C",
+          "locator": "p5"
+        },
+        {
+          "symbol": "Qg",
+          "value": "102 nC",
+          "kind": "典型",
+          "conditions": "VDD=400 V，ID=24.8 A，VGS 0→10 V；Tj=25°C",
+          "locator": "p5"
+        },
+        {
+          "symbol": "Qgd",
+          "value": "31 nC",
+          "kind": "典型",
+          "conditions": "VDD=400 V，ID=24.8 A，VGS 0→10 V；Tj=25°C",
+          "locator": "p5"
+        },
+        {
+          "symbol": "ID",
+          "value": "50 A",
+          "kind": "最大",
+          "conditions": "此行未单列VGS，Tc=25°C；Tc=25°C",
+          "locator": "p3"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "IPW65R041CFD7 原厂规格书",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+      "manufacturer": "Infineon",
+      "revision": "Rev.2.1 · 2020-08-12",
+      "locator": "型号原厂页表",
+      "scope": "定量参数和典型曲线"
+    },
+    {
+      "title": "原厂 CoolMOS 平面/SJ结构原理资料",
+      "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-application-note-600v-coolmos-c7-applicationnotes-en.pdf",
+      "manufacturer": "Infineon",
+      "revision": "网页",
+      "locator": "技术说明",
+      "scope": "此型号规格书明确为650V 超结(SJ)。原厂 CoolMOS C7 技术资料对比平面与超结 P/N 柱结构，非此型号剖片。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实芯片剖面和照片",
+      "reason": "公开原厂参数和技术架构可核对，未获取允许复用的实物内剖、尺寸或曝光条件；教学图不冒充。"
+    }
+  ],
+  "preserved": "本页是 V1.3 核心图文入口；V1.1 MOSFET 专项原有器件资料、交互12曲线、三温、10项计算、模型与状态、关联和链接完全保留，未修改、未复制为另一套工具。"
+}

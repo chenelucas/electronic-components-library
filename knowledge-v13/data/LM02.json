@@ -1,0 +1,239 @@
+{
+  "id": "LM02",
+  "question": "叠层电感怎样由跨层导通形成完整回路？",
+  "lead": "在陶瓷/磁性层间印刷导体图形，通孔（via）把不同层按顺序导通，烧结成一个内部多层线圈。不是单根漆包线绕制。",
+  "confusion": "叠层、绕线与薄膜是制造结构分类；叠层也可能用于RF或功率。层数、材料、是否磁性及有效电感不能由外壳推断。",
+  "applications": [
+    {
+      "title": "射频滤波",
+      "role": "以小体积导体螺旋形成指定感量"
+    },
+    {
+      "title": "紧凑电源",
+      "role": "适配小尺寸高开关频率用磁性叠层类型"
+    },
+    {
+      "title": "信号匹配",
+      "role": "满足板厚空间与容差需求"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/LM02-structure.svg",
+      "kind": "structure",
+      "title": "叠层电感怎样由跨层导通形成完整回路？",
+      "caption": "层间导体路径的剖面展开示意，圆点为跨层孔，非真实层数。",
+      "sourceRefs": [
+        "https://www.murata.com/products/inductor/chip/overview/feature/rf",
+        "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-ind-s-2506.ashx?cvid=20250805040459000000&la=en-gb",
+        "https://www.murata.com/en-global/products/inductor/power/overview/feature/power"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/LM02-detail.svg",
+      "kind": "characteristic",
+      "title": "层间材料和Q（关系示意）",
+      "caption": "独立定性示意；无原厂数值刻度或拟合。查看列出的原厂资料了解适用条件。",
+      "sourceRefs": [
+        "https://www.murata.com/products/inductor/chip/overview/feature/rf",
+        "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-ind-s-2506.ashx?cvid=20250805040459000000&la=en-gb",
+        "https://www.murata.com/en-global/products/inductor/power/overview/feature/power"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两外部电极连接最初与最终导体，不是每层分别引出。",
+    "packages": "0603、0402等SMT烧结体；高频和功率系列材料不同。",
+    "note": "剖面展开示意层间通孔与连续电流，不代表实际层数。"
+  },
+  "principle": [
+    {
+      "title": "层间连续导体",
+      "body": "各层半环或螺旋的端点经导电过孔相接，等效形成多匝。陶瓷层阻隔不同匝。"
+    },
+    {
+      "title": "制造特征",
+      "body": "叠层印刷—压合—共烧工艺提高集成密度，可实现低高度和较小尺寸。"
+    },
+    {
+      "title": "高频取舍",
+      "body": "层间电容、过孔电阻、导体厚度和材料影响Q/自谐振；磁性叠层还受DC偏置。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "L",
+      "name": "电感量",
+      "unit": "nH/µH",
+      "meaning": "在规定小信号及磁偏置下的储能/端口感量。",
+      "conditions": "原厂指定频率、激励电平、直流偏置。",
+      "factors": "绕组匝数、总磁阻、材料及频率。",
+      "reading": "注明测量条件与容差，可结合偏置曲线。",
+      "pitfall": "标称零偏电感不能当作带负载全温电感。"
+    },
+    {
+      "symbol": "Q",
+      "name": "品质因数",
+      "unit": "—",
+      "meaning": "特定频率下感性储能相对损耗的表现。",
+      "conditions": "指定频率、激励电平、夹具。",
+      "factors": "导体AC电阻、芯材损耗和寄生电容。",
+      "reading": "同频率、同感量比较Q曲线。",
+      "pitfall": "高Q不能代替最大工作电流/电压。"
+    },
+    {
+      "symbol": "SRF",
+      "name": "自谐振频率",
+      "unit": "MHz/GHz",
+      "meaning": "绕组电感与寄生电容产生共振的频率。",
+      "conditions": "原厂小信号、夹具及安装条件。",
+      "factors": "匝间/层间电容、端电极、电感量。",
+      "reading": "先分清SRF频率是典型还是保证最小值。",
+      "pitfall": "额定SRF不是电感可无限保持感性的频率。"
+    },
+    {
+      "symbol": "DCR",
+      "name": "直流电阻",
+      "unit": "Ω/mΩ",
+      "meaning": "绕组及端电极的直流串联阻值。",
+      "conditions": "指定温度、无高频激励。",
+      "factors": "铜/导体材质、长度、截面及端接。",
+      "reading": "查最大值，不混用典型值；热态通常更大。",
+      "pitfall": "不代表交流等效损耗或磁芯损耗。"
+    },
+    {
+      "symbol": "IR/Irms",
+      "name": "额定温升电流",
+      "unit": "A",
+      "meaning": "在厂家规定条件产生指定温升的电流。",
+      "conditions": "环境、安装、允许温升、电流波形。",
+      "factors": "绕组/芯体损耗、端接散热。",
+      "reading": "查额定条件、温度降额和气流。",
+      "pitfall": "与Isat不应互相替代。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "层间材料和Q",
+      "reading": "Murata同尺寸2.7 nH曲线横轴频率、纵轴Q，所比较叠层与绕线高频表现不同。",
+      "limit": "不是所有同尺寸叠层型号的保证。",
+      "source": "https://www.murata.com/products/inductor/chip/overview/feature/rf",
+      "locator": "Fig.1"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "叠层",
+      "绕线",
+      "薄膜"
+    ],
+    "rows": [
+      [
+        "线圈",
+        "印刷导体+连接孔",
+        "连续绕线",
+        "微加工精密导体"
+      ],
+      [
+        "尺寸",
+        "可低高度/小尺寸",
+        "受绕制工艺限制",
+        "尺寸与精度优势"
+      ],
+      [
+        "主要寄生",
+        "层间电容、通孔电阻",
+        "匝间电容",
+        "微细图形电阻"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "间歇断路",
+      "location": "层间通孔/端头",
+      "cause": "烧结或机械裂纹导致内部连接中断"
+    },
+    {
+      "phenomenon": "阻值升高",
+      "location": "狭窄线路与过孔",
+      "cause": "温度/电流过大致局部劣化"
+    }
+  ],
+  "models": [
+    {
+      "part": "LQG18HN10NJ00",
+      "manufacturer": "Murata",
+      "package": "0603 (1608)",
+      "revision": "2025-06参数清单",
+      "source": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-ind-s-2506.ashx?cvid=20250805040459000000&la=en-gb",
+      "locator": "p.9",
+      "specs": [
+        {
+          "symbol": "L",
+          "value": "10 nH ±5%",
+          "kind": "额定/容差",
+          "conditions": "清单未给具体测量频率",
+          "locator": "p.9"
+        },
+        {
+          "symbol": "IR",
+          "value": "650 mA",
+          "kind": "额定温升电流",
+          "conditions": "原厂按温升条件",
+          "locator": "p.9"
+        },
+        {
+          "symbol": "DCR",
+          "value": "0.3 Ω",
+          "kind": "最大",
+          "conditions": "清单未给温度",
+          "locator": "p.9"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "RF电感三种结构及Q对照",
+      "url": "https://www.murata.com/products/inductor/chip/overview/feature/rf",
+      "manufacturer": "Murata",
+      "revision": "原厂在线技术页，无固定版次",
+      "locator": "Wire wound / Multilayer / Film、Fig.1",
+      "scope": "结构与高频Q对照（不同材料与尺寸需看手册）"
+    },
+    {
+      "title": "电感型号参数表",
+      "url": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-ind-s-2506.ashx?cvid=20250805040459000000&la=en-gb",
+      "manufacturer": "Murata",
+      "revision": "2025-06版清单",
+      "locator": "pp.9,35 型号参数表",
+      "scope": "原厂目录型号、额定感量、DCR和温升电流；完整测量条件另见型号规格书"
+    },
+    {
+      "title": "电源线电感结构和选型特征",
+      "url": "https://www.murata.com/en-global/products/inductor/power/overview/feature/power",
+      "manufacturer": "Murata",
+      "revision": "原厂技术页",
+      "locator": "Wire wound / Multilayer",
+      "scope": "储能结构及偏置影响"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实结构/图片",
+      "reason": "没有取得可复用真实内部图像授权，提供原厂链接与独立定性结构图。"
+    },
+    {
+      "kind": "具体型号",
+      "reason": "目录没有当前型号SRF/频率测量条件，未填未经核实的值。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

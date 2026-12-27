@@ -1,0 +1,245 @@
+{
+  "id": "RE02",
+  "question": "金属膜、端帽和调阻槽如何影响精度与温漂？",
+  "lead": "均匀合金薄膜提供稳定阻层，螺旋槽精调路径，端帽将膜端接到引线；合金温度系数、几何偏差、自热和端部接触共同决定实际精度。",
+  "confusion": "金属膜与碳膜的轴向外形相似；金属膜并非金属箔，也不是把调阻槽当成单独串联电阻。",
+  "applications": [
+    {
+      "title": "精密分压",
+      "role": "反馈与差分网络"
+    },
+    {
+      "title": "模拟偏置",
+      "role": "控制基准支路温漂"
+    },
+    {
+      "title": "低噪声信号",
+      "role": "在规定带宽与偏置下关注过剩噪声"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/RE02-metal-film-effects.svg",
+      "kind": "structure",
+      "title": "膜材、调阻、端帽与温漂",
+      "caption": "示意膜带与端帽的相对位置；ΔR–T 用不同斜率说明 TCR 概念，不是型号数据。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/28724/mrs16m25.pdf",
+        "https://www.vishay.com/docs/28766/mbxsma.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "双端无极性，金属端帽接膜层并焊引线。",
+    "packages": "常见轴向 DIN 0204 / 0207 等。",
+    "note": "旧 MRS25 示例保留但其手册列出替代系列；新代表 MBB0207 以具体订货号为证据。"
+  },
+  "principle": [
+    {
+      "title": "金属合金膜",
+      "body": "在高品质陶瓷芯上沉积均匀合金膜，膜的电阻率与温度特性由材料和膜品质决定。"
+    },
+    {
+      "title": "螺旋调阻",
+      "body": "加工槽改变剩余膜的几何长度和宽度，将初始电阻调到规定区间。它不直接保证每颗器件有相同温漂。"
+    },
+    {
+      "title": "接触和自热",
+      "body": "端帽与膜层搭接、焊接引线同时建立电与热通路；环境和耗散引起膜温变化，热应力也可能影响长期稳定性。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "R₀",
+      "name": "标称阻值与容差",
+      "unit": "Ω / %",
+      "meaning": "参考条件附近的允许初始差",
+      "conditions": "规定参考温、低自热",
+      "factors": "合金薄膜几何、调阻",
+      "reading": "读完整订货码容差",
+      "pitfall": "不能把 ±1% 等同于温漂"
+    },
+    {
+      "symbol": "TCR",
+      "name": "温度系数",
+      "unit": "ppm/K",
+      "meaning": "温度变化导致的相对阻值偏移",
+      "conditions": "原厂温区",
+      "factors": "材料、膜与芯的温度",
+      "reading": "按料号 TCR 档读取",
+      "pitfall": "不可推定两只电阻漂移符号相同"
+    },
+    {
+      "symbol": "ΔR/R",
+      "name": "负载寿命漂移",
+      "unit": "%",
+      "meaning": "长时间工作后的不可逆阻值变化",
+      "conditions": "规定功率、温度、时长",
+      "factors": "湿度、膜/接触老化",
+      "reading": "看 MBB datasheet 稳定等级",
+      "pitfall": "与瞬时可逆温漂不同"
+    },
+    {
+      "symbol": "P70",
+      "name": "耗散功率",
+      "unit": "W",
+      "meaning": "膜温受限下的连续功率",
+      "conditions": "70℃及降额曲线",
+      "factors": "焊接/安装、引线导热",
+      "reading": "MBB p.1 technical specifications",
+      "pitfall": "不等于任意安装额定"
+    },
+    {
+      "symbol": "Umax",
+      "name": "工作端压",
+      "unit": "V",
+      "meaning": "端间连续电压边界",
+      "conditions": "AC/DC 及功率同时限制",
+      "factors": "膜电场与端面绝缘",
+      "reading": "p.1 350 V 仅代表型号",
+      "pitfall": "不可同绝缘耐压（对环境）混用"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "温度降额",
+      "reading": "MBB 手册功率与环境温度示意：温度高时减小允许耗散；膜温上限独立于端压。",
+      "limit": "额定功率不能单独决定实际膜温。",
+      "source": "https://www.vishay.com/docs/28766/mbxsma.pdf",
+      "locator": "p.2 Application information / 降额图"
+    },
+    {
+      "title": "稳定性",
+      "reading": "长期漂移表按 rated dissipation/温度/时长比较特定工况的 ΔR/R。",
+      "limit": "报告条件不应推演为所有功率或任意寿命。",
+      "source": "https://www.vishay.com/docs/28766/mbxsma.pdf",
+      "locator": "稳定性与测试要求章节"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "金属膜",
+      "碳膜",
+      "金属箔"
+    ],
+    "rows": [
+      [
+        "膜材料",
+        "沉积合金",
+        "碳质层",
+        "粘接图形化合金箔"
+      ],
+      [
+        "精度机制",
+        "精调、合金稳定",
+        "刻槽、碳电阻率",
+        "箔图形与基底应变补偿"
+      ],
+      [
+        "适用边界",
+        "需关注端接/自热",
+        "温漂、噪声按阻值",
+        "更高成本，PCR 仍独立"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "高温阻值偏移",
+      "location": "薄膜/陶瓷界面",
+      "cause": "材料 TCR 和温差"
+    },
+    {
+      "phenomenon": "长期不可逆漂移",
+      "location": "膜层与涂层",
+      "cause": "湿热或负载应力"
+    },
+    {
+      "phenomenon": "间歇开路",
+      "location": "端帽/引线焊点",
+      "cause": "机械或热循环"
+    }
+  ],
+  "models": [
+    {
+      "part": "MBB02070C1001FCT00",
+      "manufacturer": "Vishay Beyschlag",
+      "package": "DIN0207 轴向",
+      "revision": "2018-07-11 Doc 28766",
+      "source": "https://www.vishay.com/docs/28766/mbxsma.pdf",
+      "locator": "p.1,4",
+      "specs": [
+        {
+          "symbol": "R",
+          "value": "1 kΩ",
+          "kind": "订货码",
+          "conditions": "1001",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "容差",
+          "value": "±1%",
+          "kind": "保证等级",
+          "conditions": "F",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "TCR",
+          "value": "±50 ppm/K",
+          "kind": "保证等级",
+          "conditions": "C",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "P70",
+          "value": "0.6 W",
+          "kind": "额定",
+          "conditions": "70℃环境",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Umax",
+          "value": "350 V",
+          "kind": "最大",
+          "conditions": "AC/DC，受功率限制",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "MBB/SMA 0207 Professional",
+      "url": "https://www.vishay.com/docs/28766/mbxsma.pdf",
+      "manufacturer": "Vishay",
+      "revision": "2018-07-11",
+      "locator": "p.1–4",
+      "scope": "原厂推荐相关专业金属膜系列及具体订货。"
+    },
+    {
+      "title": "MRS25 原有示例",
+      "url": "https://www.vishay.com/docs/28724/mrs16m25.pdf",
+      "manufacturer": "Vishay",
+      "revision": "2016-03-07",
+      "locator": "p.1",
+      "scope": "膜工艺、端帽、0.6W 与替代系列；保留旧资料不作为新采购承诺。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "实测温漂",
+      "reason": "未获得所选阻值在各温度下逐点测量；示意无实际刻度。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 MRS25原页资料、现有轴向商品照片及GLB；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 dc/drift/noise/pulse；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

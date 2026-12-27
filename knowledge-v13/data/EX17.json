@@ -1,0 +1,207 @@
+{
+  "id": "EX17",
+  "question": "MOSFET固态继电器为什么常用背靠背MOSFET？",
+  "lead": "光MOS继电器常以LED与光伏阵列将隔离后的能量转为栅源电压。输出使用两个背靠背MOSFET，使两个体二极管串联方向相反；关断时可阻挡双向外加电压，开通时两沟道承载电流。",
+  "confusion": "单只普通MOSFET关断并不能双向阻断体二极管路径。背靠背输出仍存在漏电和电容，不是理想机械开关。",
+  "applications": [
+    {
+      "title": "仪表采样",
+      "role": "低频切换高阻信号通道"
+    },
+    {
+      "title": "控制信号",
+      "role": "隔离双向模拟通路"
+    },
+    {
+      "title": "保护监测",
+      "role": "低通流量程转换，明确耐压条件"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX17-main.svg",
+      "kind": "structure",
+      "title": "PhotoMOS：共源背靠背输出与双向阻断",
+      "caption": "功能图仅共源示意，不声称复刻具体厂商输出。图中体二极管以方向相反的三角/线教学符号表意；实际NMOS二极管阳极均在源。",
+      "sourceRefs": [
+        "https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqy212g2s"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "输入LED阳极/阴极，输出2端；部分驱动另有控制和供电脚。",
+    "packages": "DIP、SOP4、SSOP、VSSOP等",
+    "note": "双向AC/DC开关与单向DC版本需查产品功能图，不能按封装和端脚数推断。"
+  },
+  "principle": [
+    {
+      "title": "光隔离与栅压",
+      "body": "输入LED使光伏阵列产生栅源偏置，控制输出两个MOSFET；关灯后栅极通过内部电路放电。"
+    },
+    {
+      "title": "双向阻断",
+      "body": "共源结构中两体二极管的阳极共接在S，两个阴极各接外侧D；无论外端哪边为正，均有一只二极管反偏。"
+    },
+    {
+      "title": "导通/泄漏",
+      "body": "输出沟道开启后可承载双向电流，导通阻抗为两器件及引线综合，关断的电容/漏电会影响高阻或高速信号。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VL",
+      "name": "负载耐压",
+      "unit": "V",
+      "meaning": "开关关闭可承受的外端电压",
+      "conditions": "DC或AC峰值",
+      "factors": "MOS击穿和温度",
+      "reading": "最大额定与推荐范围分开",
+      "pitfall": "60V额定表示60Vrms"
+    },
+    {
+      "symbol": "IL",
+      "name": "负载电流",
+      "unit": "A",
+      "meaning": "指定散热和环境下持续导通电流",
+      "conditions": "封装、温度",
+      "factors": "Ron、热阻",
+      "reading": "遵从降额曲线",
+      "pitfall": "最大电流可忽略环境温度"
+    },
+    {
+      "symbol": "Ron",
+      "name": "通态阻抗",
+      "unit": "Ω",
+      "meaning": "闭合时两输出端等效导通电阻",
+      "conditions": "IF、IL、环境温度",
+      "factors": "栅压、沟道、电流",
+      "reading": "典型/最大区分",
+      "pitfall": "使用单管Ron替代整件规格"
+    },
+    {
+      "symbol": "ILeak/Coff",
+      "name": "漏电/断态电容",
+      "unit": "A/F",
+      "meaning": "输出关闭时残余导通和耦合",
+      "conditions": "输出电压及频率",
+      "factors": "寄生和器件温度",
+      "reading": "高阻信号重点核查",
+      "pitfall": "断开绝对无耦合"
+    },
+    {
+      "symbol": "ton/toff",
+      "name": "开关延时",
+      "unit": "ms",
+      "meaning": "光控到输出切换所需时间",
+      "conditions": "IF、负载条件",
+      "factors": "光伏栅充放电",
+      "reading": "独立看最大值",
+      "pitfall": "等同高频栅驱动MOS速度"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "双向截止",
+      "reading": "背靠背体二极管方向相反，理想关闭时两外端无连续导通路径。",
+      "limit": "实际对高频仍有输出电容，不表示安全隔离开关。",
+      "source": "https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqy212g2s",
+      "locator": "Specifications / Connection"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "方式",
+      "双向阻断",
+      "通态"
+    ],
+    "rows": [
+      [
+        "单NMOS",
+        "否，体二极管路径",
+        "Ron"
+      ],
+      [
+        "背靠背MOS SSR",
+        "在额定内双向关断",
+        "两个沟道综合Ron"
+      ],
+      [
+        "TRIAC AC SSR",
+        "交流自持",
+        "通态压降"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "关断高阻输入仍有偏移",
+      "location": "漏电/输出电容",
+      "cause": "电压/频率下泄漏与寄生耦合"
+    },
+    {
+      "phenomenon": "通态阻抗偏大",
+      "location": "LED/栅压或温度",
+      "cause": "输入驱动不足或结温高"
+    },
+    {
+      "phenomenon": "输出短路失效",
+      "location": "MOS输出",
+      "cause": "超额定浪涌或热应力"
+    }
+  ],
+  "models": [
+    {
+      "part": "AQY212G2S",
+      "manufacturer": "Panasonic Industry",
+      "package": "SOP4",
+      "revision": "官方在线产品规格",
+      "source": "https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqy212g2s",
+      "locator": "Absolute maximum / Electrical / Recommended Conditions",
+      "specs": [
+        {
+          "symbol": "VL",
+          "value": "60 V",
+          "kind": "绝对最大值",
+          "conditions": "负载电压，AC按峰值条件",
+          "locator": "Absolute Maximum"
+        },
+        {
+          "symbol": "VL",
+          "value": "48 V",
+          "kind": "推荐上限",
+          "conditions": "推荐工作条件",
+          "locator": "Recommended operating"
+        },
+        {
+          "symbol": "Ron",
+          "value": "0.5 Ω",
+          "kind": "最大值",
+          "conditions": "产品电气表；完整测试组合见数据表",
+          "locator": "Electrical characteristics"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "AQY212G2S PhotoMOS产品规格",
+      "url": "https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqy212g2s",
+      "manufacturer": "Panasonic Industry",
+      "revision": "在线",
+      "locator": "Specific product specs",
+      "scope": "输出耐压、通态电阻及推荐范围"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实际MOS晶体管内部结构",
+      "reason": "功能图不冒充原厂芯片图；准确交流额定、电容及切换实测需完整型录"
+    }
+  ],
+  "preserved": "沿用原 data/EX17.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

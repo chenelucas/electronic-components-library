@@ -1,0 +1,253 @@
+{
+  "id": "M07",
+  "question": "为什么 LDMOS 的源漏电流在芯片表面横向流过漂移区？",
+  "lead": "横向扩散形成源侧沟道与漏侧横向漂移区，能在同侧集成源、栅、漏和场效应控制结构。射频 LDMOS 还强调寄生电容、增益、匹配与热边界。",
+  "confusion": "LDMOS 是几何/工艺分类，不等于所有 LDMOS 都是耗尽型或具有某种场板。RF 型号的大功率性能不是隔离 DC/DC 的硬开关规格。",
+  "applications": [
+    {
+      "title": "射频功率放大",
+      "role": "线性增益、效率和负载匹配"
+    },
+    {
+      "title": "射频工业能量源",
+      "role": "频率及热工作区需按RF数据"
+    },
+    {
+      "title": "集成功率 IC",
+      "role": "横向布局可配合控制电路集成（不同工艺）"
+    }
+  ],
+  "appearance": {
+    "pins": "MRF101AN：1 G，2 S，3 D；背部金属和安装片也为 S。",
+    "packages": "MRF101AN TO-220-3L；其他 LDMOS 可采用不同射频或IC封装。",
+    "note": "MRF101BN 镜像引脚，禁止沿用 AN 的漏栅脚序。"
+  },
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/M07-structure.svg",
+      "kind": "structure",
+      "title": "LDMOS：同侧源漏的横向漂移区",
+      "caption": "虚线场板为可能的场控制结构，不声称 MRF101AN 实际设计；原厂确认增强型RF LDMOS。橙色是 D→S 常规电流，绿色为反型沟道；Crss 仅趋势。",
+      "sourceRefs": [
+        "https://www.nxp.com/docs/en/data-sheet/MRF101AN.pdf",
+        "https://www.microchip.com/en-us/products/power-management/discretes/mosfets/small-signal"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle",
+        "characteristic"
+      ]
+    }
+  ],
+  "principle": [
+    {
+      "title": "横向沟道",
+      "body": "栅场使表面 p 体区反型，连接源区与横向漂移区。"
+    },
+    {
+      "title": "压降与场控制",
+      "body": "漏侧低掺杂漂移区承担场强；有些工艺附加场板，具体须查原厂。"
+    },
+    {
+      "title": "高频特性",
+      "body": "寄生电容、偏置和匹配网络影响 RF 功率增益；需区分系统效率和晶体管漏极效率。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VDS/VDD",
+      "name": "漏源额定与工作电源",
+      "unit": "V",
+      "meaning": "耐受的端口电压和射频供电目标各自定义。",
+      "conditions": "绝对最大额定表与 RF 供电测试。",
+      "factors": "漏波形峰值、负载失配、结温。",
+      "reading": "区分工作电压与绝对最大；RF 漏压瞬时可摆动。",
+      "pitfall": "不能把 133V 额定当 133V 工作电源。"
+    },
+    {
+      "symbol": "Gps",
+      "name": "功率增益",
+      "unit": "dB",
+      "meaning": "指定频率、偏置、匹配网络时输出与输入射频功率的比值。",
+      "conditions": "原厂规定的射频参考网络、VDD 与静态电流。",
+      "factors": "频率、负载阻抗、偏置和温度。",
+      "reading": "按频带与测试模式比较；同时查看线性/压缩和稳定性。",
+      "pitfall": "不能套用直流 gfs 或低频电阻。"
+    },
+    {
+      "symbol": "ηD",
+      "name": "漏极效率",
+      "unit": "%",
+      "meaning": "射频输出功率相对漏极直流输入的效率。",
+      "conditions": "具体频率、负载和静态偏置。",
+      "factors": "偏置类别、阻抗匹配、输出条件。",
+      "reading": "应和 RF 功率、增益及散热数据一起读。",
+      "pitfall": "不是完整系统总效率。"
+    },
+    {
+      "symbol": "Ciss",
+      "name": "输入电容",
+      "unit": "pF",
+      "meaning": "小信号 Cgs+Cgd，影响栅压变化。",
+      "conditions": "VGS=0、指定 VDS/频率；读曲线。",
+      "factors": "受温度、偏置影响。 Cgd 的电压依赖使输入电容变化。",
+      "reading": "交流小信号测量，不能当固定电容替代 Qg。 驱动与高频寄生分析。",
+      "pitfall": "不能按 Ciss×VGS 代替全栅电荷。"
+    },
+    {
+      "symbol": "Coss",
+      "name": "输出电容",
+      "unit": "pF",
+      "meaning": "小信号 Cds+Cgd，随阻断电压显著变化。",
+      "conditions": "零栅压、指定漏源电压和交流频率。",
+      "factors": "温度影响器件内部结及动态损耗。 低 VDS 时尤其非线性；超结会急变。",
+      "reading": "Coss=dQoss/dVDS；能量为 ∫V·C(V)dV。 谐振、换流、ZVS 及硬开通。",
+      "pitfall": "不能以单点 Coss×V 代 Qoss 或 ½CossV² 代 Eoss。"
+    },
+    {
+      "symbol": "Crss",
+      "name": "反向传输电容",
+      "unit": "pF",
+      "meaning": "漏栅耦合 Cgd。",
+      "conditions": "规定 VDS、VGS=0、测试频率。",
+      "factors": "工艺、温度共同影响。 VDS 越低往往越大；屏蔽栅可削弱。",
+      "reading": "小信号电容曲线；大信号由 Qgd 表征。 Miller 耦合、dv/dt 误导通。",
+      "pitfall": "Crss 并不直接等于某个完整开关循环的电荷。"
+    },
+    {
+      "symbol": "RθJC",
+      "name": "结到壳热阻",
+      "unit": "K/W",
+      "meaning": "稳态结温到指定壳温参考点的热阻。",
+      "conditions": "指定壳参考点、均匀发热等测试条件。",
+      "factors": "材料热导率可变化。 边界散热、热源位置和多芯片影响。",
+      "reading": "ΔT=Pchip·RθJC。 从测量壳温估算结温。",
+      "pitfall": "不把结壳热阻与结环境热阻串联。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "电容随漏压",
+      "reading": "MRF101AN Fig1 的 Ciss/Coss/Crss 定性随偏置改变，要核对测量交流频率。",
+      "limit": "不能当成普通开关 MOS 的 Qg 定量数据。",
+      "source": "https://www.nxp.com/docs/en/data-sheet/MRF101AN.pdf",
+      "locator": "p4 Fig1"
+    },
+    {
+      "title": "功率与效率",
+      "reading": "同频率、匹配网络、VDD与静态电流条件下阅读 RF 功率、增益及效率。",
+      "limit": "典型值不是任意负载保证，更非发热/损耗直接额定。",
+      "source": "https://www.nxp.com/docs/en/data-sheet/MRF101AN.pdf",
+      "locator": "p1,p5 Table8"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "结构/特性",
+      "主要导通机制",
+      "工程阅读重点"
+    ],
+    "rows": [
+      [
+        "LDMOS",
+        "表面横向漂移区",
+        "射频匹配、寄生及线性"
+      ],
+      [
+        "纵向 DMOS",
+        "漏极底面、纵向漂移区",
+        "耐压、导阻、封装热路"
+      ],
+      [
+        "场截止/超结",
+        "不同材料或漂移结构",
+        "不能从名称判断RF性能"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "漏源瞬态或热击穿",
+      "location": "漂移区、边缘终止及芯片热路径",
+      "cause": "母线叠加瞬态超压，或超出工作区/热边界。"
+    },
+    {
+      "phenomenon": "门极漏电异常、误导通",
+      "location": "栅介质、门源驱动与漏栅寄生",
+      "cause": "VGS 瞬态、dv/dt 陷入或回流寄生使实际门压超限。"
+    }
+  ],
+  "models": [
+    {
+      "part": "MRF101AN",
+      "manufacturer": "NXP",
+      "package": "TO-220-3L（G/S/D，背片 S）",
+      "revision": "MRF101AN Rev.1 05/2019",
+      "source": "https://www.nxp.com/docs/en/data-sheet/MRF101AN.pdf",
+      "locator": "p1–4,p5 Table8；RF技术实例",
+      "specs": [
+        {
+          "symbol": "VDSS",
+          "value": "−0.5…+133 Vdc",
+          "kind": "绝对最大范围",
+          "conditions": "原厂 Table1",
+          "locator": "p2"
+        },
+        {
+          "symbol": "VDD",
+          "value": "50 Vdc",
+          "kind": "额定工作条件",
+          "conditions": "Table1；非漏极耐压",
+          "locator": "p2"
+        },
+        {
+          "symbol": "Pout",
+          "value": "130 W",
+          "kind": "典型 CW",
+          "conditions": "13.56MHz、VDD50V、IDQ100mA、Pin0.25W，原厂指定匹配网络",
+          "locator": "p5 Table8"
+        },
+        {
+          "symbol": "Gps",
+          "value": "27.1 dB",
+          "kind": "典型",
+          "conditions": "同前 Table8",
+          "locator": "p5"
+        },
+        {
+          "symbol": "ηD",
+          "value": "79.6 %",
+          "kind": "典型",
+          "conditions": "同前 Table8",
+          "locator": "p5"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "MRF101AN 数据表",
+      "url": "https://www.nxp.com/docs/en/data-sheet/MRF101AN.pdf",
+      "manufacturer": "NXP",
+      "revision": "Rev.1 05/2019",
+      "locator": "p1–4、p5 Table8",
+      "scope": "明确增强型 RF LDMOS、引脚及射频条件"
+    },
+    {
+      "title": "Lateral / vertical MOSFET 分类",
+      "url": "https://www.microchip.com/en-us/products/power-management/discretes/mosfets/small-signal",
+      "manufacturer": "Microchip",
+      "revision": "网页",
+      "locator": "Lateral/vertical 结构段",
+      "scope": "仅原理，不代表 NXP 具体芯片"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实剖面及原厂场板",
+      "reason": "MRF101AN 原厂确认横向增强型，但未公开单元截面和场板。局部几何只是教材示意，不作为实际型号结构证据。"
+    }
+  ],
+  "preserved": "本页是 V1.3 核心图文入口；V1.1 MOSFET 专项原有器件资料、交互12曲线、三温、10项计算、模型与状态、关联和链接完全保留，未修改、未复制为另一套工具。"
+}

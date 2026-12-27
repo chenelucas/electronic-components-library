@@ -1,0 +1,227 @@
+{
+  "id": "DS03",
+  "question": "稳压管的击穿区、拐点和动态电阻如何读，与TVS有何差别？",
+  "lead": "稳压二极管在规定反向电流下利用击穿区保持相对稳定端电压；拐点处动态电阻较大，稳压精度还受温度、功耗及偏置影响。",
+  "confusion": "TVS（F01）同样可能利用雪崩，但参数侧重瞬态箝位与能量，VZ不能直接等同TVS的VC。",
+  "applications": [
+    {
+      "title": "基准/参考",
+      "role": "低功率稳压"
+    },
+    {
+      "title": "限幅",
+      "role": "信号钳位"
+    },
+    {
+      "title": "偏置",
+      "role": "提供近似稳定电位"
+    }
+  ],
+  "principle": [
+    {
+      "title": "结与击穿",
+      "body": "反偏使结区高场，低电压范围隧穿和高电压范围雪崩可能共同作用；实际机制由材料结构决定。"
+    },
+    {
+      "title": "拐点",
+      "body": "反向电流很小时，端电压随电流显著变化；规定IZ下的VZ才有明确数据边界。"
+    },
+    {
+      "title": "动态电阻",
+      "body": "工作点附近电流变化对应的小信号电压变化，不能用静态电压电流之比替代。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/DS03-zener-curve.svg",
+      "kind": "characteristic",
+      "title": "稳压反向I–V、拐点和动态电阻",
+      "caption": "纵轴反向电流幅值、横轴K相对A反向电压幅值；非实测曲线。",
+      "sourceRefs": [
+        "https://assets.nexperia.com/documents/data-sheet/BZX84_SER.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "symbol",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "A、K；BZX84-C5V1 SOT23脚1=A、脚2不连接、脚3=K（原厂p.2）",
+    "packages": "SOT23、SOD123、DO35等",
+    "note": "按极性和实际封装图连接，不能把三脚封装看成三极管。"
+  },
+  "parameters": [
+    {
+      "symbol": "VZ",
+      "name": "稳压电压",
+      "unit": "V",
+      "meaning": "指定反向电流的端电压",
+      "conditions": "规定IZ及Tj",
+      "factors": "工艺、温度、IZ",
+      "reading": "C5V1在5mA查保证范围",
+      "pitfall": "标称5.1 V不是任意电流电压。"
+    },
+    {
+      "symbol": "rdif",
+      "name": "动态电阻",
+      "unit": "Ω",
+      "meaning": "工作点小信号增量斜率",
+      "conditions": "指定IZ与温度",
+      "factors": "击穿机制和偏置",
+      "reading": "1mA与5mA最大值差别明显",
+      "pitfall": "不是VZ/IZ。"
+    },
+    {
+      "symbol": "SZ",
+      "name": "温度系数",
+      "unit": "mV/K",
+      "meaning": "稳压电压随温度变化",
+      "conditions": "指定IZ",
+      "factors": "材料、击穿机制",
+      "reading": "低压段可能负号；高压段可正",
+      "pitfall": "5.1V型号不能保证温漂为零。"
+    },
+    {
+      "symbol": "Ptot",
+      "name": "总允许功耗",
+      "unit": "mW",
+      "meaning": "规定热路径下的耗散限制",
+      "conditions": "环境温度和PCB",
+      "factors": "散热、占空、结温",
+      "reading": "额定及降额曲线",
+      "pitfall": "瞬态脉冲不等于持续功耗。"
+    },
+    {
+      "symbol": "IR",
+      "name": "反向漏电",
+      "unit": "µA",
+      "meaning": "击穿前反向漏电",
+      "conditions": "指定VR、温度",
+      "factors": "温度及边缘缺陷",
+      "reading": "p.5指定2V反偏",
+      "pitfall": "不能作为IZ。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "反向稳压与偏置",
+      "reading": "图读VZ、拐点及局部斜率；原厂Table8同型号在两个IZ下列rdif。",
+      "limit": "定性曲线不用于读取数值。",
+      "source": "https://assets.nexperia.com/documents/data-sheet/BZX84_SER.pdf",
+      "locator": "p.5 Table8"
+    },
+    {
+      "title": "温度系数",
+      "reading": "原厂给SZ允许范围，可正可负。",
+      "limit": "只适用于指定5mA。",
+      "source": "https://assets.nexperia.com/documents/data-sheet/BZX84_SER.pdf",
+      "locator": "p.5 Table8"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "机制或结构",
+      "有利条件",
+      "使用限制"
+    ],
+    "rows": [
+      [
+        "稳压二极管",
+        "规定击穿电流下的稳态偏置",
+        "简单，无外部电源",
+        "动态电阻、温漂、功耗"
+      ],
+      [
+        "TVS",
+        "瞬态大电流钳位",
+        "脉冲保护",
+        "不保证精密直流稳压"
+      ],
+      [
+        "并联基准IC",
+        "有内部闭环或基准",
+        "精度可较高",
+        "供电和最小工作电流"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "稳压值漂移",
+      "location": "主结及热路径",
+      "cause": "持续功耗、温升或偏置不足"
+    },
+    {
+      "phenomenon": "击穿短路或漏电异常",
+      "location": "高场结",
+      "cause": "浪涌或温升超限"
+    }
+  ],
+  "models": [
+    {
+      "part": "BZX84-C5V1",
+      "manufacturer": "Nexperia",
+      "package": "SOT23",
+      "revision": "BZX84_SER Rev.7，2023-01-01",
+      "source": "https://assets.nexperia.com/documents/data-sheet/BZX84_SER.pdf",
+      "locator": "p.2–5",
+      "specs": [
+        {
+          "symbol": "VZ",
+          "value": "4.80…5.40 V",
+          "kind": "保证范围",
+          "conditions": "IZ=5mA，Tj25°C",
+          "locator": "p.5 Table8"
+        },
+        {
+          "symbol": "rdif",
+          "value": "480 / 60 Ω",
+          "kind": "最大",
+          "conditions": "IZ=1 / 5mA，Tj25°C",
+          "locator": "p.5 Table8"
+        },
+        {
+          "symbol": "IR",
+          "value": "2 µA",
+          "kind": "最大",
+          "conditions": "VR=2V，Tj25°C",
+          "locator": "p.5 Table8"
+        },
+        {
+          "symbol": "SZ",
+          "value": "−2.7…+1.2 mV/K",
+          "kind": "保证范围",
+          "conditions": "IZ=5mA",
+          "locator": "p.5 Table8"
+        },
+        {
+          "symbol": "Ptot",
+          "value": "250 mW",
+          "kind": "额定最大",
+          "conditions": "Tamb≤25°C，规定FR4安装",
+          "locator": "p.1 Table1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "BZX84 series voltage regulator diodes",
+      "url": "https://assets.nexperia.com/documents/data-sheet/BZX84_SER.pdf",
+      "manufacturer": "Nexperia",
+      "revision": "BZX84_SER Rev.7，2023-01-01",
+      "locator": "p.1–5",
+      "scope": "封装、温度系数与电流条件"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料边界",
+      "reason": "具体结区掺杂及芯片实物图未公开；不转载受限原厂图片。"
+    }
+  ],
+  "preserved": "新增独立资料与原创教学图；不覆盖原数据、3D/图片、实验室、计算或目录ID。"
+}

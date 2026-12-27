@@ -1,0 +1,227 @@
+{
+  "id": "RE07",
+  "question": "普通绕线与低感绕法在电流路径上有什么差别？",
+  "lead": "合金电阻丝沿骨架绕制，普通螺旋的匝磁通相加而表现寄生电感；低感绕制的反向匝/分段让磁通抵消，仍存在端部和漏磁寄生。",
+  "confusion": "线绕不等于高感，标为低感也不等于零感；普通功率电阻的涂层与绕向是独立属性。",
+  "applications": [
+    {
+      "title": "预充及泄放",
+      "role": "低频耗散支路"
+    },
+    {
+      "title": "阻尼",
+      "role": "需控制寄生电感的快速电流回路"
+    },
+    {
+      "title": "假负载",
+      "role": "原厂连续功率边界"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/RE07-winding-direction.svg",
+      "kind": "structure",
+      "title": "普通与反向绕制磁通对照",
+      "caption": "展开的几何表示磁通趋势，不是 AC-NI 或 NH 具体绕组图；实际可为特殊绕法。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/28730/ac_ac-at_ac-ni.pdf",
+        "https://www.vishay.com/docs/30201/rhnh.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两端无极，绕线端头焊接。",
+    "packages": "轴向、陶瓷/金属壳、Z形贴片引线。",
+    "note": "AC-NI 为原厂低感系列，NH 的 Ayrton–Perry 特定绕法见 RH/NH 手册。"
+  },
+  "principle": [
+    {
+      "title": "电阻线",
+      "body": "阻丝材料与长度决定直流电阻。"
+    },
+    {
+      "title": "绕向",
+      "body": "普通绕组净磁通相加，反向绕组可降低总磁链；低感绕制不保证同阻值同功率。"
+    },
+    {
+      "title": "热与脉冲",
+      "body": "线材及基体热容量使其适用于某些脉冲，但仍有具体脉宽、电压和冷却限制。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "R",
+      "name": "阻值",
+      "unit": "Ω",
+      "meaning": "电阻丝长度/材料的等效直流阻值",
+      "conditions": "低自热",
+      "factors": "丝径、长度",
+      "reading": "选定料号与容差",
+      "pitfall": "不等同交流阻抗"
+    },
+    {
+      "symbol": "L",
+      "name": "寄生电感",
+      "unit": "nH/μH",
+      "meaning": "绕组净磁链与端口寄生",
+      "conditions": "规定频率/阻值",
+      "factors": "绕向、端头",
+      "reading": "AC-NI 标注典型 L",
+      "pitfall": "0.1Ω典型不代表整个系列"
+    },
+    {
+      "symbol": "P40/P70",
+      "name": "功率",
+      "unit": "W",
+      "meaning": "规定环境温度下持续耗散",
+      "conditions": "40℃或70℃",
+      "factors": "骨架、冷却",
+      "reading": "依据两种温度档",
+      "pitfall": "不要混用"
+    },
+    {
+      "symbol": "Pulse",
+      "name": "脉冲边界",
+      "unit": "W,s,J",
+      "meaning": "给定电流脉冲后的耐量",
+      "conditions": "幅值、重复、间隔",
+      "factors": "线材与热容量",
+      "reading": "查对应尺寸脉冲图",
+      "pitfall": "低感无关任意脉冲能力"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "绕制与感量",
+      "reading": "AC-NI 的低感参数是特定0.1Ω或0.18Ω条件的典型值，其他阻值不能默认相同。",
+      "limit": "无完整高频阻抗曲线不做定量外推。",
+      "source": "https://www.vishay.com/docs/28730/ac_ac-at_ac-ni.pdf",
+      "locator": "p.1 AC-NI typical inductance"
+    },
+    {
+      "title": "连续功率",
+      "reading": "按 P40、P70 与温升/脉冲图读取同一型号。",
+      "limit": "端口连接和安装影响热与寄生。",
+      "source": "https://www.vishay.com/docs/28730/ac_ac-at_ac-ni.pdf",
+      "locator": "p.1、后续 functional performance"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "普通线绕",
+      "低感线绕",
+      "膜电阻"
+    ],
+    "rows": [
+      [
+        "绕向",
+        "单向多匝",
+        "抵消绕法",
+        "膜带"
+      ],
+      [
+        "优势",
+        "功率/脉冲可选",
+        "较低净磁链",
+        "紧凑/精密可选"
+      ],
+      [
+        "限制",
+        "频率升高阻抗变化",
+        "残余 L、阻值范围受限",
+        "槽尖热点"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "快速电流尖峰",
+      "location": "绕组与端头",
+      "cause": "寄生电感"
+    },
+    {
+      "phenomenon": "开路",
+      "location": "阻丝焊点",
+      "cause": "过热与热循环"
+    },
+    {
+      "phenomenon": "阻值漂移",
+      "location": "阻丝",
+      "cause": "不可逆温升损伤"
+    }
+  ],
+  "models": [
+    {
+      "part": "AC03NI0001008JAC00",
+      "manufacturer": "Vishay",
+      "package": "AC03-NI 轴向",
+      "revision": "Doc28730 2024-12-05",
+      "source": "https://www.vishay.com/docs/28730/ac_ac-at_ac-ni.pdf",
+      "locator": "p.1–2",
+      "specs": [
+        {
+          "symbol": "R",
+          "value": "1.0 Ω",
+          "kind": "订货示例",
+          "conditions": "原厂示例",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "P40 / P70",
+          "value": "3 W / 2.5 W",
+          "kind": "额定",
+          "conditions": "40℃ /70℃",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "容差",
+          "value": "±5%",
+          "kind": "档位",
+          "conditions": "J",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "L",
+          "value": "12 nH",
+          "kind": "典型参考",
+          "conditions": "仅 AC03-NI 0.1Ω，不是该1Ω型号保证",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "AC/AC-AT/AC-NI",
+      "url": "https://www.vishay.com/docs/28730/ac_ac-at_ac-ni.pdf",
+      "manufacturer": "Vishay",
+      "revision": "2024-12-05",
+      "locator": "p.1–2",
+      "scope": "普通和低感系列、订货及典型电感。"
+    },
+    {
+      "title": "RH/NH 低感绕制",
+      "url": "https://www.vishay.com/docs/30201/rhnh.pdf",
+      "manufacturer": "Vishay",
+      "revision": "2026-09-02",
+      "locator": "p.1",
+      "scope": "特定 Ayrton–Perry 结构。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "型号内部绕图",
+      "reason": "AC03-NI 精确绕组结构与1Ω残余电感未公开，不据教学图推断。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 AC-NI绕线原理；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 ind/pulse/dc；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

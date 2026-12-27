@@ -1,0 +1,241 @@
+{
+  "id": "EX31",
+  "question": "环形端子为什么不仅是把电线压牢？",
+  "lead": "环形压接端子在导线和端子筒之间建立低阻、机械稳定的接触；环形舌片通过螺接压紧连接到母排或螺柱。线股相互、线股与筒壁、舌片端面均参与电流传递。",
+  "confusion": "压得紧不一定压得好。导体压接、绝缘支撑与螺柱端面使用不同机械机制；M4表示安装螺柱，不说明导线截面积或载流能力。",
+  "applications": [
+    {
+      "title": "储能电池连接",
+      "role": "使柔性电缆与导电螺柱连接。"
+    },
+    {
+      "title": "逆变器内部线束",
+      "role": "接续高电流输出、母线及接地端。"
+    },
+    {
+      "title": "机柜配电",
+      "role": "通过环形端子形成机械固定的电气接点。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX31-structure.svg",
+      "kind": "structure",
+      "title": "环形端子为什么不仅是把电线压牢？",
+      "caption": "压接区、绝缘支承和螺柱孔的结构关系；不对应某厂家精确剖面。",
+      "sourceRefs": [
+        "https://www.te.com/en/product-51864-1.html",
+        "https://www.te.com/content/dam/te-com/documents/application-tooling/global/65784_Crimp%20Quality%20Poster_ENGLISH_26x13%20version.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX31-detail.svg",
+      "kind": "characteristic",
+      "title": "导体压接状态对照",
+      "caption": "概念形态，禁止当作实际工艺或成品验收判据。",
+      "sourceRefs": [
+        "https://www.te.com/en/product-51864-1.html",
+        "https://www.te.com/content/dam/te-com/documents/application-tooling/global/65784_Crimp%20Quality%20Poster_ENGLISH_26x13%20version.pdf"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "线缆进入压接筒，一端环孔与螺柱接合。",
+    "packages": "裸绝缘/预绝缘、开口/封闭筒、不同线径和环孔。",
+    "note": "预绝缘套有时另含绝缘支撑，需看具体产品结构。"
+  },
+  "principle": [
+    {
+      "title": "导体压接",
+      "body": "受控塑性变形使线股和筒壁形成稳定的大量接触区域。端接材料及规定导线应匹配。"
+    },
+    {
+      "title": "绝缘支撑",
+      "body": "承担弯曲/拉线时的机械应力，不将绝缘层作为载流接点。"
+    },
+    {
+      "title": "环形接点",
+      "body": "舌片被压在金属端面；螺柱孔是安装属性，电流主要跨越压紧金属表面。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "AWG/A",
+      "name": "适配导线规格",
+      "unit": "AWG/mm²",
+      "meaning": "适配端子筒的线径/截面积范围。",
+      "conditions": "铜/铝材质、线股和绝缘类型。",
+      "factors": "端子内径、工具及导线结构。",
+      "reading": "按料号规格匹配。",
+      "pitfall": "孔径不能替代导线截面规格。"
+    },
+    {
+      "symbol": "Stud/d",
+      "name": "螺柱尺寸与环孔",
+      "unit": "公称/mm",
+      "meaning": "配合螺柱和端子环孔的机械特征。",
+      "conditions": "产品尺寸图。",
+      "factors": "安装螺柱、间隙和舌片形状。",
+      "reading": "确认公称螺柱及实际孔径分别列值。",
+      "pitfall": "M4不必意味着环孔直径4.00mm。"
+    },
+    {
+      "symbol": "Rc",
+      "name": "连接电阻",
+      "unit": "mΩ",
+      "meaning": "接触区及端接路径的电阻，依连接和老化状态变化。",
+      "conditions": "规定量测端点及温度。",
+      "factors": "接触压力、氧化、镀层、焊接/压接质量。",
+      "reading": "确认包括哪部分导体和接触。",
+      "pitfall": "不是仅材料体电阻。"
+    },
+    {
+      "symbol": "Temp",
+      "name": "工作温度",
+      "unit": "℃",
+      "meaning": "材料、镀层和绝缘套允许工作温区。",
+      "conditions": "制造商规定使用条件。",
+      "factors": "绝缘材料、热与老化。",
+      "reading": "检查端接、导线与配对件条件。",
+      "pitfall": "最高温度不是额定电流时保证温度。"
+    },
+    {
+      "symbol": "FH",
+      "name": "抗拔/机械保持",
+      "unit": "N",
+      "meaning": "压接后端子保持导线的能力。",
+      "conditions": "厂家定义导线组合与工艺。",
+      "factors": "导体变形、筒壁及线股。",
+      "reading": "按对应应用规范理解。",
+      "pitfall": "不是通过抗拔就可以认定接触阻值。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "压接形态",
+      "reading": "TE原厂质量指南展示导体与绝缘支撑形态。",
+      "limit": "具体端子压接规范不同，不可照示意确定工艺。",
+      "source": "https://www.te.com/content/dam/te-com/documents/application-tooling/global/65784_Crimp%20Quality%20Poster_ENGLISH_26x13%20version.pdf",
+      "locator": "Crimp quality guidelines"
+    },
+    {
+      "title": "代表型号属性",
+      "reading": "TE型号页列线径、螺柱、环孔和镀层。",
+      "limit": "此网页未给当前应用的载流与高频额定。",
+      "source": "https://www.te.com/en/product-51864-1.html",
+      "locator": "Product details"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "环形端子",
+      "叉形端子"
+    ],
+    "rows": [
+      [
+        "机械接口",
+        "闭合环孔",
+        "开口叉片"
+      ],
+      [
+        "装配",
+        "常需移开螺钉/螺母",
+        "可侧插"
+      ],
+      [
+        "关注",
+        "压接与端面",
+        "夹紧和防滑脱"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "筒口发热",
+      "location": "导体压接区",
+      "cause": "接触不足、股线损伤、端子/线径不匹配"
+    },
+    {
+      "phenomenon": "电缆弯折断裂",
+      "location": "压接过渡区",
+      "cause": "绝缘支撑不足或疲劳应力"
+    },
+    {
+      "phenomenon": "接头发热",
+      "location": "环舌和压紧面",
+      "cause": "松弛、腐蚀或端面不平"
+    }
+  ],
+  "models": [
+    {
+      "part": "51864-1",
+      "manufacturer": "TE Connectivity",
+      "package": "PIDG预绝缘环形端子",
+      "revision": "原厂产品页面",
+      "source": "https://www.te.com/en/product-51864-1.html",
+      "locator": "Product details",
+      "specs": [
+        {
+          "symbol": "Wire",
+          "value": "16–14 AWG",
+          "kind": "适配范围",
+          "conditions": "铜导线",
+          "locator": "产品属性"
+        },
+        {
+          "symbol": "Stud",
+          "value": "#8 / M4",
+          "kind": "公称配合",
+          "conditions": "螺柱",
+          "locator": "产品属性"
+        },
+        {
+          "symbol": "Hole",
+          "value": "4.34 mm",
+          "kind": "原厂尺寸",
+          "conditions": "环孔直径",
+          "locator": "产品属性"
+        },
+        {
+          "symbol": "T",
+          "value": "0–105℃",
+          "kind": "工作范围",
+          "conditions": "型号页面",
+          "locator": "产品属性"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "51864-1型号",
+      "url": "https://www.te.com/en/product-51864-1.html",
+      "manufacturer": "TE Connectivity",
+      "revision": "原厂型号页",
+      "locator": "Product details",
+      "scope": "线径、螺柱、环孔、镀层"
+    },
+    {
+      "title": "压接质量图解",
+      "url": "https://www.te.com/content/dam/te-com/documents/application-tooling/global/65784_Crimp%20Quality%20Poster_ENGLISH_26x13%20version.pdf",
+      "manufacturer": "TE Connectivity",
+      "revision": "原厂指南",
+      "locator": "导体与绝缘压接",
+      "scope": "功能区及形态"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "型号压接规范/额定",
+      "reason": "未收录专门压接尺寸及载流降额表。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

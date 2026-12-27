@@ -1,0 +1,238 @@
+{
+  "id": "EX13",
+  "question": "纳米晶薄带和退火为什么影响成品磁芯性能？",
+  "lead": "纳米晶材料以铁基非晶超薄带材为起点，卷绕成芯或按工艺切分，经退火形成纳米级晶粒与非晶基体的复合微结构；退火磁场/应力改变各向异性、有效磁导和磁滞回线。",
+  "confusion": "纳米晶是材料微结构而非简单粉芯；同样牌号也可因F/R退火、带材厚度、卷绕应力及成品外壳有不同有效磁导和磁损。",
+  "applications": [
+    {
+      "title": "共模扼流圈",
+      "role": "高磁导率和宽频阻抗的材料候选"
+    },
+    {
+      "title": "电流互感器磁路",
+      "role": "低矫顽力、磁导与温漂有利于交流感知"
+    },
+    {
+      "title": "高频变压器与磁芯",
+      "role": "依据频率、磁通、温度和损耗选择带材结构"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX13-structure.svg",
+      "kind": "structure",
+      "title": "纳米晶薄带和退火为什么影响成品磁芯性能？",
+      "caption": "带材、卷绕、受控退火及晶粒/基体层次。",
+      "sourceRefs": [
+        "https://www.vacuumschmelze.com/products/soft-magnetic-materials-and-stamped-parts/nanocrystalline-material-vitroperm",
+        "https://vacuumschmelze.com/03_Documents/Brochures/Datasheet%20VITROPERM%20500%20-%20800.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX13-detail.svg",
+      "kind": "characteristic",
+      "title": "退火磁滞回线定性对照",
+      "caption": "非实际数值曲线；读VAC p.1 Fig.1，F/R等状态仍需对应型号。",
+      "sourceRefs": [
+        "https://www.vacuumschmelze.com/products/soft-magnetic-materials-and-stamped-parts/nanocrystalline-material-vitroperm",
+        "https://vacuumschmelze.com/03_Documents/Brochures/Datasheet%20VITROPERM%20500%20-%20800.pdf"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "裸芯无端子；环、椭圆或切割芯；需独立绕组和防护壳。",
+    "packages": "薄带卷绕磁芯、绝缘涂层/外壳，热处理形态依封装。",
+    "note": "流程图非VAC真实工艺流程细节，不标具体退火参数。"
+  },
+  "principle": [
+    {
+      "title": "薄带",
+      "body": "高速冷却获得非晶带材；薄截面减少厚度方向涡流路径。"
+    },
+    {
+      "title": "磁晶结构",
+      "body": "适当退火形成分散纳米级晶粒，结合非晶基体，降低有效磁晶各向异性和矫顽力。"
+    },
+    {
+      "title": "退火、应力与回线",
+      "body": "有无磁场、方向和应力影响回线形态和有效磁导；卷绕、切割、灌封和夹紧应力可改变成品磁性。"
+    },
+    {
+      "title": "成品取舍",
+      "body": "高磁导纳米晶适合共模或CT；若有大DC偏磁，需要查实际磁导/气隙与饱和，而非只凭材料Bs。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "μi",
+      "name": "初始磁导率",
+      "unit": "—",
+      "meaning": "小信号、接近零偏磁时，材料磁化响应的相对斜率。",
+      "conditions": "规定温度、频率、激励及试样形状。",
+      "factors": "材料、应力、退火、频率。",
+      "reading": "查测量条件与公差；与有效磁导率区分。",
+      "pitfall": "高μi并不保证高频大磁通低损耗。"
+    },
+    {
+      "symbol": "Bs/Bs(T)",
+      "name": "饱和磁通密度或极化",
+      "unit": "T/mT",
+      "meaning": "磁化进入饱和附近时可达到的磁通或极化指标。",
+      "conditions": "磁场H、频率、温度和材料定义。",
+      "factors": "材料及温度。",
+      "reading": "区分饱和极化、指定H下磁通；读随温度变化。",
+      "pitfall": "额定Bs不是允许损耗约束下的工作磁通。"
+    },
+    {
+      "symbol": "Pv/Pcv",
+      "name": "单位体积或质量磁损",
+      "unit": "kW/m³ 或 W/kg",
+      "meaning": "交变磁化时的材料能量损耗功率。",
+      "conditions": "频率、B摆幅/峰值、波形、温度，分质量或体积。",
+      "factors": "磁滞、涡流、动态磁化及材料。",
+      "reading": "只有频率/B/T/单位相同才直接比较。",
+      "pitfall": "单数据点不能外推全频率或直接比较不同单位。"
+    },
+    {
+      "symbol": "Hc",
+      "name": "矫顽力",
+      "unit": "A/m",
+      "meaning": "反向磁场使剩磁/极化减小到指定零点的强度。",
+      "conditions": "准静态或规定频率、磁化回线。",
+      "factors": "退火、晶粒、应力。",
+      "reading": "查对应退火状态与频率。",
+      "pitfall": "Hc低不保证任意频率低损耗。"
+    },
+    {
+      "symbol": "λs",
+      "name": "饱和磁致伸缩",
+      "unit": "ppm",
+      "meaning": "磁化状态改变时的材料长度应变指标。",
+      "conditions": "指定磁化与材料状态。",
+      "factors": "合金和退火。",
+      "reading": "与磁路机械应力敏感性一起理解。",
+      "pitfall": "低材料磁致伸缩不保证成品应力完全无影响。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "退火磁滞回线",
+      "reading": "VAC Fig.1以H为横轴、B为纵轴，展示不同退火状态的回线形状；资料区分F/R等。",
+      "limit": "准静态条件，不能当作高频磁损回线或任意成品的曲线。",
+      "source": "https://vacuumschmelze.com/03_Documents/Brochures/Datasheet%20VITROPERM%20500%20-%20800.pdf",
+      "locator": "p.1 Fig.1"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "纳米晶薄带",
+      "MnZn铁氧体",
+      "金属粉末"
+    ],
+    "rows": [
+      [
+        "形态",
+        "卷绕超薄带、纳米晶粒",
+        "烧结陶瓷",
+        "绝缘金属颗粒"
+      ],
+      [
+        "特性",
+        "μ高/低Hc可调",
+        "电阻率高",
+        "分布磁阻及DC偏置"
+      ],
+      [
+        "工艺敏感",
+        "退火/卷绕和应力",
+        "烧结/裂纹",
+        "粉末层绝缘、压制"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "磁性参数漂移",
+      "location": "卷绕薄带与外壳",
+      "cause": "切割/机械应力改变磁各向异性"
+    },
+    {
+      "phenomenon": "磁芯过热",
+      "location": "薄带层间",
+      "cause": "高频涡流及磁损超范围"
+    },
+    {
+      "phenomenon": "饱和",
+      "location": "高磁导主磁路",
+      "cause": "DC偏置或磁通过大"
+    }
+  ],
+  "models": [
+    {
+      "part": "VITROPERM 800 F（材料状态）",
+      "manufacturer": "VAC",
+      "package": "横向磁场退火纳米晶材料",
+      "revision": "原厂材料表",
+      "source": "https://vacuumschmelze.com/03_Documents/Brochures/Datasheet%20VITROPERM%20500%20-%20800.pdf",
+      "locator": "p.1",
+      "specs": [
+        {
+          "symbol": "μmax",
+          "value": "20,000–200,000",
+          "kind": "典型材料范围",
+          "conditions": "VP800F横向磁场退火，50Hz",
+          "locator": "Magnetic Properties"
+        },
+        {
+          "symbol": "Hc",
+          "value": "0.5 A/m",
+          "kind": "典型材料值",
+          "conditions": "VP800F，DC",
+          "locator": "同表"
+        },
+        {
+          "symbol": "P",
+          "value": "≤80 W/kg",
+          "kind": "材料典型上界",
+          "conditions": "VP800F 100kHz 0.3T；文件注¹非规格",
+          "locator": "同表"
+        },
+        {
+          "symbol": "λs",
+          "value": "|λs|<0.5 ppm",
+          "kind": "材料典型",
+          "conditions": "纳米晶状态",
+          "locator": "同表"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "VITROPERM材料说明",
+      "url": "https://www.vacuumschmelze.com/products/soft-magnetic-materials-and-stamped-parts/nanocrystalline-material-vitroperm",
+      "manufacturer": "VAC",
+      "revision": "在线原厂说明",
+      "locator": "Annealing / material properties",
+      "scope": "纳米晶形成、带材和退火"
+    },
+    {
+      "title": "VITROPERM 800/500",
+      "url": "https://vacuumschmelze.com/03_Documents/Brochures/Datasheet%20VITROPERM%20500%20-%20800.pdf",
+      "manufacturer": "VAC",
+      "revision": "原厂材料PDF",
+      "locator": "p.1 Fig.1及表",
+      "scope": "典型材料状态和磁滞回线，不是全部成品规格"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

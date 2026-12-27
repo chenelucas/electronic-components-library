@@ -1,0 +1,239 @@
+{
+  "id": "EX43",
+  "question": "组合浪涌保护中限压、开关和脱离元件如何分工？",
+  "lead": "组合SPD通过限压元件（常见MOV）、开关型元件（如气体间隙）及故障脱离/备用熔断器协作。保护支路并接线路，在浪涌时泄放，失效时脱离；不是把所有元件都串在负载路径。",
+  "confusion": "独立MOV或GDT仅一个保护单元；组合SPD还需协调连接模式、热脱离、备用熔断和状态指示，认证按完整组件。",
+  "applications": [
+    {
+      "title": "交流配电",
+      "role": "线路浪涌保护"
+    },
+    {
+      "title": "光储交流端",
+      "role": "配电箱瞬态防护"
+    },
+    {
+      "title": "工业控制",
+      "role": "多级浪涌保护与状态遥信"
+    }
+  ],
+  "principle": [
+    {
+      "title": "限压与开关",
+      "body": "MOV在大电流下限制端电压，气隙在触发后形成低阻泄放路径；串接或其他组合由产品决定。"
+    },
+    {
+      "title": "脱离与指示",
+      "body": "持续故障或热失效时专用脱离元件使保护支路退出，后备保护依原厂；状态/遥信触点不承载浪涌主电流。"
+    },
+    {
+      "title": "型号边界",
+      "body": "Phoenix VAL-MS 230 VF/FM明确串联MOV与充气火花间隙、可插拔基础与遥信；示意脱离功能不确认其精确内部位置。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX43-spd-roles.svg",
+      "kind": "principle",
+      "title": "串联MOV与GDT的正常、浪涌状态",
+      "caption": "表示功能连接；原厂型号内部具体脱离机制不作无依据断言。",
+      "sourceRefs": [
+        "https://www.phoenixcontact.com/zh-tw/products/type-2-surge-protection-device-val-ms-230-vf-fm-2839143"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "principle",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "线路、回流端（N、PE或PEN按产品保护模式），独立遥信转换触点",
+    "packages": "DIN导轨插拔组合模块、多极组合箱",
+    "note": "不同接地系统及保护模式不可随意互联。"
+  },
+  "parameters": [
+    {
+      "symbol": "UC",
+      "name": "最大连续工作电压",
+      "unit": "V",
+      "meaning": "对应保护模式下可持续施加的电压",
+      "conditions": "AC/DC与模式",
+      "factors": "系统峰值、运行偏差",
+      "reading": "2839143为260VAC",
+      "pitfall": "不等于电压保护水平。"
+    },
+    {
+      "symbol": "Up",
+      "name": "电压保护水平",
+      "unit": "kV",
+      "meaning": "规定试验条件下SPD限制电压的额定值",
+      "conditions": "脉冲模式、测量条件",
+      "factors": "元件及连线寄生",
+      "reading": "原厂≤1kV",
+      "pitfall": "不是无条件终端瞬态峰值。"
+    },
+    {
+      "symbol": "In/Imax",
+      "name": "标称/最大放电电流",
+      "unit": "kA",
+      "meaning": "指定波形的放电能力",
+      "conditions": "8/20µs、方向",
+      "factors": "元件和次数",
+      "reading": "10/20kA为原厂对应值",
+      "pitfall": "不等于线路连续电流或10/350额定。"
+    },
+    {
+      "symbol": "IPE",
+      "name": "地端残余电流",
+      "unit": "µA",
+      "meaning": "规定正常状态下保护支路漏流",
+      "conditions": "运行电压与产品模式",
+      "factors": "阀件与绝缘",
+      "reading": "原厂≤1µA",
+      "pitfall": "不能与故障放电电流混用。"
+    },
+    {
+      "symbol": "Backup fuse",
+      "name": "备用保险丝额定",
+      "unit": "A",
+      "meaning": "SPD分支与上级过流保护配合规定",
+      "conditions": "指定接线、熔断类别",
+      "factors": "故障通流与系统短路能力",
+      "reading": "63A gL仅对于此型号分支接线",
+      "pitfall": "不能当SPD工作电流。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "正常与浪涌状态",
+      "reading": "正常支路高阻，浪涌时MOV/气隙协作导通，失效脱离与状态触点负责故障识别。",
+      "limit": "具体能量分配和脱离位置依厂家内部接线。",
+      "source": "https://www.phoenixcontact.com/zh-tw/products/type-2-surge-protection-device-val-ms-230-vf-fm-2839143",
+      "locator": "产品描述 / 保护电路"
+    },
+    {
+      "title": "标称与最大浪涌",
+      "reading": "原厂对应保护模式列In、Imax和Up，不同产品等级与波形分开。",
+      "limit": "不据定性图解判断绝缘协调。",
+      "source": "https://www.phoenixcontact.com/zh-tw/products/type-2-surge-protection-device-val-ms-230-vf-fm-2839143",
+      "locator": "技术资料 > 保护电路"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "机制或结构",
+      "有利条件",
+      "使用限制"
+    ],
+    "rows": [
+      [
+        "MOV单件",
+        "非线性限压",
+        "结构简明",
+        "老化和热需管理"
+      ],
+      [
+        "GDT单件",
+        "开关型放电",
+        "大浪涌、低电容",
+        "续流、击穿延迟"
+      ],
+      [
+        "组合SPD",
+        "器件、保护及指示协作",
+        "系统功能完整",
+        "模式、协调和认证详查"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "保护状态退出",
+      "location": "脱离/报警机构",
+      "cause": "浪涌老化或持续故障"
+    },
+    {
+      "phenomenon": "终端残压过高",
+      "location": "保护支路和连线",
+      "cause": "超浪涌或连线寄生电感"
+    },
+    {
+      "phenomenon": "续流风险",
+      "location": "气体间隙及回路",
+      "cause": "外部电源维持放电或备用保护失配"
+    }
+  ],
+  "models": [
+    {
+      "part": "VAL-MS 230 VF/FM（2839143）",
+      "manufacturer": "Phoenix Contact",
+      "package": "DIN导轨17.7mm插拔模块",
+      "revision": "原厂在线技术资料（未标文版）",
+      "source": "https://www.phoenixcontact.com/zh-tw/products/type-2-surge-protection-device-val-ms-230-vf-fm-2839143",
+      "locator": "技术资料：保护电路",
+      "specs": [
+        {
+          "symbol": "UN",
+          "value": "230 VAC",
+          "kind": "额定",
+          "conditions": "50/60Hz，原厂模式",
+          "locator": "电气特性"
+        },
+        {
+          "symbol": "UC",
+          "value": "260 VAC",
+          "kind": "最大连续",
+          "conditions": "L-N/L-PEN",
+          "locator": "保护电路"
+        },
+        {
+          "symbol": "In/Imax",
+          "value": "10 / 20 kA",
+          "kind": "额定",
+          "conditions": "8/20µs，L-N/L-PEN",
+          "locator": "保护电路"
+        },
+        {
+          "symbol": "Up",
+          "value": "≤1 kV",
+          "kind": "保护水平",
+          "conditions": "L-N/L-PEN",
+          "locator": "保护电路"
+        },
+        {
+          "symbol": "IPE",
+          "value": "≤1 µA",
+          "kind": "最大",
+          "conditions": "原厂规定",
+          "locator": "保护电路"
+        },
+        {
+          "symbol": "备用熔断器",
+          "value": "63 A gL",
+          "kind": "最大",
+          "conditions": "支线接线",
+          "locator": "保护电路"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "VAL-MS 230 VF/FM 2839143",
+      "url": "https://www.phoenixcontact.com/zh-tw/products/type-2-surge-protection-device-val-ms-230-vf-fm-2839143",
+      "manufacturer": "Phoenix Contact",
+      "revision": "原厂在线技术资料（未标文版）",
+      "locator": "产品描述及技术资料",
+      "scope": "真实串联MOV/气隙结构、T2等级、状态指示及电气参数"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料边界",
+      "reason": "型号内部热脱离元件具体位置与材料未公开；图为典型功能拓扑，不能直接作为接线图。"
+    }
+  ],
+  "preserved": "新增独立资料与原创教学图；不覆盖原数据、3D/图片、实验室、计算或目录ID。"
+}

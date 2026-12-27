@@ -1,0 +1,232 @@
+{
+  "id": "RE11",
+  "question": "熔断电阻的限流、熔断和阻燃分别指什么？",
+  "lead": "正常状态是电阻限流与耗散，规定的故障过载使专门设计的阻丝/膜断开；阻燃包覆负责限制火焰与破裂风险。三者分别对应正常额定、熔断时间窗口和材料/安全属性。",
+  "confusion": "普通阻燃电阻不具有原厂确认的熔断行为；熔断电阻也不是在任意故障电源下都可替代专用保险丝。",
+  "applications": [
+    {
+      "title": "电源输入",
+      "role": "限制短时启动浪涌"
+    },
+    {
+      "title": "辅助电源",
+      "role": "特定故障下形成开路"
+    },
+    {
+      "title": "安全保护配合",
+      "role": "按具体认证及适用负荷"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/RE11-fusing-stages.svg",
+      "kind": "principle",
+      "title": "正常限流与规定过载断开",
+      "caption": "断点位置为示意，熔断时间与失效形式须按完整料号额定，不保证任何故障都会安全开路。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/28909/acxxcs.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    },
+    {
+      "path": "assets/knowledge-v13/RE11-fusing-window.svg",
+      "kind": "characteristic",
+      "title": "熔断时间窗口",
+      "caption": "两边界表示在规定过载功率下可能的熔断时间范围，不是精确读点或任意功率下的保证。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/28909/acxxcs.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "双端无极；阻燃包覆。",
+    "packages": "轴向或特殊贴装安全电阻。",
+    "note": "AC03-CS 的范围/安全声明只适用文档规定条件，阻值低于3.9Ω时静音熔断条件另有限制。"
+  },
+  "principle": [
+    {
+      "title": "正常工作",
+      "body": "通过电阻产生压降和热，抑制浪涌；正常峰值应在手册允许范围内。"
+    },
+    {
+      "title": "故障动作",
+      "body": "持续过载升温到特定材料/结构条件，导电路径断开。原厂给出过载功率与时间窗口。"
+    },
+    {
+      "title": "阻燃和分断",
+      "body": "包封帮助控制热与飞溅；有阻燃等级并不等于任意短路可熔断，故障电压和环境条件决定适用性。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "P40/P70",
+      "name": "正常功率",
+      "unit": "W",
+      "meaning": "允许连续耗散",
+      "conditions": "环境40/70℃",
+      "factors": "壳体、安装",
+      "reading": "AC03-CS 3/2.7W",
+      "pitfall": "熔断功率另查"
+    },
+    {
+      "symbol": "t_f",
+      "name": "熔断时间",
+      "unit": "s",
+      "meaning": "规定过载下导通路径断开时间",
+      "conditions": "过载功率、阻值区间",
+      "factors": "电阻丝和包封",
+      "reading": "p.4查上下界",
+      "pitfall": "不以单一动作时间概括"
+    },
+    {
+      "symbol": "Surge",
+      "name": "冲击耐量",
+      "unit": "J/V",
+      "meaning": "正常冲击不误断的边界",
+      "conditions": "波形与次数原厂规定",
+      "factors": "热容量与绝缘",
+      "reading": "p.5按阻值",
+      "pitfall": "不等同持续过载熔断"
+    },
+    {
+      "symbol": "Flame",
+      "name": "阻燃等级/认可",
+      "unit": "—",
+      "meaning": "规定安全行为与材料条件",
+      "conditions": "产品和认证范围",
+      "factors": "包封与材料",
+      "reading": "查 UL1412 文件、UL94涂层声明",
+      "pitfall": "不等于整机合规"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "熔断窗口",
+      "reading": "AC03-CS p.4 图分1–4.3Ω及4.7–100Ω；22Ω用后者，横轴过载功率，纵轴时间上下边界。",
+      "limit": "未说明工况不得外推；低阻静音熔断有条件。",
+      "source": "https://www.vishay.com/docs/28909/acxxcs.pdf",
+      "locator": "p.4 Fusing characteristics"
+    },
+    {
+      "title": "脉冲能量",
+      "reading": "p.5 图按阻值、规定冲击波形与次数，不是连续平均功率。",
+      "limit": "与正常工作、动作窗口分别使用。",
+      "source": "https://www.vishay.com/docs/28909/acxxcs.pdf",
+      "locator": "p.5 Pulse energy curve"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "熔断电阻",
+      "普通阻燃电阻",
+      "保险丝"
+    ],
+    "rows": [
+      [
+        "正常作用",
+        "限流/耗散",
+        "耗散",
+        "正常低损耗导通"
+      ],
+      [
+        "故障",
+        "特定条件断开",
+        "未知失效模式",
+        "按额定分断"
+      ],
+      [
+        "边界",
+        "查熔断窗口/认证",
+        "阻燃不是熔断",
+        "不承担正常限流设计"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "提前开路",
+      "location": "阻丝/焊端",
+      "cause": "反复浪涌累积损伤"
+    },
+    {
+      "phenomenon": "拒熔或慢熔",
+      "location": "内部阻体",
+      "cause": "过载条件不在原厂认可窗口"
+    },
+    {
+      "phenomenon": "包覆损伤",
+      "location": "阻燃涂层",
+      "cause": "异常能量或机械应力"
+    }
+  ],
+  "models": [
+    {
+      "part": "AC0300002209JACCS",
+      "manufacturer": "Vishay",
+      "package": "AC03-CS 轴向",
+      "revision": "Doc28909 2024-12-05",
+      "source": "https://www.vishay.com/docs/28909/acxxcs.pdf",
+      "locator": "p.1–2",
+      "specs": [
+        {
+          "symbol": "R",
+          "value": "22 Ω",
+          "kind": "订货示例",
+          "conditions": "CS safety",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "容差",
+          "value": "±5%",
+          "kind": "档位",
+          "conditions": "J",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "P40/P70",
+          "value": "3 W / 2.7 W",
+          "kind": "额定",
+          "conditions": "40℃ /70℃",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "TCR",
+          "value": "±200 ppm/K",
+          "kind": "规定",
+          "conditions": "AC03-CS",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "ACxx-CS 熔断型安全线绕",
+      "url": "https://www.vishay.com/docs/28909/acxxcs.pdf",
+      "manufacturer": "Vishay",
+      "revision": "2024-12-05",
+      "locator": "p.1–5",
+      "scope": "限流、熔断时间窗、脉冲与认证边界。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "数字化曲线",
+      "reason": "已知原厂熔断时间窗口，未提取经许可准确数值曲线；定性图不当成保证。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 旧 AC03-CS 页面保留，增加新版原厂28909；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 pulse/dc；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

@@ -1,0 +1,271 @@
+{
+  "id": "A02",
+  "question": "覆铜陶瓷基板为何同时看导热、电绝缘与热循环可靠性？",
+  "lead": "覆铜陶瓷基板用陶瓷作绝缘与热通道，上层铜图形化为大电流线路和芯片安装区，下层铜帮助热扩展和后续封装。DBC是直接键合铜，AMB以活性钎料连接铜和陶瓷；陶瓷种类和工艺关联但并不等同。",
+  "confusion": "基板不是单独散热片。更高陶瓷导热系数未必有更高热循环寿命；氮化铝、氮化硅和氧化铝不能只按一个k值排序。DBC/AMB工艺也不是某一种陶瓷的简称。",
+  "applications": [
+    {
+      "title": "IGBT或SiC功率模块",
+      "role": "构建芯片电路及绝缘导热路径。"
+    },
+    {
+      "title": "逆变器功率封装",
+      "role": "实现高热流和不同电位之间的隔离。"
+    },
+    {
+      "title": "高功率整流器",
+      "role": "作为芯片焊接、键合和散热之间的结构基板。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/A02-structure.svg",
+      "kind": "structure",
+      "title": "覆铜陶瓷基板为何同时看导热、电绝缘与热循环可靠性？",
+      "caption": "DBC与AMB分层并列，两者热路相同方向；结合原理与材料差异可直接定位。",
+      "sourceRefs": [
+        "https://www.rogerscorp.com/advanced-electronics-solutions/technical-expertise/direct-bond-copper",
+        "https://www.rogerscorp.com/advanced-electronics-solutions/technical-expertise/active-metal-brazing",
+        "https://www.rogerscorp.com/advanced-electronics-solutions/curamik-ceramic-substrates/curamik-thermal",
+        "https://www.rogerscorp.com/advanced-electronics-solutions/curamik-ceramic-substrates/curamik-performance"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/A02-detail.svg",
+      "kind": "characteristic",
+      "title": "从芯片经铜及陶瓷扩展的热路",
+      "caption": "示意热流方向，不是数值仿真或真实模块温度图。",
+      "sourceRefs": [
+        "https://www.rogerscorp.com/advanced-electronics-solutions/technical-expertise/direct-bond-copper",
+        "https://www.rogerscorp.com/advanced-electronics-solutions/technical-expertise/active-metal-brazing",
+        "https://www.rogerscorp.com/advanced-electronics-solutions/curamik-ceramic-substrates/curamik-thermal",
+        "https://www.rogerscorp.com/advanced-electronics-solutions/curamik-ceramic-substrates/curamik-performance"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "图形化上铜层、陶瓷绝缘层、下铜层；可能含界面反应/钎焊层。",
+    "packages": "定制DBC/AMB片、功率模块基板、带金属和表面处理的陶瓷基板。",
+    "note": "陶瓷基板不一定等于完整功率模块。"
+  },
+  "principle": [
+    {
+      "title": "DBC",
+      "body": "利用高温铜氧化物反应/共晶相关键合将铜直接结合到氧化铝或适当处理的氮化铝表面。"
+    },
+    {
+      "title": "AMB",
+      "body": "活性金属钎料形成与陶瓷相容的结合界面，常用于氮化硅等高机械可靠性陶瓷。"
+    },
+    {
+      "title": "热与机械",
+      "body": "铜层扩展热流，陶瓷厚度和界面决定热传导；硅片、铜及陶瓷热膨胀不一致会引起循环应力。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "k",
+      "name": "导热系数",
+      "unit": "W/(m·K)",
+      "meaning": "材料的导热能力，反映单位温度梯度的热流密度。",
+      "conditions": "温度、方向、材料状态和测试方法。",
+      "factors": "组成、孔隙率、界面与温度。",
+      "reading": "区分材料值与整个结构热阻。",
+      "pitfall": "较高k不能单独保证更低装配热阻。"
+    },
+    {
+      "symbol": "CTE",
+      "name": "热膨胀系数",
+      "unit": "ppm/K",
+      "meaning": "材料随温度的长度变化。",
+      "conditions": "指定温区、材料和方向。",
+      "factors": "晶体结构、热处理、组分。",
+      "reading": "核对芯片、铜和陶瓷的匹配。",
+      "pitfall": "低CTE不是整套热循环寿命保证。"
+    },
+    {
+      "symbol": "dCu/dCer",
+      "name": "铜层/陶瓷厚度",
+      "unit": "mm",
+      "meaning": "载流金属和绝缘陶瓷的有效厚度。",
+      "conditions": "具体规格、图形和公差。",
+      "factors": "结构强度、热路、载流及绝缘。",
+      "reading": "看厂家可生产组合。",
+      "pitfall": "铜加厚与陶瓷减薄不能无限外推。"
+    },
+    {
+      "symbol": "σb",
+      "name": "弯曲强度",
+      "unit": "MPa",
+      "meaning": "陶瓷材料承受弯曲的能力。",
+      "conditions": "材料状态和规定方法。",
+      "factors": "晶粒、致密度、缺陷。",
+      "reading": "与成品结合界面的剥离等参数区分。",
+      "pitfall": "不是铜箔剥离强度。"
+    },
+    {
+      "symbol": "Viso",
+      "name": "绝缘特性",
+      "unit": "V",
+      "meaning": "规定结构的耐压/绝缘能力。",
+      "conditions": "陶瓷、金属边缘、厚度及环境。",
+      "factors": "裂纹、气隙、爬电和局放。",
+      "reading": "使用实际基板结构和原厂绝缘条件。",
+      "pitfall": "材料介电强度不直接等于模块工作电压。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "材料热导及界面",
+      "reading": "DBC技术说明列氧化铝、氮化铝结构与材料差异。",
+      "limit": "一般技术页数值不代替系列具体保证。",
+      "source": "https://www.rogerscorp.com/advanced-electronics-solutions/technical-expertise/direct-bond-copper",
+      "locator": "Direct Bond Copper"
+    },
+    {
+      "title": "AMB工艺和Si3N4",
+      "reading": "原厂说明活性钎焊与Si3N4性能。",
+      "limit": "完整热循环、局放和绝缘结构需产品级数据。",
+      "source": "https://www.rogerscorp.com/advanced-electronics-solutions/technical-expertise/active-metal-brazing",
+      "locator": "Active Metal Brazing"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "DBC",
+      "AMB"
+    ],
+    "rows": [
+      [
+        "结合",
+        "高温直接键合",
+        "活性钎焊"
+      ],
+      [
+        "常见材料",
+        "Al₂O₃ / AlN",
+        "Si₃N₄等"
+      ],
+      [
+        "主要约束",
+        "铜陶瓷界面、热膨胀",
+        "钎焊界面、材料匹配"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "陶瓷裂纹",
+      "location": "陶瓷与铜边缘",
+      "cause": "应力集中、机械冲击或热循环"
+    },
+    {
+      "phenomenon": "铜层分离或异常热阻",
+      "location": "铜/陶瓷结合层",
+      "cause": "界面脱层或工艺缺陷"
+    },
+    {
+      "phenomenon": "绝缘退化",
+      "location": "陶瓷裂纹、边缘和表面",
+      "cause": "损伤、污染或局部电场集中"
+    }
+  ],
+  "models": [
+    {
+      "part": "curamik Thermal（材料系列）",
+      "manufacturer": "Rogers",
+      "package": "AlN DBC基板",
+      "revision": "原厂产品页",
+      "source": "https://www.rogerscorp.com/advanced-electronics-solutions/curamik-ceramic-substrates/curamik-thermal",
+      "locator": "Features",
+      "specs": [
+        {
+          "symbol": "k",
+          "value": "170 W/(m·K)",
+          "kind": "原厂系列列值",
+          "conditions": "20℃，AlN陶瓷",
+          "locator": "Features"
+        },
+        {
+          "symbol": "CTE",
+          "value": "4.7 ppm/K",
+          "kind": "原厂系列列值",
+          "conditions": "20–300℃",
+          "locator": "Features"
+        }
+      ]
+    },
+    {
+      "part": "curamik Performance（材料系列）",
+      "manufacturer": "Rogers",
+      "package": "Si₃N₄ AMB基板",
+      "revision": "原厂产品页",
+      "source": "https://www.rogerscorp.com/advanced-electronics-solutions/curamik-ceramic-substrates/curamik-performance",
+      "locator": "Features",
+      "specs": [
+        {
+          "symbol": "k",
+          "value": "90 W/(m·K)",
+          "kind": "原厂系列列值",
+          "conditions": "20℃，Si₃N₄",
+          "locator": "Features"
+        },
+        {
+          "symbol": "CTE",
+          "value": "2.5 ppm/K",
+          "kind": "原厂系列列值",
+          "conditions": "20–300℃",
+          "locator": "Features"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "直接键合铜",
+      "url": "https://www.rogerscorp.com/advanced-electronics-solutions/technical-expertise/direct-bond-copper",
+      "manufacturer": "Rogers",
+      "revision": "原厂技术网页",
+      "locator": "DBC",
+      "scope": "材料、结合与热路径"
+    },
+    {
+      "title": "活性金属钎焊",
+      "url": "https://www.rogerscorp.com/advanced-electronics-solutions/technical-expertise/active-metal-brazing",
+      "manufacturer": "Rogers",
+      "revision": "原厂技术网页",
+      "locator": "AMB",
+      "scope": "材料与钎焊"
+    },
+    {
+      "title": "curamik Thermal",
+      "url": "https://www.rogerscorp.com/advanced-electronics-solutions/curamik-ceramic-substrates/curamik-thermal",
+      "manufacturer": "Rogers",
+      "revision": "原厂系列页",
+      "locator": "Features",
+      "scope": "AlN系列参数"
+    },
+    {
+      "title": "curamik Performance",
+      "url": "https://www.rogerscorp.com/advanced-electronics-solutions/curamik-ceramic-substrates/curamik-performance",
+      "manufacturer": "Rogers",
+      "revision": "原厂系列页",
+      "locator": "Features",
+      "scope": "Si3N4系列参数"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "成品料号/绝缘与热阻曲线",
+      "reason": "仅采用已核对原厂材料系列参数；未有固定图形化铜层及成品料号的热阻/可靠性数据。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

@@ -1,0 +1,244 @@
+{
+  "id": "RE01",
+  "question": "碳膜与螺旋刻槽如何决定电阻路径，和金属膜如何区分？",
+  "lead": "碳质电阻膜包覆陶瓷棒，切开的螺旋间隙迫使电流沿剩余膜带绕行；膜电阻率、厚度、有效长度共同决定阻值，颜色或色环不能区分碳膜和金属膜。",
+  "confusion": "碳膜与金属膜都可能用陶瓷棒、端帽和螺旋调阻；区别在电阻膜材料和由此产生的温度系数、过剩噪声及长期稳定性，不是外观。",
+  "applications": [
+    {
+      "title": "普通限流",
+      "role": "小功率偏置或指示支路"
+    },
+    {
+      "title": "分压",
+      "role": "不要求极低温漂的电压取样"
+    },
+    {
+      "title": "阻尼",
+      "role": "低频信号支路，需核对寄生电感"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/RE01-carbon-track.svg",
+      "kind": "structure",
+      "title": "螺旋调阻与膜带路径",
+      "caption": "展开图标示槽是绝缘间隔，膜带是实际导电路径；线条只表明路径走向，不代表真实膜厚或角度。",
+      "sourceRefs": [
+        "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+        "https://www.vishay.com/docs/28724/mrs16m25.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两端无极性，轴向引线焊在端帽。",
+    "packages": "轴向引线、不同功率与缩小尺寸系列。",
+    "note": "可保留原代表性外观 GLB；不据外壳颜色判膜材。"
+  },
+  "principle": [
+    {
+      "title": "碳膜沉积与调阻",
+      "body": "碳质膜覆盖绝缘陶瓷，两端由导电端帽收集电流；切槽加长有效膜带并缩窄通路。"
+    },
+    {
+      "title": "电流和损耗",
+      "body": "电流在螺旋膜带上分布，收窄处的功耗密度和电场可能升高。引线和膜带的几何还带来寄生电感。"
+    },
+    {
+      "title": "精度与噪声",
+      "body": "初始容差可调，但碳膜的电阻率随温度和微观结构变化；存在带偏置的过剩噪声。不同阻值段 TCR 范围不一样。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "R",
+      "name": "标称阻值",
+      "unit": "Ω",
+      "meaning": "膜电阻率、有效长宽比与厚度决定",
+      "conditions": "低功耗规定参考温度",
+      "factors": "切槽几何、材料",
+      "reading": "选实际阻值与初始容差",
+      "pitfall": "不等于高温带载阻值"
+    },
+    {
+      "symbol": "TCR",
+      "name": "温度系数",
+      "unit": "ppm/K",
+      "meaning": "单位温差引起的相对阻值变化",
+      "conditions": "原厂规定温区与阻值段",
+      "factors": "碳膜组成与沉积",
+      "reading": "CFR p.4 Table 2 分档",
+      "pitfall": "不可用单一 ±值覆盖高阻段"
+    },
+    {
+      "symbol": "P70",
+      "name": "额定功率",
+      "unit": "W",
+      "meaning": "在指定安装/环境下持续耗散能力",
+      "conditions": "70℃环境后按温度曲线降额",
+      "factors": "陶瓷芯、封漆、引线散热",
+      "reading": "CFR p.3 功率档及降额",
+      "pitfall": "最大工作电压仍另行限制"
+    },
+    {
+      "symbol": "Umax",
+      "name": "最大工作电压",
+      "unit": "V",
+      "meaning": "允许持续端压上限",
+      "conditions": "阻值及额定耗散同时满足",
+      "factors": "端间场强、涂层",
+      "reading": "看 Table 1，不是耐压试验电压",
+      "pitfall": "不可用短时过载端压替代"
+    },
+    {
+      "symbol": "A1",
+      "name": "过剩噪声",
+      "unit": "μV/V",
+      "meaning": "偏置下电阻内部波动所致噪声",
+      "conditions": "同阻值、偏置、带宽等条件",
+      "factors": "膜微观结构",
+      "reading": "若手册未给定不可自定等级",
+      "pitfall": "不同于所有电阻共有的热噪声"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "功率降额",
+      "reading": "CFR p.3 曲线从70℃后的允许功率下降，横轴环境温度，纵轴额定功率百分比。",
+      "limit": "按完整功率档及安装；不用于单脉冲。",
+      "source": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+      "locator": "p.3 Derating curve"
+    },
+    {
+      "title": "TCR 随阻值段",
+      "reading": "Table 2 分开低阻与高阻段的正负边界，比较同一型号。",
+      "limit": "非每个实际样品曲线；只可按边界评估。",
+      "source": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+      "locator": "p.4 Table 2"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "碳膜",
+      "金属膜",
+      "厚膜贴片"
+    ],
+    "rows": [
+      [
+        "主要材料",
+        "碳质膜",
+        "均匀金属合金膜",
+        "烧结浆料"
+      ],
+      [
+        "特性",
+        "成本/阻值覆盖；TCR 依阻值",
+        "精密低漂移等级较常见",
+        "适合自动贴装，受修调热点影响"
+      ],
+      [
+        "边界",
+        "过剩噪声和脉冲须查",
+        "并非一定低电感",
+        "不以尺寸判脉冲"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "阻值升高/开路",
+      "location": "刻槽附近",
+      "cause": "过载局部发热导致膜损伤"
+    },
+    {
+      "phenomenon": "阻值随湿度变化",
+      "location": "涂层与端面",
+      "cause": "吸湿或表面漏电"
+    },
+    {
+      "phenomenon": "间歇接触",
+      "location": "端帽接合",
+      "cause": "热循环或机械应力导致接触变化"
+    }
+  ],
+  "models": [
+    {
+      "part": "CFR200JT-73-100R",
+      "manufacturer": "YAGEO",
+      "package": "轴向 2W",
+      "revision": "2024-04-03 V.3",
+      "source": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+      "locator": "p.2–4",
+      "specs": [
+        {
+          "symbol": "R",
+          "value": "100 Ω",
+          "kind": "订货码",
+          "conditions": "产品手册示例",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "容差",
+          "value": "±5%",
+          "kind": "保证等级",
+          "conditions": "J 档",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "P70",
+          "value": "2 W",
+          "kind": "额定",
+          "conditions": "70℃",
+          "locator": "p.3 Table 1"
+        },
+        {
+          "symbol": "Umax",
+          "value": "500 V",
+          "kind": "最大",
+          "conditions": "同时限耗散",
+          "locator": "p.3 Table 1"
+        },
+        {
+          "symbol": "TCR",
+          "value": "±350 ppm/℃",
+          "kind": "规定档",
+          "conditions": "CFR200 <100kΩ",
+          "locator": "p.4 Table 2"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "CFR 碳膜规格书",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+      "manufacturer": "YAGEO",
+      "revision": "V.3 2024-04-03",
+      "locator": "p.2–4",
+      "scope": "订货、温漂、功率及工作电压。"
+    },
+    {
+      "title": "MRS16/MRS25 金属膜",
+      "url": "https://www.vishay.com/docs/28724/mrs16m25.pdf",
+      "manufacturer": "Vishay",
+      "revision": "2016-03-07",
+      "locator": "p.1",
+      "scope": "金属合金膜及螺旋槽工艺对照。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "原厂曲线",
+      "reason": "本轮保留原降额曲线定位，未取得许可/数值化数据，不伪造图点。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 CFR资料、碳膜材料及三节点图；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 noise/pulse/dc/drift；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

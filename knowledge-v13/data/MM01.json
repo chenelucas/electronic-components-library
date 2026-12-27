@@ -1,0 +1,214 @@
+{
+  "id": "MM01",
+  "question": "EEPROM为什么能改一个字节，掉电后还保留？",
+  "lead": "电可擦写只读存储器是非易失数据存储。通过绝缘层中的电荷改变阈值，写入比读取慢，串行EEPROM内部负责选址、高压产生、擦写和校验流程。",
+  "confusion": "接口传输完成并不等于存储已完成；页缓冲的边界是器件约束，不是I²C数据包边界。",
+  "applications": [
+    {
+      "title": "控制板校准",
+      "role": "保存传感增益、零偏及板级配置"
+    },
+    {
+      "title": "维护记录",
+      "role": "掉电保存少量参数、工作状态"
+    },
+    {
+      "title": "整机标识",
+      "role": "保存序列号和版本关联数据"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/MM01-main.svg",
+      "kind": "structure",
+      "title": "EEPROM：字节地址与页写",
+      "caption": "红/蓝控制路径与绿色读取路径分开；内部高压仅表示功能，不是该型号芯片显微剖面。",
+      "sourceRefs": [
+        "https://ww1.microchip.com/downloads/en/DeviceDoc/21203N.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "SDA/SCL开漏总线、地址脚A0–A2、写保护WP、VCC/VSS；具体封装可能少地址脚。",
+    "packages": "PDIP、SOIC、TSSOP、DFN、MSOP",
+    "note": "根据封装图检查WP和地址脚，WP不是数据加密。"
+  },
+  "principle": [
+    {
+      "title": "非易失单元",
+      "body": "电荷改变存储晶体管的阈值；读取只需判别导通，不重写。实现可能采用浮栅或电荷俘获。"
+    },
+    {
+      "title": "字节与页",
+      "body": "主机可写一个字节，也可在同一页填充多字节缓冲；片内控制器完成擦写。跨页写可能卷回页首，必须拆帧。"
+    },
+    {
+      "title": "掉电边界",
+      "body": "擦写中的掉电不保证新数据完整；双槽、序号及校验提高恢复能力，但不改变单元耐久。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Capacity",
+      "name": "容量",
+      "unit": "bit/byte",
+      "meaning": "可访问的总字节数",
+      "conditions": "产品组织表",
+      "factors": "字长、容量",
+      "reading": "以bit和byte明确换算",
+      "pitfall": "256 Kbit不是256 KB"
+    },
+    {
+      "symbol": "tWC",
+      "name": "内部写周期",
+      "unit": "ms",
+      "meaning": "STOP后到内部写完成",
+      "conditions": "VCC及温度范围",
+      "factors": "高压泵与擦写算法",
+      "reading": "读最大值、使用状态轮询",
+      "pitfall": "只按总线400kHz估写速度"
+    },
+    {
+      "symbol": "Page size",
+      "name": "页写大小",
+      "unit": "byte",
+      "meaning": "内部页缓冲边界",
+      "conditions": "字节与页写章节",
+      "factors": "行列译码",
+      "reading": "按页首/尾切分请求",
+      "pitfall": "跨页自动写下一页"
+    },
+    {
+      "symbol": "Endurance",
+      "name": "擦写寿命",
+      "unit": "cycle",
+      "meaning": "指定条件下支持的擦写次数",
+      "conditions": "元件耐久测试条件",
+      "factors": "温度、电压、写入位置",
+      "reading": "查循环粒度及条件；热区均衡",
+      "pitfall": "同一地址无限写"
+    },
+    {
+      "symbol": "Retention",
+      "name": "保存期",
+      "unit": "year",
+      "meaning": "规定条件下断电维持数据",
+      "conditions": "温度及历史擦写",
+      "factors": "氧化层泄漏",
+      "reading": "耐久之后的保持另查",
+      "pitfall": "保存期即整机寿命"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "写时序",
+      "reading": "设备忙时可暂不ACK；主机释放总线并轮询，页内操作完成后恢复。",
+      "limit": "不是所有EEPROM都采用同一总线或轮询协议。",
+      "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/21203N.pdf",
+      "locator": "p.10–11 Write Operations/ACK Polling"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "写/擦粒度",
+      "典型用途"
+    ],
+    "rows": [
+      [
+        "EEPROM",
+        "字节、页写接口，内部自动擦写",
+        "少量配置"
+      ],
+      [
+        "NOR",
+        "页编程、扇区擦",
+        "代码存储"
+      ],
+      [
+        "SRAM",
+        "字节/字读写，无擦除",
+        "易失工作区"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "写后读回旧值",
+      "location": "写周期",
+      "cause": "STOP之后未等忙状态结束"
+    },
+    {
+      "phenomenon": "配置局部混乱",
+      "location": "页地址",
+      "cause": "写跨页导致卷回"
+    },
+    {
+      "phenomenon": "随机位失效",
+      "location": "存储单元",
+      "cause": "热区擦写或掉电中断"
+    }
+  ],
+  "models": [
+    {
+      "part": "24LC256-I/SN",
+      "manufacturer": "Microchip",
+      "package": "SOIC-8",
+      "revision": "DS21203N (2005)",
+      "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/21203N.pdf",
+      "locator": "p.1, p.3 Table 1-2",
+      "specs": [
+        {
+          "symbol": "Capacity",
+          "value": "256 Kbit (32K×8)",
+          "kind": "原厂组织参数",
+          "conditions": "24LC256",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Page",
+          "value": "64 byte",
+          "kind": "原厂功能",
+          "conditions": "同一写页",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "VCC",
+          "value": "2.5–5.5 V",
+          "kind": "规定工作范围",
+          "conditions": "24LC256",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "tWC",
+          "value": "5 ms",
+          "kind": "最大值",
+          "conditions": "数据表工作条件",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "24AA/LC/FC256 data sheet",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21203N.pdf",
+      "manufacturer": "Microchip",
+      "revision": "DS21203N",
+      "locator": "p.1, 3, 9–11",
+      "scope": "容量、总线与写时序；旧版文件仅作代表，采购需核对最新版本"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "真实芯片剖面/照片",
+      "reason": "未获得可合法复用的内部显微来源"
+    }
+  ],
+  "preserved": "沿用原 data/MM01.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

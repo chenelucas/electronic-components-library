@@ -1,0 +1,370 @@
+{
+  "id": "D04",
+  "question": "肖特基势垒怎样决定正向压降和热态反向漏电？",
+  "lead": "金属与n型硅形成势垒，常规多数载流子越过势垒；较低势垒有利于降低VF，却可能提高反向漏电。漏电与温度、电场均相关。",
+  "confusion": "硅肖特基D04与快恢复PN：没有普通PN大量少子储存，但热态IR、耐压和结电荷需单独比较。",
+  "applications": [
+    {
+      "title": "Buck",
+      "role": "低压续流"
+    },
+    {
+      "title": "适配器",
+      "role": "次级整流"
+    },
+    {
+      "title": "低压直流",
+      "role": "ORing隔离"
+    }
+  ],
+  "principle": [
+    {
+      "title": "势垒接触",
+      "body": "整流作用发生在金属与半导体接触；背面为低阻接触。"
+    },
+    {
+      "title": "漏电与热",
+      "body": "反偏耗尽层承压，势垒与电场决定漏电；升温可能导致热正反馈。"
+    },
+    {
+      "title": "换流边界",
+      "body": "结电容需充放电，不能将少子储存弱宣称为零电流。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/D04-barrier.svg",
+      "kind": "structure",
+      "title": "肖特基多数载流子与IR热态趋势",
+      "caption": "独立结构与无数值趋势示意；实际曲线见 ST 原厂。",
+      "sourceRefs": [
+        "https://www.st.com/resource/en/datasheet/stps10l60.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "preserved": "延用已核对原厂参数、型号与参考资料；旧数据、图片资源、锚点与原功能均保留。",
+  "appearance": {
+    "pins": "A阳极与K阴极；轴向/贴片常以色环或丝印指示K。TO-220AC型号引脚与金属片连接见原厂封装图。",
+    "packages": "SOD-123、SMA/SMB/SMC、TO-220AC、TO-247；也有共阴/共阳的双芯封装。",
+    "note": "双管封装和单管封装可能外观相近，必须确认内部连接。"
+  },
+  "parameters": [
+    {
+      "symbol": "VRRM",
+      "name": "重复峰值反向电压（Repetitive peak reverse voltage）",
+      "unit": "V",
+      "meaning": "反复反向偏置时允许承受的峰值电压。",
+      "conditions": "p.2",
+      "factors": "反向偏置、温度、终端电场及瞬态过冲",
+      "reading": "p.2：STPS10L60D为60V，不能套用其他电压等级。",
+      "pitfall": "标称耐压不是可反复工作的雪崩电压；不等于一次性耐压。"
+    },
+    {
+      "symbol": "IF(AV)",
+      "name": "平均正向电流（Average forward current）",
+      "unit": "A",
+      "meaning": "规定热条件和波形下的长期平均正向电流能力。",
+      "conditions": "Tc135°C，δ=0.5",
+      "factors": "脉冲占空、波形、热阻、壳温或环境温度",
+      "reading": "p.2为Tc135°C、δ=0.5、10A（TO-220AC）；不是常温任意散热10A。",
+      "pitfall": "同额定平均电流并不意味着相同峰值、RMS或封装散热条件。"
+    },
+    {
+      "symbol": "IF(RMS)",
+      "name": "均方根正向电流（RMS forward current）",
+      "unit": "A",
+      "meaning": "与封装导体电阻损耗和发热相关的有效电流限制。",
+      "conditions": "TO-220AC",
+      "factors": "占空比、脉冲峰值、互连能力和热条件",
+      "reading": "p.2的30A是RMS限制，不是30A平均电流能力。",
+      "pitfall": "不能用IF(AV)替代；缺数据也不代表不限制。"
+    },
+    {
+      "symbol": "IFSM",
+      "name": "非重复峰值浪涌正向电流（Non-repetitive surge forward current）",
+      "unit": "A",
+      "meaning": "规定单次浪涌波形与持续时间下的承受能力。",
+      "conditions": "10 ms正弦",
+      "factors": "初始结温、脉宽、波形、热容、重复间隔",
+      "reading": "p.2的220A为10ms正弦非重复浪涌。",
+      "pitfall": "不是长期或每周期重复的峰值电流额定值。"
+    },
+    {
+      "symbol": "VF",
+      "name": "正向压降（Forward voltage）",
+      "unit": "V",
+      "meaning": "指定电流和温度时的端子导通压降，与损耗和热有关。",
+      "conditions": "IF10A，Tj25°C，380µs，δ<2%; IF10A，Tj125°C，380µs，δ<2%",
+      "factors": "载流机制、温度、正向电流、串联电阻",
+      "reading": "p.2在IF=10A、25/125°C的脉冲测量；不能与不同电流型号的摘要值直接比较。",
+      "pitfall": "不能把摘要中某个小电流典型值当成满负载保证值。"
+    },
+    {
+      "symbol": "IR",
+      "name": "反向漏电流（Reverse leakage current）",
+      "unit": "µA / mA",
+      "meaning": "反向阻断下非理想漏电流，影响静态损耗与热稳定性。",
+      "conditions": "VR60V，Tj25°C，5ms，δ<2%; VR60V，Tj125°C，5ms，δ<2%",
+      "factors": "反向电压、结温、势垒、表面和边缘工艺",
+      "reading": "p.2 VR60V、25°C最大350µA；125°C最大95mA，需考虑热反馈。",
+      "pitfall": "高温漏电可能远高于常温；不能取常温典型值代表最坏工况。"
+    },
+    {
+      "symbol": "Cj",
+      "name": "结电容（Junction capacitance）",
+      "unit": "pF",
+      "meaning": "结区或势垒储存电场电荷造成的电压相关电容。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "反偏、测试频率和扰动幅度、芯片面积",
+      "reading": "p.4图6：1MHz，25°C下Cj随反偏变化。",
+      "pitfall": "它是依偏置变化的微分电容，不能用单点值代替整个换流过程。"
+    },
+    {
+      "symbol": "Qc / Qcj",
+      "name": "结电容换流电荷（Capacitive / junction charge）",
+      "unit": "nC",
+      "meaning": "结电压变化导致的储电场电荷改变量；对多数载流子器件的快速换流尤其重要。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "换流电压范围、非线性结电容、芯片面积",
+      "reading": "该型号数据手册未单列Qc；只给Cj曲线，不能宣称Qc为零。",
+      "pitfall": "无显著少子恢复不意味着零反向电流、零换流电荷或零损耗。"
+    },
+    {
+      "symbol": "trr",
+      "name": "反向恢复时间（Reverse recovery time）",
+      "unit": "ns",
+      "meaning": "指定正向导通换至反偏后，电流达到规定恢复终点的时间。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "换流斜率、电流、电压、温度、测试终点和器件工艺",
+      "reading": "未在该型号表中给出；正常肖特基少子恢复很小并不等于可宣称0ns。",
+      "pitfall": "不同起始和终点、不同温度的纳秒值不可直接排序。"
+    },
+    {
+      "symbol": "Qrr",
+      "name": "反向恢复电荷（Reverse recovery charge）",
+      "unit": "nC / µC",
+      "meaning": "规定反向恢复电流波形所对应的电荷；结电容分量与少数载流子分量可能同时存在。",
+      "conditions": "按所列原厂表或曲线的指定条件，未列项不补造数据。",
+      "factors": "先前正向电流、二极管结温、换流速度及测试定义",
+      "reading": "该型号未给保证值，测量总反向电荷可能包含结电容电荷。",
+      "pitfall": "不能只看trr判断实际换流应力；若电容电荷已含在测量定义，不可重复计入。"
+    },
+    {
+      "symbol": "Tj",
+      "name": "结温（Junction temperature）",
+      "unit": "°C",
+      "meaning": "半导体有源区内部温度，影响允许电流与电气参数。",
+      "conditions": "p.2绝对最大表",
+      "factors": "环境、冷却、导通与换流损耗、互连热路径",
+      "reading": "p.2 Tj最大150°C，须同步核对漏电及散热。",
+      "pitfall": "封装表面温度、环境温度与芯片结温不相同。"
+    },
+    {
+      "symbol": "RθJC",
+      "name": "结到壳热阻（Junction-to-case thermal resistance）",
+      "unit": "°C/W",
+      "meaning": "规定壳温参考下芯片到封装壳体的热阻。",
+      "conditions": "TO-220AC",
+      "factors": "封装、芯片安装、热路径",
+      "reading": "p.2 TO-220AC最大1.6°C/W；不是板级热阻。",
+      "pitfall": "不等于结到环境热阻，不能忽略界面、散热器与PCB。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "热态漏电",
+      "reading": "反向电压为横轴、漏电为纵轴的多温度曲线。规格表在60V时25°C与125°C的保证值跨越两个数量级，需关注热失控。",
+      "limit": "典型曲线不是极限保证；按标注工况使用。",
+      "source": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+      "locator": "p.2静态参数、p.4图5"
+    },
+    {
+      "title": "结电容随反偏",
+      "reading": "图6读作Cj对VR的典型下降趋势（Tj25°C、1 MHz）；开关换流电荷并非零。",
+      "limit": "典型曲线不是极限保证；按标注工况使用。",
+      "source": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+      "locator": "p.4图6"
+    },
+    {
+      "title": "正向特性",
+      "reading": "图7以VF为横轴、IF为纵轴；不同结温下曲线变化不一定可用常数VF描述。",
+      "limit": "典型曲线不是极限保证；按标注工况使用。",
+      "source": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+      "locator": "p.4图7"
+    },
+    {
+      "title": "平均电流降额",
+      "reading": "p.3图2在规定热阻与占空下给允许平均电流随环境温度变化。",
+      "limit": "典型曲线不是极限保证；按标注工况使用。",
+      "source": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+      "locator": "p.3图2"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "器件类型",
+      "内部载流机制",
+      "主要优势",
+      "选型限制"
+    ],
+    "rows": [
+      [
+        "Si肖特基",
+        "金属/硅势垒、多数载流子",
+        "低压通常低VF",
+        "热态漏电与耐压限制"
+      ],
+      [
+        "快恢复硅PN",
+        "少数载流子注入、寿命优化",
+        "较高耐压、成熟",
+        "Qrr及Irrm"
+      ],
+      [
+        "SiC肖特基/JBS",
+        "宽禁带半导体、场屏蔽等结构",
+        "高反偏、高速换流",
+        "高电压类型VF及成本、Qc"
+      ],
+      [
+        "FERD",
+        "自偏置场效应整流",
+        "旨在兼顾低VF与反向泄漏",
+        "专有结构、动态参数按型号"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "热失控或反偏过热",
+      "location": "IR、Tj、热阻",
+      "cause": "高温漏电随温度上升，发热反馈对散热不利"
+    },
+    {
+      "phenomenon": "反向短路击穿",
+      "location": "VRRM、Tj",
+      "cause": "过冲与实际高温超出反向阻断能力"
+    },
+    {
+      "phenomenon": "换流干扰和异常主开关电流",
+      "location": "Cj、Qc、di/dt、dv/dt",
+      "cause": "电容位移电流与回路寄生共同作用"
+    },
+    {
+      "phenomenon": "浪涌损坏",
+      "location": "IFSM、初始温度",
+      "cause": "超过规定非重复峰值或反复承受浪涌"
+    }
+  ],
+  "models": [
+    {
+      "part": "STPS10L60D",
+      "manufacturer": "STMicroelectronics",
+      "package": "TO-220AC",
+      "revision": "DS1593 Rev.5，May 2018",
+      "source": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+      "locator": "p.2额定与电气参数；p.3–4曲线",
+      "specs": [
+        {
+          "symbol": "VRRM",
+          "value": "60 V",
+          "kind": "额定最大",
+          "conditions": "p.2",
+          "locator": "p.2额定与电气参数；p.3–4曲线"
+        },
+        {
+          "symbol": "IF(AV)",
+          "value": "10 A",
+          "kind": "额定最大",
+          "conditions": "Tc135°C，δ=0.5",
+          "locator": "p.2额定与电气参数；p.3–4曲线"
+        },
+        {
+          "symbol": "IF(RMS)",
+          "value": "30 A",
+          "kind": "额定最大",
+          "conditions": "TO-220AC",
+          "locator": "p.2额定与电气参数；p.3–4曲线"
+        },
+        {
+          "symbol": "IFSM",
+          "value": "220 A",
+          "kind": "额定最大",
+          "conditions": "10 ms正弦",
+          "locator": "p.2额定与电气参数；p.3–4曲线"
+        },
+        {
+          "symbol": "VF",
+          "value": "0.60 V",
+          "kind": "最大保证",
+          "conditions": "IF10A，Tj25°C，380µs，δ<2%",
+          "locator": "p.2额定与电气参数；p.3–4曲线"
+        },
+        {
+          "symbol": "VF",
+          "value": "0.48 / 0.56 V",
+          "kind": "典型 / 最大",
+          "conditions": "IF10A，Tj125°C，380µs，δ<2%",
+          "locator": "p.2额定与电气参数；p.3–4曲线"
+        },
+        {
+          "symbol": "IR",
+          "value": "350 µA",
+          "kind": "最大保证",
+          "conditions": "VR60V，Tj25°C，5ms，δ<2%",
+          "locator": "p.2额定与电气参数；p.3–4曲线"
+        },
+        {
+          "symbol": "IR",
+          "value": "65 / 95 mA",
+          "kind": "典型 / 最大",
+          "conditions": "VR60V，Tj125°C，5ms，δ<2%",
+          "locator": "p.2额定与电气参数；p.3–4曲线"
+        },
+        {
+          "symbol": "RθJC",
+          "value": "1.6°C/W",
+          "kind": "最大",
+          "conditions": "TO-220AC",
+          "locator": "p.2额定与电气参数；p.3–4曲线"
+        },
+        {
+          "symbol": "Tj",
+          "value": "150°C",
+          "kind": "额定最大",
+          "conditions": "p.2绝对最大表",
+          "locator": "p.2额定与电气参数；p.3–4曲线"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "STPS10L60 low-drop power Schottky rectifier",
+      "url": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+      "manufacturer": "STMicroelectronics",
+      "revision": "DS1593 Rev.5，May 2018",
+      "locator": "p.1–4",
+      "scope": "额定值，热态漏电、Cj与VF曲线。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "未公开/待补",
+      "reason": "缺可复用型号专用内部剖面与3D"
+    },
+    {
+      "kind": "未公开/待补",
+      "reason": "未列Qc、trr/Qrr独立保证值"
+    },
+    {
+      "kind": "未公开/待补",
+      "reason": "没有对应PCB及散热器的结到环境热数据"
+    }
+  ]
+}

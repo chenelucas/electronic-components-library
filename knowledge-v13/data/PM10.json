@@ -1,0 +1,246 @@
+{
+  "id": "PM10",
+  "question": "理想二极管、多路电源选择与反向阻断有何区别？",
+  "lead": "理想二极管控制根据两端电位差调MOS以允许目标方向电流；电源MUX额外按优先级、状态或外部控制选一路。反向阻断需检查开通态、关断态和响应时间。",
+  "confusion": "普通负载开关可能不能反向阻断；ORing偏向防回灌，MUX还决定哪条输入供电。",
+  "applications": [
+    {
+      "title": "辅源主备切换",
+      "role": "两输入择一向控制负载供电"
+    },
+    {
+      "title": "电池与适配器电源",
+      "role": "避免非选中支路被反灌"
+    },
+    {
+      "title": "储能控制板",
+      "role": "限制切换跌落与浪涌"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/PM10-structure.svg",
+      "kind": "structure",
+      "title": "理想二极管、多路电源选择与反向阻断有何区别？",
+      "caption": "两输入分支互斥选择；方向检测与优先选择分为独立单元。绿色虚线为反向检测路径。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/tps2121.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/PM10-characteristic.svg",
+      "kind": "characteristic",
+      "title": "电源MUX优先选择及反流响应",
+      "caption": "两个输入均有效时可按优先策略选通；若OUT超过选中IN，达到反流检测条件后延时阻断。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/tps2121.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "IN1、IN2、OUT、PR/CP/OV、ILM、SS、ST等按型号。",
+    "packages": "VQFN-12(RUX)",
+    "note": "TPS2121内含两支路及优先/快速切换控制，不等于外设任意双向开关。"
+  },
+  "principle": [
+    {
+      "title": "正向路径",
+      "body": "每输入到OUT经受控MOS导通，导通阻抗替代普通二极管固定正向压降。"
+    },
+    {
+      "title": "电源判定",
+      "body": "控制器检查输入可用、优先逻辑及门槛，决定开启哪路；路径管理与物理反向检测不同。"
+    },
+    {
+      "title": "反流检测",
+      "body": "OUT抬高超过选中输入一定门槛时，产品定义反向检测和关断时间；短暂反流可能发生。"
+    },
+    {
+      "title": "切换与保护",
+      "body": "软启动、限流、输出电压跌落由负载、Cout与切换时序共同决定。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "RON",
+      "name": "通路导通电阻",
+      "unit": "mΩ",
+      "meaning": "选中输入到OUT的阻抗",
+      "conditions": "电流/温度",
+      "factors": "MOS及封装",
+      "reading": "查典型和最大",
+      "pitfall": "不是二极管压降常数"
+    },
+    {
+      "symbol": "VRCB / tRCB",
+      "name": "反向阻断阈值/时间",
+      "unit": "mV/ns/µs",
+      "meaning": "OUT相对IN的反流检测及动作",
+      "conditions": "输入顺序/负载",
+      "factors": "比较器与门极速度",
+      "reading": "阅读反流波形与状态",
+      "pitfall": "反向阻断非零延时"
+    },
+    {
+      "symbol": "tSW / ΔVOUT",
+      "name": "切换时间/跌落",
+      "unit": "µs/V",
+      "meaning": "电源交接过程",
+      "conditions": "负载与输出电容",
+      "factors": "优先逻辑及通路",
+      "reading": "看条件和切换模式",
+      "pitfall": "无缝不表示绝对无跌落"
+    },
+    {
+      "symbol": "ILIM",
+      "name": "通路限流",
+      "unit": "A",
+      "meaning": "保护电流设定",
+      "conditions": "VIN/温度/设置",
+      "factors": "内部检测和热",
+      "reading": "核有效工作范围",
+      "pitfall": "不是保证连续电流"
+    },
+    {
+      "symbol": "OV / Priority",
+      "name": "输入保护与优先级",
+      "unit": "V/状态",
+      "meaning": "输入判断及选择规则",
+      "conditions": "引脚模式",
+      "factors": "比较器和配置",
+      "reading": "看真值表及门槛",
+      "pitfall": "不能假定总选电压更高"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "反向电流关断",
+      "reading": "p15波形：OUT高于IN后有反向电流，再经检测和关断回零。",
+      "limit": "不能推断瞬态零逆流。",
+      "source": "https://www.ti.com/lit/ds/symlink/tps2121.pdf",
+      "locator": "p15 §9.3.6"
+    },
+    {
+      "title": "输出切换跌落",
+      "reading": "下跌与IOUT和COUT相关；快切换条件依模式。",
+      "limit": "实际跌落需按具体负载/电容看。",
+      "source": "https://www.ti.com/lit/ds/symlink/tps2121.pdf",
+      "locator": "p15 §9.3.7"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "理想二极管",
+        "根据端压控MOS",
+        "防回灌/ORing",
+        "动态阈值"
+      ],
+      [
+        "Power MUX",
+        "两路以上选择+开关",
+        "优先或自动切换",
+        "切换与掉电"
+      ],
+      [
+        "负载开关",
+        "单路通断",
+        "受EN控制",
+        "反向阻断未必有"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "回灌另一电源",
+      "location": "未选中开关/检测",
+      "cause": "反流功能或状态不符合"
+    },
+    {
+      "phenomenon": "切换掉电",
+      "location": "OUT/负载",
+      "cause": "切换间隔及储能不足"
+    },
+    {
+      "phenomenon": "发热",
+      "location": "开关通路",
+      "cause": "电流过大或热边界"
+    }
+  ],
+  "models": [
+    {
+      "part": "TPS2121RUXR",
+      "manufacturer": "Texas Instruments",
+      "package": "VQFN-12(RUX)",
+      "revision": "SLVSEA3F Rev.F，2020-08",
+      "source": "https://www.ti.com/lit/ds/symlink/tps2121.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "功能",
+          "value": "双输入优先Power MUX",
+          "kind": "型号架构",
+          "conditions": "明确反向电流阻断",
+          "locator": "p1/§9.3.6"
+        },
+        {
+          "symbol": "反流动作",
+          "value": "OUT高于选中IN时检测并关断",
+          "kind": "功能",
+          "conditions": "达到VIRCB，响应tRCB",
+          "locator": "p15 §9.3.6"
+        },
+        {
+          "symbol": "RON",
+          "value": "56 typ / 70 max mΩ",
+          "kind": "典型/最大",
+          "conditions": "IOUT=−200mA，VPRI>VREF，VINx≥5V，Tj=25°C",
+          "locator": "p7 §7.5"
+        },
+        {
+          "symbol": "tFSW",
+          "value": "5 µs",
+          "kind": "典型",
+          "conditions": "VOUT<VINx，CP2≥VREF，Tj−40…125°C",
+          "locator": "p7 §7.5"
+        },
+        {
+          "symbol": "tSW",
+          "value": "100 µs",
+          "kind": "典型",
+          "conditions": "VOUT<VINx，CP2或SEL<VREF，Tj−40…125°C",
+          "locator": "p7 §7.5"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "TPS2121RUXR原厂规格资料",
+      "url": "https://www.ti.com/lit/ds/symlink/tps2121.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "SLVSEA3F Rev.F，2020-08",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

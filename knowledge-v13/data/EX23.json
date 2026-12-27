@@ -1,0 +1,232 @@
+{
+  "id": "EX23",
+  "question": "过采样和噪声整形为何能提升动态范围但引入延迟？",
+  "lead": "ΔΣ ADC把信号以较高调制时钟采样，用积分器和反馈DAC把量化噪声推向高频，再用数字低通/抽取输出较低速数据。输出数据率、有效带宽和滤波延迟并不相同。",
+  "confusion": "SAR逐次逼近每次采样独立转换；普通重复采样不必然等于ΔΣ噪声整形。",
+  "applications": [
+    {
+      "title": "储能电表与能量计",
+      "role": "同步多通道电压/电流采集"
+    },
+    {
+      "title": "低频精密传感",
+      "role": "小差分信号高动态范围"
+    },
+    {
+      "title": "功率计量",
+      "role": "保留相位、频响和延迟信息"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX23-structure.svg",
+      "kind": "structure",
+      "title": "过采样和噪声整形为何能提升动态范围但引入延迟？",
+      "caption": "闭环调制器与抽取滤波是独立层；数据率在滤波后定义。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/ads131m04.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX23-characteristic.svg",
+      "kind": "characteristic",
+      "title": "ΔΣ噪声整形和数字低通",
+      "caption": "调制后量化噪声在低频受抑制并向较高频分布，数字滤波保留低频有效带宽并去掉高频。滤波之后抽取数据，产生延迟。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/ads131m04.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "AIN差分通道、AVDD/DVDD、REF、CLK、DRDY/SPI等；ADS131M04四通道同步。",
+    "packages": "TSSOP-20(PW)",
+    "note": "对应滤波、增益与模式查有效带宽和延时。"
+  },
+  "principle": [
+    {
+      "title": "调制器",
+      "body": "高频输入采样与积分/量化形成输出码流，反馈DAC把量化状态回送到输入形成噪声整形。"
+    },
+    {
+      "title": "噪声整形",
+      "body": "低频量化噪声被抑制，高频增大；不等于所有频率噪声都下降。"
+    },
+    {
+      "title": "抽取数字滤波",
+      "body": "数字低通滤波去掉高频成分，再降低输出速率，滤波定义幅相、群延迟及阶跃稳定时间。"
+    },
+    {
+      "title": "多通道同步",
+      "body": "同步ADC可减小通道采样偏差，但数字滤波、时钟及相位校准仍有条件。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "N",
+      "name": "输出字长",
+      "unit": "bit",
+      "meaning": "数字字长度",
+      "conditions": "模式及接口",
+      "factors": "ADC量化与滤波",
+      "reading": "与ENOB/噪声分别查",
+      "pitfall": "24bit非24bit无噪精度"
+    },
+    {
+      "symbol": "ODR / OSR",
+      "name": "输出速率/过采样率",
+      "unit": "SPS / 比值",
+      "meaning": "抽取后数据率及调制与输出速率关系",
+      "conditions": "时钟/模式/寄存器",
+      "factors": "抽取滤波",
+      "reading": "读可选OSR及实际时钟",
+      "pitfall": "不是输入带宽"
+    },
+    {
+      "symbol": "BW / group delay",
+      "name": "有效带宽/群延迟",
+      "unit": "Hz/s",
+      "meaning": "滤波可用频域及相位延时",
+      "conditions": "滤波类型和ODR",
+      "factors": "抽取级和补偿",
+      "reading": "查频响、阶跃/延迟",
+      "pitfall": "数据更新不代表即时响应"
+    },
+    {
+      "symbol": "SNR / DR",
+      "name": "信噪比/动态范围",
+      "unit": "dB",
+      "meaning": "指定幅频和噪声范围",
+      "conditions": "增益、ODR、参考",
+      "factors": "调制器与前端",
+      "reading": "同条件比较",
+      "pitfall": "不能只用字长推断"
+    },
+    {
+      "symbol": "PGA",
+      "name": "输入增益",
+      "unit": "V/V",
+      "meaning": "前端增益与满量程范围",
+      "conditions": "增益模式、输入共模",
+      "factors": "模拟前端",
+      "reading": "核输入范围/噪声",
+      "pitfall": "增益增大不等于可无限精确"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "采样率与噪声",
+      "reading": "p7列举OSR、模式、PGA及动态指标条件。",
+      "limit": "速率和增益变化使噪声与带宽同时变化。",
+      "source": "https://www.ti.com/lit/ds/symlink/ads131m04.pdf",
+      "locator": "p7 Electrical Characteristics"
+    },
+    {
+      "title": "数字滤波",
+      "reading": "按数字滤波频响/阶跃图读取通带与滤波稳定所需时间。",
+      "limit": "群延迟与采集速率不是同一量。",
+      "source": "https://www.ti.com/lit/ds/symlink/ads131m04.pdf",
+      "locator": "Digital Filter / Data Rates"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "ΔΣ",
+        "高速调制→噪声整形→滤波",
+        "高分辨率，存在滤波延迟",
+        "ODR/OSR/BW"
+      ],
+      [
+        "SAR",
+        "保持+DAC逐位比较",
+        "快速单次转换",
+        "采集时间/参考"
+      ],
+      [
+        "直接平均采样",
+        "重复读取后平均",
+        "可降部分随机噪声",
+        "未必有噪声整形"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "控制环响应慢",
+      "location": "数字滤波",
+      "cause": "群延迟未纳入使用工况"
+    },
+    {
+      "phenomenon": "低频测量错位",
+      "location": "通道时钟/相位",
+      "cause": "同步/滤波模式不一致"
+    },
+    {
+      "phenomenon": "信号压缩",
+      "location": "PGA/输入",
+      "cause": "超输入差分或共模"
+    }
+  ],
+  "models": [
+    {
+      "part": "ADS131M04IPWR",
+      "manufacturer": "Texas Instruments",
+      "package": "TSSOP-20(PW)",
+      "revision": "Rev.D",
+      "source": "https://www.ti.com/lit/ds/symlink/ads131m04.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "Resolution",
+          "value": "24 bit",
+          "kind": "输出分辨率",
+          "conditions": "ADS131M04",
+          "locator": "p7"
+        },
+        {
+          "symbol": "Channels",
+          "value": "4通道同步采样",
+          "kind": "型号功能",
+          "conditions": "同时采样",
+          "locator": "p1"
+        },
+        {
+          "symbol": "PGA",
+          "value": "1 /2 /4 /8 /16 /32 /64 /128",
+          "kind": "可设增益",
+          "conditions": "p7电气表模式条件",
+          "locator": "p7"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "ADS131M04IPWR原厂规格资料",
+      "url": "https://www.ti.com/lit/ds/symlink/ads131m04.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.D",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

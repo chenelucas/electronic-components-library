@@ -1,0 +1,247 @@
+{
+  "id": "CC07",
+  "question": "二氧化锰钽的多孔阳极及阴极材料为何影响浪涌失效？",
+  "lead": "烧结多孔钽提供极大面积，Ta₂O₅膜储能，MnO₂形成固态阴极导电接触。介质缺陷的局部发热在大浪涌/高场下可能发生热失控，MnO₂阴极体系可能加剧氧化性失效。",
+  "confusion": "钽电容不只是高容量密度器件；MnO₂与聚合物钽的导电阴极、ESR和故障表现不同，不能共用任意降额。",
+  "applications": [
+    {
+      "title": "稳定直流低压供电滤波",
+      "role": "在规定浪涌和电压降额下提供储荷"
+    },
+    {
+      "title": "紧凑模拟电源",
+      "role": "容量密度与稳定介质特性"
+    },
+    {
+      "title": "受控软启动或限流电路",
+      "role": "避免大浪涌直接冲击缺陷点"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/CC07-mno2-porous.svg",
+      "kind": "structure",
+      "title": "多孔钽与MnO₂阴极",
+      "caption": "孔壁上的金黄薄层表示氧化物介质，蓝灰外部表示MnO₂接触体系。局部区域非真实倍率剖面。",
+      "sourceRefs": [
+        "https://www.kyocera-avx.com/resources/high-reliability-solid-tantalum-capacitors/",
+        "https://www.kyocera-avx.com/news/solid-tantalum-capacitors-mno2-vs-polymer-cathodes-for-optimal-performance-in-high-reliability-military-space-applications/",
+        "https://datasheets.kyocera-avx.com/TAJ.pdf#page=7"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "正负两端，极性明确",
+    "packages": "模压贴片、不同EIA壳号；特殊引线型",
+    "note": "钽正极标记与常见液态铝负极标记习惯不同，务必查封装。"
+  },
+  "principle": [
+    {
+      "title": "多孔烧结",
+      "body": "压制、烧结钽粉形成连通多孔体，增加电极面积。阳极氧化产生Ta₂O₅介质。"
+    },
+    {
+      "title": "阴极材料",
+      "body": "MnO₂渗入孔隙接触氧化物，经导电层和集流端接形成阴极。"
+    },
+    {
+      "title": "浪涌故障机制",
+      "body": "微缺陷可因过压或大电流局部发热；小缺陷在合适条件下可能隔离，但氧化性阴极加剧极端故障热失控风险。串联阻抗、浪涌和温度规定由系列给定。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VR / VC",
+      "name": "额定/类别电压",
+      "unit": "V",
+      "meaning": "不同温度下允许的直流电压",
+      "conditions": "额定温度和高温类别条件",
+      "factors": "氧化膜、缺陷稳定性",
+      "reading": "高温类别电压单独读",
+      "pitfall": "不把低温额定直接用到最高温"
+    },
+    {
+      "symbol": "ESR",
+      "name": "等效串联电阻",
+      "unit": "Ω",
+      "meaning": "频域耗散和纹波能力",
+      "conditions": "规定频率和温度",
+      "factors": "阴极体系、电极/端接",
+      "reading": "读最大值及温度相关纹波",
+      "pitfall": "电路外部限流并非ESR保证"
+    },
+    {
+      "symbol": "DCL",
+      "name": "直流漏电",
+      "unit": "µA",
+      "meaning": "规定时点的绝缘相关电流",
+      "conditions": "施加额定电压后指定时间",
+      "factors": "氧化膜缺陷、温度",
+      "reading": "按最大值考虑待机负载",
+      "pitfall": "不以高容量替代漏电边界"
+    },
+    {
+      "symbol": "Surge",
+      "name": "浪涌及负荷",
+      "unit": "V / A",
+      "meaning": "指定电源及波形的瞬态承受能力",
+      "conditions": "限制阻抗、脉冲、温度",
+      "factors": "源阻抗、介质物理缺陷",
+      "reading": "核对系列允许条件",
+      "pitfall": "浪涌电压资质不等于无限浪涌电流"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "温度降额",
+      "reading": "TAJ表将85°C额定电压与125°C类别电压分列。",
+      "limit": "不是所有温度下16V保证。",
+      "source": "https://datasheets.kyocera-avx.com/TAJ.pdf#page=7",
+      "locator": "Ratings & part number p.7"
+    },
+    {
+      "title": "浪涌故障",
+      "reading": "厂家技术资料讨论薄氧化物缺陷、局部温升和MnO₂氧化性危险。",
+      "limit": "失效概率需具体系列及环境数据，不以示意作概率外推。",
+      "source": "https://www.kyocera-avx.com/resources/high-reliability-solid-tantalum-capacitors/",
+      "locator": "Tantalum reliability discussion"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "技术",
+      "阴极",
+      "故障关注"
+    ],
+    "rows": [
+      [
+        "MnO₂钽",
+        "无机MnO₂",
+        "缺陷+浪涌可能严重热失控"
+      ],
+      [
+        "聚合物钽",
+        "导电聚合物",
+        "较低ESR，仍可短路/发热"
+      ],
+      [
+        "MLCC",
+        "交错金属内电极",
+        "机械裂纹和场依赖容量"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "启动过流及短路",
+      "location": "Ta₂O₅缺陷",
+      "cause": "浪涌能量与高场局部发热"
+    },
+    {
+      "phenomenon": "局部炭化/热损坏",
+      "location": "阴极及封装",
+      "cause": "短路后外部电源持续供能"
+    },
+    {
+      "phenomenon": "漏电上升",
+      "location": "氧化物",
+      "cause": "热历史、过压或焊接损伤"
+    }
+  ],
+  "models": [
+    {
+      "part": "TAJC106M016UNJ",
+      "manufacturer": "KYOCERA AVX",
+      "package": "C壳，J-lead模压贴片",
+      "revision": "原厂SpiCat在线，TAJ系列表",
+      "source": "https://spicat.kyocera-avx.com/product/TAJC106M016UNJ",
+      "locator": "TAJC106M016UNJ 产品号；TAJC106*016#NJ系列表",
+      "specs": [
+        {
+          "symbol": "C",
+          "value": "10 µF ±20%",
+          "kind": "型号额定/容差",
+          "conditions": "M容差码",
+          "locator": "SpiCat型号页"
+        },
+        {
+          "symbol": "VR",
+          "value": "16 V",
+          "kind": "额定",
+          "conditions": "TAJ 85°C额定类别",
+          "locator": "系列p.7"
+        },
+        {
+          "symbol": "VC",
+          "value": "10 V",
+          "kind": "类别规格",
+          "conditions": "TAJ系列125°C；订货分支以原厂为准",
+          "locator": "系列p.7"
+        },
+        {
+          "symbol": "ESR",
+          "value": "2 Ω",
+          "kind": "系列表最大",
+          "conditions": "100 kHz，TAJC106*016#NJ系列行；汽车分支需复核",
+          "locator": "系列p.7"
+        },
+        {
+          "symbol": "DCL",
+          "value": "1.6 µA",
+          "kind": "系列表最大",
+          "conditions": "TAJC106*016#NJ规定条件",
+          "locator": "系列p.7"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "TAJC106M016UNJ",
+      "url": "https://spicat.kyocera-avx.com/product/TAJC106M016UNJ",
+      "manufacturer": "KYOCERA AVX",
+      "revision": "在线",
+      "locator": "型号页",
+      "scope": "型号编码与名义规格"
+    },
+    {
+      "title": "TAJ datasheet",
+      "url": "https://datasheets.kyocera-avx.com/TAJ.pdf#page=7",
+      "manufacturer": "KYOCERA AVX",
+      "revision": "在线",
+      "locator": "p.7",
+      "scope": "壳号容量、额定、ESR及漏电"
+    },
+    {
+      "title": "High reliability tantalum",
+      "url": "https://www.kyocera-avx.com/resources/high-reliability-solid-tantalum-capacitors/",
+      "manufacturer": "KYOCERA AVX",
+      "revision": "在线",
+      "locator": "Tantalum technology",
+      "scope": "缺陷/浪涌机理"
+    },
+    {
+      "title": "MnO₂ vs polymer cathodes",
+      "url": "https://www.kyocera-avx.com/news/solid-tantalum-capacitors-mno2-vs-polymer-cathodes-for-optimal-performance-in-high-reliability-military-space-applications/",
+      "manufacturer": "KYOCERA AVX",
+      "revision": "2019",
+      "locator": "Technology comparison",
+      "scope": "阴极和故障差异"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "故障统计与精确汽车分支",
+      "reason": "未确认实际汽车工况浪涌概率或对应分支所有条件；TAJ表中通用电气值明确标为系列表，不充当特定批次保证。"
+    }
+  ],
+  "preserved": "现有 cap-parts.mjs MnO₂钽结构与浪涌/纹波；cap-drawing.mjs 原交互局部剖面及原 cap-math.mjs surge ripple z；保留已有 GLB、照片/剖面、GIF、计算与实验入口，不改源码。"
+}

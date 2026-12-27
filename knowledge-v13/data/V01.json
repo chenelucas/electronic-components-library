@@ -1,0 +1,232 @@
+{
+  "id": "V01",
+  "question": "低边驱动器拉、灌电流分别走哪条回路？",
+  "lead": "输入逻辑控制推挽输出上、下管；开通能量来自VDD附近去耦，关断把门极电荷通过输出下管返回功率源极参考。",
+  "confusion": "逻辑缓冲不保证功率门极驱动；低边驱动不是高边浮动驱动或安全隔离。",
+  "applications": [
+    {
+      "title": "低压电池桥臂",
+      "role": "驱动以本地电池负极为参考的下管"
+    },
+    {
+      "title": "Boost低边功率管",
+      "role": "充放门极电荷"
+    },
+    {
+      "title": "反激一次开关",
+      "role": "控制低边功率MOS"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/V01-structure.svg",
+      "kind": "structure",
+      "title": "低边驱动器拉、灌电流分别走哪条回路？",
+      "caption": "两条门极电流路径分别使用本地供电和本地GND；OUTH、OUTL只代表分离输出式。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/ucc27511.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/V01-characteristic.svg",
+      "kind": "characteristic",
+      "title": "栅驱动拉、灌电流时序",
+      "caption": "上升沿本地驱动拉电流充门极；下降沿下拉级灌电流。VGS边沿受门电荷和外部阻抗，时序无实测刻度。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/ucc27511.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "VDD/GND、IN+/IN−、OUT或OUTH/OUTL；UCC27511为独立拉、灌输出。",
+    "packages": "SOT-23-6(DBV)",
+    "note": "独立驱动回路及本地去耦；GND参考功率S/E，勿让大电流共源路径造成门压误差。"
+  },
+  "principle": [
+    {
+      "title": "输入逻辑",
+      "body": "施密特/逻辑接收PWM，可设正反逻辑。"
+    },
+    {
+      "title": "开通",
+      "body": "VDD去耦提供能量，上拉级从OUTH向G注入电荷，电容电流回S/GND。"
+    },
+    {
+      "title": "关断",
+      "body": "下拉级通过OUTL吸走栅电荷并返回GND；上下输出门阻可独立设置。"
+    },
+    {
+      "title": "欠压与栅参考",
+      "body": "UVLO保证供电不足时按芯片规则拉低输出；输出回路的共源寄生会改变实际VGS。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "IOH / IOL",
+      "name": "峰值拉/灌电流",
+      "unit": "A",
+      "meaning": "对门极电容短时充/放电能力",
+      "conditions": "供电、测试脉宽/负载",
+      "factors": "输出阻抗、驱动温度",
+      "reading": "同时读source/sink及动态输出阻抗",
+      "pitfall": "不得当成持续输出电流"
+    },
+    {
+      "symbol": "UVLO",
+      "name": "欠压锁定",
+      "unit": "V",
+      "meaning": "低供电时禁止驱动输出",
+      "conditions": "每个供电域上升/下降",
+      "factors": "阈值、温度、供电纹波",
+      "reading": "读迟滞和恢复行为",
+      "pitfall": "不负责功率管过流"
+    },
+    {
+      "symbol": "tPD / tr / tf",
+      "name": "传播延时/上升下降时间",
+      "unit": "ns",
+      "meaning": "命令传输及输出级速度",
+      "conditions": "指定输入、负载、供电",
+      "factors": "逻辑链、输出级及门极负载",
+      "reading": "分别查正负沿和条件",
+      "pitfall": "典型速度不是时序保证"
+    },
+    {
+      "symbol": "ROH / ROL",
+      "name": "输出等效阻抗",
+      "unit": "Ω",
+      "meaning": "输出级的拉灌动态等效阻抗",
+      "conditions": "输出电压、电流、温度",
+      "factors": "内部MOS及封装",
+      "reading": "与外部Rg和实际波形联看",
+      "pitfall": "非固定线性电阻"
+    },
+    {
+      "symbol": "VDD",
+      "name": "驱动供电",
+      "unit": "V",
+      "meaning": "本地输出电平和能量来源",
+      "conditions": "正常/绝对极限",
+      "factors": "供电容差与瞬态",
+      "reading": "查UVLO和门极允许电压",
+      "pitfall": "非所有栅管可用同门压"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "上拉与下拉能力",
+      "reading": "原厂分开输出及拉灌峰值，关断回路独立。",
+      "limit": "峰值是指定门极负载条件非稳态。",
+      "source": "https://www.ti.com/lit/ds/symlink/ucc27511.pdf",
+      "locator": "p15 Output Stage"
+    },
+    {
+      "title": "延时和边沿",
+      "reading": "原厂开关条件标传播延时典型13ns、负载特性。",
+      "limit": "关断延时依负载和供电。",
+      "source": "https://www.ti.com/lit/ds/symlink/ucc27511.pdf",
+      "locator": "p15 §Detailed Description"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "低边驱动",
+        "共本地参考",
+        "强拉/灌",
+        "不能浮地"
+      ],
+      [
+        "半桥驱动",
+        "低边+高边电平移位",
+        "高边浮地",
+        "自举刷新及浮动额定"
+      ],
+      [
+        "隔离驱动",
+        "信号屏障",
+        "输出本地供电",
+        "认证与CMTI"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "VGS振铃",
+      "location": "门回流/共源",
+      "cause": "寄生L与栅电容"
+    },
+    {
+      "phenomenon": "驱动输出不满",
+      "location": "本地VDD",
+      "cause": "去耦/欠压导致掉压"
+    },
+    {
+      "phenomenon": "关断慢",
+      "location": "下拉/门阻",
+      "cause": "等效阻抗过高"
+    }
+  ],
+  "models": [
+    {
+      "part": "UCC27511DBVR",
+      "manufacturer": "Texas Instruments",
+      "package": "SOT-23-6(DBV)",
+      "revision": "Rev.F",
+      "source": "https://www.ti.com/lit/ds/symlink/ucc27511.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "IOH / IOL",
+          "value": "4 / 8 A",
+          "kind": "峰值指标",
+          "conditions": "UCC27511，非持续电流",
+          "locator": "p1,p15"
+        },
+        {
+          "symbol": "tPD",
+          "value": "13 ns",
+          "kind": "典型",
+          "conditions": "原厂指定负载/供电",
+          "locator": "p15"
+        },
+        {
+          "symbol": "VDD",
+          "value": "4.5–18 V",
+          "kind": "推荐工作范围",
+          "conditions": "产品规格",
+          "locator": "p1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "UCC27511DBVR原厂规格资料",
+      "url": "https://www.ti.com/lit/ds/symlink/ucc27511.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.F",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

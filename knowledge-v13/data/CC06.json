@@ -1,0 +1,232 @@
+{
+  "id": "CC06",
+  "question": "无极性铝电解内部如何构成，交流使用有哪些边界？",
+  "lead": "两个电极都采用形成氧化膜的铝箔，在同一电解质和纸层构成可适应规定双向电压条件的非极性电容。",
+  "confusion": "“无极性”只表示允许规定双向工作，不表示可长期直接承受交流电源；特别是普通无极性电解不等于交流电机电容或安规器件。",
+  "applications": [
+    {
+      "title": "音频耦合",
+      "role": "允许信号端压双向摆动的适用系列"
+    },
+    {
+      "title": "低频信号网络",
+      "role": "容量密度较高的双向信号储荷"
+    },
+    {
+      "title": "部分控制电路",
+      "role": "周期内端压方向变化，以厂家明确适用条件为准"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/CC06-bipolar-foils.svg",
+      "kind": "structure",
+      "title": "双形成箔与背靠背等效",
+      "caption": "左右电极各自具有氧化层；中间含浸电解液的纸。等效只解释方向关系，并不表示可外接任意两个极性器件作为等价安全替代。",
+      "sourceRefs": [
+        "https://www.nichicon.co.jp/english/products/pdf/aluminum-e.pdf#page=15",
+        "https://www.nichicon.co.jp/english/products/pdf/e-al_gui.pdf#page=1",
+        "https://www.nichicon.co.jp/_assets/images/products/catalog/corporate/digital/lead.pdf#page=134"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两端，无固定外部极性",
+    "packages": "径向罐式，少量特殊无极性结构",
+    "note": "外壳与普通电解类似；以NP/BP或原厂说明确认。"
+  },
+  "principle": [
+    {
+      "title": "双形成结构",
+      "body": "两侧铝箔均形成氧化介质，电解质/纸层构成双向条件下的界面。"
+    },
+    {
+      "title": "等效方向",
+      "body": "可用背靠背有极性单元解释方向，但实际内部电压、漏电及损耗由材料和场决定。"
+    },
+    {
+      "title": "交流边界",
+      "body": "Nichicon明确普通无极性铝电解不适合连续AC。若电机启动、工频交流或反复大电流，需要寻找明确对应交流用途和额定的专用品。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "C",
+      "name": "额定容量",
+      "unit": "µF",
+      "meaning": "双极性结构的端口容量",
+      "conditions": "标准频率、温度",
+      "factors": "两氧化层、材料和几何",
+      "reading": "依据原厂标称与允差",
+      "pitfall": "不是简单把一般极性电容标称相加"
+    },
+    {
+      "symbol": "VR",
+      "name": "额定电压",
+      "unit": "V",
+      "meaning": "规定双向电压条件",
+      "conditions": "原厂规定波形和温度",
+      "factors": "氧化膜与可逆电压应力",
+      "reading": "明确DC额定与交流允许条件",
+      "pitfall": "25 V标注不能当25 VAC连续额定"
+    },
+    {
+      "symbol": "tanδ",
+      "name": "损耗因数",
+      "unit": "—",
+      "meaning": "交流损耗相对大小",
+      "conditions": "指定温度和频率",
+      "factors": "电解质/结构",
+      "reading": "与允许纹波或电流单独核对",
+      "pitfall": "不能仅看容量估算发热"
+    },
+    {
+      "symbol": "Leakage",
+      "name": "漏电",
+      "unit": "µA",
+      "meaning": "规定施压时点的电流",
+      "conditions": "原厂条件",
+      "factors": "氧化膜、电解质",
+      "reading": "测量方向及各条件按规格",
+      "pitfall": "非长期交流电流额定"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "容量、损耗及漏电",
+      "reading": "UES目录分别给容量、尺寸、tanδ、漏电。",
+      "limit": "不能由这些列推导连续AC许可。",
+      "source": "https://www.nichicon.co.jp/_assets/images/products/catalog/corporate/digital/lead.pdf#page=134",
+      "locator": "UES 25V/100µF 规格行"
+    },
+    {
+      "title": "反向和连续AC",
+      "reading": "厂家应用注意明确提示即使无极性产品也不能用作连续AC。",
+      "limit": "特殊AC产品必须按其用途文件，不能套普通系列。",
+      "source": "https://www.nichicon.co.jp/english/products/pdf/aluminum-e.pdf#page=15",
+      "locator": "2-2 V-I characteristics / AC cautions"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "结构",
+      "适用边界"
+    ],
+    "rows": [
+      [
+        "普通极性铝电解",
+        "单主形成阳极",
+        "规定直流极性与纹波"
+      ],
+      [
+        "无极性铝电解",
+        "双形成箔",
+        "指定双向信号，不是任意连续AC"
+      ],
+      [
+        "电机/交流薄膜",
+        "薄膜绝缘及交流设计",
+        "明确AC额定与用途"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "鼓包/泄漏",
+      "location": "密封或内部",
+      "cause": "连续反复过压和热产气"
+    },
+    {
+      "phenomenon": "损耗增大",
+      "location": "氧化膜与电解质",
+      "cause": "超出双向信号或温度规定"
+    },
+    {
+      "phenomenon": "开路或绝缘损伤",
+      "location": "箔/端接",
+      "cause": "过流、过热与机械压迫"
+    }
+  ],
+  "models": [
+    {
+      "part": "UES1E101MPM",
+      "manufacturer": "Nichicon",
+      "package": "径向10×16 mm",
+      "revision": "原厂引线型目录",
+      "source": "https://www.nichicon.co.jp/_assets/images/products/catalog/corporate/digital/lead.pdf#page=134",
+      "locator": "UES 型号行（25V/100µF）",
+      "specs": [
+        {
+          "symbol": "C",
+          "value": "100 µF",
+          "kind": "标称",
+          "conditions": "按UES目录",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "VR",
+          "value": "25 V",
+          "kind": "额定",
+          "conditions": "按UES适用电压条件；不是AC额定",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "tanδ",
+          "value": "0.16",
+          "kind": "最大规格",
+          "conditions": "对应UES测试规定",
+          "locator": "型号行"
+        },
+        {
+          "symbol": "Leakage",
+          "value": "75 µA",
+          "kind": "目录限值",
+          "conditions": "20°C，1 min",
+          "locator": "型号行"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Nichicon leaded catalog UES",
+      "url": "https://www.nichicon.co.jp/_assets/images/products/catalog/corporate/digital/lead.pdf#page=134",
+      "manufacturer": "Nichicon",
+      "revision": "在线目录",
+      "locator": "p.134 UES",
+      "scope": "型号及损耗漏电规格"
+    },
+    {
+      "title": "Aluminum electrolytic application guidelines",
+      "url": "https://www.nichicon.co.jp/english/products/pdf/aluminum-e.pdf#page=15",
+      "manufacturer": "Nichicon",
+      "revision": "原厂技术说明",
+      "locator": "AC voltage application",
+      "scope": "连续AC警示"
+    },
+    {
+      "title": "Application & mounting guidelines",
+      "url": "https://www.nichicon.co.jp/english/products/pdf/e-al_gui.pdf#page=1",
+      "manufacturer": "Nichicon",
+      "revision": "原厂指南",
+      "locator": "注意事项",
+      "scope": "极性和电流边界"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "交流允许曲线",
+      "reason": "无已确认的UES1E101MPM连续AC许可曲线；不能据此用于长期交流。"
+    }
+  ],
+  "preserved": "现有 cap-parts.mjs 无极性电容双向及纹波说明；cap-drawing.mjs 原交互局部剖面及原 cap-math.mjs harmonics ripple z；保留已有 GLB、照片/剖面、GIF、计算与实验入口，不改源码。"
+}

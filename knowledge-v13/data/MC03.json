@@ -1,0 +1,205 @@
+{
+  "id": "MC03",
+  "question": "MPU、外部存储、缓存和操作系统支持怎样协同？",
+  "lead": "微处理器（Microprocessor Unit）面向高计算和通用操作系统，常通过片上缓存、MMU和外部DDR控制器建立大地址空间。片上可同时有小型实时核心。",
+  "confusion": "MPU不是简单的高主频MCU；OS调度、页映射与DDR延时是不同层，实时行为不能由内核主频推断。",
+  "applications": [
+    {
+      "title": "逆变器人机界面",
+      "role": "图形和日志"
+    },
+    {
+      "title": "工业网关",
+      "role": "网络协议和应用OS"
+    },
+    {
+      "title": "边缘控制器",
+      "role": "复杂算法、外部数据缓存"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/MC03-main.svg",
+      "kind": "structure",
+      "title": "MPU 缓存、MMU 与外接存储",
+      "caption": "示意CPU访存层级和地址映射；外DDR不是片上Flash。",
+      "sourceRefs": [
+        "https://www.st.com/resource/en/datasheet/stm32mp157d.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "核心电源域、I/O域、DDR专用总线、启动/复位、晶振与多功能接口。",
+    "packages": "高引脚BGA为常见类型。",
+    "note": "外DDR位宽、时序与具体封装引脚对应，不能与同系MCU等同。"
+  },
+  "principle": [
+    {
+      "title": "缓存",
+      "body": "L1常分指令/数据，L2可共享，缓存命中减少DDR访问。"
+    },
+    {
+      "title": "MMU",
+      "body": "将软件虚拟地址翻译为物理地址并实施访问权限；OS利用页表进行进程地址隔离。"
+    },
+    {
+      "title": "DDR与系统启动",
+      "body": "上电BootROM从选择的非易失存储读取启动代码，初始化DDR后加载OS；部分芯片同时集成实时核心。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "CPU",
+      "name": "处理核心",
+      "unit": "核/MHz",
+      "meaning": "执行任务能力",
+      "conditions": "速度档/供电温度",
+      "factors": "核心架构和任务负载",
+      "reading": "看准确型号",
+      "pitfall": "多核不总是倍速"
+    },
+    {
+      "symbol": "L1/L2",
+      "name": "高速缓存",
+      "unit": "KB",
+      "meaning": "减轻外存访问",
+      "conditions": "缓存配置",
+      "factors": "命中率",
+      "reading": "查每核与共享口径",
+      "pitfall": "容量不等于可用RAM"
+    },
+    {
+      "symbol": "MMU",
+      "name": "地址转换/保护",
+      "unit": "—",
+      "meaning": "虚拟到物理地址映射",
+      "conditions": "系统页表配置",
+      "factors": "TLB与权限",
+      "reading": "查架构支持",
+      "pitfall": "不是通用MCU的MPU保护单元"
+    },
+    {
+      "symbol": "DDR",
+      "name": "外存控制器",
+      "unit": "bit/MT/s",
+      "meaning": "外部内存总线",
+      "conditions": "存储类型、控制器档位",
+      "factors": "总线、时序",
+      "reading": "查支持密度和速率",
+      "pitfall": "位宽不表示芯片内存容量"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "STM32MP157D功能框图",
+      "reading": "A7核、缓存通过AXI互连访问DDR及片上外设，M4走AHB；分层是MPU支持Linux与实时任务协作的基础。",
+      "limit": "OS支持依固件，未给实时任务确定延时。",
+      "source": "https://www.st.com/resource/en/datasheet/stm32mp157d.pdf",
+      "locator": "p.19 block diagram"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "数据存储",
+      "系统定位"
+    ],
+    "rows": [
+      [
+        "MCU",
+        "片内Flash、SRAM",
+        "嵌入式控制"
+      ],
+      [
+        "MPU",
+        "缓存+外DDR",
+        "应用OS"
+      ],
+      [
+        "SoC",
+        "多模块同芯片",
+        "包含MCU/MPU等"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "启动停在早期",
+      "location": "BootROM/外存",
+      "cause": "启动配置或DDR初始化错误"
+    },
+    {
+      "phenomenon": "任务偶发拖延",
+      "location": "缓存和OS",
+      "cause": "未命中/调度争用"
+    },
+    {
+      "phenomenon": "内存错误",
+      "location": "DDR总线/供电",
+      "cause": "时序与电平边界不匹配"
+    }
+  ],
+  "models": [
+    {
+      "part": "STM32MP157DAC1",
+      "manufacturer": "STMicroelectronics",
+      "package": "TFBGA361",
+      "revision": "DS12504 Rev.9 2024-09",
+      "source": "https://www.st.com/resource/en/datasheet/stm32mp157d.pdf",
+      "locator": "p.1、p.19",
+      "specs": [
+        {
+          "symbol": "CPU",
+          "value": "双 Cortex-A7 800 MHz（D）",
+          "kind": "规格",
+          "conditions": "D系列",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "实时核心",
+          "value": "Cortex-M4 最高209 MHz",
+          "kind": "最大工作频率",
+          "conditions": "家族规格",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "内存",
+          "value": "外部DDR最高1 GB",
+          "kind": "支持上限",
+          "conditions": "受DDR规格限制",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "STM32MP157A/D datasheet",
+      "url": "https://www.st.com/resource/en/datasheet/stm32mp157d.pdf",
+      "manufacturer": "ST",
+      "revision": "DS12504 Rev.9",
+      "locator": "p.1,19",
+      "scope": "缓存、DDR、互连与核心"
+    },
+    {
+      "title": "STM32MP157DAC1",
+      "url": "https://estore.st.com/en/stm32mp157dac1-cpn.html",
+      "manufacturer": "ST",
+      "revision": "原厂产品页",
+      "locator": "Package",
+      "scope": "完整料号和包装"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "内部结构",
+      "reason": "逻辑框图可核对，未披露裸片物理走线及各应用延时。"
+    }
+  ],
+  "preserved": "沿用原 data/MC03.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

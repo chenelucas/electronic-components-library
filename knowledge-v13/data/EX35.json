@@ -1,0 +1,245 @@
+{
+  "id": "EX35",
+  "question": "温补晶振TCXO怎样提高温度变化下的频率稳定性？",
+  "lead": "TCXO在有源石英振荡器中增加温度检测及频率补偿功能，利用晶片已知的频温关系产生反向调整量，使输出频率随温度变化更小；仍存在残差、老化和供电负载效应。",
+  "confusion": "TCXO不靠恒温炉保持固定温度（OCXO），也不等于单纯外部电压控制的VCXO。VC-TCXO兼具补偿和控制输入。",
+  "applications": [
+    {
+      "title": "GNSS和无线通信",
+      "role": "在温度变化下保持较精确的频率基准。"
+    },
+    {
+      "title": "精密计时及采样系统",
+      "role": "降低温度引起的时基漂移。"
+    },
+    {
+      "title": "车规通信终端",
+      "role": "在较宽环境温区内提供受控时钟。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX35-structure.svg",
+      "kind": "structure",
+      "title": "温补晶振TCXO怎样提高温度变化下的频率稳定性？",
+      "caption": "温度传感、补偿控制、石英回路与输出的功能链。",
+      "sourceRefs": [
+        "https://www.epsondevice.com/crystal/en/products/crystal-oscillator/tcxo/",
+        "https://download.epsondevice.com/td/pdf/app/TG2016SKA_en.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX35-detail.svg",
+      "kind": "characteristic",
+      "title": "未补偿和补偿后的频温关系",
+      "caption": "教学概念曲线，不是型号实测或原厂数值。",
+      "sourceRefs": [
+        "https://www.epsondevice.com/crystal/en/products/crystal-oscillator/tcxo/",
+        "https://download.epsondevice.com/td/pdf/app/TG2016SKA_en.pdf"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "VCC/GND/OUT；可能VC、OE/ST或NC；削顶正弦或CMOS等输出。",
+    "packages": "小型SMD温补模块、带电压控制或待机功能型。",
+    "note": "同系列不同控制和输出版本不可只凭封装替换。"
+  },
+  "principle": [
+    {
+      "title": "频温补偿",
+      "body": "压电石英的频率随温度变化；温度传感与补偿网络产生反向电抗或频控调整。"
+    },
+    {
+      "title": "直接/间接补偿",
+      "body": "有的在振荡回路内直接调整电抗，有的在回路外通过控制网络间接调整。"
+    },
+    {
+      "title": "不是绝对基准",
+      "body": "补偿后残余仍受初始偏差、年老化、机械应力、电源和负载影响。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "f0",
+      "name": "标称频率",
+      "unit": "MHz/kHz",
+      "meaning": "原厂定义工作点频率。",
+      "conditions": "谐振方式、负载、电源、温度、输出条件。",
+      "factors": "压电材料、切型、结构和振荡器电路。",
+      "reading": "选型先看工作频率和定义。",
+      "pitfall": "裸谐振频率与完整时钟输出并非同一参数。"
+    },
+    {
+      "symbol": "Δf/f0",
+      "name": "频率偏差与温度稳定度",
+      "unit": "ppm/%",
+      "meaning": "相对参考频率误差或随温度漂移。",
+      "conditions": "参考温度、温区、电压和负载；注意是否含初始误差。",
+      "factors": "切型、温度、补偿与老化。",
+      "reading": "初始、温漂、电源、负载、老化分项读。",
+      "pitfall": "典型频率不意味着总误差在某一项容差内。"
+    },
+    {
+      "symbol": "fage",
+      "name": "老化漂移",
+      "unit": "ppm/%",
+      "meaning": "指定时间和环境内相对初始频率变化。",
+      "conditions": "参考温度和持续时间。",
+      "factors": "材料、内部应力、污染、封装。",
+      "reading": "与初始误差、温漂区分。",
+      "pitfall": "首年不代表每年相同线性漂移。"
+    },
+    {
+      "symbol": "fctrl",
+      "name": "电压控制范围",
+      "unit": "ppm",
+      "meaning": "VC-TCXO外控时可微调的频率幅度。",
+      "conditions": "规定控制电压、供电与负载。",
+      "factors": "变容或其他频控机制。",
+      "reading": "区分TCXO和VC-TCXO版本。",
+      "pitfall": "温补范围不等于频率可调范围。"
+    },
+    {
+      "symbol": "J",
+      "name": "积分相位抖动",
+      "unit": "ps",
+      "meaning": "给定积分频带的相位噪声对应时基抖动。",
+      "conditions": "频率、积分起止和输出负载。",
+      "factors": "晶体噪声、补偿网络、缓冲。",
+      "reading": "仅在同积分带比较。",
+      "pitfall": "低温漂不能直接等同低抖动。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "TCXO补偿类型",
+      "reading": "Epson原厂说明直接型和间接型的差异。",
+      "limit": "功能框图并不限定全部产品电路。",
+      "source": "https://www.epsondevice.com/crystal/en/products/crystal-oscillator/tcxo/",
+      "locator": "TCXO technical overview"
+    },
+    {
+      "title": "TG2016SKA特性",
+      "reading": "原厂规格封面给温区、相位抖动及频率温度稳定度。",
+      "limit": "系列有电压、频率和控制选项，应以具体后缀核实。",
+      "source": "https://download.epsondevice.com/td/pdf/app/TG2016SKA_en.pdf",
+      "locator": "p1 Features"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "XO",
+      "TCXO/VC-TCXO",
+      "OCXO"
+    ],
+    "rows": [
+      [
+        "温度处理",
+        "通常无主动补偿",
+        "测温补偿",
+        "控制晶体温度"
+      ],
+      [
+        "典型稳定性",
+        "一般较低",
+        "较高",
+        "通常更高"
+      ],
+      [
+        "功耗/体积",
+        "通常较低",
+        "额外补偿",
+        "加热和隔热"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "频率漂移超预期",
+      "location": "补偿网络和参考温度",
+      "cause": "温区、电源或长期老化"
+    },
+    {
+      "phenomenon": "时钟不能识别",
+      "location": "输出接口",
+      "cause": "削顶正弦/CMOS负载或电平不匹配"
+    },
+    {
+      "phenomenon": "温变过程偏差较大",
+      "location": "热耦合",
+      "cause": "传感器与晶体温度响应不同"
+    }
+  ],
+  "models": [
+    {
+      "part": "TG2016SKA（系列）",
+      "manufacturer": "Epson",
+      "package": "2.0×1.6×0.7mm max",
+      "revision": "FullDataSheet rev2.1",
+      "source": "https://download.epsondevice.com/td/pdf/app/TG2016SKA_en.pdf",
+      "locator": "p1 Features",
+      "specs": [
+        {
+          "symbol": "f0范围",
+          "value": "13–55 MHz",
+          "kind": "系列范围",
+          "conditions": "不同频率版本",
+          "locator": "p1"
+        },
+        {
+          "symbol": "温区",
+          "value": "−40…105℃",
+          "kind": "系列工作范围",
+          "conditions": "车规系列",
+          "locator": "p1"
+        },
+        {
+          "symbol": "f温度",
+          "value": "±0.5 ppm",
+          "kind": "最大",
+          "conditions": "原厂在该工作温区的频温特性",
+          "locator": "p1"
+        },
+        {
+          "symbol": "相位抖动",
+          "value": "0.22 ps",
+          "kind": "典型",
+          "conditions": "26MHz；12kHz–5MHz积分",
+          "locator": "p1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "TCXO技术概览",
+      "url": "https://www.epsondevice.com/crystal/en/products/crystal-oscillator/tcxo/",
+      "manufacturer": "Epson",
+      "revision": "原厂技术网页",
+      "locator": "direct/indirect types",
+      "scope": "温补原理及分类"
+    },
+    {
+      "title": "TG2016SKA产品资料",
+      "url": "https://download.epsondevice.com/td/pdf/app/TG2016SKA_en.pdf",
+      "manufacturer": "Epson",
+      "revision": "rev2.1",
+      "locator": "p1",
+      "scope": "真实型号系列及规格条件"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    },
+    {
+      "kind": "完整后缀与数字化频温曲线",
+      "reason": "已核原厂系列条件；未收录具体订货代码和逐温度原始数据。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

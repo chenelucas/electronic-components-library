@@ -1,0 +1,260 @@
+{
+  "id": "C02",
+  "question": "氧化膜、电解液与纸层各自做什么，纹波发热为何关联寿命？",
+  "lead": "铝阳极的氧化膜是介质，纸层保持电解液并隔离箔片，液相是阴极导电接触体系的一部分。纹波的损耗使芯温上升，电解液逸散与材料退化加快。",
+  "confusion": "电解纸不是主要介质；阻抗不能一概当ESR，寿命是给定试验条件下的耐久性而不是所有工况的实用寿命。",
+  "applications": [
+    {
+      "title": "低压大电流储能电路",
+      "role": "承担中低频脉动和保持能量"
+    },
+    {
+      "title": "辅助电源输出",
+      "role": "平滑低频及开关纹波"
+    },
+    {
+      "title": "逆变器直流母线",
+      "role": "容量密度有优势但必须关注寿命与热"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/C02-wet-layer.svg",
+      "kind": "structure",
+      "title": "液态铝电解的介质/阴极体系",
+      "caption": "金色薄层是氧化物，蓝色液相浸渍纸，阴极箔收集电流。",
+      "sourceRefs": [
+        "https://www.chemi-con.co.jp/en/catalog/pdf/al-e/al-sepa-e/001-guide/al-precaution-e-2020.pdf",
+        "https://industrial.panasonic.com/content/data/CP/PDF/S_Alm_A_cap_catalog_e.pdf#page=18"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    },
+    {
+      "path": "assets/knowledge-v13/C02-heat-aging.svg",
+      "kind": "characteristic",
+      "title": "纹波发热与长期失效链",
+      "caption": "定性因果关系，非厂家寿命倍率或拟合曲线。",
+      "sourceRefs": [
+        "https://www.chemi-con.co.jp/en/catalog/pdf/al-e/al-sepa-e/001-guide/al-precaution-e-2020.pdf",
+        "https://www.chemi-con.co.jp/en/faq/detail.php?id=alLifetime"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "正负两端，有极性",
+    "packages": "径向引线、贴片、螺栓或焊片大型罐",
+    "note": "负极标记、泄压方向与安装空间看原厂规格。"
+  },
+  "principle": [
+    {
+      "title": "介质与蚀刻",
+      "body": "阳极表面蚀刻增面积，再形成阻挡氧化膜；不是用纸层提供主额定介质。"
+    },
+    {
+      "title": "阴极与液相",
+      "body": "电解液浸透纸和氧化物表面，传统阴极箔作导电集流体。"
+    },
+    {
+      "title": "损耗与寿命",
+      "body": "频率相关ESR使纹波发热；芯温、密封和化学稳定性决定退化。标准耐久试验后的电容/漏电/损耗判定不等于任意工况保证寿命。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "C",
+      "name": "额定容量",
+      "unit": "µF",
+      "meaning": "储荷能力",
+      "conditions": "厂家规定测量频率、温度",
+      "factors": "蚀刻、氧化膜、温度/老化",
+      "reading": "用下限及频率特性读有效容量",
+      "pitfall": "不把标称容量当三温最低值"
+    },
+    {
+      "symbol": "VR",
+      "name": "额定电压",
+      "unit": "V dc",
+      "meaning": "持续电场上限",
+      "conditions": "极性、温度及原厂条件",
+      "factors": "氧化层、浪涌、纹波叠加",
+      "reading": "直流与瞬时端压分别核对",
+      "pitfall": "不可长时反向或直接跨交流"
+    },
+    {
+      "symbol": "ESR/|Z|",
+      "name": "串联电阻/阻抗",
+      "unit": "mΩ",
+      "meaning": "分别为耗散分量及复阻抗幅值",
+      "conditions": "规定温度与频率",
+      "factors": "电解质、电极、寄生电感",
+      "reading": "低温阻抗升高及频频谱可能主导；分清各列",
+      "pitfall": "不把|Z|直接当ESR精确值"
+    },
+    {
+      "symbol": "Irms / L",
+      "name": "纹波额定及耐久",
+      "unit": "A / h",
+      "meaning": "芯热限制及规定耐久条件",
+      "conditions": "温度、频率、额定电压及纹波",
+      "factors": "芯温、系列、通风",
+      "reading": "先读取基准纹波条件和频率修正；寿命用同系列资料",
+      "pitfall": "105°C试验小时数不是现场固定寿命"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "阻抗随频率与温度",
+      "reading": "液体电导受温度影响，低温阻抗可能显著上升；要看实际系列曲线。",
+      "limit": "阻抗幅值包含容抗及感抗，不等同ESR。",
+      "source": "https://industrial.panasonic.com/content/data/CP/PDF/S_Alm_A_cap_catalog_e.pdf#page=18",
+      "locator": "FR 系列高低温阻抗与型号表"
+    },
+    {
+      "title": "耐久及温度",
+      "reading": "依厂家寿命模型考虑实际芯温和纹波。",
+      "limit": "不把经验每10°C变化率无条件套用。",
+      "source": "https://www.chemi-con.co.jp/en/faq/detail.php?id=alLifetime",
+      "locator": "Application lifetime guidance"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "介质/阴极",
+      "工程关注"
+    ],
+    "rows": [
+      [
+        "液态铝电解",
+        "Al氧化膜/液体",
+        "低温阻抗、液相老化"
+      ],
+      [
+        "固态铝电解",
+        "Al氧化膜/聚合物",
+        "ESR、漏电和耐压"
+      ],
+      [
+        "混合铝电解",
+        "Al氧化膜/聚合物加液相",
+        "温度、系列耐久与纹波"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "壳体鼓包、泄漏",
+      "location": "密封/罐体",
+      "cause": "过热、内部产气或反接"
+    },
+    {
+      "phenomenon": "ESR长期上升",
+      "location": "液相及接触",
+      "cause": "干涸或化学变化"
+    },
+    {
+      "phenomenon": "端压异常/短路",
+      "location": "氧化层",
+      "cause": "过电压、反极性或绝缘损伤"
+    }
+  ],
+  "models": [
+    {
+      "part": "EEUFR1V101",
+      "manufacturer": "Panasonic",
+      "package": "径向铝电解，8×11.5 mm",
+      "revision": "FR 原厂在线目录",
+      "source": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V101",
+      "locator": "型号页与FR表列",
+      "specs": [
+        {
+          "symbol": "C",
+          "value": "100 µF ±20%",
+          "kind": "标称及允差",
+          "conditions": "系列测量条件",
+          "locator": "产品页"
+        },
+        {
+          "symbol": "VR",
+          "value": "35 V dc",
+          "kind": "额定",
+          "conditions": "规定温度与极性",
+          "locator": "产品页"
+        },
+        {
+          "symbol": "Irms",
+          "value": "950 mArms",
+          "kind": "额定",
+          "conditions": "100 kHz；温度按FR表脚",
+          "locator": "产品页"
+        },
+        {
+          "symbol": "|Z|",
+          "value": "56 mΩ",
+          "kind": "最大阻抗",
+          "conditions": "100 kHz",
+          "locator": "产品页"
+        },
+        {
+          "symbol": "Endurance",
+          "value": "6000 h",
+          "kind": "规格耐久",
+          "conditions": "按FR耐久规定105°C",
+          "locator": "原厂FR表"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "EEUFR1V101 product",
+      "url": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V101",
+      "manufacturer": "Panasonic",
+      "revision": "在线",
+      "locator": "型号规格",
+      "scope": "容量、尺寸、纹波、阻抗"
+    },
+    {
+      "title": "Aluminum electrolytic catalog FR",
+      "url": "https://industrial.panasonic.com/content/data/CP/PDF/S_Alm_A_cap_catalog_e.pdf#page=18",
+      "manufacturer": "Panasonic",
+      "revision": "在线目录",
+      "locator": "FR 表",
+      "scope": "耐久边界"
+    },
+    {
+      "title": "Aluminum capacitor guide",
+      "url": "https://www.chemi-con.co.jp/en/catalog/pdf/al-e/al-sepa-e/001-guide/al-precaution-e-2020.pdf",
+      "manufacturer": "Nippon Chemi-Con",
+      "revision": "2020",
+      "locator": "结构、使用注意",
+      "scope": "介质与极性、温度"
+    },
+    {
+      "title": "Lifetime guidance",
+      "url": "https://www.chemi-con.co.jp/en/faq/detail.php?id=alLifetime",
+      "manufacturer": "Nippon Chemi-Con",
+      "revision": "在线",
+      "locator": "寿命说明",
+      "scope": "寿命边界"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "型号专属曲线数据",
+      "reason": "未获取许可和逐点数值；保留原专项理论阻抗/热阅读辅助，并以原厂系列表为实际来源。"
+    }
+  ],
+  "preserved": "现有 cap-parts.mjs 液态结构、耐久、纹波；cap-drawing.mjs 原交互局部剖面及原 cap-math.mjs ripple harmonics energy z；保留已有 GLB、照片/剖面、GIF、计算与实验入口，不改源码。"
+}

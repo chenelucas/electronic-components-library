@@ -1,0 +1,264 @@
+{
+  "id": "EX11",
+  "question": "MnZn与NiZn铁氧体的频带差异从何而来？",
+  "lead": "两者皆软磁陶瓷，MnZn常具有较高初始磁导率，NiZn常有更高电阻率，在不同高频信号与EMI用途具不同取舍。选型看牌号的磁导、磁损、磁通与温度条件。",
+  "confusion": "化学材料分类与磁芯外形无关：同一种E芯可有多个牌号。一般趋势不等于某牌号的实际保证；也不能把Bsat当作低损耗工作磁通。",
+  "applications": [
+    {
+      "title": "高频变压器",
+      "role": "MnZn低磁损牌号用于相应KHz频带"
+    },
+    {
+      "title": "EMI磁珠/滤波",
+      "role": "NiZn高电阻率牌号适于指定高频频带"
+    },
+    {
+      "title": "磁路与传感",
+      "role": "按磁导率和温漂选择材料"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX11-structure.svg",
+      "kind": "structure",
+      "title": "MnZn与NiZn铁氧体的频带差异从何而来？",
+      "caption": "仅示意材料颗粒区域及用途差别。",
+      "sourceRefs": [
+        "https://www.tdk-electronics.tdk.com/download/528882/990c299b916e9f3eb7e44ad563b7f0b9/pdf-n87.pdf",
+        "https://www.tdk-electronics.tdk.com/download/187216/df0caad70ee5a0b56cf1d51084fc1fc2/pdf-k1.pdf",
+        "https://www.ferroxcube.com/en-global/ak_material/index/signal"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX11-detail.svg",
+      "kind": "characteristic",
+      "title": "磁导率与频率关系",
+      "caption": "定性频带趋势，不代表两种材料类的统一曲线。",
+      "sourceRefs": [
+        "https://www.tdk-electronics.tdk.com/download/528882/990c299b916e9f3eb7e44ad563b7f0b9/pdf-n87.pdf",
+        "https://www.tdk-electronics.tdk.com/download/187216/df0caad70ee5a0b56cf1d51084fc1fc2/pdf-k1.pdf",
+        "https://www.ferroxcube.com/en-global/ak_material/index/signal"
+      ],
+      "dataType": "定性教学示意"
+    }
+  ],
+  "appearance": {
+    "pins": "裸磁芯没有电气端子；E、PQ、RM、环等形状可安装线圈。",
+    "packages": "烧结铁氧体，MnZn/NiZn配方不同。",
+    "note": "示意晶粒并非化学结构图或实际尺寸。"
+  },
+  "principle": [
+    {
+      "title": "成分差异",
+      "body": "铁氧体陶瓷靠磁畴运动及旋转磁化。MnZn与NiZn材料配方影响导电性、磁导率和损耗。"
+    },
+    {
+      "title": "频率边界",
+      "body": "频率升高后复磁导率实部下降、虚部损耗变化；高电阻率能降低涡流，但仍存在磁滞和频率响应限制。"
+    },
+    {
+      "title": "实际牌号",
+      "body": "N87是TDK MnZn电源材料；K1是NiZn材料。原厂给不同H、f、T参数及材料曲线，不能无条件按材料家族排名。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "μi",
+      "name": "初始磁导率",
+      "unit": "—",
+      "meaning": "小信号、接近零偏磁时，材料磁化响应的相对斜率。",
+      "conditions": "规定温度、频率、激励及试样形状。",
+      "factors": "材料、应力、退火、频率。",
+      "reading": "查测量条件与公差；与有效磁导率区分。",
+      "pitfall": "高μi并不保证高频大磁通低损耗。"
+    },
+    {
+      "symbol": "Bs/Bs(T)",
+      "name": "饱和磁通密度或极化",
+      "unit": "T/mT",
+      "meaning": "磁化进入饱和附近时可达到的磁通或极化指标。",
+      "conditions": "磁场H、频率、温度和材料定义。",
+      "factors": "材料及温度。",
+      "reading": "区分饱和极化、指定H下磁通；读随温度变化。",
+      "pitfall": "额定Bs不是允许损耗约束下的工作磁通。"
+    },
+    {
+      "symbol": "Pv/Pcv",
+      "name": "单位体积或质量磁损",
+      "unit": "kW/m³ 或 W/kg",
+      "meaning": "交变磁化时的材料能量损耗功率。",
+      "conditions": "频率、B摆幅/峰值、波形、温度，分质量或体积。",
+      "factors": "磁滞、涡流、动态磁化及材料。",
+      "reading": "只有频率/B/T/单位相同才直接比较。",
+      "pitfall": "单数据点不能外推全频率或直接比较不同单位。"
+    },
+    {
+      "symbol": "ρ",
+      "name": "电阻率",
+      "unit": "Ω·m",
+      "meaning": "材料内部对电流流动的阻碍；影响涡流损耗。",
+      "conditions": "指定温度、测量方法。",
+      "factors": "配方、晶界结构与温度。",
+      "reading": "和频率/磁导损耗一并看。",
+      "pitfall": "高电阻率不等价于所有频带低损耗。"
+    },
+    {
+      "symbol": "AL",
+      "name": "磁芯电感系数",
+      "unit": "nH/匝²",
+      "meaning": "规定磁芯形状和气隙下随匝数的电感特性。",
+      "conditions": "小信号、磁芯配对/气隙和测试绕组。",
+      "factors": "磁路尺寸、磁导率、气隙。",
+      "reading": "按具体磁芯尺寸和公差、偏置修正看。",
+      "pitfall": "它是成品磁芯量，不是材料初始磁导率。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "复磁导率频率特性",
+      "reading": "N87数据手册p.3以f为横轴、μ′/μ″为纵轴；不同材料的感性、磁损和有效频带不同。",
+      "limit": "实际测试小磁通（R34磁环B≤0.25mT）；非大信号功率工作区。",
+      "source": "https://www.tdk-electronics.tdk.com/download/528882/990c299b916e9f3eb7e44ad563b7f0b9/pdf-n87.pdf",
+      "locator": "p.3 FAL0596-E"
+    },
+    {
+      "title": "磁性牌号对比",
+      "reading": "K1和N87各自材料表的μi与工作频带、磁通条件可查。",
+      "limit": "比较只对指定牌号有用。",
+      "source": "https://www.tdk-electronics.tdk.com/download/187216/df0caad70ee5a0b56cf1d51084fc1fc2/pdf-k1.pdf",
+      "locator": "p.2 Material properties"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "材料",
+      "MnZn（N87示例）",
+      "NiZn（K1示例）"
+    ],
+    "rows": [
+      [
+        "μi",
+        "较高",
+        "较低"
+      ],
+      [
+        "电阻率与高频",
+        "通常较NiZn低",
+        "通常更高"
+      ],
+      [
+        "常见用处",
+        "低至中高频功率磁件",
+        "更高频RF/EMI"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "磁损过热",
+      "location": "磁芯",
+      "cause": "频率与B条件离开低损耗区"
+    },
+    {
+      "phenomenon": "开裂",
+      "location": "陶瓷磁路",
+      "cause": "机械应力/热冲击导致磁阻改变"
+    },
+    {
+      "phenomenon": "偏磁饱和",
+      "location": "磁柱",
+      "cause": "超过材料磁化区"
+    }
+  ],
+  "models": [
+    {
+      "part": "N87（材料牌号）",
+      "manufacturer": "TDK",
+      "package": "MnZn软磁材料",
+      "revision": "2025-06",
+      "source": "https://www.tdk-electronics.tdk.com/download/528882/990c299b916e9f3eb7e44ad563b7f0b9/pdf-n87.pdf",
+      "locator": "p.2",
+      "specs": [
+        {
+          "symbol": "μi",
+          "value": "2200 ±25%",
+          "kind": "规格",
+          "conditions": "25°C",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "Bs",
+          "value": "490/390 mT",
+          "kind": "材料表列",
+          "conditions": "25/100°C，H=1200 A/m f=10 kHz",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "Pv",
+          "value": "375 kW/m³",
+          "kind": "典型",
+          "conditions": "100 kHz 200 mT 100°C",
+          "locator": "p.2"
+        }
+      ]
+    },
+    {
+      "part": "K1（材料牌号）",
+      "manufacturer": "TDK",
+      "package": "NiZn软磁材料",
+      "revision": "原厂材料数据",
+      "source": "https://www.tdk-electronics.tdk.com/download/187216/df0caad70ee5a0b56cf1d51084fc1fc2/pdf-k1.pdf",
+      "locator": "p.2",
+      "specs": [
+        {
+          "symbol": "μi",
+          "value": "80 ±25%",
+          "kind": "规格",
+          "conditions": "25°C",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "Bs",
+          "value": "280 mT",
+          "kind": "材料表列",
+          "conditions": "100°C f=10 kHz H=5000 A/m",
+          "locator": "p.2"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "N87 SIFERRIT材料数据",
+      "url": "https://www.tdk-electronics.tdk.com/download/528882/990c299b916e9f3eb7e44ad563b7f0b9/pdf-n87.pdf",
+      "manufacturer": "TDK",
+      "revision": "2025-06",
+      "locator": "pp.2–4",
+      "scope": "实际MnZn牌号与磁导/温度"
+    },
+    {
+      "title": "K1 SIFERRIT材料数据",
+      "url": "https://www.tdk-electronics.tdk.com/download/187216/df0caad70ee5a0b56cf1d51084fc1fc2/pdf-k1.pdf",
+      "manufacturer": "TDK",
+      "revision": "原厂规格",
+      "locator": "p.2",
+      "scope": "实际NiZn牌号"
+    },
+    {
+      "title": "Ferroxcube Signal/filter materials",
+      "url": "https://www.ferroxcube.com/en-global/ak_material/index/signal",
+      "manufacturer": "Ferroxcube",
+      "revision": "在线牌号目录",
+      "locator": "Material table",
+      "scope": "不同MnZn/NiZn高频用途"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

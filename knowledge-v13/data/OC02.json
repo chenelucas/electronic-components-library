@@ -1,0 +1,232 @@
+{
+  "id": "OC02",
+  "question": "达林顿光耦高CTR与较慢关断从哪里来？",
+  "lead": "输出端将受光第一晶体管的电流送到第二晶体管基极，两级增益叠加使弱LED输入得到较大IC；两个基极结与储存电荷使饱和压降和关断延迟可能增加。",
+  "confusion": "普通单管光耦只一级电流增益；高速逻辑光耦的数字整形驱动是另一架构。",
+  "applications": [
+    {
+      "title": "小输入电流隔离",
+      "role": "获得较高输出电流灵敏度"
+    },
+    {
+      "title": "PLC低速状态输入",
+      "role": "驱动高阻逻辑/继电控制级"
+    },
+    {
+      "title": "较高电位隔离模块",
+      "role": "依实际输出端耐压"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/OC02-structure.svg",
+      "kind": "structure",
+      "title": "达林顿光耦高CTR与较慢关断从哪里来？",
+      "caption": "Q1接光、发射极驱动Q2基极，两集电极共C；光和输出电源分开。",
+      "sourceRefs": [
+        "https://toshiba.semicon-storage.com/info/TLP627M_datasheet_en_20250708.pdf?did=163903&prodName=TLP627M"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/OC02-characteristic.svg",
+      "kind": "characteristic",
+      "title": "达林顿深饱和后的储存与关断",
+      "caption": "LED输入撤销后，达林顿两级储存电荷可能使输出恢复慢；图示定性关系，不把一般单管/达林顿时间当成规格对比。",
+      "sourceRefs": [
+        "https://toshiba.semicon-storage.com/info/TLP627M_datasheet_en_20250708.pdf?did=163903&prodName=TLP627M"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "输入A/K，输出C/E。TLP627M 4脚，TLP627MF为长爬电折脚。",
+    "packages": "DIP-4",
+    "note": "额定CTR需按分档/工况；达林顿不是低VCE(sat)输出。"
+  },
+  "principle": [
+    {
+      "title": "光生激励",
+      "body": "红外LED发光被Q1接收，形成光生基极电流。"
+    },
+    {
+      "title": "达林顿放大",
+      "body": "Q1发射极驱动Q2基极，共集电极输出可提高电流增益；实际结构可能含泄放电阻。"
+    },
+    {
+      "title": "饱和",
+      "body": "两级结偏置与共集连接使终端VCE饱和与普通单BJT不同。"
+    },
+    {
+      "title": "关断",
+      "body": "光消失后内节点电荷需释放，深饱和和达林顿增益可能拉长关断时间。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "CTR",
+      "name": "电流传输比",
+      "unit": "%",
+      "meaning": "IC与IF比值",
+      "conditions": "IF、VCE、温度/档位",
+      "factors": "LED/光耦合/两级增益",
+      "reading": "选择低电流工况的min",
+      "pitfall": "不能当恒定β"
+    },
+    {
+      "symbol": "VCE(sat)",
+      "name": "达林顿饱和端压",
+      "unit": "V",
+      "meaning": "导通时C−E的残余压降",
+      "conditions": "IF/IC/温度",
+      "factors": "两级基极结",
+      "reading": "查最大及测试电流",
+      "pitfall": "不类比单BJT0.2V"
+    },
+    {
+      "symbol": "toff / tf",
+      "name": "关断时间",
+      "unit": "µs",
+      "meaning": "光输入停止到输出恢复的延时",
+      "conditions": "负载、饱和条件",
+      "factors": "两级储存电荷",
+      "reading": "看具体测量回路",
+      "pitfall": "CTR高不保证高速"
+    },
+    {
+      "symbol": "VCEO",
+      "name": "输出耐压",
+      "unit": "V",
+      "meaning": "C-E阻断额定",
+      "conditions": "漏电/温度",
+      "factors": "输出晶体管结构",
+      "reading": "与屏障耐压分开",
+      "pitfall": "非隔离等级"
+    },
+    {
+      "symbol": "VISO",
+      "name": "隔离耐压",
+      "unit": "V RMS",
+      "meaning": "规定试验时间的输入输出绝缘耐受",
+      "conditions": "标准/时间",
+      "factors": "封装和介质",
+      "reading": "长期工作/认证另核",
+      "pitfall": "非长期连续电压"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "转换效率和端电压",
+      "reading": "原厂给出低IF指定VCE下的高CTR和输出耐压。",
+      "limit": "不能把CTR下限用于任意电流或深饱和。",
+      "source": "https://toshiba.semicon-storage.com/info/TLP627M_datasheet_en_20250708.pdf?did=163903&prodName=TLP627M",
+      "locator": "p3 Electrical Characteristics"
+    },
+    {
+      "title": "开关时间",
+      "reading": "按VCC、RL、IF等条件读图；两级输出电荷影响关断。",
+      "limit": "负载不同需独立核定。",
+      "source": "https://toshiba.semicon-storage.com/info/TLP627M_datasheet_en_20250708.pdf?did=163903&prodName=TLP627M",
+      "locator": "p4 Switching Characteristics"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "达林顿光耦",
+        "光Q1→Q2两级",
+        "高CTR/较高残余压降",
+        "响应/饱和"
+      ],
+      [
+        "单管光耦",
+        "单光BJT",
+        "CTR与速度折中",
+        "分档及饱和"
+      ],
+      [
+        "逻辑光耦",
+        "检测/整形输出",
+        "数字快逻辑",
+        "供电与阈值"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "关断拖长",
+      "location": "Q1/Q2",
+      "cause": "深饱和和内节点电荷"
+    },
+    {
+      "phenomenon": "低电平过高",
+      "location": "达林顿输出",
+      "cause": "两级结压降及负载"
+    },
+    {
+      "phenomenon": "输出电流不足",
+      "location": "LED/CTR档",
+      "cause": "低电流或老化与温度"
+    }
+  ],
+  "models": [
+    {
+      "part": "TLP627M(D4,E",
+      "manufacturer": "Toshiba",
+      "package": "DIP-4",
+      "revision": "TLP627M/TLP627MF English，2025-06-27",
+      "source": "https://toshiba.semicon-storage.com/info/TLP627M_datasheet_en_20250708.pdf?did=163903&prodName=TLP627M",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "CTR",
+          "value": "1000 %",
+          "kind": "最小值",
+          "conditions": "IF=1mA、VCE=1V，原厂分档条件",
+          "locator": "p3"
+        },
+        {
+          "symbol": "V(BR)CEO",
+          "value": "300 V",
+          "kind": "最小击穿",
+          "conditions": "IC=0.1mA",
+          "locator": "p3"
+        },
+        {
+          "symbol": "BV_S",
+          "value": "5000 V RMS",
+          "kind": "最小值",
+          "conditions": "AC 60s",
+          "locator": "p4"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "TLP627M(D4,E原厂规格资料",
+      "url": "https://toshiba.semicon-storage.com/info/TLP627M_datasheet_en_20250708.pdf?did=163903&prodName=TLP627M",
+      "manufacturer": "Toshiba",
+      "revision": "TLP627M/TLP627MF English，2025-06-27",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

@@ -1,0 +1,242 @@
+{
+  "id": "V02",
+  "question": "半桥高边的浮动参考点与自举供电如何变化？",
+  "lead": "高边HO相对开关节点HS输出，而非相对地。HS低时自举电容从VDD经自举二极管充电；HS升高时电容与高边源共同浮动，并为高边驱动提供HB−HS电压。",
+  "confusion": "自举电平移位不等于安全隔离，也不能保证100%高边持续导通。",
+  "applications": [
+    {
+      "title": "同步Buck",
+      "role": "高低侧MOS驱动"
+    },
+    {
+      "title": "低压DAB或电池桥",
+      "role": "高边源随桥臂点浮动"
+    },
+    {
+      "title": "电机逆变器",
+      "role": "半桥上下管门极驱动"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/V02-structure.svg",
+      "kind": "structure",
+      "title": "半桥高边的浮动参考点与自举供电如何变化？",
+      "caption": "橙色自举补电路径与绿色高边局部回流不同；HS随桥臂移动。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/ucc27211a.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/V02-characteristic.svg",
+      "kind": "characteristic",
+      "title": "高边浮动状态与自举补电",
+      "caption": "HS、HB对地一起迁移，高边输出真正供电是HB−HS；高边保持期间会缓慢耗电，HS低且导通条件满足时可补电。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/ucc27211a.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "VDD/VSS、HI/LI、LO、HS、HB、HO；UCC27211A含自举二极管，外接CBOOT。",
+    "packages": "SON-8(DRM)",
+    "note": "HS为高边源参考；HB不是对地固定电源。高边连续保持需能量补给。"
+  },
+  "principle": [
+    {
+      "title": "电容刷新",
+      "body": "HS处在低电位时，VDD→自举二极管→HB→CBOOT→HS，形成充电条件。"
+    },
+    {
+      "title": "高边导通",
+      "body": "HS向母线高电位移动，HB随HS抬升，高边输出驱动门极，HO−HS由HB−HS供电。"
+    },
+    {
+      "title": "低边驱动",
+      "body": "LO以VSS为参考，直接从VDD供电；高低两域通过电平移位传输逻辑。"
+    },
+    {
+      "title": "约束",
+      "body": "CBOOT在高边持续期间消耗电荷，周期内需刷新；独立HI/LI不自动保证死区。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VHB−VHS",
+      "name": "浮动供电",
+      "unit": "V",
+      "meaning": "高边输出驱动电源差值",
+      "conditions": "自举刷新/高电位",
+      "factors": "电容充电、Qg、泄漏",
+      "reading": "看高边UVLO和欠压恢复",
+      "pitfall": "HB对地电压不是VGS"
+    },
+    {
+      "symbol": "VHS",
+      "name": "开关节点额定",
+      "unit": "V",
+      "meaning": "浮动参考对VSS工作范围",
+      "conditions": "正负瞬态，持续/脉冲",
+      "factors": "电平移位、寄生L",
+      "reading": "分别读负瞬态与绝对额定",
+      "pitfall": "非隔离耐压"
+    },
+    {
+      "symbol": "IOH / IOL",
+      "name": "峰值拉/灌电流",
+      "unit": "A",
+      "meaning": "对门极电容短时充/放电能力",
+      "conditions": "供电、测试脉宽/负载",
+      "factors": "输出阻抗、驱动温度",
+      "reading": "同时读source/sink及动态输出阻抗",
+      "pitfall": "不得当成持续输出电流"
+    },
+    {
+      "symbol": "UVLO",
+      "name": "欠压锁定",
+      "unit": "V",
+      "meaning": "低供电时禁止驱动输出",
+      "conditions": "每个供电域上升/下降",
+      "factors": "阈值、温度、供电纹波",
+      "reading": "读迟滞和恢复行为",
+      "pitfall": "不负责功率管过流"
+    },
+    {
+      "symbol": "tPD / tr / tf",
+      "name": "传播延时/上升下降时间",
+      "unit": "ns",
+      "meaning": "命令传输及输出级速度",
+      "conditions": "指定输入、负载、供电",
+      "factors": "逻辑链、输出级及门极负载",
+      "reading": "分别查正负沿和条件",
+      "pitfall": "典型速度不是时序保证"
+    },
+    {
+      "symbol": "Dmax",
+      "name": "高边占空边界",
+      "unit": "%",
+      "meaning": "刷新条件能否维持浮动电源",
+      "conditions": "实际负载和刷新间隔",
+      "factors": "Qg、静态电流、漏电",
+      "reading": "看工作模式/电源方案",
+      "pitfall": "普通自举不能无条件维持100%"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "浮动参考引脚",
+      "reading": "HB与HS为高边供电对，LO归VSS。",
+      "limit": "自举二极管是否集成逐型号。",
+      "source": "https://www.ti.com/lit/ds/symlink/ucc27211a.pdf",
+      "locator": "p1/Pin Functions"
+    },
+    {
+      "title": "驱动边沿",
+      "reading": "原厂给定1000pF负载下边沿及峰值。",
+      "limit": "不能作为具体MOS门极边沿保证。",
+      "source": "https://www.ti.com/lit/ds/symlink/ucc27211a.pdf",
+      "locator": "p1 Switching features"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "半桥非隔离",
+        "浮动高边电平移位+低边",
+        "自举常见",
+        "必须核刷新和负瞬变"
+      ],
+      [
+        "低边驱动",
+        "单本地地",
+        "无浮动域",
+        "不直接驱高边"
+      ],
+      [
+        "隔离驱动",
+        "独立域收信号",
+        "可另配隔离电源",
+        "绝缘/CMTI"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "高边运行中掉栅",
+      "location": "CBOOT/HB-HS",
+      "cause": "长期不刷新或门极耗电"
+    },
+    {
+      "phenomenon": "误触发",
+      "location": "HS与电平移位",
+      "cause": "负瞬变/高dvdt"
+    },
+    {
+      "phenomenon": "上下管交叠",
+      "location": "HI/LI逻辑",
+      "cause": "未依系统时序约束"
+    }
+  ],
+  "models": [
+    {
+      "part": "UCC27211ADRMT",
+      "manufacturer": "Texas Instruments",
+      "package": "SON-8(DRM)",
+      "revision": "Rev.D",
+      "source": "https://www.ti.com/lit/ds/symlink/ucc27211a.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "HB额定",
+          "value": "120 V DC",
+          "kind": "最大自举对地额定",
+          "conditions": "须同时满足HB-HS及HS约束",
+          "locator": "p1"
+        },
+        {
+          "symbol": "IOH / IOL",
+          "value": "3.7 / 4.5 A",
+          "kind": "峰值",
+          "conditions": "输出拉/灌能力",
+          "locator": "p1"
+        },
+        {
+          "symbol": "tr / tf",
+          "value": "7.2 / 5.5 ns",
+          "kind": "典型",
+          "conditions": "CL=1000pF",
+          "locator": "p1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "UCC27211ADRMT原厂规格资料",
+      "url": "https://www.ti.com/lit/ds/symlink/ucc27211a.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.D",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

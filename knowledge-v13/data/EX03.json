@@ -1,0 +1,245 @@
+{
+  "id": "EX03",
+  "question": "陶瓷 PTC 在居里点附近为何出现阻值跃升？",
+  "lead": "半导体化铁电陶瓷在居里转变附近晶界势垒显著变化，晶界电阻迅速升高，使 PTC 在转变区表现陡峭正温度系数。自热和外热共同决定实际工作点。",
+  "confusion": "陶瓷 PTC 的铁电晶界机制与聚合物 PPTC 的导电网络膨胀不同；Tref 近似转变温度，不代表所有产品精确居里点。",
+  "applications": [
+    {
+      "title": "过流限制",
+      "role": "自热后进入高阻"
+    },
+    {
+      "title": "过温判断",
+      "role": "参考温度附近阻值陡变"
+    },
+    {
+      "title": "自调节加热",
+      "role": "电热平衡依环境"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX03-ptc-grain-curie.svg",
+      "kind": "structure",
+      "title": "晶粒/晶界与转变温阻曲线",
+      "caption": "不按晶粒尺度，右图显示转变区陡升以及远高温可能再下降；具体 Tref 与原厂零功率曲线对应。",
+      "sourceRefs": [
+        "https://www.tdk-electronics.tdk.com/inf/55/db/PTC/PTC_OC_Leaded_230V_C810_C890.pdf",
+        "https://www.tdk-electronics.tdk.com/download/539056/d78540dfe0589d2bd90cabef477c90b9/pdf-general-technical-information.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "圆片两面电极接引线，非极性。",
+    "packages": "陶瓷圆片、贴片、加热体等。",
+    "note": "本例 B598 过流系列，不能把加热型或PPTC参数混用。"
+  },
+  "principle": [
+    {
+      "title": "晶界机制",
+      "body": "半导体晶粒与晶界电阻串接。铁电转变改变介电响应与晶界势垒，使电阻在转变区迅速升高。"
+    },
+    {
+      "title": "温阻区间",
+      "body": "低温区阻值可能先降，随后陡升，极高温时载流子热激发可能转回下降；PTC不是全温区线性正斜率。"
+    },
+    {
+      "title": "自热工作",
+      "body": "电流产生热，升温后减小电流；环境、散热与电场影响动作和恢复，零功率R–T不同于带载状态。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "RR/Rmin",
+      "name": "额定/最小冷区阻值",
+      "unit": "Ω",
+      "meaning": "规定参考条件的电阻与最低点",
+      "conditions": "原厂低自热",
+      "factors": "陶瓷与温度",
+      "reading": "B598表RR和Rmin",
+      "pitfall": "不等于动作态阻值"
+    },
+    {
+      "symbol": "Tref",
+      "name": "参考温度",
+      "unit": "℃",
+      "meaning": "定义的转变区参考点",
+      "conditions": "通常低自热原厂定义",
+      "factors": "配方与居里转变",
+      "reading": "B598 Tref典型",
+      "pitfall": "不是任意型号保证的动作温度"
+    },
+    {
+      "symbol": "IN/IS",
+      "name": "额定/开关电流",
+      "unit": "mA/A",
+      "meaning": "规定环境的稳态或动作条件",
+      "conditions": "原厂环境/电压",
+      "factors": "散热与体积",
+      "reading": "按具体料号和温区",
+      "pitfall": "不能将额定电流等同开关电流"
+    },
+    {
+      "symbol": "Vmax",
+      "name": "最高工作电压",
+      "unit": "V",
+      "meaning": "高阻区仍受电场限制",
+      "conditions": "规定系列和环境",
+      "factors": "晶界场效应",
+      "reading": "按具体 Tref/认可",
+      "pitfall": "不能只用冷阻判断峰值"
+    },
+    {
+      "symbol": "Ir",
+      "name": "残余电流",
+      "unit": "mA",
+      "meaning": "进入高阻后仍可能有电流",
+      "conditions": "指定 Vmax 等",
+      "factors": "温阻/散热平衡",
+      "reading": "查原厂典型",
+      "pitfall": "不等同断路"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "零功率 R–T",
+      "reading": "TDK 技术指南图示低温至转变区及高温载流子变化；B598 后续曲线按 Tref/型号。",
+      "limit": "自热与高电场下 R–T 可能不同，不是恒定α。",
+      "source": "https://www.tdk-electronics.tdk.com/download/539056/d78540dfe0589d2bd90cabef477c90b9/pdf-general-technical-information.pdf",
+      "locator": "p.3,5,10"
+    },
+    {
+      "title": "型号开关与残余电流",
+      "reading": "B598 p.3 读取该料号Tref、RR、Rmin和电流列。",
+      "limit": "型号、电压、环境为条件，不保证瞬时切断。",
+      "source": "https://www.tdk-electronics.tdk.com/inf/55/db/PTC/PTC_OC_Leaded_230V_C810_C890.pdf",
+      "locator": "p.3"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "陶瓷PTC",
+      "PPTC",
+      "NTC"
+    ],
+    "rows": [
+      [
+        "主机理",
+        "晶界/铁电转变",
+        "聚合物导电网络",
+        "热激发导电"
+      ],
+      [
+        "温度作用",
+        "转变区R陡升",
+        "高阻态",
+        "R下降"
+      ],
+      [
+        "边界",
+        "电压与热平衡",
+        "仍有残流/恢复",
+        "热重启限流弱"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "动作异常",
+      "location": "陶瓷体",
+      "cause": "散热或环境改变热平衡"
+    },
+    {
+      "phenomenon": "电流异常偏大",
+      "location": "晶界",
+      "cause": "高电场降低势垒或过热"
+    },
+    {
+      "phenomenon": "漏电/开裂",
+      "location": "电极与本体",
+      "cause": "热机械应力"
+    }
+  ],
+  "models": [
+    {
+      "part": "B59810C0130A070",
+      "manufacturer": "TDK",
+      "package": "C810引线圆片",
+      "revision": "2026-01",
+      "source": "https://www.tdk-electronics.tdk.com/inf/55/db/PTC/PTC_OC_Leaded_230V_C810_C890.pdf",
+      "locator": "p.3",
+      "specs": [
+        {
+          "symbol": "Tref",
+          "value": "130℃",
+          "kind": "典型",
+          "conditions": "C810",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "RR",
+          "value": "3.5 Ω",
+          "kind": "额定",
+          "conditions": "表列",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "Rmin",
+          "value": "2.3 Ω",
+          "kind": "表列",
+          "conditions": "原厂定义",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "Ir",
+          "value": "20 mA",
+          "kind": "典型",
+          "conditions": "V=Vmax",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "ISmax",
+          "value": "7.0 A",
+          "kind": "最大条件",
+          "conditions": "V=Vmax",
+          "locator": "p.3"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "B598 C810–C890",
+      "url": "https://www.tdk-electronics.tdk.com/inf/55/db/PTC/PTC_OC_Leaded_230V_C810_C890.pdf",
+      "manufacturer": "TDK",
+      "revision": "2026-01",
+      "locator": "p.3",
+      "scope": "准确料号/温度/电流/阻值。"
+    },
+    {
+      "title": "PTC原理技术指南",
+      "url": "https://www.tdk-electronics.tdk.com/download/539056/d78540dfe0589d2bd90cabef477c90b9/pdf-general-technical-information.pdf",
+      "manufacturer": "TDK",
+      "revision": "在线原厂版",
+      "locator": "p.3,5,10",
+      "scope": "晶界、居里与电压依赖；独立绘图。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "晶粒真实影像",
+      "reason": "未获可复用具体料号电子显微图。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 陶瓷PTC温阻原工具；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 ptc；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

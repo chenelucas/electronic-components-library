@@ -1,0 +1,241 @@
+{
+  "id": "CF03",
+  "question": "PPS 与 PET、PP 在温度稳定性和贴片工艺上如何区分？",
+  "lead": "PPS聚苯硫醚薄膜具小信号稳定性与耐热加工潜力，适合部分贴片精密滤波；PET偏容量密度，PP偏低损耗和功率用途。",
+  "confusion": "PPS耐热不等于任意回流温度或全温满额；IEC 60384-20是DC用PPS贴片器件范围，并非安规或大电流谐振认证。",
+  "applications": [
+    {
+      "title": "模拟精密滤波",
+      "role": "降低容值漂移导致的频响变化"
+    },
+    {
+      "title": "采样与控制",
+      "role": "贴片小信号耦合/补偿"
+    },
+    {
+      "title": "小信号高频网络",
+      "role": "按频率电流和温度额定工作"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/CF03-pps-smd.svg",
+      "kind": "structure",
+      "title": "PPS贴片叠层与材料侧重",
+      "caption": "无引线端帽与叠层结构，材料对照为定性说明，不表示具体部品拆解。",
+      "sourceRefs": [
+        "https://industrial.panasonic.com/ww/products/pt/film-cap-electroequip/models/ECHU1H103GX5",
+        "https://industrial.panasonic.com/cdbs/www-data/pdf/RDI0000/ABD0000C127.pdf#page=8",
+        "https://webstore.iec.ch/en/publication/66520",
+        "https://www.tdk-electronics.tdk.com/download/530754/76160cdb800cf40be24ef767fe5082bb/pdf-generaltechnicalinformation.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两端贴片端帽，无极性",
+    "packages": "多种SMD封装，例如1206",
+    "note": "外观像MLCC并不代表陶瓷。"
+  },
+  "principle": [
+    {
+      "title": "材料",
+      "body": "PPS聚合物薄膜用于稳定介质的贴片器件，具体损耗、容值温漂仍读部品资料。"
+    },
+    {
+      "title": "工艺",
+      "body": "金属化薄膜叠层与端帽可直接贴片，焊接峰值及时长由系列确定。"
+    },
+    {
+      "title": "区别",
+      "body": "PET常有较高容量密度，PP低损耗功率系列广；PPS偏贴片稳定性，不能单凭材料判断可互换。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "C / ΔC",
+      "name": "容量与温漂",
+      "unit": "nF/%",
+      "meaning": "初值与温度变化",
+      "conditions": "温度、频率和测量幅度",
+      "factors": "介质及结构",
+      "reading": "同系列温度曲线和允差",
+      "pitfall": "材料级排序不是具体额定"
+    },
+    {
+      "symbol": "tanδ",
+      "name": "损耗因数",
+      "unit": "—",
+      "meaning": "小信号交流损耗",
+      "conditions": "规定温频",
+      "factors": "介质、电极",
+      "reading": "实际频率读规格",
+      "pitfall": "不自动获得大电流额定"
+    },
+    {
+      "symbol": "VR",
+      "name": "直流额定",
+      "unit": "V",
+      "meaning": "长期电场边界",
+      "conditions": "温度与AC分量",
+      "factors": "膜厚和端接",
+      "reading": "注意不同容量段的电压降额",
+      "pitfall": "最高温不表示满额"
+    },
+    {
+      "symbol": "Solder profile",
+      "name": "安装工艺边界",
+      "unit": "°C/s",
+      "meaning": "可接受的短时焊接热暴露",
+      "conditions": "原厂推荐峰值和时长",
+      "factors": "介质、端帽及封装",
+      "reading": "与持续工作温度分别核对",
+      "pitfall": "耐热不等于任意峰值"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "容量段温度降额",
+      "reading": "ECHU(X)不同容量段可能有不同电压温度界限。",
+      "limit": "不能把某段无降额推广全系列。",
+      "source": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDI0000/ABD0000C127.pdf#page=8",
+      "locator": "p.8 voltage derating"
+    },
+    {
+      "title": "适用范围",
+      "reading": "IEC 60384-20:2023是DC金属化PPS贴片电容标准。",
+      "limit": "不是安规、通用脉冲或隔离额定。",
+      "source": "https://webstore.iec.ch/en/publication/66520",
+      "locator": "Scope"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "介质",
+      "侧重点",
+      "注意"
+    ],
+    "rows": [
+      [
+        "PET",
+        "较紧凑普通滤波",
+        "损耗及工艺"
+      ],
+      [
+        "PP",
+        "低损耗及功率",
+        "端接/交流额定"
+      ],
+      [
+        "PPS",
+        "贴片小信号稳定",
+        "焊接及容量段温度"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "焊后容量异常",
+      "location": "膜与端帽",
+      "cause": "工艺热暴露越界"
+    },
+    {
+      "phenomenon": "间歇开路",
+      "location": "端帽/焊点",
+      "cause": "板弯和热循环"
+    },
+    {
+      "phenomenon": "绝缘损伤",
+      "location": "介质",
+      "cause": "超压高温和环境"
+    }
+  ],
+  "models": [
+    {
+      "part": "ECHU1H103GX5",
+      "manufacturer": "Panasonic",
+      "package": "1206/3216，3.2×1.6×1.1 mm",
+      "revision": "原厂在线型号规格",
+      "source": "https://industrial.panasonic.com/ww/products/pt/film-cap-electroequip/models/ECHU1H103GX5",
+      "locator": "型号页与ECHU(X)分段表",
+      "specs": [
+        {
+          "symbol": "C",
+          "value": "0.010 µF ±5%",
+          "kind": "型号规格",
+          "conditions": "原厂条件",
+          "locator": "产品页"
+        },
+        {
+          "symbol": "VR",
+          "value": "50 V DC",
+          "kind": "额定",
+          "conditions": "按该容量段原厂温度规定",
+          "locator": "产品页"
+        },
+        {
+          "symbol": "T",
+          "value": "−55…+125°C",
+          "kind": "规定类别温区",
+          "conditions": "0.0001–0.10 µF段",
+          "locator": "产品页和技术资料"
+        },
+        {
+          "symbol": "Dielectric",
+          "value": "PPS",
+          "kind": "材料分类",
+          "conditions": "SMD DC薄膜",
+          "locator": "型号页"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "ECHU1H103GX5",
+      "url": "https://industrial.panasonic.com/ww/products/pt/film-cap-electroequip/models/ECHU1H103GX5",
+      "manufacturer": "Panasonic",
+      "revision": "在线",
+      "locator": "型号",
+      "scope": "料号和额定"
+    },
+    {
+      "title": "ECHU(X) technical catalog",
+      "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDI0000/ABD0000C127.pdf#page=8",
+      "manufacturer": "Panasonic",
+      "revision": "在线",
+      "locator": "p.8",
+      "scope": "温度降额"
+    },
+    {
+      "title": "IEC 60384-20:2023",
+      "url": "https://webstore.iec.ch/en/publication/66520",
+      "manufacturer": "IEC",
+      "revision": "2023",
+      "locator": "Scope",
+      "scope": "PPS贴片DC标准"
+    },
+    {
+      "title": "Film general information",
+      "url": "https://www.tdk-electronics.tdk.com/download/530754/76160cdb800cf40be24ef767fe5082bb/pdf-generaltechnicalinformation.pdf",
+      "manufacturer": "TDK",
+      "revision": "在线",
+      "locator": "Dielectric",
+      "scope": "材料比较"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "型号专属曲线",
+      "reason": "授权逐点频温数据及焊后漂移统计未复制；保留原专项静态/计算曲线。"
+    }
+  ],
+  "preserved": "现有 cap-parts.mjs PPS特性、损耗与温漂；cap-drawing.mjs 原交互局部剖面及原 cap-math.mjs loss drift z；保留已有 GLB、照片/剖面、GIF、计算与实验入口，不改源码。"
+}

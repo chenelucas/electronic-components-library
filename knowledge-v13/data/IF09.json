@@ -1,0 +1,222 @@
+{
+  "id": "IF09",
+  "question": "I²C缓冲器和I²C开关有什么本质区别？",
+  "lead": "I²C是开漏双向总线；主动缓冲器在两侧检测并再驱动开漏状态，可隔离电容或延伸总线。被动总线开关/多路器用受控传输门接通选择支路，未必隔离选中支路电容。",
+  "confusion": "多个支路同时接通时会共享总线、可能地址冲突；I²C开关不是绝对隔离器，缓冲器也不是所有拓扑任意串接。",
+  "applications": [
+    {
+      "title": "模块传感器",
+      "role": "同地址设备选择不同通道"
+    },
+    {
+      "title": "大尺寸PCB",
+      "role": "主动分段缓冲吸收电容"
+    },
+    {
+      "title": "多电压域",
+      "role": "各支路上拉到适配的逻辑电压"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/IF09-main.svg",
+      "kind": "structure",
+      "title": "I²C开关与主动缓冲：双向低电平通道",
+      "caption": "左图仅单通道接通，右图为典型主动缓冲功能；两者均非隔离屏障。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/tca9548a.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "输入/输出侧SDA/SCL，地址脚、控制/复位、电源；开关有SCn/SDn独立通道对。",
+    "packages": "TSSOP、QFN、SOIC等",
+    "note": "SDA/SCL皆双向（含时钟拉伸），开漏上拉及器件方向限制须逐型号核对。"
+  },
+  "principle": [
+    {
+      "title": "被动开关",
+      "body": "控制寄存器选择传输门，低电平沿连接通道双向传递，高电平由各侧上拉和门电压条件决定；多个通道可同时连接。"
+    },
+    {
+      "title": "主动缓冲",
+      "body": "在两侧重新下拉，分开各段电容；为了防止反馈锁定，某些设计有低电平偏移和拓扑串接限制。"
+    },
+    {
+      "title": "地址与恢复",
+      "body": "多路开关按地址配置，避免同地址支路同时连接；启动默认和复位策略有助于恢复被卡低的支路，但不能修复物理短路。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "fSCL",
+      "name": "总线时钟",
+      "unit": "kHz",
+      "meaning": "可支持的I²C最高速度模式",
+      "conditions": "规定负载和电压",
+      "factors": "器件延迟/上升时间",
+      "reading": "按总线模式逐段核对",
+      "pitfall": "只看最高SCL就可以无限接线"
+    },
+    {
+      "symbol": "VOL",
+      "name": "低电平",
+      "unit": "V",
+      "meaning": "拉低时最大节点电压",
+      "conditions": "规定灌电流",
+      "factors": "传输门导通电阻/缓冲偏置",
+      "reading": "两侧阈值和级联限制",
+      "pitfall": "每类缓冲器都输出理想0V"
+    },
+    {
+      "symbol": "Ron",
+      "name": "开关导通电阻",
+      "unit": "Ω",
+      "meaning": "传输门打开时串联阻抗",
+      "conditions": "通道电压与供电",
+      "factors": "温度及MOS导通",
+      "reading": "用于评估低电平",
+      "pitfall": "主动缓冲器以相同Ron模型理解"
+    },
+    {
+      "symbol": "Cbus",
+      "name": "总线电容",
+      "unit": "pF",
+      "meaning": "开漏电平上升时间负担",
+      "conditions": "线路、输入、选中通道",
+      "factors": "上拉及物理布线",
+      "reading": "开关选中的电容未必隔离",
+      "pitfall": "开关任何通道都完全独立"
+    },
+    {
+      "symbol": "VCC/Vpass",
+      "name": "电压/通道钳制",
+      "unit": "V",
+      "meaning": "决定开关通道高电平导通边界",
+      "conditions": "上拉域和电源条件",
+      "factors": "结构和阈值",
+      "reading": "查支持的电平转换图",
+      "pitfall": "被动开关等同任意双向逻辑转换器"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "开漏分段",
+      "reading": "被动选择改变连通拓扑；主动缓冲器两侧分别下拉，允许独立上拉。",
+      "limit": "主动缓冲低电平偏移、串接及上升沿增强不是所有型号相同。",
+      "source": "https://www.ti.com/lit/ds/symlink/tca9548a.pdf",
+      "locator": "Functional Block Diagram / Application"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "连通",
+      "电容"
+    ],
+    "rows": [
+      [
+        "I²C开关",
+        "选定传输门",
+        "选中支路电容可能耦合"
+      ],
+      [
+        "主动缓冲",
+        "低电平检测再驱动",
+        "可分隔电容"
+      ],
+      [
+        "数字隔离器（专用I²C）",
+        "跨隔离屏障双向信息",
+        "独立电源域"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "地址冲突",
+      "location": "通道配置",
+      "cause": "多个同地址支路同时选中"
+    },
+    {
+      "phenomenon": "总线常低",
+      "location": "开漏反馈或故障支路",
+      "cause": "不当级联、物理短接或未复位"
+    },
+    {
+      "phenomenon": "读写随机失败",
+      "location": "Rp/总线电容",
+      "cause": "上升时间超限或VOL门限不匹配"
+    }
+  ],
+  "models": [
+    {
+      "part": "TCA9548APWR",
+      "manufacturer": "Texas Instruments",
+      "package": "TSSOP-24",
+      "revision": "Rev.H（符号链接可更新）",
+      "source": "https://www.ti.com/lit/ds/symlink/tca9548a.pdf",
+      "locator": "p.1 Features / Control Register",
+      "specs": [
+        {
+          "symbol": "Channels",
+          "value": "8",
+          "kind": "原厂功能",
+          "conditions": "可选通道对",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "VCC",
+          "value": "1.65–5.5 V",
+          "kind": "规定工作范围",
+          "conditions": "芯片电源",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "fSCL",
+          "value": "400 kHz",
+          "kind": "最大规定",
+          "conditions": "I²C模式",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Reset",
+          "value": "所有通道断开",
+          "kind": "原厂复位行为",
+          "conditions": "上电/RESET",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "TCA9548A 8通道I2C开关",
+      "url": "https://www.ti.com/lit/ds/symlink/tca9548a.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "Rev.H",
+      "locator": "p.1, Control Register",
+      "scope": "被动选择和电压转换"
+    },
+    {
+      "title": "TCA9548APWR订货页",
+      "url": "https://www.ti.com/product/zh-tw/TCA9548A/part-details/TCA9548APWR",
+      "manufacturer": "Texas Instruments",
+      "revision": "在线",
+      "locator": "Package",
+      "scope": "TSSOP订货型号"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "主动缓冲型号专属曲线",
+      "reason": "当前代表料仅开关；主动缓冲偏移数值请用其具体数据表"
+    }
+  ],
+  "preserved": "沿用原 data/IF09.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

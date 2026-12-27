@@ -1,0 +1,90 @@
+/* Independent theme-scoped IGBT educational visuals (no animations or simulated data). */
+.igvt-root,.igvt-module,.igvt-module>*{min-width:0}
+.igvt-root{--igvt-card:var(--panel,#fff);--igvt-edge:var(--line,#d7e1ea);--igvt-accent:var(--blue,#155fb0);--igvt-accent-bg:var(--bluebg,#e8f1fd);--igvt-subtle:var(--surface,#f1f6fa);--igvt-text:var(--ink,#16324c);--igvt-muted:var(--muted,#526d82);--igvt-blue:#006aab;--igvt-pink:#b52360;--igvt-orange:#bd5813;--igvt-purple:#6e56a1;color:var(--igvt-text)}
+.igvt-module{margin:12px 0 14px;font-size:14px;line-height:1.55}
+.igvt-intro{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;margin-bottom:9px}
+.igvt-intro strong{font-size:16px;line-height:1.45}
+.igvt-intro p{width:100%;color:var(--igvt-muted);font-size:13px;margin:0}
+.igvt-tag{border:1px solid var(--igvt-edge);background:var(--igvt-subtle);color:var(--igvt-muted);padding:2px 7px;border-radius:999px;font-size:12px;white-space:nowrap}
+.igvt-stepbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:0;margin:9px 0}
+.igvt-stepbar button,.igvt-regions button{white-space:normal;min-width:0;min-height:38px;line-height:1.35;border:1px solid var(--igvt-edge);background:var(--igvt-card);color:var(--igvt-muted);border-radius:7px;overflow-wrap:anywhere}
+.igvt-stepbar button{display:flex;align-items:center;gap:6px;padding:8px;text-align:left;font-weight:650}
+.igvt-stepbar b{font-size:12px;line-height:1.2;color:var(--igvt-muted);font-variant-numeric:tabular-nums}
+.igvt-stepbar button[aria-pressed="true"],.igvt-regions button[aria-pressed="true"]{background:var(--igvt-accent-bg);color:var(--igvt-accent);border-color:var(--igvt-accent);box-shadow:inset 0 0 0 1px var(--igvt-accent)}
+.igvt-stepbar button[aria-pressed="true"] b{color:var(--igvt-accent)}
+.igvt-main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(265px,1fr);align-items:start;gap:12px}
+.igvt-main>*,.igvt-readside>*{min-width:0;overflow-wrap:anywhere}
+.igvt-board,.igvt-figure{background:var(--igvt-card);border:1px solid var(--igvt-edge);border-radius:9px;padding:9px;margin:0}
+.igvt-chip{display:block;width:100%;height:auto;max-width:640px;margin:0 auto;background:#f8fafc;border:1px solid #d8e3eb;border-radius:7px;overflow:visible}
+.igvt-chip text{font-family:system-ui,"Microsoft YaHei",sans-serif;font-size:11px;font-weight:600;fill:#16354c;pointer-events:none}
+.igvt-chip .major{font-size:13px;font-weight:750}.igvt-chip .layer{font-size:12px;font-weight:700}.igvt-chip .doping{font-size:12px}.igvt-chip .small{font-size:10.5px}
+.igvt-chip .igvt-si-drift{fill:#c9e9ef;stroke:#769caf;stroke-width:1}
+.igvt-chip .igvt-si-fs{fill:#87becc;stroke:#4e8198;stroke-width:1}
+.igvt-chip .igvt-si-pplus{fill:#eea6bb;stroke:#b96985;stroke-width:1}
+.igvt-chip .igvt-si-body{fill:#f4c3d0;stroke:#bb8798;stroke-width:1}
+.igvt-chip .igvt-si-pcontact{fill:#e58ca8;stroke:#b96985;stroke-width:1}
+.igvt-chip .igvt-si-nplus{fill:#7cc8ed;stroke:#3c8dbb;stroke-width:1}
+.igvt-chip .igvt-metal{fill:#b9c8d7;stroke:#728ba1;stroke-width:1.2}
+.igvt-chip .igvt-gate{fill:#dfb772;stroke:#9f7235;stroke-width:1.2}
+.igvt-chip .igvt-oxide{fill:#fff1b8;stroke:#c4a347;stroke-width:1.2}
+.igvt-chip .igvt-passivation{fill:#f3eefb;stroke:#9e91bd;stroke-width:.9}.igvt-chip .igvt-fieldplates{fill:none;stroke:#7c8b9d;stroke-width:2}
+.igvt-chip .igvt-terminal-wire,.igvt-chip .igvt-leader{fill:none;stroke:#667e94;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.igvt-chip .igvt-term-divider{fill:none;stroke:#7d90a6;stroke-width:1.1;stroke-dasharray:4 3}
+.igvt-chip .igvt-part-outline{fill:none;stroke:transparent;pointer-events:none}
+.igvt-chip .igvt-channel{fill:none;stroke:#047d68;stroke-width:5;stroke-linecap:round;opacity:.11}
+.igvt-chip .igvt-channel-on{opacity:1}
+.igvt-chip .igvt-channel-hit{stroke:transparent;stroke-width:13;fill:none;pointer-events:stroke}
+.igvt-chip .igvt-part{cursor:pointer;outline:none}
+.igvt-chip .igvt-part:focus-visible>rect,.igvt-chip .igvt-part:focus-visible>path:not(.igvt-channel-hit),.igvt-chip .igvt-part.igvt-selected>rect,.igvt-chip .igvt-part.igvt-selected>path:not(.igvt-channel-hit){stroke:#155eb1;stroke-width:2.4}
+.igvt-chip .igvt-part.igvt-selected>.igvt-channel-hit,.igvt-chip .igvt-part:focus-visible>.igvt-channel-hit{stroke:#155eb1;stroke-width:11;opacity:.26;stroke-dasharray:3 4}
+.igvt-chip .igvt-flow{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.3}
+.igvt-chip .igvt-electron{stroke:var(--igvt-blue);stroke-dasharray:4 3}
+.igvt-chip .igvt-hole{stroke:var(--igvt-pink);stroke-dasharray:5 3}
+.igvt-chip .igvt-current{stroke:var(--igvt-orange);stroke-width:2.5}
+.igvt-chip .igvt-field{stroke:var(--igvt-purple);stroke-dasharray:5 3}
+.igvt-chip .igvt-residual{opacity:.72;stroke-dasharray:4 4}
+.igvt-chip .igvt-carrier circle{stroke-width:1.3}
+.igvt-chip .igvt-carrier path{stroke-width:1.6;stroke-linecap:round;fill:none}
+.igvt-chip .igvt-carrier.electron circle{fill:#e8f5ff;stroke:var(--igvt-blue)}.igvt-chip .igvt-carrier.electron path{stroke:var(--igvt-blue)}
+.igvt-chip .igvt-carrier.hole circle{fill:#fff1f6;stroke:var(--igvt-pink)}.igvt-chip .igvt-carrier.hole path{stroke:var(--igvt-pink)}
+.igvt-chip .igvt-overlay-label{fill:#62518c;font-size:10.5px;font-weight:650}
+.igvt-chip .igvt-recombine{stroke:#62518c;stroke-width:1.4}
+.igvt-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;padding:7px 0 4px;color:var(--igvt-muted);font-size:12px}
+.igvt-legend span{display:flex;gap:5px;align-items:center;white-space:normal;line-height:1.4}
+.igvt-legend i{flex:0 0 auto;font-style:normal;display:inline-grid;place-items:center}
+.igvt-dot{width:15px;height:15px;border:1.5px solid;border-radius:50%;font-weight:bold;font-size:12px}
+.igvt-dot.electron{border-color:var(--igvt-blue);color:var(--igvt-blue);background:#e8f5ff}.igvt-dot.hole{border-color:var(--igvt-pink);color:var(--igvt-pink);background:#fff1f6}
+.igvt-dash{height:0;width:19px;border-top:2px solid var(--igvt-orange);position:relative}.igvt-dash:after{content:"";position:absolute;right:-1px;top:-4px;border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:6px solid var(--igvt-orange)}
+.igvt-hatch{height:12px;width:18px;border:1px solid #7066ab;background:repeating-linear-gradient(135deg,transparent 0 3px,#7066ab77 3px 4px)}
+.igvt-greens{height:5px;width:19px;border-radius:5px;background:#047d68}
+.igvt-caption,.igvt-source{font-size:12.5px;color:var(--igvt-muted);line-height:1.55;margin:4px 0}.igvt-source{margin-top:9px}.igvt-source a{overflow-wrap:anywhere}
+.igvt-readside{display:flex;flex-direction:column;gap:7px}
+.igvt-note,.igvt-notice{border:1px solid var(--igvt-edge);background:var(--igvt-subtle);padding:10px;border-radius:8px;color:var(--igvt-text);overflow-wrap:anywhere}
+.igvt-note>strong{display:block;font-size:15px;color:var(--igvt-accent);margin-bottom:4px}
+.igvt-note p{margin:5px 0}
+.igvt-stage-facts{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:7px}
+.igvt-stage-facts span{padding:1px 5px;border:1px solid var(--igvt-edge);border-radius:4px;background:var(--igvt-card);font-size:12px}
+.igvt-regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.igvt-regions button{min-height:34px;font-size:12.5px;padding:5px;text-align:left}
+.igvt-region-note dl{margin:5px 0 0}.igvt-region-note dt{color:var(--igvt-muted);font-weight:700;font-size:12px}.igvt-region-note dd{margin:0 0 5px;line-height:1.45}
+.igvt-notice{margin:9px 0;font-size:13px}
+.igvt-diagram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:10px}
+.igvt-figure h3{margin:1px 0 5px;font-size:15px}
+.igvt-figure figcaption{font-size:13px;color:var(--igvt-muted);margin-top:6px}
+.igvt-schematic,.igvt-chart{display:block;width:100%;height:auto;border:1px solid #d8e3eb;border-radius:7px;background:#f8fafc;color:#203950}
+.igvt-schematic text,.igvt-chart text{font-family:system-ui,"Microsoft YaHei",sans-serif;fill:#17384f;font-weight:600;font-size:12px}
+.igvt-schematic .igvt-wire{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.igvt-schematic .igvt-joint{fill:currentColor}.igvt-schematic .igvt-port{fill:#f8fafc;stroke:currentColor;stroke-width:1.6}
+.igvt-schematic .igvt-diode-symbol{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.igvt-schematic .igvt-circuit-small{font-size:10.5px;font-weight:600}.igvt-schematic .igvt-current-symbol{fill:none;stroke:var(--igvt-orange);stroke-width:2.7;stroke-linecap:round}
+.igvt-schematic .igvt-current-text{fill:var(--igvt-orange);font-size:14px}
+.igvt-chart .igvt-axis-label{font-size:11px}.igvt-chart .igvt-chart-label{font-size:10.5px}
+.igvt-chart .igvt-axes{fill:none;stroke:#6e8194;stroke-width:1.1;stroke-linecap:round}
+.igvt-chart .igvt-curve{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.igvt-chart .igvt-curve-field{stroke:#1e689d}.igvt-chart .igvt-curve-amber{stroke:#b25718}.igvt-chart .igvt-curve-gray{stroke:#77909f}
+.igvt-chart .igvt-chart-dot{fill:#f8fafc;stroke:#9a4c10;stroke-width:2}
+.igvt-chart .igvt-guide{stroke:#8596a8;fill:none;stroke-width:1;stroke-dasharray:4 3}
+.igvt-chart .igvt-chart-drift{fill:#c9e9ef;opacity:.34}.igvt-chart .igvt-chart-fs{fill:#87becc;opacity:.48}.igvt-chart .igvt-chart-p{fill:#eea6bb;opacity:.36}
+.igvt-chart .igvt-overlap{fill:#ffe0aa;opacity:.35}
+@media(max-width:1050px){.igvt-main{grid-template-columns:minmax(0,1fr)}.igvt-readside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.igvt-stage{grid-column:1/-1}.igvt-curve-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}}
+@media(max-width:680px){.igvt-module{font-size:13px}.igvt-board,.igvt-figure{padding:6px}.igvt-main{gap:8px}.igvt-stepbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.igvt-stepbar button,.igvt-regions button{min-height:44px}.igvt-readside{display:flex;flex-direction:column}.igvt-regions{grid-template-columns:repeat(2,minmax(0,1fr))}.igvt-note,.igvt-notice{padding:8px}.igvt-chip .major{font-size:14px}.igvt-chip .layer,.igvt-chip .doping{font-size:12.5px}.igvt-legend{gap:6px}.igvt-caption,.igvt-source{font-size:12px}}

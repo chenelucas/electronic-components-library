@@ -1,0 +1,257 @@
+{
+  "id": "RE04",
+  "question": "厚膜浆料、激光修调槽与局部热点有什么关系？",
+  "lead": "导电浆料印在陶瓷基板上烧结成阻层，激光修调槽改变膜的有效几何；高瞬态电流可能在槽尖及狭窄区域拥挤，局部膜温比平均功耗更关键。",
+  "confusion": "同封装 1206 不代表同额定脉冲能力；普通厚膜、抗浪涌厚膜和薄膜有不同阻层、修调路径与额定。",
+  "applications": [
+    {
+      "title": "分压",
+      "role": "通用反馈网络"
+    },
+    {
+      "title": "限流",
+      "role": "驱动端串联小电阻"
+    },
+    {
+      "title": "阻尼",
+      "role": "脉冲负荷需选对应规格"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/RE04-trim-hotspot.svg",
+      "kind": "structure",
+      "title": "厚膜烧结与修调槽热点",
+      "caption": "槽尖红点是定性热点，不是电流密度或温度仿真；橙色为电流方向。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+        "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    },
+    {
+      "path": "assets/knowledge-v13/RE04-pulse-reading.svg",
+      "kind": "characteristic",
+      "title": "短脉冲允许峰值与持续时间的读法",
+      "caption": "定性示意单次/连续脉冲约束不同；需同时看峰值电压和对应尺寸，非 CRCW 数据点。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两端无极性，端电极焊到 PCB。",
+    "packages": "0402–2512 等片式；可有专门抗脉冲系列。",
+    "note": "CRCW1206 e3 是原系列读图代表；现有图片/0603 GLB 只表示外形。"
+  },
+  "principle": [
+    {
+      "title": "厚膜工艺",
+      "body": "浆料中的电阻性导电相和玻璃相形成烧结膜，通路微结构与均匀薄膜不同。"
+    },
+    {
+      "title": "激光修调",
+      "body": "通过切槽移除导电膜，使电流绕向剩余狭窄区域；槽尖附近电流密度和热应力可能提高。"
+    },
+    {
+      "title": "散热与稳定性",
+      "body": "功耗从膜经基板、端头及焊盘扩散。脉冲长度与间隔决定热量是否积累；连续额定与瞬态电压限制不可互相替代。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "P70",
+      "name": "额定耗散",
+      "unit": "W",
+      "meaning": "长期连续功率限制",
+      "conditions": "70℃及规定焊盘条件",
+      "factors": "膜温、基板与铜面积",
+      "reading": "CRCW1206 p.1 与 p.6",
+      "pitfall": "不是绝对脉冲功率"
+    },
+    {
+      "symbol": "Umax",
+      "name": "工作电压",
+      "unit": "V",
+      "meaning": "端间最大持续电压",
+      "conditions": "AC RMS/DC",
+      "factors": "膜层与端头电场",
+      "reading": "p.1 按尺寸",
+      "pitfall": "不等同于 p.5 脉冲电压"
+    },
+    {
+      "symbol": "P̂, tᵢ",
+      "name": "脉冲峰值与脉宽",
+      "unit": "W,s",
+      "meaning": "单次和重复应力限制",
+      "conditions": "取对应脉宽、间隔和尺寸曲线",
+      "factors": "局部热容量、激光槽",
+      "reading": "p.5 分别查单次、连续及峰值电压图",
+      "pitfall": "平均值达标并非脉冲达标"
+    },
+    {
+      "symbol": "TCR",
+      "name": "温度系数",
+      "unit": "ppm/K",
+      "meaning": "可逆电阻漂移",
+      "conditions": "订货档",
+      "factors": "膜材料与环境",
+      "reading": "K/N级",
+      "pitfall": "不以厚膜工艺直接赋固定值"
+    },
+    {
+      "symbol": "ΔR/R",
+      "name": "负载稳定性",
+      "unit": "%",
+      "meaning": "指定负荷后永久偏移",
+      "conditions": "温度、功率、时长",
+      "factors": "膜/端接老化",
+      "reading": "阅读最大允许变化表",
+      "pitfall": "不能替代瞬态热约束"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "单次/连续脉冲",
+      "reading": "p.5 横轴 pulse duration，纵轴 peak pulse load；按尺寸、条件分开曲线，同时查 pulse voltage。",
+      "limit": "不能把高峰值的单次曲线用于每周期。",
+      "source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "locator": "p.5 three pulse plots"
+    },
+    {
+      "title": "功率与环境",
+      "reading": "p.6 标明标准模式降额；曲线与 P70、允许膜温一致。",
+      "limit": "PCB 安装散热影响实际膜温。",
+      "source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "locator": "p.6 Derating"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "普通厚膜",
+      "薄膜",
+      "抗浪涌专用厚膜"
+    ],
+    "rows": [
+      [
+        "阻膜",
+        "烧结浆料",
+        "沉积合金膜",
+        "优化阻膜及修调结构"
+      ],
+      [
+        "特点",
+        "成本/自动化，热点关注",
+        "低漂移/低过剩噪声较常见",
+        "允许脉冲按独立曲线"
+      ],
+      [
+        "限制",
+        "尺寸不决定脉冲",
+        "薄膜不是任意高脉冲",
+        "不自动等同熔断"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "永久偏阻",
+      "location": "修调槽尖",
+      "cause": "局部热损伤/膜变化"
+    },
+    {
+      "phenomenon": "开路",
+      "location": "端头与膜",
+      "cause": "硫化或端接裂纹"
+    },
+    {
+      "phenomenon": "断续",
+      "location": "基板/焊点",
+      "cause": "PCB 弯曲与热循环"
+    }
+  ],
+  "models": [
+    {
+      "part": "CRCW12061K00FKEA（按原厂订货编码）",
+      "manufacturer": "Vishay",
+      "package": "1206",
+      "revision": "Doc20035 2026-04-14",
+      "source": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "locator": "p.1,3",
+      "specs": [
+        {
+          "symbol": "R",
+          "value": "1 kΩ",
+          "kind": "订货码",
+          "conditions": "1K00",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "容差",
+          "value": "±1%",
+          "kind": "档位",
+          "conditions": "F",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "TCR",
+          "value": "±100 ppm/K",
+          "kind": "档位",
+          "conditions": "K",
+          "locator": "p.3"
+        },
+        {
+          "symbol": "P70",
+          "value": "0.25 W",
+          "kind": "额定",
+          "conditions": "1206",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Umax",
+          "value": "200 V",
+          "kind": "最大",
+          "conditions": "AC RMS/DC，1206",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "D/CRCW e3 厚膜规格书",
+      "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+      "manufacturer": "Vishay",
+      "revision": "Doc20035 2026-04-14",
+      "locator": "p.1,3,5–7",
+      "scope": "工作电压、温漂、脉冲及噪声/降额图。"
+    },
+    {
+      "title": "TNPW e3 薄膜规格书",
+      "url": "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+      "manufacturer": "Vishay",
+      "revision": "Doc28758 2026",
+      "locator": "p.1",
+      "scope": "类型对比。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "脉冲数值曲线",
+      "reason": "未获取该料号真实单点热/电流分布；图为定性，具体曲线详原厂。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 CRCW1206三维封装和激光修调交互图；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 derate/pulse/dc/drift；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

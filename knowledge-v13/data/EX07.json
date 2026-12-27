@@ -1,0 +1,250 @@
+{
+  "id": "EX07",
+  "question": "PCB平面变压器为何交错绕组会改变漏感和电容？",
+  "lead": "平面变压器用层叠PCB铜箔或扁平导体构成原副绕组；铜层相对位置、层间绝缘、过孔/端接和磁芯低高度共同决定漏感、电容及热分布。",
+  "confusion": "平面化是绕组几何/封装维度，可应用于多种拓扑。并非所有平面变压器都采用标准PCB，且低漏感与低Cps常互相制约。",
+  "applications": [
+    {
+      "title": "低高度LLC/DAB",
+      "role": "隔离变换器追求紧凑低高度"
+    },
+    {
+      "title": "板集成磁件",
+      "role": "让绕组层与主板或独立PCB组合"
+    },
+    {
+      "title": "高频辅助电源",
+      "role": "利用可制造的平面铜层与分布端接"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX07-structure.svg",
+      "kind": "structure",
+      "title": "PCB平面变压器为何交错绕组会改变漏感和电容？",
+      "caption": "磁芯、交错原副铜层、介质与同侧过孔；层序/厚度为教学示意。",
+      "sourceRefs": [
+        "https://www.we-online.com/components/products/datasheet/750341195.pdf",
+        "https://www.tdk-electronics.tdk.com/download/531536/badc7640e8213233c951b4540e3745e2/pdf-applicationnotes.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX07-detail.svg",
+      "kind": "characteristic",
+      "title": "原厂平面磁件关键量（关系示意）",
+      "caption": "独立定性示意；无原厂数值刻度或拟合。查看列出的原厂资料了解适用条件。",
+      "sourceRefs": [
+        "https://www.we-online.com/components/products/datasheet/750341195.pdf",
+        "https://www.tdk-electronics.tdk.com/download/531536/badc7640e8213233c951b4540e3745e2/pdf-applicationnotes.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "各个P、S绕组独立端子和同名端；多层过孔只连接同一电气绕组。",
+    "packages": "ER/ELP/PQ低矮平面磁芯、PCB绕组或铜片堆叠。",
+    "note": "示意P/S交错，不表示实际750341195采用本图具体层叠。"
+  },
+  "principle": [
+    {
+      "title": "平面层叠",
+      "body": "每层图形绕过磁柱，层间过孔或铜片互联同组导体；P/S间用介质隔绝电气。"
+    },
+    {
+      "title": "漏感取舍",
+      "body": "原副层间距离缩小或交错通常提高耦合，减少未链合磁通和AC磁场路径。"
+    },
+    {
+      "title": "电容与热路",
+      "body": "相邻异电位铜层重叠加大，绕组间电容可能上升；铜厚/层宽/过孔及相邻导体电流方向影响涡流与热集中。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Np:Ns",
+      "name": "绕组匝比",
+      "unit": "—",
+      "meaning": "原副绕组匝数比，表示磁耦合下的电压/电流转换关系。",
+      "conditions": "定义原副绕组、串并联接法及同名端。",
+      "factors": "匝数及配置。",
+      "reading": "查看具体内部接线与各绕组标识。",
+      "pitfall": "不是任意负载下固定输出电压。"
+    },
+    {
+      "symbol": "Lm",
+      "name": "励磁电感",
+      "unit": "µH/mH",
+      "meaning": "主磁通路径对应的感量，反映建立磁通所需电流。",
+      "conditions": "指定绕组、开路/指定连接、频率及偏置。",
+      "factors": "磁材、匝数、气隙。",
+      "reading": "核对测量端口；不同温度和偏置可能变化。",
+      "pitfall": "不是漏感或额定功率。"
+    },
+    {
+      "symbol": "Lσ",
+      "name": "漏感",
+      "unit": "µH",
+      "meaning": "未与另一绕组完全链接的磁通对应的等效电感。",
+      "conditions": "按指定绕组测量、另一绕组短接等条件。",
+      "factors": "层间位置、窗口、绕组间距及排列。",
+      "reading": "确认折算侧和连接条件，比较型号时条件一致。",
+      "pitfall": "不等于励磁电感，也不总是越小越适合所有谐振拓扑。"
+    },
+    {
+      "symbol": "Cps",
+      "name": "绕组间电容",
+      "unit": "pF",
+      "meaning": "由相邻绕组导体和绝缘层形成的寄生耦合。",
+      "conditions": "指定端口、频率和连接方式。",
+      "factors": "重叠面积、间距、介电材料、屏蔽。",
+      "reading": "对照原厂电容/共模特性数据。",
+      "pitfall": "隔离直流不等于高频位移电流为零。"
+    },
+    {
+      "symbol": "DCR",
+      "name": "绕组直流电阻",
+      "unit": "Ω",
+      "meaning": "导体及端接直流阻值，在热态一般升高。",
+      "conditions": "指定绕组和温度。",
+      "factors": "线径、长度、温度、过孔/端焊。",
+      "reading": "按每个绕组和温度核对。",
+      "pitfall": "不包含高频集肤、邻近效应及磁芯损耗。"
+    },
+    {
+      "symbol": "Visol",
+      "name": "绕组绝缘试验电压",
+      "unit": "V RMS/DC",
+      "meaning": "指定绕组间耐压试验值。",
+      "conditions": "规定交流/直流、试验时长和连接。",
+      "factors": "绝缘材料、层间间距、爬电距离。",
+      "reading": "核对完整绝缘标准及实际系统工作要求。",
+      "pitfall": "检测耐压不等于连续工作或加强绝缘等级。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "原厂平面磁件关键量",
+      "reading": "WE-PLN表列N1+N2感量、漏感、各绕组DCR与伏秒；同族器件绕组并联/串接策略影响端口值。",
+      "limit": "该型号未公开真实叠层图和Cps，不能从外观推断工艺。",
+      "source": "https://www.we-online.com/components/products/datasheet/750341195.pdf",
+      "locator": "p.1 Electrical Properties"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "PCB平面绕组",
+      "传统圆线绕组"
+    ],
+    "rows": [
+      [
+        "互连",
+        "层内铜箔/同绕组过孔",
+        "连续导线与端子"
+      ],
+      [
+        "优势",
+        "低高度、几何重复性",
+        "绕组匝数及结构灵活"
+      ],
+      [
+        "限制",
+        "铜厚/过孔/隔离层、Cps",
+        "较高剖面和绕组排布容差"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "铜层局部过热",
+      "location": "过孔、狭窄颈部",
+      "cause": "电流集中和高频邻近效应"
+    },
+    {
+      "phenomenon": "隔离漏电",
+      "location": "原副层间介质",
+      "cause": "电场、污染、层间损伤"
+    },
+    {
+      "phenomenon": "共模扰动",
+      "location": "相邻P/S重叠铜",
+      "cause": "寄生位移电流"
+    }
+  ],
+  "models": [
+    {
+      "part": "750341195",
+      "manufacturer": "Würth Elektronik",
+      "package": "WE-PLN ER19/4.8/15",
+      "revision": "007.000，2024-01-15",
+      "source": "https://www.we-online.com/components/products/datasheet/750341195.pdf",
+      "locator": "p.1",
+      "specs": [
+        {
+          "symbol": "L",
+          "value": "86 µH",
+          "kind": "最小",
+          "conditions": "N1+N2、10 kHz 1 V",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "n",
+          "value": "3:3:3:3",
+          "kind": "标称",
+          "conditions": "N1:N2:N3:N4",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Ls",
+          "value": "0.35 µH",
+          "kind": "最大",
+          "conditions": "N1+N2、100 kHz 100 mV",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "DCR1/2",
+          "value": "4.5 mΩ",
+          "kind": "最大",
+          "conditions": "20°C每原边绕组",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Visol",
+          "value": "2250 V DC",
+          "kind": "试验",
+          "conditions": "N1/2对N3/4；p.1未列时长",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "WE-PLN 750341195",
+      "url": "https://www.we-online.com/components/products/datasheet/750341195.pdf",
+      "manufacturer": "Würth Elektronik",
+      "revision": "007.000，2024-01-15",
+      "locator": "p.1",
+      "scope": "实际四绕组原理图、规格"
+    },
+    {
+      "title": "Ferrites and accessories Application notes",
+      "url": "https://www.tdk-electronics.tdk.com/download/531536/badc7640e8213233c951b4540e3745e2/pdf-applicationnotes.pdf",
+      "manufacturer": "TDK Electronics",
+      "revision": "2022原厂应用资料",
+      "locator": "p.15 Planar devices",
+      "scope": "低矮磁芯结构及设计背景"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

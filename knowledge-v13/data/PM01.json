@@ -1,0 +1,225 @@
+{
+  "id": "PM01",
+  "question": "线性稳压器的调整管、基准、误差放大器怎样闭环？",
+  "lead": "串联调整管工作在线性区，通过改变压降把输出稳在反馈目标；能量没有高频电感搬运，多余输入压降成为热。",
+  "confusion": "LDO是线性稳压器的低压差子类，不是独立相反拓扑；Buck以开关储能降压。",
+  "applications": [
+    {
+      "title": "输入余量较大的辅助电源",
+      "role": "简单稳压"
+    },
+    {
+      "title": "低噪模拟供电",
+      "role": "后级线性调节"
+    },
+    {
+      "title": "可调电源",
+      "role": "用外部反馈设定输出"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/PM01-structure.svg",
+      "kind": "structure",
+      "title": "线性稳压器的调整管、基准、误差放大器怎样闭环？",
+      "caption": "橙色主电流经过串联管；OUT与ADJ之间参考闭环，热由调整管外散。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/lm317.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/PM01-characteristic.svg",
+      "kind": "characteristic",
+      "title": "输入余量与热耗散",
+      "caption": "串联稳压在有足够输入-输出余量时维持平台，输入继续增大时输出不增，调整管承担更大压降。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/lm317.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "IN、OUT、ADJ（LM317）或GND（固定输出型号）。",
+    "packages": "SOT-223(DCY)",
+    "note": "型号输入/输出差压与器件芯片版本、封装散热分别核。"
+  },
+  "principle": [
+    {
+      "title": "基准",
+      "body": "内部参考提供目标，LM317把OUT与ADJ之间维持规定参考。"
+    },
+    {
+      "title": "反馈",
+      "body": "外部电阻把输出采样到ADJ；误差放大器调整串联功率管导通。"
+    },
+    {
+      "title": "功率路径",
+      "body": "VIN经调整管到OUT，再到负载；内部偏置另有小电流。电压差对应损耗。"
+    },
+    {
+      "title": "保护与边界",
+      "body": "电流限值、温度保护和最小负载是产品特性；保护不等于长期安全运行。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VDO",
+      "name": "压差",
+      "unit": "mV/V",
+      "meaning": "维持规定稳压所需输入输出压差",
+      "conditions": "额定负载及温度、定义",
+      "factors": "调整管导通能力",
+      "reading": "读取随负载、Tj的max",
+      "pitfall": "不能把典型值当极限"
+    },
+    {
+      "symbol": "IOUT / ILIM",
+      "name": "输出电流/限流",
+      "unit": "A",
+      "meaning": "负载额定与保护限流不同",
+      "conditions": "VIN/VOUT、热边界",
+      "factors": "调整管或开关及温度",
+      "reading": "查电流和热约束",
+      "pitfall": "保护点不是持续工作值"
+    },
+    {
+      "symbol": "Tj / θJA",
+      "name": "结温和热阻",
+      "unit": "°C / K/W",
+      "meaning": "调整级热量导致的芯片温升",
+      "conditions": "指定封装与热环境",
+      "factors": "PCB、铜、气流和耗散",
+      "reading": "查散热与Tj界限",
+      "pitfall": "典型热阻不可跨板代用"
+    },
+    {
+      "symbol": "VREF",
+      "name": "内部参考",
+      "unit": "V",
+      "meaning": "外部调节基准",
+      "conditions": "指定差压/IOUT/PD",
+      "factors": "内部修调、温度",
+      "reading": "读范围与ADJ电流",
+      "pitfall": "参考不是实际OUT"
+    },
+    {
+      "symbol": "Line/load regulation",
+      "name": "线性/负载调节",
+      "unit": "%/V / %",
+      "meaning": "供应或负载变化导致输出误差",
+      "conditions": "指定差压与电流",
+      "factors": "环路增益和输出阻抗",
+      "reading": "分别核两条件",
+      "pitfall": "不能代替瞬态曲线"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "参考与线性调整",
+      "reading": "p8规定参考电压及输入输出差压、电流、PD。",
+      "limit": "不能违反差压与耗散同时约束。",
+      "source": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+      "locator": "p8 Electrical Characteristics"
+    },
+    {
+      "title": "电流与温度约束",
+      "reading": "输出管耗散与热保护、最小负载均独立。",
+      "limit": "额定输出1.5A非任意压差可得。",
+      "source": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+      "locator": "Detailed Description / Typical Characteristics"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "传统串联稳压器",
+        "线性调整管",
+        "需要较大余量",
+        "效率受压差"
+      ],
+      [
+        "LDO",
+        "低压差串联结构",
+        "较小余量",
+        "稳定性、ESR/热"
+      ],
+      [
+        "Buck",
+        "开关储能",
+        "效率高",
+        "纹波与EMI"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "输出不稳",
+      "location": "调整/反馈",
+      "cause": "最低负载或输入余量不足"
+    },
+    {
+      "phenomenon": "热关断",
+      "location": "调整管",
+      "cause": "压差与负载导致耗散过大"
+    },
+    {
+      "phenomenon": "误差大",
+      "location": "ADJ反馈路径",
+      "cause": "反馈电阻或ADJ电流导致误差"
+    }
+  ],
+  "models": [
+    {
+      "part": "LM317DCYR",
+      "manufacturer": "Texas Instruments",
+      "package": "SOT-223(DCY)",
+      "revision": "SLVS044Z Rev.Z，2025-04",
+      "source": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "Vref",
+          "value": "1.20 / 1.25 / 1.30 V",
+          "kind": "最小/典型/最大",
+          "conditions": "VIN−VOUT=3–40V, IOUT=10–1500mA, PD≤20W；指定电气表",
+          "locator": "p8"
+        },
+        {
+          "symbol": "Line regulation",
+          "value": "0.02 typ / 0.07 max %/V",
+          "kind": "典型/最大",
+          "conditions": "差压3–40 V，全规定温区",
+          "locator": "p8"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "LM317DCYR原厂规格资料",
+      "url": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "SLVS044Z Rev.Z，2025-04",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

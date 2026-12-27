@@ -1,0 +1,220 @@
+{
+  "id": "EX44",
+  "question": "硅JFET栅结耗尽控制与绝缘栅器件有何不同？",
+  "lead": "硅JFET利用PN栅结反偏使耗尽区侵入导电沟道。N沟道耗尽器件零栅偏即可导通，负栅偏使通道收窄；正偏会使栅结产生电流。",
+  "confusion": "JFET的门极是PN结，增强MOSFET的门极由绝缘层隔离且通常零偏关断；耗尽MOSFET虽零偏导通，仍为绝缘栅。",
+  "applications": [
+    {
+      "title": "模拟开关",
+      "role": "低信号切换"
+    },
+    {
+      "title": "采样保持",
+      "role": "低电容开关"
+    },
+    {
+      "title": "放大器",
+      "role": "高输入阻抗级"
+    }
+  ],
+  "principle": [
+    {
+      "title": "正常导通",
+      "body": "N沟道有预先掺杂的导电区，VGS=0存在IDSS。"
+    },
+    {
+      "title": "反偏与截止",
+      "body": "门极负偏使P/N结耗尽扩展；达到指定测试电流阈值时定义VGS(off)。"
+    },
+    {
+      "title": "门极限制",
+      "body": "门极PN正偏可流过电流，不能按MOSFET通用栅极驱动方式。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX44-junction-gate.svg",
+      "kind": "structure",
+      "title": "JFET零偏及负偏耗尽剖面对照",
+      "caption": "实际掺杂尺寸及通道结构依型号，无数值刻度。",
+      "sourceRefs": [
+        "https://www.onsemi.com/download/data-sheet/pdf/mmbfj113-d.pdf#page=1"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "G门极、D漏极、S源极；原厂封装确定引脚，部分小信号JFET D/S设计可对称但不通用。",
+    "packages": "TO92、SOT23",
+    "note": "区分栅结PN导电与绝缘栅；核对G电压绝对上限。"
+  },
+  "parameters": [
+    {
+      "symbol": "IDSS",
+      "name": "零栅压漏电流",
+      "unit": "mA",
+      "meaning": "VGS=0且指定VDS下漏电流",
+      "conditions": "VDS、VGS、Tj、脉冲",
+      "factors": "沟道掺杂，温度",
+      "reading": "J113至少2mA，条件为15V/0V",
+      "pitfall": "不是零栅压时的漏电泄漏。"
+    },
+    {
+      "symbol": "VGS(off)",
+      "name": "栅源截止电压",
+      "unit": "V",
+      "meaning": "漏电流下降到指定小电流时的栅压",
+      "conditions": "VDS、截止测试电流",
+      "factors": "沟道厚度和工艺",
+      "reading": "J113在5V、ID1µA条件−0.5…−3V",
+      "pitfall": "不是MOSFET开通阈值。"
+    },
+    {
+      "symbol": "rDS(on)",
+      "name": "导通电阻",
+      "unit": "Ω",
+      "meaning": "小VDS零栅偏通道电阻",
+      "conditions": "VDS≤0.1V,VGS0",
+      "factors": "温度、偏置",
+      "reading": "p.2最大100Ω",
+      "pitfall": "不能用IDSS换算所有温度下电阻。"
+    },
+    {
+      "symbol": "IGSS",
+      "name": "栅反向漏电",
+      "unit": "nA",
+      "meaning": "反向偏置PN栅结漏电",
+      "conditions": "指定VGS、VDS",
+      "factors": "结温、工艺",
+      "reading": "高温和反偏影响",
+      "pitfall": "不是理想绝缘。"
+    },
+    {
+      "symbol": "Cdg/Csg",
+      "name": "栅结电容",
+      "unit": "pF",
+      "meaning": "栅与通道间耗尽电容",
+      "conditions": "频率、栅压",
+      "factors": "耗尽区及面积",
+      "reading": "p.2分别列on/off条件",
+      "pitfall": "不是恒定电容。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "转移特性",
+      "reading": "Fig3、4中ID随VGS负偏下降，不同VGS(off)与温度的曲线不同。",
+      "limit": "典型曲线，不等于每只器件截止。",
+      "source": "https://www.onsemi.com/download/data-sheet/pdf/mmbfj113-d.pdf#page=1",
+      "locator": "p.3 Fig3–4"
+    },
+    {
+      "title": "输出及导通电阻",
+      "reading": "Fig1不同VGS下的ID–VDS曲线；Fig7、8给偏压下导通电阻。",
+      "limit": "实际负载与温度需匹配。",
+      "source": "https://www.onsemi.com/download/data-sheet/pdf/mmbfj113-d.pdf#page=1",
+      "locator": "p.3 Fig1；p.4 Fig7–8"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "机制或结构",
+      "有利条件",
+      "使用限制"
+    ],
+    "rows": [
+      [
+        "硅N沟道JFET",
+        "反偏PN栅结耗尽",
+        "零偏导通、低噪声",
+        "栅正偏导电、关断电压离散"
+      ],
+      [
+        "增强MOSFET",
+        "绝缘栅控制沟道",
+        "零偏关断、稳态门极小电流",
+        "实际驱动、栅氧限制"
+      ],
+      [
+        "耗尽MOSFET",
+        "绝缘栅、预制沟道",
+        "零偏导通",
+        " gate oxide与VGS限制"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "不能完全截止",
+      "location": "栅结及沟道",
+      "cause": "负栅压未覆盖最不利VGS(off)"
+    },
+    {
+      "phenomenon": "栅漏电升高",
+      "location": "PN栅结",
+      "cause": "过正向栅流或过反偏击穿"
+    }
+  ],
+  "models": [
+    {
+      "part": "MMBFJ113",
+      "manufacturer": "onsemi",
+      "package": "SOT23",
+      "revision": "MMBFJ113/D Rev.5，2023-03",
+      "source": "https://www.onsemi.com/download/data-sheet/pdf/mmbfj113-d.pdf#page=1",
+      "locator": "p.1–2",
+      "specs": [
+        {
+          "symbol": "VGS(off)",
+          "value": "−0.5…−3.0 V",
+          "kind": "原厂边界",
+          "conditions": "VDS=5V，ID=1µA，Tj25°C",
+          "locator": "p.2 electrical characteristics"
+        },
+        {
+          "symbol": "IDSS",
+          "value": "2 mA",
+          "kind": "最小",
+          "conditions": "VDS15V，VGS0，脉冲≤300µs，δ≤2%",
+          "locator": "p.2 electrical characteristics"
+        },
+        {
+          "symbol": "rDS(on)",
+          "value": "100 Ω",
+          "kind": "最大",
+          "conditions": "VDS≤0.1V，VGS0",
+          "locator": "p.2 electrical characteristics"
+        },
+        {
+          "symbol": "V(BR)GSS",
+          "value": "−35 V",
+          "kind": "击穿最小幅值",
+          "conditions": "IG−1µA，VDS0",
+          "locator": "p.2 electrical characteristics"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "J111/J112/J113 N-channel switch series",
+      "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbfj113-d.pdf#page=1",
+      "manufacturer": "onsemi",
+      "revision": "MMBFJ113/D Rev.5，2023-03",
+      "locator": "p.1–4",
+      "scope": "额定、耗尽特性及实际测试参数"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料边界",
+      "reason": "原厂未披露具体 J113 单元几何；不依据外形认定通道方向。"
+    }
+  ],
+  "preserved": "新增独立资料与原创教学图；不覆盖原数据、3D/图片、实验室、计算或目录ID。"
+}

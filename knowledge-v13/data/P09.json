@@ -1,0 +1,302 @@
+{
+  "question": "GaN 半桥功率级内部带驱动，就能不加高速母线去耦和隔离吗？",
+  "lead": "上下增强型 GaN 开关与高/低侧驱动共封装能缩短门极回路，但 VIN-PGND 之间外部去耦仍决定主换流环；门驱集成不等于原边与副边隔离。",
+  "confusion": "关栅反向通路是 GaN 沟道，不画硅 MOS 式体二极管；忽略 Qoss 和死区反向压降会低估损耗。",
+  "applications": [
+    {
+      "title": "高频 Buck/Boost",
+      "role": "上下开关的反向与死区相关"
+    },
+    {
+      "title": "高密度低压 DC/DC",
+      "role": "集成驱动缩短栅极环"
+    },
+    {
+      "title": "同步功率级",
+      "role": "VIN、SW、PGND 低寄生布局"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/P09-structure.svg",
+      "kind": "structure",
+      "title": "GaN 半桥：共封装驱动与外部功率换流环",
+      "caption": "原理电路基于 LMG5200；无独立反并硅二极管。外置母线 C 与逻辑输入画作功能节点，不能视为真实封装尺寸/脚序。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/lmg5200.pdf",
+        "https://www.ti.com/lit/an/snoaa36/snoaa36.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "VIN、PGND、SW、HI/LI、VCC、高侧自举接口和信号地等；严格使用该型号原厂引脚表。",
+    "packages": "LMG5200MOFR：QFM-9，6×8 mm。",
+    "note": "原厂为两颗增强型 GaN 和硅驱动芯片共封装；不能由外形推断单片 GaN 驱动或隔离能力。"
+  },
+  "id": "P09",
+  "principle": [
+    {
+      "title": "正向受控导通",
+      "body": "HI或LI为有效信号，驱动器建立各GaN沟道，对应VIN→SW或SW→PGND传统电流。上下输入独立，不允许两臂直通。"
+    },
+    {
+      "title": "反向同步导通",
+      "body": "若电流反向且对应H/L开关开启，反向沟道可载流；没有Si本征体二极管作为该原生GaN的通路。"
+    },
+    {
+      "title": "死区反向",
+      "body": "两臂关闭时，负载迫使S高于D，栅与漏参考关系可使增强型GaN反向沟道开启，端压与I、门状态有关，可高于同步导通压降。"
+    },
+    {
+      "title": "换流与去耦",
+      "body": "对侧开通改变SW电压，给Coss充/放电；本型号GaN功率管QRR表为0，但Qoss非零且驱动自举二极管QRR另列，不能把整个模块视作零反向电荷。"
+    },
+    {
+      "title": "驱动供电与限制",
+      "body": "高侧驱动通过HB-HS浮动电源随SW变动，低侧参考PGND。欠压锁定/钳位有助正常门压，并非自动提供所有过流/死区保护。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VIN/VDS",
+      "name": "母线/漏源额定",
+      "unit": "V",
+      "meaning": "半桥每个FET的最大连续阻断及脉冲条件。",
+      "conditions": "LMG5200 80 V连续与规定100 V脉冲分开读取。",
+      "factors": "SW振铃、驱动时序、电源。",
+      "reading": "LMG5200 80 V连续与规定100 V脉冲分开读取。",
+      "pitfall": "100 V不是可用连续工作电压。"
+    },
+    {
+      "symbol": "IOUT",
+      "name": "输出端电流",
+      "unit": "A",
+      "meaning": "功率级SW允许承受的电流。",
+      "conditions": "10A绝对额定与该型号测得SOA同时看。",
+      "factors": "开关频率、PCB、环境温度与风冷。",
+      "reading": "10A绝对额定与该型号测得SOA同时看。",
+      "pitfall": "不意味着任意PCB和开关频率下均可输出10A。"
+    },
+    {
+      "symbol": "RDS(on) / RDS,dyn",
+      "name": "静态/动态通态电阻",
+      "unit": "mΩ",
+      "meaning": "导通沟道电阻随温度、阻断历史与陷阱状态变化。",
+      "conditions": "静态typ/max与动态测试单独评价；该型号未给完整动态曲线。",
+      "factors": "VDS预应力、时间、门压、Tj。",
+      "reading": "静态typ/max与动态测试单独评价；该型号未给完整动态曲线。",
+      "pitfall": "不能把静态导阻直接视作高频工况保证。"
+    },
+    {
+      "symbol": "VSD",
+      "name": "第三象限压降",
+      "unit": "V",
+      "meaning": "关闭/反向条件下通过GaN沟道的端压。",
+      "conditions": "看各输入状态与规定测试电流。",
+      "factors": "源漏相对门极参考、反向电流、温度。",
+      "reading": "看各输入状态与规定测试电流。",
+      "pitfall": "不能按硅体二极管固定0.7V模型。"
+    },
+    {
+      "symbol": "Qoss / Qg / QRR",
+      "name": "输出电荷、栅电荷、恢复电荷",
+      "unit": "nC",
+      "meaning": "切换SW所需电荷与驱动耗电来源；GaN功率管和内部自举二极管的恢复电荷不同。",
+      "conditions": "按测量VDS/ID及组件归属读取。",
+      "factors": "母线偏置、驱动电压和温度。",
+      "reading": "按测量VDS/ID及组件归属读取。",
+      "pitfall": "功率管QRR=0不代表整个半桥反向电流为零。"
+    },
+    {
+      "symbol": "tpd / mismatch",
+      "name": "传播延迟与匹配差",
+      "unit": "ns",
+      "meaning": "逻辑输入到FET响应的延迟和上下通道相对误差。",
+      "conditions": "分别核对两路上升/下降边沿。",
+      "factors": "门驱电源、温度、负载。",
+      "reading": "分别核对两路上升/下降边沿。",
+      "pitfall": "低mismatch不能替代有效死区和同步逻辑。"
+    },
+    {
+      "symbol": "VCC / HB-HS / Rθ",
+      "name": "驱动及浮地供电/热阻",
+      "unit": "V / K/W",
+      "meaning": "供电保证内部驱动正确；热指标依板级散热条件。",
+      "conditions": "检查推荐、绝对额定及SOA图。",
+      "factors": "自举补电、PCB铜层、Tj。",
+      "reading": "检查推荐、绝对额定及SOA图。",
+      "pitfall": "VCC=5V不等于功率母线5V；热阻不独立于PCB。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "反向沟道",
+      "reading": "源漏电压增加至适当阈值后反向电流快速增加，关断反向压降明显不同于正向充分开通的导阻压降。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf",
+      "locator": "p.7 Fig.3"
+    },
+    {
+      "title": "导阻-结温",
+      "reading": "横轴结温，纵轴典型通态电阻；结温升高导阻增加。曲线不等于动态RDS(on)保证。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf",
+      "locator": "p.7 Fig.4"
+    },
+    {
+      "title": "板级SOA与驱动电流",
+      "reading": "SOA纵轴环境温度横轴输出电流，受风量及1MHz指定Buck工况影响；空载VDD电流随频率上升。",
+      "limit": "原厂特性曲线或定性资料；仅适用原文温度、电压与偏置条件，不作为跨型号保证值。",
+      "source": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf",
+      "locator": "p.7 Fig.1–2"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "架构",
+      "受控开关/驱动",
+      "反向路径",
+      "区别"
+    ],
+    "rows": [
+      [
+        "集成驱动GaN半桥",
+        "2 GaN+驱动共封装",
+        "原生GaN反向沟道",
+        "直接逻辑输入、低寄生"
+      ],
+      [
+        "分立GaN半桥",
+        "2 GaN+外置驱动",
+        "同样取决于GaN结构",
+        "可独立门控与布局"
+      ],
+      [
+        "级联GaN",
+        "耗尽GaN+低压Si MOSFET",
+        "复合器件反向路径",
+        "不可按原生GaN无体二极管处理"
+      ],
+      [
+        "Si/SiC MOS半桥",
+        "纵向MOS+驱动",
+        "体二极管与同步沟道",
+        "门压、恢复和热路不同"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "SW过压、器件击穿",
+      "location": "高侧/低侧GaN 漏源及互连",
+      "cause": "快速边沿与外部母线寄生引起过冲超过指定极限"
+    },
+    {
+      "phenomenon": "驱动异常、漏极导通不充分",
+      "location": "高侧驱动/门控参考",
+      "cause": "HB-HS自举欠压或VCC电源噪声/逻辑时序冲突"
+    },
+    {
+      "phenomenon": "连续反向阶段异常发热",
+      "location": "GaN沟道、焊盘和PCB热路",
+      "cause": "关闭状态第三象限压降与死区太长，或局部PCB散热差"
+    }
+  ],
+  "models": [
+    {
+      "part": "LMG5200MOFR",
+      "manufacturer": "Texas Instruments",
+      "package": "QFM-9 (6×8mm)",
+      "revision": "SNOSCY4E Rev.E, 2018-10",
+      "source": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf",
+      "locator": "p.1,3–7",
+      "specs": [
+        {
+          "symbol": "VIN-PGND",
+          "value": "80 V",
+          "kind": "绝对最大连续额定",
+          "conditions": "规格p.4；100V pulse条件单独",
+          "locator": "p.1,3–7"
+        },
+        {
+          "symbol": "IOUT",
+          "value": "10 A",
+          "kind": "绝对最大额定",
+          "conditions": "SW端；实际热约束见SOA",
+          "locator": "p.1,3–7"
+        },
+        {
+          "symbol": "RDS(on)HS/LS",
+          "value": "15 / 20 mΩ",
+          "kind": "典型/最大",
+          "conditions": "10A,TJ=25℃,5V门驱,相应HI/LI置位",
+          "locator": "p.1,3–7"
+        },
+        {
+          "symbol": "VSD",
+          "value": "2 V",
+          "kind": "典型",
+          "conditions": "ISD=0.5A,VIN悬空,VCC=5V,HI=LI=0",
+          "locator": "p.1,3–7"
+        },
+        {
+          "symbol": "Qoss",
+          "value": "21 nC",
+          "kind": "典型",
+          "conditions": "VDS=40V,ID=10A",
+          "locator": "p.1,3–7"
+        },
+        {
+          "symbol": "QRR",
+          "value": "0 nC",
+          "kind": "典型值",
+          "conditions": "GaN功率管S-D恢复，不含自举二极管",
+          "locator": "p.1,3–7"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "LMG5200 80-V 10-A GaN half-bridge power stage datasheet",
+      "url": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "SNOSCY4E Rev.E, 2018-10",
+      "locator": "p.1,3–7, §7",
+      "scope": "真实内部电路、引脚、反向通路、静态及动态规格与SOA"
+    },
+    {
+      "title": "GaN third-quadrant conduction",
+      "url": "https://www.ti.com/lit/an/snoaa36/snoaa36.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "SNOAA36, 2019-02",
+      "locator": "§2–3 p.2–3",
+      "scope": "原生GaN反向沟道与死区；不替代本型号数据。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "原资料边界",
+      "reason": "无本产品真实裸片剖面或内部物理互连尺寸、芯片数以外的门工艺细节。"
+    },
+    {
+      "kind": "原资料边界",
+      "reason": "动态RDS(on)在不同阻断应力和频率下的完整实测曲线未披露；实际热边界取决于用户PCB。"
+    }
+  ],
+  "preserved": "保留原 ID、关联、原始资料、数据及功能；仅补充 V1.3 图解与阅读入口。",
+  "related": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "P06",
+    "P07",
+    "A03"
+  ]
+}

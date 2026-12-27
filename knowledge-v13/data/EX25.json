@@ -1,0 +1,242 @@
+{
+  "id": "EX25",
+  "question": "PIN光电二极管的本征区如何影响速度和结电容？",
+  "lead": "P-I-N中间为低掺杂吸收/耗尽区，入射光激发电子空穴对，反偏电场分离载流子形成光电流。较宽耗尽区通常减小结电容，但载流子迁移距离也参与速度取舍。",
+  "confusion": "普通PN光电二极管耗尽吸收结构不同；APD增加内部倍增，PIN普通工作区不利用雪崩增益。",
+  "applications": [
+    {
+      "title": "光电检测",
+      "role": "接收可见/红外光"
+    },
+    {
+      "title": "光通信接收",
+      "role": "以跨阻前端读快速光电流"
+    },
+    {
+      "title": "光学位置/转速",
+      "role": "感知光束变化"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX25-structure.svg",
+      "kind": "structure",
+      "title": "PIN光电二极管的本征区如何影响速度和结电容？",
+      "caption": "p、低掺杂i区、n及电场收集方向；绿色电子向n，橙色空穴向p。电路图中的反偏为K正A负。",
+      "sourceRefs": [
+        "https://www.vishay.com/doc/?81521"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX25-characteristic.svg",
+      "kind": "characteristic",
+      "title": "PIN结电容与反偏的关系",
+      "caption": "更高反向电压通常扩大耗尽区而降低结电容；PIN在完全耗尽后可能趋近平坦。响应速度还受载流子渡越与外部电路。",
+      "sourceRefs": [
+        "https://www.vishay.com/doc/?81521"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "A、K两端，透明窗口或背照型/不同封装，极性必须按型号图。",
+    "packages": "透明塑封通孔 PIN",
+    "note": "反偏光电导模式电场增强；零偏光伏模式为另一状态。"
+  },
+  "principle": [
+    {
+      "title": "吸收",
+      "body": "光从窗口进入耗尽/低掺杂i区产生电子和空穴。"
+    },
+    {
+      "title": "分离",
+      "body": "反向电场使电子向n端、空穴向p端漂移，形成反向光电流。"
+    },
+    {
+      "title": "电容与速度",
+      "body": "i层加宽降低电容的同时影响吸收、渡越时间；反偏有助于完全耗尽。"
+    },
+    {
+      "title": "接收结构",
+      "body": "跨阻/负载将光电流转换为电压，实际带宽还受结电容和外电路影响。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Responsivity",
+      "name": "响应度",
+      "unit": "A/W",
+      "meaning": "光功率转光电流",
+      "conditions": "波长、偏置、温度",
+      "factors": "吸收和收集效率",
+      "reading": "查光谱曲线",
+      "pitfall": "不等于光电流固定值"
+    },
+    {
+      "symbol": "ID",
+      "name": "暗电流",
+      "unit": "nA",
+      "meaning": "无光反向漏电",
+      "conditions": "VR、温度",
+      "factors": "缺陷和结面",
+      "reading": "读max及温度",
+      "pitfall": "非输入偏置电流"
+    },
+    {
+      "symbol": "CD",
+      "name": "结电容",
+      "unit": "pF",
+      "meaning": "耗尽层的端口电容",
+      "conditions": "反偏、频率",
+      "factors": "i区面积/厚度",
+      "reading": "查C-V",
+      "pitfall": "面积大速度未必高"
+    },
+    {
+      "symbol": "tr / BW",
+      "name": "响应时间/带宽",
+      "unit": "ns/Hz",
+      "meaning": "光信号到电流的速度",
+      "conditions": "偏置、RL和λ",
+      "factors": "渡越时间、RC",
+      "reading": "同负载阅读",
+      "pitfall": "器件边沿非系统带宽"
+    },
+    {
+      "symbol": "VBR",
+      "name": "反向击穿",
+      "unit": "V",
+      "meaning": "规定反向电流时电压",
+      "conditions": "无光与T",
+      "factors": "结场和缺陷",
+      "reading": "查工作VR与极限",
+      "pitfall": "PIN通常不在雪崩区"
+    },
+    {
+      "symbol": "NEP",
+      "name": "噪声等效功率",
+      "unit": "W/√Hz",
+      "meaning": "光信号等于噪声的功率谱指标",
+      "conditions": "偏置/波长/带宽",
+      "factors": "暗电流与电路噪声",
+      "reading": "看测量条件",
+      "pitfall": "不等同暗电流"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "电容与偏置",
+      "reading": "p2表给出VR=3V时电容，曲线可看反偏加大电容下降趋势。",
+      "limit": "跨阻带宽还取决于实际负载。",
+      "source": "https://www.vishay.com/doc/?81521",
+      "locator": "p2 Basic Characteristics / C-V curve"
+    },
+    {
+      "title": "光响应",
+      "reading": "p2反向光电流与照度、波长对应；tr为特定RL与VR。",
+      "limit": "不可跨波长/负载直套。",
+      "source": "https://www.vishay.com/doc/?81521",
+      "locator": "p2 Basic Characteristics"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "PIN",
+        "宽i吸收区",
+        "无内部雪崩倍增",
+        "低电容/渡越速度"
+      ],
+      [
+        "普通PN光电管",
+        "较窄耗尽层",
+        "光生电流",
+        "电容/速度依结构"
+      ],
+      [
+        "APD",
+        "高场倍增区",
+        "内部增益",
+        "噪声、偏压温度"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "暗电流高",
+      "location": "结边缘/效率",
+      "cause": "温度或过压损伤"
+    },
+    {
+      "phenomenon": "响应慢",
+      "location": "结电容/前端",
+      "cause": "反偏或负载RC/渡越限制"
+    },
+    {
+      "phenomenon": "信号弱",
+      "location": "光学窗口",
+      "cause": "波长不匹配或污染"
+    }
+  ],
+  "models": [
+    {
+      "part": "BPW34",
+      "manufacturer": "Vishay",
+      "package": "透明塑封通孔 PIN",
+      "revision": "Rev.2.1，2011-08-23，Document 81521",
+      "source": "https://www.vishay.com/doc/?81521",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "VBR",
+          "value": "60 V",
+          "kind": "最小击穿",
+          "conditions": "IR=100µA，无光",
+          "locator": "p2"
+        },
+        {
+          "symbol": "CD",
+          "value": "25 typ / 40 max pF",
+          "kind": "典型/最大",
+          "conditions": "VR=3V、1MHz、无光",
+          "locator": "p2"
+        },
+        {
+          "symbol": "tr",
+          "value": "100 ns",
+          "kind": "典型",
+          "conditions": "VR=10V、RL=1kΩ、λ=820nm",
+          "locator": "p2"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "BPW34原厂规格资料",
+      "url": "https://www.vishay.com/doc/?81521",
+      "manufacturer": "Vishay",
+      "revision": "Rev.2.1，2011-08-23，Document 81521",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

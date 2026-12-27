@@ -1,0 +1,206 @@
+{
+  "id": "EX20",
+  "question": "CMOS门为何要两组互补网络，NAND门如何实现真值？",
+  "lead": "静态CMOS组合逻辑由PMOS上拉网络和NMOS下拉网络组成。二输入NAND的PMOS并联、NMOS串联，只有A、B均为高时下拉贯通而上拉截止，输出低。",
+  "confusion": "这里的NAND逻辑门与NAND Flash存储阵列不是同一器件；CMOS静态功耗低不意味着切换时无动态功耗。",
+  "applications": [
+    {
+      "title": "控制逻辑",
+      "role": "多条件组合与故障联锁基础"
+    },
+    {
+      "title": "时序电路",
+      "role": "由门电路组成锁存器/触发逻辑"
+    },
+    {
+      "title": "数字接口",
+      "role": "信号反相、组合、门控"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX20-main.svg",
+      "kind": "structure",
+      "title": "CMOS二输入NAND：上拉并联、下拉串联",
+      "caption": "矩形代替p/nMOS开关符号，表示输入控制的互补导通；右表是真值，不含厂商具体晶体管尺寸。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "每门A/B输入、Y输出，公共VCC/GND。",
+    "packages": "SOIC、TSSOP、PDIP等；单门型另有小型封装",
+    "note": "HC、HCT、LVC等电平阈值、驱动、电压容限不同。"
+  },
+  "principle": [
+    {
+      "title": "上拉网络",
+      "body": "PMOS在输入低时导通，两PMOS并联，任一输入低即连通VDD到输出。"
+    },
+    {
+      "title": "下拉网络",
+      "body": "NMOS在输入高时导通，两NMOS串联，只有A=B=1才连接输出到地。"
+    },
+    {
+      "title": "动态过程",
+      "body": "输出电容经上拉/下拉网络充放电；中间电平时可能同时部分导通，引入短路电流。未用输入必须定义状态。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VCC",
+      "name": "供电范围",
+      "unit": "V",
+      "meaning": "逻辑门规定工作电压",
+      "conditions": "家族级推荐条件",
+      "factors": "工艺/逻辑阈值",
+      "reading": "查输入允许电压另行",
+      "pitfall": "绝对最大值当工作值"
+    },
+    {
+      "symbol": "VIH/VIL",
+      "name": "保证逻辑阈值",
+      "unit": "V",
+      "meaning": "指定高低识别范围",
+      "conditions": "VCC/温度",
+      "factors": "逻辑家族",
+      "reading": "HCT和HC区别",
+      "pitfall": "同封装即门限相同"
+    },
+    {
+      "symbol": "tpd",
+      "name": "传播延迟",
+      "unit": "ns",
+      "meaning": "输入到输出状态变化时间",
+      "conditions": "CL/VCC/边沿",
+      "factors": "p/n网络和电容",
+      "reading": "按最差角落预算",
+      "pitfall": "理想真值无传播时间影响"
+    },
+    {
+      "symbol": "ICC/CPD",
+      "name": "静态及动态负担",
+      "unit": "µA/pF",
+      "meaning": "静态漏电与切换等效耗电容",
+      "conditions": "输入状态与频率",
+      "factors": "短路电流、内部节点",
+      "reading": "查动态测试定义",
+      "pitfall": "CMOS没有开关电流"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "真值表",
+      "reading": "除A=B=1输出低外其余为高；输出动态取决于上/下拉与负载电容。",
+      "limit": "只有逻辑关系，无原厂速度或转移测试数值。",
+      "source": "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf",
+      "locator": "Function Table / Switching"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "门",
+      "CMOS下拉",
+      "输出关系"
+    ],
+    "rows": [
+      [
+        "INV",
+        "单NMOS",
+        "¬A"
+      ],
+      [
+        "NAND",
+        "串联NMOS",
+        "¬(A·B)"
+      ],
+      [
+        "NOR",
+        "并联NMOS",
+        "¬(A+B)"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "输出状态不稳定",
+      "location": "输入",
+      "cause": "未使用输入悬空"
+    },
+    {
+      "phenomenon": "逻辑芯片耗电异常",
+      "location": "输入边沿/供电",
+      "cause": "输入长时间停在门限附近或输出冲突"
+    },
+    {
+      "phenomenon": "电平逻辑间歇失效",
+      "location": "阈值",
+      "cause": "跨家族电压不兼容"
+    }
+  ],
+  "models": [
+    {
+      "part": "SN74HC00DR",
+      "manufacturer": "Texas Instruments",
+      "package": "SOIC-14",
+      "revision": "SCLS181H (2021-08)",
+      "source": "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf",
+      "locator": "Features / Function Table",
+      "specs": [
+        {
+          "symbol": "VCC",
+          "value": "2–6 V",
+          "kind": "规定工作范围",
+          "conditions": "HC00",
+          "locator": "Features"
+        },
+        {
+          "symbol": "NAND",
+          "value": "4组二输入",
+          "kind": "原厂功能",
+          "conditions": "每门独立",
+          "locator": "Features"
+        },
+        {
+          "symbol": "Y",
+          "value": "¬(A·B)",
+          "kind": "真值关系",
+          "conditions": "正逻辑",
+          "locator": "Function Table"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "SNx4HC00 Quad NAND",
+      "url": "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "SCLS181H",
+      "locator": "功能表/推荐工作条件",
+      "scope": "NAND逻辑和电气范围"
+    },
+    {
+      "title": "SN74HC00DR订货页",
+      "url": "https://www.ti.com/product/zh-tw/SN74HC00/part-details/SN74HC00DR",
+      "manufacturer": "Texas Instruments",
+      "revision": "在线",
+      "locator": "Package",
+      "scope": "SOIC14"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实际晶体管实现及曲线",
+      "reason": "通用静态CMOS教学网络，不声称复刻该器件晶体管版图"
+    }
+  ],
+  "preserved": "沿用原 data/EX20.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

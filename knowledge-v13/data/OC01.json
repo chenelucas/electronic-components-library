@@ -1,0 +1,225 @@
+{
+  "id": "OC01",
+  "question": "晶体管输出光耦的CTR与开关速度为何相互制约？",
+  "lead": "输入LED发光，输出光晶体管内部受光产生光生基极电流，晶体管放大成集电极电流；CTR由光耦合和电流增益共同决定，高驱动或深饱和可能储存电荷、延迟关断。",
+  "confusion": "达林顿光耦输出有两级晶体管放大，光逻辑耦合另有整形；普通光晶体管输出不是推挽。",
+  "applications": [
+    {
+      "title": "开关电源隔离反馈",
+      "role": "受光集电极电流改变控制信号"
+    },
+    {
+      "title": "隔离状态输入",
+      "role": "开集输出配合上拉"
+    },
+    {
+      "title": "控制板隔离",
+      "role": "跨电位传递低速状态"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/OC01-structure.svg",
+      "kind": "structure",
+      "title": "晶体管输出光耦的CTR与开关速度为何相互制约？",
+      "caption": "发光端→光→受光BJT，集电极负载由独立输出电源供能。无电气跨越。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/83430/vo617a.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/OC01-characteristic.svg",
+      "kind": "characteristic",
+      "title": "光BJT光耦的饱和存储和关断",
+      "caption": "LED脉冲消失后，深饱和光晶体管输出可能保持导通一段时间再恢复。图只表达饱和存储机理，不给具体延时。",
+      "sourceRefs": [
+        "https://www.vishay.com/docs/83430/vo617a.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "输入A/K，输出C/E；DIP4型号按原厂极性和编号。",
+    "packages": "DIP-4",
+    "note": "输入与输出回路各自供电/参考，输出需适当偏置；光耦没有逻辑侧固定高电平。"
+  },
+  "principle": [
+    {
+      "title": "LED",
+      "body": "正向IF决定发光强度，温度与老化改变耦合。"
+    },
+    {
+      "title": "光检测",
+      "body": "光生载流子在接收晶体管结形成基极驱动，外部C-E电流从本地电源得到。"
+    },
+    {
+      "title": "电流放大",
+      "body": "在指定VCE下CTR表示IC/IF的比例；若输出负载迫使进入饱和不再线性。"
+    },
+    {
+      "title": "动态",
+      "body": "晶体管结电容、光生载流子和饱和存储影响响应，上拉电阻与负载也影响边沿。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "CTR",
+      "name": "电流传输比",
+      "unit": "%",
+      "meaning": "输出集电极电流相对LED电流",
+      "conditions": "IF、VCE、温度和选号",
+      "factors": "LED、光耦合、β",
+      "reading": "按最小分档及老化温度条件",
+      "pitfall": "CTR非固定且非电压增益"
+    },
+    {
+      "symbol": "VF / IF",
+      "name": "LED压降/输入电流",
+      "unit": "V/mA",
+      "meaning": "发射端偏置",
+      "conditions": "温度/电流",
+      "factors": "LED材料",
+      "reading": "查I-V、降额",
+      "pitfall": "不等于输出电流"
+    },
+    {
+      "symbol": "VCE(sat)",
+      "name": "饱和压降",
+      "unit": "V",
+      "meaning": "输出晶体管导通饱和时端压",
+      "conditions": "IF/IC、温度",
+      "factors": "输出结",
+      "reading": "读强制电流条件",
+      "pitfall": "不能用CTR线性推断"
+    },
+    {
+      "symbol": "tr / tf / td",
+      "name": "响应及边沿",
+      "unit": "µs",
+      "meaning": "光开关输出改变时间",
+      "conditions": "负载/电流/VCE",
+      "factors": "结电容、存储",
+      "reading": "读饱和与非饱和条件",
+      "pitfall": "不等于逻辑光耦数据率"
+    },
+    {
+      "symbol": "VISO",
+      "name": "隔离耐压",
+      "unit": "V RMS",
+      "meaning": "输入输出间规定时长绝缘试验",
+      "conditions": "绝缘认证和测试",
+      "factors": "屏障封装",
+      "reading": "持续工作另读",
+      "pitfall": "非长期工作电压"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "CTR分档",
+      "reading": "p4表在IF=5mA、VCE=5V给出不同分档。",
+      "limit": "温度、老化与饱和状态变化需另查。",
+      "source": "https://www.vishay.com/docs/83430/vo617a.pdf",
+      "locator": "p4 Current Transfer Ratio"
+    },
+    {
+      "title": "响应与负载",
+      "reading": "切换图按上拉与输出工作点读取边沿，饱和时储存电荷影响关断。",
+      "limit": "CTR高低不是唯一速度决定因素。",
+      "source": "https://www.vishay.com/docs/83430/vo617a.pdf",
+      "locator": "Switching Characteristics/Typical curves"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "单晶体管光耦",
+        "LED+光BJT",
+        "CTR型输出",
+        "速度与饱和存储"
+      ],
+      [
+        "达林顿光耦",
+        "LED+两级BJT",
+        "高灵敏",
+        "关断更慢/压降"
+      ],
+      [
+        "高速逻辑光耦",
+        "LED+检测整形",
+        "数字输出",
+        "门槛/延时与供电"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "输出电流不足",
+      "location": "LED/光接收",
+      "cause": "CTR分布和老化超过余量"
+    },
+    {
+      "phenomenon": "关断慢",
+      "location": "光BJT",
+      "cause": "深饱和存储及负载"
+    },
+    {
+      "phenomenon": "漏电误判",
+      "location": "输出级",
+      "cause": "关断漏电与上拉阻值"
+    }
+  ],
+  "models": [
+    {
+      "part": "VO617A-3",
+      "manufacturer": "Vishay",
+      "package": "DIP-4",
+      "revision": "Document 83430 Rev.2.8，2025-01-22",
+      "source": "https://www.vishay.com/docs/83430/vo617a.pdf",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "CTR",
+          "value": "100–200%",
+          "kind": "分档最小/最大",
+          "conditions": "IF=5mA、VCE=5V、TA=25°C",
+          "locator": "p4 VO617A-3"
+        },
+        {
+          "symbol": "VISO",
+          "value": "5300 V RMS",
+          "kind": "隔离额定",
+          "conditions": "原厂器件系列说明，规定耐压试验",
+          "locator": "p1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "VO617A-3原厂规格资料",
+      "url": "https://www.vishay.com/docs/83430/vo617a.pdf",
+      "manufacturer": "Vishay",
+      "revision": "Document 83430 Rev.2.8，2025-01-22",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

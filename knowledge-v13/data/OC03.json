@@ -1,0 +1,253 @@
+{
+  "id": "OC03",
+  "question": "高速光耦为何不只用光晶体管放大？",
+  "lead": "输入LED发光后，输出侧高速光检测器将光转换为信号，经过接收放大、整形/门控形成明确的逻辑输出。6N137等采用本地VCC及开集输出，不用离散CTR来定义最终逻辑状态。",
+  "confusion": "普通光晶体管光耦以模拟IC/IF传输；高速逻辑光耦主要以输入阈值、传播延时、脉宽失真评价。",
+  "applications": [
+    {
+      "title": "隔离高速数字接口",
+      "role": "跨电位传递逻辑"
+    },
+    {
+      "title": "功率控制PWM",
+      "role": "隔离边沿信号"
+    },
+    {
+      "title": "工业I/O缓冲",
+      "role": "高噪声环境中逻辑隔离"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/OC03-structure.svg",
+      "kind": "structure",
+      "title": "高速光耦为何不只用光晶体管放大？",
+      "caption": "光电检测、放大整形和输出逻辑分别绘出，输出本地供电加上拉。",
+      "sourceRefs": [
+        "https://docs.broadcom.com/doc/6N137-HCNW137-2601-2611-HCPL-0600-0601-0611-0630-0631-0661-2601-2611-2630-2631-4661-High-CMR-High-Speed-TTL-Compatible-Optocouplers-DS"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/OC03-characteristic.svg",
+      "kind": "characteristic",
+      "title": "逻辑光耦的反相真值和开集输出",
+      "caption": "6N137型反相光耦的LED亮灭、使能与VO状态关系。输出VCC有效、VO外部上拉为前提。",
+      "sourceRefs": [
+        "https://docs.broadcom.com/doc/6N137-HCNW137-2601-2611-HCPL-0600-0601-0611-0630-0631-0661-2601-2611-2630-2631-4661-High-CMR-High-Speed-TTL-Compatible-Optocouplers-DS"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "A/K、VCC/GND、VO、EN（型号相关）；6N137为单通道反相逻辑开集输出。",
+    "packages": "DIP-8",
+    "note": "输出需上拉，输入使能及故障态按真值表。"
+  },
+  "principle": [
+    {
+      "title": "光传递",
+      "body": "LED电流输入转换为光，接收器由输出侧VCC供电。"
+    },
+    {
+      "title": "高速接收",
+      "body": "光电检测和放大器转换微弱光电流，比较/整形产生逻辑电平；省去普通BJT深饱和延迟机制。"
+    },
+    {
+      "title": "使能与极性",
+      "body": "6N137接收输出反相（使能有效时LED导通使输出低），使能无效时按真值表。"
+    },
+    {
+      "title": "输出与速度",
+      "body": "开集只能拉低；高电平和上升时间受上拉电阻及CL影响，tPLH与tPHL应分别核定。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "IF(ON)",
+      "name": "输入导通阈值",
+      "unit": "mA",
+      "meaning": "使接收器保证逻辑正确的LED电流",
+      "conditions": "温度、VCC、负载",
+      "factors": "LED/检测灵敏度",
+      "reading": "查min/threshold",
+      "pitfall": "非CTR"
+    },
+    {
+      "symbol": "tPLH / tPHL",
+      "name": "传播延时",
+      "unit": "ns",
+      "meaning": "信号与输出边沿相对延迟",
+      "conditions": "IF、RL、CL、VCC",
+      "factors": "接收和输出结构",
+      "reading": "分别看条件、差值",
+      "pitfall": "数据率不等于延时"
+    },
+    {
+      "symbol": "Data rate",
+      "name": "逻辑传输速率",
+      "unit": "MBd",
+      "meaning": "单符号时间内输出可正确识别的速率",
+      "conditions": "输入脉宽、负载",
+      "factors": "接收链及输出",
+      "reading": "看最小脉宽和PWD",
+      "pitfall": "Mbps/MBd按编码"
+    },
+    {
+      "symbol": "VOL / IOL",
+      "name": "低电平/灌电流",
+      "unit": "V/mA",
+      "meaning": "本地开集输出拉低能力",
+      "conditions": "VCC/上拉/温度",
+      "factors": "输出晶体管",
+      "reading": "查低电流条件",
+      "pitfall": "开集不能上拉"
+    },
+    {
+      "symbol": "CMR / VISO",
+      "name": "抗共模与隔离",
+      "unit": "kV/µs/V",
+      "meaning": "共模干扰下逻辑可靠及绝缘指标",
+      "conditions": "共模幅/状态/时间",
+      "factors": "屏障寄生和接收",
+      "reading": "分别读CMR与耐压",
+      "pitfall": "非同一额定"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "传播时间",
+      "reading": "p18按VCC=5V、IF=7.5mA、RL350Ω、CL15pF给出tPLH和tPHL，方向不同。",
+      "limit": "其他系列及温度限值不能错用。",
+      "source": "https://docs.broadcom.com/doc/6N137-HCNW137-2601-2611-HCPL-0600-0601-0611-0630-0631-0661-2601-2611-2630-2631-4661-High-CMR-High-Speed-TTL-Compatible-Optocouplers-DS",
+      "locator": "p18 Switching Characteristics"
+    },
+    {
+      "title": "输入与输出真值",
+      "reading": "原厂功能图和真值表给出使能、输入光亮灭、输出状态。",
+      "limit": "无输出供电则不能承诺有效。",
+      "source": "https://docs.broadcom.com/doc/6N137-HCNW137-2601-2611-HCPL-0600-0601-0611-0630-0631-0661-2601-2611-2630-2631-4661-High-CMR-High-Speed-TTL-Compatible-Optocouplers-DS",
+      "locator": "p1 / Truth Table"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "高速逻辑光耦",
+        "LED+高速检测/逻辑",
+        "明确数字阈值与延时",
+        "输出供电及负载"
+      ],
+      [
+        "CTR光耦",
+        "光BJT",
+        "模拟电流输出",
+        "负载和CTR"
+      ],
+      [
+        "数字隔离器",
+        "电容/磁耦调制",
+        "无LED输入",
+        "CMTI/默认态"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "错误位",
+      "location": "接收阈值/LED",
+      "cause": "IF不足或老化"
+    },
+    {
+      "phenomenon": "边沿过慢",
+      "location": "开集/上拉",
+      "cause": "RL/CL脉宽失真"
+    },
+    {
+      "phenomenon": "逻辑常态错误",
+      "location": "EN与极性",
+      "cause": "反相或使能接错"
+    }
+  ],
+  "models": [
+    {
+      "part": "6N137",
+      "manufacturer": "Broadcom",
+      "package": "DIP-8",
+      "revision": "AV02-0940EN，2021-03-09",
+      "source": "https://docs.broadcom.com/doc/6N137-HCNW137-2601-2611-HCPL-0600-0601-0611-0630-0631-0661-2601-2611-2630-2631-4661-High-CMR-High-Speed-TTL-Compatible-Optocouplers-DS",
+      "locator": "原厂规格书及订购附录/端口表",
+      "specs": [
+        {
+          "symbol": "Speed",
+          "value": "10 MBd",
+          "kind": "型号功能/典型速率",
+          "conditions": "6N137高速光耦",
+          "locator": "p1"
+        },
+        {
+          "symbol": "Output",
+          "value": "开集电极逻辑",
+          "kind": "型号功能",
+          "conditions": "需外部上拉，EN控制",
+          "locator": "Functional diagram"
+        },
+        {
+          "symbol": "VCC",
+          "value": "5V",
+          "kind": "开关规格测试供电",
+          "conditions": "原厂p18条件，非绝对上限",
+          "locator": "p18"
+        },
+        {
+          "symbol": "tPLH",
+          "value": "20 / 48 / 75 ns",
+          "kind": "最小/典型/最大",
+          "conditions": "VCC=5V，IF=7.5mA，TA=25°C，RL=350Ω，CL=15pF",
+          "locator": "p18"
+        },
+        {
+          "symbol": "tPHL",
+          "value": "25 / 50 / 75 ns",
+          "kind": "最小/典型/最大",
+          "conditions": "同tPLH条件",
+          "locator": "p18"
+        },
+        {
+          "symbol": "tPLH/tPHL",
+          "value": "100 ns",
+          "kind": "最大值",
+          "conditions": "VCC=5V，IF=7.5mA，RL=350Ω，CL=15pF；推荐温区−40…85°C",
+          "locator": "p18"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "6N137原厂规格资料",
+      "url": "https://docs.broadcom.com/doc/6N137-HCNW137-2601-2611-HCPL-0600-0601-0611-0630-0631-0661-2601-2611-2630-2631-4661-High-CMR-High-Speed-TTL-Compatible-Optocouplers-DS",
+      "manufacturer": "Broadcom",
+      "revision": "AV02-0940EN，2021-03-09",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理及实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

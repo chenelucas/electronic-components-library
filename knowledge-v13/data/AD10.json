@@ -1,0 +1,239 @@
+{
+  "id": "AD10",
+  "question": "串联基准的负载电流从哪里来？",
+  "lead": "串联基准的内部基准产生稳定目标，缓冲/调整级从IN向OUT供电，反馈调节输出；OUT驱动外部轻载，输入通常有独立供电路径。",
+  "confusion": "并联基准靠分流拉低节点，需外串限流电阻。LDO主要供电，串联基准强调精度、温漂、噪声。",
+  "applications": [
+    {
+      "title": "精密ADC",
+      "role": "提供满量程基准"
+    },
+    {
+      "title": "阈值电路",
+      "role": "设比较器精确基准"
+    },
+    {
+      "title": "传感器读出",
+      "role": "为测量电桥/调理提供电位基准"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/AD10-structure.svg",
+      "kind": "structure",
+      "title": "串联基准的负载电流从哪里来？",
+      "caption": "橙色为能量和负载电流；蓝色为误差反馈，基准核心不直接把目标电位当电源。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/ref5025a-q1.pdf"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/AD10-characteristic.svg",
+      "kind": "characteristic",
+      "title": "串联基准的稳压平台与输入余量",
+      "caption": "输入电压低时无法达到目标参考；满足规定输入余量及负载后进入稳压平台。非具体器件曲线。",
+      "sourceRefs": [
+        "https://www.ti.com/lit/ds/symlink/ref5025a-q1.pdf"
+      ],
+      "dataType": "定性教学示意/关系图（非实测曲线）"
+    }
+  ],
+  "appearance": {
+    "pins": "IN、OUT、GND，按型号可有TEMP、TRIM/NR。",
+    "packages": "SOIC-8(D)",
+    "note": "参考输出电流受限，不能代替无条件电源。"
+  },
+  "principle": [
+    {
+      "title": "基准核心",
+      "body": "内部带隙或特定参考结构形成温度补偿目标；具体工艺不公开。"
+    },
+    {
+      "title": "误差调节",
+      "body": "目标与输出取样比较，改变调整级导通；反馈维持规定输出。"
+    },
+    {
+      "title": "负载电流",
+      "body": "从IN经调整级抵达OUT和负载后回地；内部静态电流另经GND。"
+    },
+    {
+      "title": "掉压与动态",
+      "body": "输入余量不足或负载越界时输出不再保证精度，去耦和输出负载按原厂。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "VREF",
+      "name": "额定参考",
+      "unit": "V",
+      "meaning": "目标输出电压",
+      "conditions": "VIN范围、负载、温度",
+      "factors": "内部修调与基准",
+      "reading": "看型号后缀",
+      "pitfall": "不等于绝对精度"
+    },
+    {
+      "symbol": "Initial accuracy",
+      "name": "初始精度",
+      "unit": "%",
+      "meaning": "初始参考误差",
+      "conditions": "25°C及特定负载",
+      "factors": "工艺修调",
+      "reading": "看等级与max",
+      "pitfall": "勿加同一条件重复误差"
+    },
+    {
+      "symbol": "TC",
+      "name": "温度系数",
+      "unit": "ppm/°C",
+      "meaning": "全温区参考变化指标",
+      "conditions": "温区、定义",
+      "factors": "温补、封装应力",
+      "reading": "区分box法与点导数",
+      "pitfall": "非任一点固定斜率"
+    },
+    {
+      "symbol": "Noise",
+      "name": "噪声",
+      "unit": "µVpp / µVrms",
+      "meaning": "指定带宽参考波动",
+      "conditions": "频段",
+      "factors": "基准和缓冲器",
+      "reading": "核带宽及去耦",
+      "pitfall": "不能直接与任意RMS比较"
+    },
+    {
+      "symbol": "Line/load regulation",
+      "name": "线性/负载调整率",
+      "unit": "ppm/V, ppm/mA",
+      "meaning": "电源或负载引起的输出变化",
+      "conditions": "约定范围",
+      "factors": "环路/输出阻抗",
+      "reading": "按负载范围和动态另查",
+      "pitfall": "不等于输出额定电流"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "温漂、初始值和负载",
+      "reading": "p5电气表明确25°C初始与不同等级，温漂另在全温区规定。",
+      "limit": "典型曲线不是全部器件误差。",
+      "source": "https://www.ti.com/lit/ds/symlink/ref5025a-q1.pdf",
+      "locator": "p5 Electrical Characteristics"
+    },
+    {
+      "title": "功能和引脚",
+      "reading": "内部参考和输出缓冲能提供有界负载电流。",
+      "limit": "不能把基准电压输出当无限流电源。",
+      "source": "https://www.ti.com/lit/ds/symlink/ref5025a-q1.pdf",
+      "locator": "Pin Functions / Functional Block Diagram"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "结构/控制",
+      "关键区别",
+      "选择边界"
+    ],
+    "rows": [
+      [
+        "串联基准",
+        "IN→内部调整→OUT",
+        "独立供电，本地输出",
+        "高精度，需输入余量"
+      ],
+      [
+        "并联基准",
+        "外电阻→节点→分流",
+        "调节吸收电流",
+        "需最小分流电流"
+      ],
+      [
+        "LDO",
+        "串联调整管",
+        "高于基准的供电能力",
+        "看稳定性、负载和热"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "输出偏低",
+      "location": "调整级",
+      "cause": "输入余量不足/过载"
+    },
+    {
+      "phenomenon": "参考值漂移",
+      "location": "基准/封装",
+      "cause": "温度、应力或老化"
+    },
+    {
+      "phenomenon": "噪声超预算",
+      "location": "输出和供电",
+      "cause": "去耦不符或负载耦合"
+    }
+  ],
+  "models": [
+    {
+      "part": "REF5025AQDRQ1",
+      "manufacturer": "Texas Instruments",
+      "package": "SOIC-8(D)",
+      "revision": "SBOS456H Rev.H，2015-02",
+      "source": "https://www.ti.com/lit/ds/symlink/ref5025a-q1.pdf",
+      "locator": "原厂规格书及订购附录",
+      "specs": [
+        {
+          "symbol": "VREF",
+          "value": "2.5 V",
+          "kind": "标称",
+          "conditions": "REF5025",
+          "locator": "p5"
+        },
+        {
+          "symbol": "Initial accuracy",
+          "value": "±0.1%",
+          "kind": "标准级上限",
+          "conditions": "TA=25°C、ILOAD=0、CL=1µF、VIN=VOUT+0.2…18V",
+          "locator": "p5"
+        },
+        {
+          "symbol": "Output noise",
+          "value": "7.5 µVpp",
+          "kind": "典型",
+          "conditions": "0.1–10Hz，指定电气条件",
+          "locator": "p5 §7.5"
+        },
+        {
+          "symbol": "TC",
+          "value": "3 typ / 8 max ppm/°C",
+          "kind": "典型/最大",
+          "conditions": "标准级全温 −40…125°C",
+          "locator": "p6 §7.6"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "REF5025AQDRQ1规格书",
+      "url": "https://www.ti.com/lit/ds/symlink/ref5025a-q1.pdf",
+      "manufacturer": "Texas Instruments",
+      "revision": "SBOS456H Rev.H，2015-02",
+      "locator": "特性/端口/内部框图",
+      "scope": "原理与实型号规格；图独立绘制，不转载"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物图",
+      "reason": "未核实可合法转载的原厂图片；提供独立绘制的教学结构/功能示意，不冒充照片。"
+    },
+    {
+      "kind": "芯片工艺",
+      "reason": "精确晶体管尺寸、版图或封装内部未公开；不由功能框图推断。"
+    }
+  ],
+  "preserved": "原 data/<ID>.json、原图/资源、收藏、锚点及现有计算/实验入口未删未改；本条目增设阅读用知识图解，非替代已有功能。"
+}

@@ -1,0 +1,264 @@
+{
+  "id": "CC09",
+  "question": "双电层如何存储电荷，漏电、自放电与 ESR 各表示什么？",
+  "lead": "高表面积多孔碳与电解液界面上，固体表面电荷和反号离子形成极近的双电层；充电后漏电是维持电压所需电流，自放电是断开后电压自然下降，ESR描述瞬时导电损耗。",
+  "confusion": "EDLC不是普通薄介质电容或锂电池本身；高F数不代表长期供电、无泄漏或电流无限。",
+  "applications": [
+    {
+      "title": "控制板掉电保持",
+      "role": "桥接短时断电或保存状态"
+    },
+    {
+      "title": "短时峰值辅助电源",
+      "role": "提供负载脉冲并缓解主电源突变"
+    },
+    {
+      "title": "储能系统短时缓冲",
+      "role": "在额定单体工作电压及均衡保护下承担快速功率变化"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/CC09-double-layer.svg",
+      "kind": "structure",
+      "title": "双电层储荷与漏电/ESR等效",
+      "caption": "两电极与反号离子在各自界面形成双层；隔膜允许离子传输、阻挡电子直通。底部等效仅说明ESR与漏电，不假定唯一时间常数。",
+      "sourceRefs": [
+        "https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/brochure/eaton-construction-application-supercapacitors-white-paper-elx1151-en.pdf#page=2",
+        "https://www.eaton.com/us/en-us/products/electronic-components/topics/supercapacitor-applications-guide.html",
+        "https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-hv-supercapacitors-cylindrical-cells-data-sheet.pdf#page=2"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "正负两端，工作极性按外壳说明",
+    "packages": "圆柱、钮扣、贴片及模块",
+    "note": "保护和均衡适用于多单体；额定单体电压通常较低。"
+  },
+  "principle": [
+    {
+      "title": "双电层",
+      "body": "电解质中的离子在多孔导电碳表面附近重排，两电极分别形成界面双电层。主要储能方式是界面电荷而非普通体介质极化。"
+    },
+    {
+      "title": "漏电和自放电",
+      "body": "恒压维持电流在充分充电后仍存在；移去电源后的端压衰减不仅包含漏电，还可有内部孔隙电荷重新分布。"
+    },
+    {
+      "title": "ESR与寿命",
+      "body": "离子传导、碳网络及端接形成串联损耗；极限电压和温度增加电解质分解及寿命风险，ESR上升或容量下降是常见退化项。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "C",
+      "name": "电容量",
+      "unit": "F",
+      "meaning": "有效储荷能力",
+      "conditions": "规定温度、电流、充电历史",
+      "factors": "孔隙表面积、离子与界面",
+      "reading": "读取厂家规定测量法及容差",
+      "pitfall": "不是所有频率都同一有效F值"
+    },
+    {
+      "symbol": "Vmax",
+      "name": "最大单体电压",
+      "unit": "V",
+      "meaning": "电解液/界面稳定性边界",
+      "conditions": "温度和连续工作条件",
+      "factors": "电解质、材料、老化",
+      "reading": "必须逐单体满足，模块需均压",
+      "pitfall": "额定串联总压不能保证每节"
+    },
+    {
+      "symbol": "ESR",
+      "name": "直流/交流串联阻抗",
+      "unit": "Ω",
+      "meaning": "快速负载时端口压降和耗散",
+      "conditions": "厂家规定DC阶跃或AC频率",
+      "factors": "离子路径、温度、端接",
+      "reading": "分清DC ESR与AC ESR",
+      "pitfall": "不能以全频单一值代替实际模型"
+    },
+    {
+      "symbol": "Leakage / Self-discharge",
+      "name": "漏电/自放电",
+      "unit": "µA / V随时间",
+      "meaning": "维持恒压电流与断开后电压下降",
+      "conditions": "充分预充、温度、时间",
+      "factors": "孔隙、液相及内部电荷重分布",
+      "reading": "以同充电历史和条件比较",
+      "pitfall": "不能简单以仅有一个漏电电阻代表所有时间"
+    },
+    {
+      "symbol": "Irated",
+      "name": "额定电流",
+      "unit": "A",
+      "meaning": "脉冲或持续电荷转移的界限",
+      "conditions": "放电时间、温升、额定与截止电压",
+      "factors": "ESR和热容",
+      "reading": "分清1s峰值与温升限制的连续值",
+      "pitfall": "不把短路电流当工作电流"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "端口电压衰减",
+      "reading": "参考原厂对漏电、自放电和充分充电时间的解释；短时重分布与长期漏电有不同主导。",
+      "limit": "实际曲线强依赖预充历史和温度。",
+      "source": "https://www.eaton.com/us/en-us/products/electronic-components/topics/supercapacitor-applications-guide.html",
+      "locator": "Leakage current / self discharge"
+    },
+    {
+      "title": "寿命及电流",
+      "reading": "HV数据表定义ESR和容量寿命阈值，1s脉冲与连续温升条件分开。",
+      "limit": "不是任意波形或环境下的固定电流。",
+      "source": "https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-hv-supercapacitors-cylindrical-cells-data-sheet.pdf#page=2",
+      "locator": "Ratings / lifetime and footnotes"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "储能结构",
+      "应用侧重"
+    ],
+    "rows": [
+      [
+        "普通电容",
+        "固体/氧化膜介质等",
+        "高频、短时"
+      ],
+      [
+        "EDLC",
+        "碳/电解质双电层",
+        "高容量、短时功率"
+      ],
+      [
+        "电池",
+        "电化学反应",
+        "较长时间能量供给"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "容量减少与ESR上升",
+      "location": "碳/电解质界面",
+      "cause": "高温高压老化、电解液分解"
+    },
+    {
+      "phenomenon": "漏液/鼓包",
+      "location": "罐体或密封",
+      "cause": "过电压、反向、温升产气"
+    },
+    {
+      "phenomenon": "某单体过压",
+      "location": "串联模块中的失配",
+      "cause": "容量/漏电差异及缺少均衡"
+    }
+  ],
+  "models": [
+    {
+      "part": "HV1030-2R7106-R",
+      "manufacturer": "Eaton",
+      "package": "圆柱10×32 mm，引线",
+      "revision": "HV 原厂在线数据表",
+      "source": "https://www.eaton.com/us/en-us/skuPage.HV1030-2R7106-R.html",
+      "locator": "型号页及HV数据表p.2",
+      "specs": [
+        {
+          "symbol": "C",
+          "value": "10 F",
+          "kind": "标称",
+          "conditions": "测量依IEC62391-1；+20°C；系列允差−10/+30%",
+          "locator": "HV数据表"
+        },
+        {
+          "symbol": "Vmax",
+          "value": "2.7 V",
+          "kind": "最大",
+          "conditions": "规定−40～+65°C范围内；高温另按厂家降额",
+          "locator": "型号页"
+        },
+        {
+          "symbol": "DC ESR",
+          "value": "34 mΩ",
+          "kind": "型号规格",
+          "conditions": "按IEC62391-1；+20°C",
+          "locator": "型号页/脚注"
+        },
+        {
+          "symbol": "Leakage",
+          "value": "23 µA",
+          "kind": "型号列值",
+          "conditions": "严格按HV预充/测量条款",
+          "locator": "型号页"
+        },
+        {
+          "symbol": "Peak I",
+          "value": "10.1 A",
+          "kind": "1s放电列值",
+          "conditions": "HV脚注所定义波形",
+          "locator": "型号页"
+        },
+        {
+          "symbol": "Continuous I",
+          "value": "3.3 A",
+          "kind": "规格列值",
+          "conditions": "15°C温升",
+          "locator": "型号页"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "HV1030-2R7106-R",
+      "url": "https://www.eaton.com/us/en-us/skuPage.HV1030-2R7106-R.html",
+      "manufacturer": "Eaton",
+      "revision": "在线",
+      "locator": "型号规格",
+      "scope": "实际额定以及寿命阈值"
+    },
+    {
+      "title": "HV cylindrical cells datasheet",
+      "url": "https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-hv-supercapacitors-cylindrical-cells-data-sheet.pdf#page=2",
+      "manufacturer": "Eaton",
+      "revision": "在线",
+      "locator": "p.2 Ratings / footnotes",
+      "scope": "测试条件"
+    },
+    {
+      "title": "Supercapacitor application guide",
+      "url": "https://www.eaton.com/us/en-us/products/electronic-components/topics/supercapacitor-applications-guide.html",
+      "manufacturer": "Eaton",
+      "revision": "在线",
+      "locator": "Leakage/self-discharge and life",
+      "scope": "工作边界"
+    },
+    {
+      "title": "Construction of supercapacitors",
+      "url": "https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/brochure/eaton-construction-application-supercapacitors-white-paper-elx1151-en.pdf#page=2",
+      "manufacturer": "Eaton",
+      "revision": "技术白皮书",
+      "locator": "p.2",
+      "scope": "双电层储能"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "倍率与频域测量",
+      "reason": "不复制厂家现有曲线，型号ESR/容量依规定DC测量。内部重分布网络未公开取参，保留原专项定性说明。"
+    }
+  ],
+  "preserved": "现有 cap-parts.mjs EDLC双电层/保持时间工具及原动图；cap-drawing.mjs 原交互局部剖面及原 cap-math.mjs edlc；保留已有 GLB、照片/剖面、GIF、计算与实验入口，不改源码。"
+}

@@ -1,0 +1,244 @@
+{
+  "id": "RE03",
+  "question": "氧化膜与普通金属膜的材料差异怎样影响耐热与脉冲特性？",
+  "lead": "金属氧化物电阻膜与耐热保护层结合，可用于较高耗散和温度应力，但修调槽仍可能形成热点；阻燃涂层、额定功率、过载耐受和熔断性能是不同指标。",
+  "confusion": "氧化膜不等同于纯金属薄膜；某些 RSF 阻值段实际采用合金膜。阻燃不等于可控熔断。",
+  "applications": [
+    {
+      "title": "电源限流",
+      "role": "连续耗散的辅助支路"
+    },
+    {
+      "title": "放电/阻尼",
+      "role": "有脉冲负载时按实际耐量"
+    },
+    {
+      "title": "保护配合",
+      "role": "需要阻燃涂层的功率电阻位置"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/RE03-oxide-heat.svg",
+      "kind": "structure",
+      "title": "膜层、连续热与脉冲热点",
+      "caption": "普通连续发热与激光/刻槽颈部热点区别；图不推断超额定脉冲。",
+      "sourceRefs": [
+        "https://yageogroup.com/content/datasheet/asset/file/YAGEO-RSF_DATASHEET",
+        "https://www.vishay.com/docs/28724/mrs16m25.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "轴向双端。",
+    "packages": "普通型和缩小型轴向阻燃包覆。",
+    "note": "完整订货号及阻值决定膜材；YAGEO RSF 低于10Ω与高于20kΩ段的手册明确可能合金膜。"
+  },
+  "principle": [
+    {
+      "title": "氧化物电阻层",
+      "body": "金属氧化物膜在陶瓷绝缘体上提供导电路径，保护层用于环境和阻燃性能；金属合金膜的微观组成与其不同。"
+    },
+    {
+      "title": "热应力路径",
+      "body": "连续功率取决于膜温、壳体和端头散热；短脉冲可能来不及向芯体扩散而集中在几何收窄处。"
+    },
+    {
+      "title": "规格边界",
+      "body": "原厂按功率档、最大工作电压和过载工况给出允许变化；阻燃涂层的等级不能推导实际保险作用。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "P70",
+      "name": "额定功率",
+      "unit": "W",
+      "meaning": "持续耗散上限",
+      "conditions": "70℃；额定安装",
+      "factors": "芯体、端帽与外层",
+      "reading": "按正常/小型档读取",
+      "pitfall": "不能以外形大小判断"
+    },
+    {
+      "symbol": "Umax/Uover",
+      "name": "工作/过载电压",
+      "unit": "V",
+      "meaning": "持续和限时过载的不同端压限制",
+      "conditions": "指定时长及耗散",
+      "factors": "膜电场、槽、表面",
+      "reading": "p.4分别读取",
+      "pitfall": "过载不允许长期或频繁施加"
+    },
+    {
+      "symbol": "TCR",
+      "name": "温度系数",
+      "unit": "ppm/℃",
+      "meaning": "温度引起的阻值变化",
+      "conditions": "规定阻值段、温区",
+      "factors": "材料批次与膜结构",
+      "reading": "RSF p.4 ±300 档",
+      "pitfall": "不要套用普通金属膜参数"
+    },
+    {
+      "symbol": "Ppulse",
+      "name": "脉冲负载边界",
+      "unit": "W / s",
+      "meaning": "规定峰值及持续时间的耐量",
+      "conditions": "脉宽、重复、环境温度",
+      "factors": "热扩散与颈部热点",
+      "reading": "原厂有规定条件才可引用",
+      "pitfall": "不能从阻燃性推出峰值能量"
+    },
+    {
+      "symbol": "Flame",
+      "name": "阻燃材料属性",
+      "unit": "—",
+      "meaning": "包覆面对规定火焰的行为",
+      "conditions": "系列明确等级",
+      "factors": "外层材料与工艺",
+      "reading": "核实涂层规格和整机安全要求",
+      "pitfall": "非保证熔断时间/分断能力"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "热降额",
+      "reading": "查看 RSF p.3 的降额线，并同时核定 p.4 各系列的工作温度范围。",
+      "limit": "曲线终点不可扩大手册工作温度上限；小型与普通款不能混读。",
+      "source": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-RSF_DATASHEET",
+      "locator": "p.3 Derating / p.4 Electrical"
+    },
+    {
+      "title": "短时与周期过载",
+      "reading": "p.5 给出不同负荷条件后的 ΔR；用来辨别器件额定与过载耐受不是一回事。",
+      "limit": "没有任意脉冲形状的完整曲线；不据表外推。",
+      "source": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-RSF_DATASHEET",
+      "locator": "p.5 条件与允许变化表"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "氧化膜",
+      "普通金属膜",
+      "熔断电阻"
+    ],
+    "rows": [
+      [
+        "主要目的",
+        "耐热阻燃系列可选",
+        "稳定/较低噪声",
+        "预定过载断开"
+      ],
+      [
+        "边界",
+        "耐热不意味着无热点",
+        "膜温受同样约束",
+        "必须有具体动作范围"
+      ],
+      [
+        "外观",
+        "轴向涂覆",
+        "轴向涂覆",
+        "外观可能相同"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "变色与偏阻",
+      "location": "膜槽/涂层",
+      "cause": "高温或电场集中"
+    },
+    {
+      "phenomenon": "不可控开路",
+      "location": "膜或端帽",
+      "cause": "反复过载损伤"
+    },
+    {
+      "phenomenon": "表面漏电",
+      "location": "涂层",
+      "cause": "潮湿/碳化"
+    }
+  ],
+  "models": [
+    {
+      "part": "RSF100JT-73-100R",
+      "manufacturer": "YAGEO",
+      "package": "轴向 1 W",
+      "revision": "2024-04-01 V.4",
+      "source": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-RSF_DATASHEET",
+      "locator": "p.2–4",
+      "specs": [
+        {
+          "symbol": "R",
+          "value": "100 Ω",
+          "kind": "订货码",
+          "conditions": "手册示例",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "容差",
+          "value": "±5%",
+          "kind": "保证等级",
+          "conditions": "J",
+          "locator": "p.2"
+        },
+        {
+          "symbol": "P70",
+          "value": "1 W",
+          "kind": "额定",
+          "conditions": "70℃",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "Umax",
+          "value": "350 V",
+          "kind": "最大",
+          "conditions": "工作",
+          "locator": "p.4"
+        },
+        {
+          "symbol": "TCR",
+          "value": "±300 ppm/℃",
+          "kind": "规定",
+          "conditions": "正常型",
+          "locator": "p.4"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "RSF 金属氧化膜原厂规格书",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-RSF_DATASHEET",
+      "manufacturer": "YAGEO",
+      "revision": "2024-04-01 V.4",
+      "locator": "p.1–5",
+      "scope": "材料范围、规格、阻燃涂层、过载条件。"
+    },
+    {
+      "title": "MRS 金属合金薄膜资料",
+      "url": "https://www.vishay.com/docs/28724/mrs16m25.pdf",
+      "manufacturer": "Vishay",
+      "revision": "2016-03-07",
+      "locator": "p.1",
+      "scope": "金属膜对照。"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "实物/内部图",
+      "reason": "没有经许可可用于此具体料号的真实内部剖面照片；主图独立原创定性示意。真实外形、尺寸和材料依原厂。"
+    },
+    {
+      "kind": "原厂脉冲曲线",
+      "reason": "原厂给出规定过载条件而非所选订货号完整允许功率—脉宽数据。"
+    }
+  ],
+  "preserved": "现有 res-parts.mjs 专项 RSF 原说明与轴向结构功能；res-drawing.mjs 可交互结构及分解视图、res-ui.mjs 原有 pulse/dc/drift；保留数据中的 GLB/照片/GIF、已有工具和计算入口，不改源码。"
+}

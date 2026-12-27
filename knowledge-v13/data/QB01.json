@@ -1,0 +1,237 @@
+{
+  "id": "QB01",
+  "question": "放大区hFE、强迫β和VCE(sat)为什么不能混用？",
+  "lead": "NPN以E为参考，B-E正偏且B-C反偏时为放大区；B-E和B-C均正偏才为饱和。器件hFE是放大区特性，强迫β由实际负载和基极驱动决定。",
+  "confusion": "hFE > 强迫β表示匹配条件下基极驱动足以使负载受限的倾向；VCE(sat)仍需按原厂IC、IB和温度。",
+  "applications": [
+    {
+      "title": "低边继电器",
+      "role": "小电流负载开关"
+    },
+    {
+      "title": "信号级",
+      "role": "电流增益或反相"
+    },
+    {
+      "title": "接口",
+      "role": "逻辑或偏置转换"
+    }
+  ],
+  "principle": [
+    {
+      "title": "截止与放大",
+      "body": "BE未有效正偏时截止；放大区BE正偏而集电结反偏，hFE在规定条件下测量。"
+    },
+    {
+      "title": "饱和",
+      "body": "BE与BC都正偏，负载而非hFE主导集电电流，仍有储存电荷和导通压降。"
+    },
+    {
+      "title": "保证边界",
+      "body": "用原厂指定IC/IB测试点核对饱和压降；普通hFE曲线不是饱和数据。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/QB01-regions.svg",
+      "kind": "structure",
+      "title": "NPN PN结结构、符号及区域示意",
+      "caption": "曲线为固定外部负载下定性关系，非实际器件输出曲线。",
+      "sourceRefs": [
+        "https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "B/C/E；示例SOT23脚1=B，脚2=E，脚3=C（p.1）",
+    "packages": "SOT23、TO92、SOT223、TO220等",
+    "note": "不同型号不同封装的脚序不能按三极管通用猜测。"
+  },
+  "parameters": [
+    {
+      "symbol": "hFE",
+      "name": "直流增益",
+      "unit": "—",
+      "meaning": "放大区在指定IC、VCE下的IC/IB",
+      "conditions": "原厂指定电流、电压及温度",
+      "factors": "电流、温度、批次",
+      "reading": "以匹配工况的保证下限和典型曲线分别判断",
+      "pitfall": "不是饱和时的固定倍数。"
+    },
+    {
+      "symbol": "βforced",
+      "name": "强迫放大比",
+      "unit": "—",
+      "meaning": "外部驱动与负载实际电流大小之比",
+      "conditions": "饱和目标工况",
+      "factors": "GPIO基极电流、负载、温度",
+      "reading": "查看VCE(sat)规定的IC和IB组合",
+      "pitfall": "hFE大于强迫β仅表明基极驱动有余量，不能保证特定VCE。"
+    },
+    {
+      "symbol": "VCE(sat)",
+      "name": "集电极–发射极饱和压降",
+      "unit": "V",
+      "meaning": "两结正偏后的端子电压",
+      "conditions": "指定IC、IB与Tj",
+      "factors": "存储电荷、结温、基区电阻",
+      "reading": "p.2两组测试分别有最大值",
+      "pitfall": "不是常数0.2V；PNP原值为负。"
+    },
+    {
+      "symbol": "VBE(sat)",
+      "name": "基极–发射极饱和压降",
+      "unit": "V",
+      "meaning": "在指定IC/IB饱和测试下的BE电压",
+      "conditions": "指定IC、IB、Tj",
+      "factors": "温度、注入水平",
+      "reading": "与放大区VBE和GPIO下拉能力分开读",
+      "pitfall": "不能固定为0.7V。"
+    },
+    {
+      "symbol": "VCEO",
+      "name": "集电极发射极开路耐压",
+      "unit": "V",
+      "meaning": "基极开路的集射极耐压",
+      "conditions": "IB=0，规定测试",
+      "factors": "击穿、温度",
+      "reading": "原厂绝对额定及SOA",
+      "pitfall": "不是可允许的线性区电压电流组合。"
+    },
+    {
+      "symbol": "IC",
+      "name": "集电极电流",
+      "unit": "mA",
+      "meaning": "可持续端子电流限制",
+      "conditions": "绝对额定、实际热环境",
+      "factors": "热阻，脉冲宽度，SOA",
+      "reading": "连续额定与脉冲额定分开",
+      "pitfall": "不能令最大VCEO和IC同时出现。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "hFE对电流曲线",
+      "reading": "在VCE=1V的多温度曲线上读取不同IC的直流增益，PNP图使用幅值参考。",
+      "limit": "曲线典型值不是最小增益保证。",
+      "source": "https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf",
+      "locator": "p.5 Fig15"
+    },
+    {
+      "title": "饱和压降",
+      "reading": "原厂给固定强迫β及不同Tj的VCE(sat)、VBE(sat)曲线，指定IC/IB静态保证表单列。",
+      "limit": "不能由hFE曲线推算饱和压降。",
+      "source": "https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf",
+      "locator": "p.6 Fig17–18"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "机制或结构",
+      "有利条件",
+      "使用限制"
+    ],
+    "rows": [
+      [
+        "NPN",
+        "双极注入，基区控制",
+        "低压负载开关",
+        "须持续基极电流与饱和数据"
+      ],
+      [
+        "PNP",
+        "互补偏置",
+        "适合相反供电位置",
+        "符号、参考与驱动方向不同"
+      ],
+      [
+        "MOSFET",
+        "绝缘栅电场控制",
+        "稳态栅电流小",
+        "实际VGS、RDS(on)、Qg及体二极管"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "开关压降高",
+      "location": "B-E/B-C结与驱动",
+      "cause": "基极驱动不够或使用不匹配的hFE数据"
+    },
+    {
+      "phenomenon": "器件发热或击穿",
+      "location": "有源区与结温",
+      "cause": "电流电压组合超SOA；饱和存储增加关断时间"
+    }
+  ],
+  "models": [
+    {
+      "part": "MMBT3904LT1G",
+      "manufacturer": "onsemi",
+      "package": "SOT23",
+      "revision": "Rev.15，2026-09",
+      "source": "https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf",
+      "locator": "p.1–2及p.7",
+      "specs": [
+        {
+          "symbol": "VCEO",
+          "value": "40 V",
+          "kind": "额定最大",
+          "conditions": "绝对额定",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "IC",
+          "value": "200 mA",
+          "kind": "额定最大",
+          "conditions": "连续，实际热及SOA另查",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "hFE",
+          "value": "100…300",
+          "kind": "保证区间",
+          "conditions": "IC=10mA，VCE=1V，p.2所列条件",
+          "locator": "p.2 ON characteristics"
+        },
+        {
+          "symbol": "VCE(sat)",
+          "value": "0.2 / 0.3 V",
+          "kind": "最大保证（按幅值）",
+          "conditions": "IC=10/50mA；IB=1/5mA",
+          "locator": "p.2 ON characteristics"
+        },
+        {
+          "symbol": "VBE(sat)",
+          "value": "0.85 / 0.95 V",
+          "kind": "最大保证（按幅值）",
+          "conditions": "IC=10/50mA；IB=1/5mA",
+          "locator": "p.2 ON characteristics"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "MMBT3904LT1G General Purpose Transistor",
+      "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf",
+      "manufacturer": "onsemi",
+      "revision": "Rev.15，2026-09",
+      "locator": "p.1–7",
+      "scope": "端子、保证增益、指定饱和测试及典型曲线"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料边界",
+      "reason": "实际芯片剖面和内部掺杂未公开；示意仅说明PN偏置。"
+    }
+  ],
+  "preserved": "新增独立资料与原创教学图；不覆盖原数据、3D/图片、实验室、计算或目录ID。"
+}

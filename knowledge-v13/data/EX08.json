@@ -1,0 +1,255 @@
+{
+  "id": "EX08",
+  "question": "脉冲变压器的边沿、平台下垂与磁复位分别由什么决定？",
+  "lead": "脉冲变压器利用交变磁通隔离传递快变电压；漏感和绕组/负载电容限制快速边沿，有限励磁电感导致长脉冲平台变化，反向伏秒使磁通复位。",
+  "confusion": "脉冲变压器不是可传递恒定DC的隔离器；驱动脉冲形状还由源端/负载阻抗决定，不能用电能变压器匝比代替完整传递特性。",
+  "applications": [
+    {
+      "title": "功率器件隔离栅驱",
+      "role": "传递栅极控制电脉冲"
+    },
+    {
+      "title": "通信脉冲隔离",
+      "role": "传输编码信号的快速变化"
+    },
+    {
+      "title": "隔离定时/触发链路",
+      "role": "跨隔离屏障传递交流脉冲"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/EX08-structure.svg",
+      "kind": "structure",
+      "title": "脉冲变压器结构和端口",
+      "caption": "概念原副绕组及信号路径；无具体型号内部数据。",
+      "sourceRefs": [
+        "https://www.coilcraft.com/en-us/products/transformers/power-transformers/gate-drive/da23xx/da2319-al/",
+        "https://www.coilcraft.com/en-us/edu/series/a-guide-to-gate-drive-transformers/"
+      ],
+      "dataType": "定性教学示意"
+    },
+    {
+      "path": "assets/knowledge-v13/EX08-detail.svg",
+      "kind": "characteristic",
+      "title": "输入和输出脉冲形状及复位",
+      "caption": "同一时间参考下概念波形，非实测、未标数值。",
+      "sourceRefs": [
+        "https://www.coilcraft.com/en-us/products/transformers/power-transformers/gate-drive/da23xx/da2319-al/",
+        "https://www.coilcraft.com/en-us/edu/series/a-guide-to-gate-drive-transformers/"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "原边、各副边端口与同名端。某些型号一原多副；电源与输出驱动参考分开。",
+    "packages": "SMT磁芯、插件脉冲变压器，高磁导铁氧体常见。",
+    "note": "图示输入/输出概念时序，无数值。"
+  },
+  "principle": [
+    {
+      "title": "边沿",
+      "body": "有限漏感、绕组间及输出电容延缓电压电流变化，反射阻抗和终端形成过冲/振铃。"
+    },
+    {
+      "title": "平台下垂",
+      "body": "励磁电感吸取变化的励磁电流，源端电阻和负载使脉冲幅值可能随时间下降。"
+    },
+    {
+      "title": "磁复位",
+      "body": "磁通跟随净伏秒改变。每周期需要恢复磁通工作点；单向持续脉冲或过高V·t会使磁芯累积偏磁，导致饱和及波形失真。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "Np:Ns",
+      "name": "绕组匝比",
+      "unit": "—",
+      "meaning": "原副绕组匝数比，表示磁耦合下的电压/电流转换关系。",
+      "conditions": "定义原副绕组、串并联接法及同名端。",
+      "factors": "匝数及配置。",
+      "reading": "查看具体内部接线与各绕组标识。",
+      "pitfall": "不是任意负载下固定输出电压。"
+    },
+    {
+      "symbol": "Lm",
+      "name": "励磁电感",
+      "unit": "µH/mH",
+      "meaning": "主磁通路径对应的感量，反映建立磁通所需电流。",
+      "conditions": "指定绕组、开路/指定连接、频率及偏置。",
+      "factors": "磁材、匝数、气隙。",
+      "reading": "核对测量端口；不同温度和偏置可能变化。",
+      "pitfall": "不是漏感或额定功率。"
+    },
+    {
+      "symbol": "Lσ",
+      "name": "漏感",
+      "unit": "µH",
+      "meaning": "未与另一绕组完全链接的磁通对应的等效电感。",
+      "conditions": "按指定绕组测量、另一绕组短接等条件。",
+      "factors": "层间位置、窗口、绕组间距及排列。",
+      "reading": "确认折算侧和连接条件，比较型号时条件一致。",
+      "pitfall": "不等于励磁电感，也不总是越小越适合所有谐振拓扑。"
+    },
+    {
+      "symbol": "Cps",
+      "name": "绕组间电容",
+      "unit": "pF",
+      "meaning": "由相邻绕组导体和绝缘层形成的寄生耦合。",
+      "conditions": "指定端口、频率和连接方式。",
+      "factors": "重叠面积、间距、介电材料、屏蔽。",
+      "reading": "对照原厂电容/共模特性数据。",
+      "pitfall": "隔离直流不等于高频位移电流为零。"
+    },
+    {
+      "symbol": "V·t",
+      "name": "伏秒额定/脉冲电压时间积",
+      "unit": "V·µs",
+      "meaning": "指定电压波形的允许单向磁通变化条件。",
+      "conditions": "规定励磁端、初始磁通、复位和波形。",
+      "factors": "磁芯面积、匝数、磁通范围与温度。",
+      "reading": "看双极或单极条件、脉宽和复位。",
+      "pitfall": "它不是绝缘耐压或脱离波形的最大电压。"
+    },
+    {
+      "symbol": "Visol",
+      "name": "绕组绝缘试验电压",
+      "unit": "V RMS/DC",
+      "meaning": "指定绕组间耐压试验值。",
+      "conditions": "规定交流/直流、试验时长和连接。",
+      "factors": "绝缘材料、层间间距、爬电距离。",
+      "reading": "核对完整绝缘标准及实际系统工作要求。",
+      "pitfall": "检测耐压不等于连续工作或加强绝缘等级。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "输入输出脉冲趋势",
+      "reading": "定性图横轴时间、纵轴电压，边沿变缓、平台下垂及反向复位与不同因素相关。",
+      "limit": "不是型号实测波形；官方伏秒、频率范围和端接才是选型依据。",
+      "source": "https://www.coilcraft.com/en-us/edu/series/a-guide-to-gate-drive-transformers/",
+      "locator": "Volt-time product / Leakage inductance"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "维度",
+      "脉冲变压器",
+      "数字隔离器",
+      "隔离供电变压器"
+    ],
+    "rows": [
+      [
+        "输出",
+        "交变脉冲",
+        "编码状态，输出需侧电源",
+        "交变能量"
+      ],
+      [
+        "持续DC",
+        "不直接传",
+        "可维持逻辑状态，视故障策略",
+        "不直接传"
+      ],
+      [
+        "限制",
+        "伏秒、下垂、寄生",
+        "CMTI/时序/供电",
+        "磁通/热/绝缘"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "长脉冲末端失真",
+      "location": "励磁及磁芯",
+      "cause": "未复位累积偏磁或励磁电流增加"
+    },
+    {
+      "phenomenon": "高频振铃",
+      "location": "漏感/寄生电容",
+      "cause": "快速边沿激发寄生谐振"
+    },
+    {
+      "phenomenon": "隔离失效",
+      "location": "原副绝缘",
+      "cause": "电压/环境超出等级"
+    }
+  ],
+  "models": [
+    {
+      "part": "DA2319-ALC",
+      "manufacturer": "Coilcraft",
+      "package": "SMT Gate Drive Transformer",
+      "revision": "在线原厂规格",
+      "source": "https://www.coilcraft.com/en-us/products/transformers/power-transformers/gate-drive/da23xx/da2319-al/",
+      "locator": "Specifications Notes 2–6",
+      "specs": [
+        {
+          "symbol": "L",
+          "value": "296 µH",
+          "kind": "最小",
+          "conditions": "100 kHz 0.1 Vrms 0 ADC",
+          "locator": "Note2"
+        },
+        {
+          "symbol": "Lσ",
+          "value": "1.5 µH",
+          "kind": "最大",
+          "conditions": "100 kHz 0.1 Vrms，副边短接",
+          "locator": "Note4"
+        },
+        {
+          "symbol": "Cps",
+          "value": "14 pF",
+          "kind": "最大",
+          "conditions": "原表指定绕组间",
+          "locator": "Specifications"
+        },
+        {
+          "symbol": "V·t",
+          "value": "25.8 V·µs",
+          "kind": "额定",
+          "conditions": "厂家门极驱动规格",
+          "locator": "Specifications"
+        },
+        {
+          "symbol": "Visol",
+          "value": "884 Vrms",
+          "kind": "试验",
+          "conditions": "原副1分钟；1250 V DC",
+          "locator": "Note6"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "DA2319-ALC原厂规格",
+      "url": "https://www.coilcraft.com/en-us/products/transformers/power-transformers/gate-drive/da23xx/da2319-al/",
+      "manufacturer": "Coilcraft",
+      "revision": "在线规格",
+      "locator": "Specifications",
+      "scope": "实际电气参数与条件"
+    },
+    {
+      "title": "A Guide to Gate Drive Transformers",
+      "url": "https://www.coilcraft.com/en-us/edu/series/a-guide-to-gate-drive-transformers/",
+      "manufacturer": "Coilcraft",
+      "revision": "在线技术资料",
+      "locator": "Volt-time, leakage",
+      "scope": "脉冲伏秒和快速边沿的取舍"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "图片与内部资料",
+      "reason": "真实剖面、实物图未获复用许可；只提供原厂链接和独立教学示意。"
+    }
+  ],
+  "preserved": "沿用原器件唯一ID和页面入口；保留旧JSON、已存在的原厂源链接、合法资产、封装外形3D、收藏和既有功能；V1.3仅新增专属百科阅读资料，不替换原工具。"
+}

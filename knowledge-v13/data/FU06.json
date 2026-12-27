@@ -1,0 +1,277 @@
+{
+  "id": "FU06",
+  "question": "螺栓式直流熔断器的熔体狭颈、填料和端子各起什么作用？",
+  "lead": "典型高压直流熔断器以螺栓端承载电流和机械连接，熔体多个设计狭颈优先熔化，填料参与形成和冷却弧道并恢复绝缘。并非所有螺栓熔断器内部都相同。",
+  "confusion": "MEGA低压片式和高压填砂式均可能螺栓安装，但额定电压、分断容量、弧道和最小分断电流不能互用。",
+  "applications": [
+    {
+      "title": "电池支路",
+      "role": "直流故障隔离"
+    },
+    {
+      "title": "PCS直流母线",
+      "role": "支路过流保护"
+    },
+    {
+      "title": "高压辅助源",
+      "role": "熔断协调"
+    }
+  ],
+  "principle": [
+    {
+      "title": "导电端子",
+      "body": "螺栓端与母排形成接触，接触电阻和扭矩影响局部发热。"
+    },
+    {
+      "title": "狭颈熔体",
+      "body": "过流时狭颈优先发热形成多个熔化断口；预弧时间结束不代表故障清除。"
+    },
+    {
+      "title": "灭弧及边界",
+      "body": "填料帮助限制和冷却弧道；直流L/R影响分断。某些高速熔断型有最小分断电流，低于它不能保证切断。"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/FU06-dc-bolt.svg",
+      "kind": "structure",
+      "title": "螺栓、熔体狭颈、填料与弧通道",
+      "caption": "此图为高分断填料式原理，不代表EVR20具体熔体布置。",
+      "sourceRefs": [
+        "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-electric-vehicles-fuses/catalogs/eaton-ev-fuse-catalogue-emob0062-en-us.pdf#page=9",
+        "https://www.eaton.com/jp/ja-jp/catalog/emobility/eaton-ev-pyro-fuse.html"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure"
+      ]
+    },
+    {
+      "path": "assets/knowledge-v13/FU06-characteristic.svg",
+      "kind": "characteristic",
+      "title": "直流分断两阶段：预弧结束不等于完全关断",
+      "caption": "熔化时间、弧阶段与总分断时间物理定义，非指定故障电流下的实测波形。",
+      "sourceRefs": [
+        "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-electric-vehicles-fuses/catalogs/eaton-ev-fuse-catalogue-emob0062-en-us.pdf#page=9"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "characteristic"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "两个带孔螺栓接触端子；按产品电流、极性和安装规定",
+    "packages": "圆柱陶瓷、方形或片式螺栓安装",
+    "note": "螺栓规格不是电压与分断规格，仅为机械接口。"
+  },
+  "parameters": [
+    {
+      "symbol": "In",
+      "name": "额定电流",
+      "unit": "A",
+      "meaning": "规定条件下持续电流额定",
+      "conditions": "环境温度和安装",
+      "factors": "熔体热平衡、端子散热",
+      "reading": "EVR20-100额定100A；持续电流依安装热。",
+      "pitfall": "不是等于In立即熔断。"
+    },
+    {
+      "symbol": "Un",
+      "name": "额定电压",
+      "unit": "V",
+      "meaning": "分断后须承受的最高规定系统电压",
+      "conditions": "AC/DC、恢复电压、频率或L/R",
+      "factors": "灭弧与绝缘",
+      "reading": "原厂500VDC、20kA、1–3ms时间常数；最小400%额定。",
+      "pitfall": "AC与DC分断不能直接互换。"
+    },
+    {
+      "symbol": "Ibreak",
+      "name": "分断能力",
+      "unit": "A / kA",
+      "meaning": "规定电压下可安全中断的预期故障电流",
+      "conditions": "原厂指定AC/DC、时间常数及认证",
+      "factors": "弧压、熔体、外壳及填料",
+      "reading": "原厂500VDC、20kA、1–3ms时间常数；最小400%额定。",
+      "pitfall": "不是额定工作电流或熔断电流。"
+    },
+    {
+      "symbol": "R / ΔV",
+      "name": "冷态电阻及压降",
+      "unit": "Ω / mV",
+      "meaning": "端到端电阻及通流压降",
+      "conditions": "冷态测试电流或额定电流",
+      "factors": "熔体截面、端子、温升",
+      "reading": "p.10功耗按0.5In与In给出，端子实际损耗另核。",
+      "pitfall": "冷态电阻不等于热态压降。"
+    },
+    {
+      "symbol": "I²t",
+      "name": "熔化或总分断电流平方时间",
+      "unit": "A²s",
+      "meaning": "熔化阶段或完整分断阶段的电流平方时间量",
+      "conditions": "电流幅值、类型及初始温度",
+      "factors": "熔体狭颈、弧压、源时间常数",
+      "reading": "原厂分别给预弧和总 I²t。",
+      "pitfall": "预弧I²t与总I²t不可混用。"
+    },
+    {
+      "symbol": "t-I",
+      "name": "时间电流特性",
+      "unit": "s",
+      "meaning": "在指定电流水平下的熔断时间范围或典型曲线",
+      "conditions": "电流倍数、初温和负载历史",
+      "factors": "熔体质量、热传递、热容",
+      "reading": "p.11 melting time对预期电流曲线。",
+      "pitfall": "从典型曲线不可读作绝对保证边界。"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "分断范围",
+      "reading": "目录同时列最大20kA与最小400%额定，适用1–3ms条件。",
+      "limit": "不能误认为低过载必可靠分断。",
+      "source": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-electric-vehicles-fuses/catalogs/eaton-ev-fuse-catalogue-emob0062-en-us.pdf#page=9",
+      "locator": "p.9 EVR20"
+    },
+    {
+      "title": "预弧与总分断",
+      "reading": "p.10分别列预弧I²t和总I²t，后者包含熔化后的拉弧阶段。",
+      "limit": "目录条件之外不可直接外推。",
+      "source": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-electric-vehicles-fuses/catalogs/eaton-ev-fuse-catalogue-emob0062-en-us.pdf#page=9",
+      "locator": "p.10"
+    },
+    {
+      "title": "动作曲线",
+      "reading": "p.11横轴预期故障电流、纵轴熔化时间。",
+      "limit": "非总分断时间。",
+      "source": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-electric-vehicles-fuses/catalogs/eaton-ev-fuse-catalogue-emob0062-en-us.pdf#page=9",
+      "locator": "p.11"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类型",
+      "机制或结构",
+      "有利条件",
+      "使用限制"
+    ],
+    "rows": [
+      [
+        "高压填料式DC熔断器",
+        "多狭颈、弧通道与填料",
+        "直流分断能力",
+        "最小/最大故障与L/R"
+      ],
+      [
+        "低压螺栓片式",
+        "片状熔体、端子",
+        "低压通流与安装",
+        "不可跨到高压母线"
+      ],
+      [
+        "交流管式",
+        "AC自然过零换流",
+        "适配规定AC回路",
+        "不能代替DC型"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "螺栓接触过热",
+      "location": "端子与母排接触面",
+      "cause": "接触电阻与热循环"
+    },
+    {
+      "phenomenon": "持续拉弧或外壳破损",
+      "location": "熔体断口和填料",
+      "cause": "直流预期故障、L/R或电压超范围"
+    },
+    {
+      "phenomenon": "未能可靠切断小过载",
+      "location": "熔体及弧道",
+      "cause": "低于最小保证分断电流"
+    }
+  ],
+  "models": [
+    {
+      "part": "EVR20-100",
+      "manufacturer": "Eaton Bussmann",
+      "package": "20mm螺栓式 M8",
+      "revision": "Eaton EV fuse catalogue EMOB0062（原厂PDF）",
+      "source": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-electric-vehicles-fuses/catalogs/eaton-ev-fuse-catalogue-emob0062-en-us.pdf#page=9",
+      "locator": "p.9–11",
+      "specs": [
+        {
+          "symbol": "In",
+          "value": "100 A",
+          "kind": "额定",
+          "conditions": "原厂目录",
+          "locator": "p.9"
+        },
+        {
+          "symbol": "Un",
+          "value": "500 VDC",
+          "kind": "额定",
+          "conditions": "EVR20",
+          "locator": "p.9"
+        },
+        {
+          "symbol": "Ibreak",
+          "value": "20 kA",
+          "kind": "最大",
+          "conditions": "时间常数1–3ms",
+          "locator": "p.9"
+        },
+        {
+          "symbol": "Ibreak min",
+          "value": "400% In",
+          "kind": "最小",
+          "conditions": "EVR20适用范围",
+          "locator": "p.9"
+        },
+        {
+          "symbol": "I²t预弧 / 总",
+          "value": "4320 / 18100 A²s",
+          "kind": "目录列值",
+          "conditions": "原厂技术参数",
+          "locator": "p.10"
+        },
+        {
+          "symbol": "损耗",
+          "value": "5 / 26 W",
+          "kind": "目录列值",
+          "conditions": "0.5In / In",
+          "locator": "p.10"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Eaton EV fuse catalogue EMOB0062",
+      "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-electric-vehicles-fuses/catalogs/eaton-ev-fuse-catalogue-emob0062-en-us.pdf#page=9",
+      "manufacturer": "Eaton",
+      "revision": "Eaton EV fuse catalogue EMOB0062（原厂PDF）",
+      "locator": "p.9–11",
+      "scope": "EVR20-100额定、最小与最大分断、I²t、功耗和曲线"
+    },
+    {
+      "title": "Eaton EV fuse/pyro fuse comparison",
+      "url": "https://www.eaton.com/jp/ja-jp/catalog/emobility/eaton-ev-pyro-fuse.html",
+      "manufacturer": "Eaton",
+      "revision": "公开产品技术页",
+      "locator": "Design comparison",
+      "scope": "普通熔断器熔体、填料原理"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "资料边界",
+      "reason": "EVR20-100具体填料化学组成及熔体狭颈布置未公开；图只说明常见高分断结构。"
+    }
+  ],
+  "preserved": "新增独立资料与原创教学图；不覆盖原数据、3D/图片、实验室、计算或目录ID。"
+}

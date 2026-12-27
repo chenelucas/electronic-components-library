@@ -1,0 +1,207 @@
+{
+  "id": "IF10",
+  "question": "GPIO扩展芯片是如何通过I²C/SPI控制引脚方向和中断的？",
+  "lead": "GPIO扩展器把主机串行寄存器访问转换为多路通用IO的输入读取和输出驱动。方向寄存器控制输出使能，输出锁存保存写值，输入缓冲反映脚状态，变化检测产生中断。",
+  "confusion": "读GPIO与读输出锁存不是同一件事；串行总线开销也使它不适合替代高速MCU PWM。某些型号特定引脚只允许输出。",
+  "applications": [
+    {
+      "title": "逆变器控制",
+      "role": "面板指示灯和低速继电器辅助使能"
+    },
+    {
+      "title": "外设管理",
+      "role": "读故障/开关状态及中断"
+    },
+    {
+      "title": "有限引脚系统",
+      "role": "用串行总线增加低速数字输入输出"
+    }
+  ],
+  "figures": [
+    {
+      "path": "assets/knowledge-v13/IF10-main.svg",
+      "kind": "structure",
+      "title": "IO扩展：方向、输出锁存、输入缓冲",
+      "caption": "一个通道的功能级示意，省略内部上拉和寄存器银行/复位逻辑。",
+      "sourceRefs": [
+        "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-Data-Sheet-DS20001952.pdf"
+      ],
+      "dataType": "定性教学示意",
+      "visualKinds": [
+        "structure",
+        "principle"
+      ]
+    }
+  ],
+  "appearance": {
+    "pins": "SDA/SCL或SCK/SI/SO/CS、地址脚、RESET、INTA/B、GPIO组、VDD/VSS。",
+    "packages": "QFN、SOIC、SSOP、SPDIP等",
+    "note": "MCP23017最新2022 D版明确 GPA7/GPB7只能输出；不能概括成所有16脚双向。"
+  },
+  "principle": [
+    {
+      "title": "寄存器寻址",
+      "body": "主机先选择寄存器及端口银行；IODIR控制方向、OLAT保存输出写入，GPIO读返回引脚值。"
+    },
+    {
+      "title": "输出与输入",
+      "body": "当输出使能打开时逻辑驱动管拉高/拉低；输入模式时输出高阻，由输入缓冲读取实际电位。内部上拉大小和容限须核查。"
+    },
+    {
+      "title": "中断",
+      "body": "输入变化可与上一状态或预设值比较，置中断标志/捕获值；读寄存器或其他指定操作清除，不同芯片协议不同。"
+    }
+  ],
+  "parameters": [
+    {
+      "symbol": "IO count",
+      "name": "引脚数量",
+      "unit": "channel",
+      "meaning": "可访问的端口位数及方向能力",
+      "conditions": "具体型号与版本",
+      "factors": "特殊脚功能",
+      "reading": "对照引脚限制",
+      "pitfall": "16位必然16双向"
+    },
+    {
+      "symbol": "fSCL/fSPI",
+      "name": "接口速率",
+      "unit": "Hz",
+      "meaning": "寄存器总线速率",
+      "conditions": "电源及模式条件",
+      "factors": "I²C上拉、电容或SPI时序",
+      "reading": "数据位之外还有地址、命令等开销",
+      "pitfall": "输出更新频率等于SCL"
+    },
+    {
+      "symbol": "IOL/IOH",
+      "name": "引脚驱动",
+      "unit": "mA",
+      "meaning": "规定输出电压条件下源/灌电流",
+      "conditions": "VDD与温度",
+      "factors": "输出级Ron、同时切换",
+      "reading": "检查单脚与总电流",
+      "pitfall": "绝对最大值即持续设计额定"
+    },
+    {
+      "symbol": "INT",
+      "name": "中断输出",
+      "unit": "—",
+      "meaning": "输入变化报告机制",
+      "conditions": "边沿/电平及锁存配置",
+      "factors": "寄存器和时钟",
+      "reading": "确认清除方法",
+      "pitfall": "无须读捕获状态就已知变化源"
+    },
+    {
+      "symbol": "POR",
+      "name": "启动默认状态",
+      "unit": "—",
+      "meaning": "上电复位时方向及锁存状态",
+      "conditions": "POR/BOR条件",
+      "factors": "电源斜率与复位",
+      "reading": "外部使能/继电器默认安全",
+      "pitfall": "所有脚一定可高阻"
+    }
+  ],
+  "characteristics": [
+    {
+      "title": "方向和读回关系",
+      "reading": "输出模式驱动引脚，输入模式不驱动；OLAT为内部值，GPIO读取的是端口逻辑状态。",
+      "limit": "原厂对特定脚方向存在限制；不能据通用图跳过产品说明。",
+      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-Data-Sheet-DS20001952.pdf",
+      "locator": "p.16–19 IODIR/GPIO/OLAT"
+    }
+  ],
+  "comparison": {
+    "headers": [
+      "类别",
+      "特点",
+      "边界"
+    ],
+    "rows": [
+      [
+        "GPIO扩展",
+        "串行寄存器驱动、可中断",
+        "低速控制"
+      ],
+      [
+        "移位寄存器",
+        "流入位移、锁存输出",
+        "硬件时序接口"
+      ],
+      [
+        "MCU GPIO",
+        "本地直接寄存器及复用",
+        "高实时性与外设功能"
+      ]
+    ]
+  },
+  "failures": [
+    {
+      "phenomenon": "某脚读入始终不变",
+      "location": "方向/型号",
+      "cause": "选错特殊输出脚或方向错误"
+    },
+    {
+      "phenomenon": "继电器启动误动作",
+      "location": "POR与外接驱动",
+      "cause": "未配置安全默认或初始化次序错误"
+    },
+    {
+      "phenomenon": "中断持续有效",
+      "location": "INT标志/清除",
+      "cause": "未处理对应源或输入仍满足中断条件"
+    }
+  ],
+  "models": [
+    {
+      "part": "MCP23017-E/SP",
+      "manufacturer": "Microchip",
+      "package": "SPDIP-28",
+      "revision": "DS20001952D (2022)",
+      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-Data-Sheet-DS20001952.pdf",
+      "locator": "p.1 / p.16–19",
+      "specs": [
+        {
+          "symbol": "GPIO",
+          "value": "16位，GPA7/GPB7仅输出",
+          "kind": "原厂功能及限制",
+          "conditions": "MCP23017 I²C版本",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "I²C",
+          "value": "100/400 kHz、1.7 MHz",
+          "kind": "原厂支持模式",
+          "conditions": "供电条件以电气表为准",
+          "locator": "p.1"
+        },
+        {
+          "symbol": "Address",
+          "value": "3硬件地址脚",
+          "kind": "原厂功能",
+          "conditions": "最多8地址组合",
+          "locator": "p.1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "MCP23017/MCP23S17 data sheet",
+      "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP23017-Data-Sheet-DS20001952.pdf",
+      "manufacturer": "Microchip",
+      "revision": "DS20001952D",
+      "locator": "p.1, 16–19",
+      "scope": "IO方向、输入状态、输出锁存，明确特殊脚限制"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "具体方案GPIO速度/最大总电流",
+      "reason": "需要主机帧序列和对应负载规格，未推断为直接驱动功率负载"
+    }
+  ],
+  "preserved": "沿用原 data/IF10.json、既有 catalog/锚点、参考资料、calc/labs 与原有资源；本新增资料仅作百科补充，不替换旧功能。"
+}

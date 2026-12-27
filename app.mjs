@@ -1,5 +1,5 @@
 import {applications} from './applications.mjs';
-import {setScienceIndex,scienceIndex,getScience,enrichScienceCatalog,scienceNav,scienceQuality,sciencePage,bindScience} from './knowledge-v14/page.mjs?v=1.4.0';
+import {setScienceIndex,scienceIndex,getScience,enrichScienceCatalog,scienceNav,scienceQuality,sciencePage,bindScience} from './knowledge-v14/page.mjs?v=1.4.1';
 import {effectiveData,mergeIndex,withCurveOverlay} from './knowledge-v13/effective.mjs?v=1.3.0';
 import {devicePage as knowledgePage,supplement as knowledgeSupplement,bindKnowledge} from './knowledge-v13/page.mjs?v=1.3.0';
 import {compareHtml as knowledgeCompare} from './knowledge-v13/compare.mjs?v=1.3.0';

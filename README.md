@@ -1,4 +1,6 @@
-# 电子器件知识库 V1.4.0（科普专项正式版）
+# 电子器件知识库 V1.4.1（科普专项正式版）
+
+- V1.4.1: 180 device pages use a single vertical quick-introduction layout; hero figure below the title and description, followed by actions, section navigation and terminology. All 180 pages checked at 1366px and 390px (360 views); no horizontal overflow, missing hero figures, network or JS errors. Existing knowledge and engineering features unchanged.
 
 以 GitHub Pages 已正式发布的 V1.3.0（commit 576bc5eba5bb7338e756895550fc7991ae658174）为基准。保留 180 种器件 ID、11 类封装索引、全部已验证原始资料及计算、3D、动画、实验室、收藏、历史、比较、搜索、草稿导入导出。V1.4 只做知识与图文阅读升级；没有新增工程测试、计算器、仿真、实验或设计工具。保留 V1.3.0 历史回退基准。
 
@@ -13,7 +15,7 @@
 
     python -m http.server 8000 --bind 127.0.0.1
 
-浏览器打开 http://127.0.0.1:8000/ 。例如 /?section=6#QB01 打开 NPN 典型应用；原 URL /#M01、/#labs、/#quality、/#compare、/#package-QDPAK 继续可用。正式网站部署方式仍是静态 GitHub Pages；V1.4.0 为正式发布版本。
+浏览器打开 http://127.0.0.1:8000/ 。例如 /?section=6#QB01 打开 NPN 典型应用；原 URL /#M01、/#labs、/#quality、/#compare、/#package-QDPAK 继续可用。正式网站部署方式仍是静态 GitHub Pages；V1.4.1 为正式发布版本。
 
 独立离线审核 HTML 适合查看 V1.4 科普内容、图解、目录和关联跳转；完整网站源码保留全部旧功能，离线审阅文件不重复旧训练实验/计算/3D、收藏/比较状态管理。
 

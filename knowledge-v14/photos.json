@@ -1,0 +1,261 @@
+{
+  "QB01": [
+    {
+      "path": "assets/knowledge-v14/QB01-2N3904.jpg",
+      "title": "2N3904 小信号 NPN 实物（TO-92，具体引脚以料号为准）",
+      "kind": "photo",
+      "caption": "WaxPhilosophic · CC BY-SA 4.0 · 原图；无修改",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:2N3904_NPN_Transistor.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/8/82/2N3904_NPN_Transistor.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "WaxPhilosophic",
+      "sha256": "e5e9659703d3eaf1d13fa6fbc0c1f05f2d6cac85ebfa83881cc74a4d469a8c1e"
+    }
+  ],
+  "D01": [
+    {
+      "path": "assets/knowledge-v14/D01-1N4007.jpg",
+      "title": "1N4007 普通硅整流二极管实物",
+      "kind": "photo",
+      "caption": "Zxelt · CC0 1.0 · 原图；无修改",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Diode_1N4007.jpg",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/9/92/Diode_1N4007.jpg",
+      "license": "CC0 1.0",
+      "author": "Zxelt",
+      "sha256": "e32a776c7ef380b290f92bcb95477a7567a288dfd476cb9a26575fb3853ec645"
+    },
+    {
+      "path": "assets/knowledge-v14/D01-cutaway.jpg",
+      "title": "1N4007 实物剖面：硅片夹在金属引线端部之间（不是掺杂剖面）",
+      "kind": "structure",
+      "caption": "TubeTimeUS · CC BY-SA 4.0 · Wikimedia 预览尺寸；无其他修改",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Silicon_diode_cross_section.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "dataType": "实物剖面照片",
+      "imageURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Silicon_diode_cross_section.jpg/960px-Silicon_diode_cross_section.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "TubeTimeUS",
+      "sha256": "9aaf531eab1c6f4b09f633527dc3ad3ef59f36748dc67c3512d2c0641a2053f5"
+    }
+  ],
+  "EX10": [
+    {
+      "path": "assets/knowledge-v14/EX10-common-mode.jpg",
+      "title": "Schaffner EV35 共模扼流圈实物",
+      "kind": "photo",
+      "caption": "Holger Urban · CC BY-SA 4.0 · 原图；无修改",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Common_mode_choke_2A_with_20mH_inductance.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Common_mode_choke_2A_with_20mH_inductance.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Holger Urban",
+      "sha256": "d1c945ffcd777aa4e40f464111c8eecef70631d7cc68c0a49b70beda8cf51265"
+    }
+  ],
+  "EX14": [
+    {
+      "path": "assets/knowledge-v14/EX14-SCR.jpg",
+      "title": "不同尺寸的 SCR 晶闸管实物（下方和右侧；左上为整流器，小管为大小参照）",
+      "kind": "photo",
+      "caption": "Herbertweidner · CC0 1.0 · 原图；无修改",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:SCR_power_rectifiers.jpg",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/a/af/SCR_power_rectifiers.jpg",
+      "license": "CC0 1.0",
+      "author": "Herbertweidner",
+      "sha256": "65cbc267b4e830cfba7e8204bc1781bf6f14012f5424252c1ba89a411c3dc5f2"
+    }
+  ],
+  "I04": [
+    {
+      "path": "assets/knowledge-v14/I04-H20R1203.jpg",
+      "title": "英飞凌 IHW20N120R3 逆导 IGBT（H20R1203 丝印，TO-247）",
+      "kind": "photo",
+      "caption": "© Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons) · CC BY-SA 4.0 · Wikimedia 预览尺寸；无其他修改",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:ProfiCook_PC-EKI_1016_-_board_1_-_Infineon_H20R1203-2607.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/ProfiCook_PC-EKI_1016_-_board_1_-_Infineon_H20R1203-2607.jpg/500px-ProfiCook_PC-EKI_1016_-_board_1_-_Infineon_H20R1203-2607.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "© Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons)",
+      "sha256": "cf9df073bbbabcdf47dacee6dd0b3d824679a030b6c15feb0117405fe38011a1"
+    }
+  ],
+  "F02": [
+    {
+      "path": "assets/knowledge-v14/F02-MOV.jpg",
+      "title": "电源板上的圆片金属氧化物压敏电阻（蓝色圆片）",
+      "kind": "photo",
+      "caption": "Soumyapatra13 · CC BY-SA 4.0 · 原图；无修改",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Metal_Oxide_Varistor.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Metal_Oxide_Varistor.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Soumyapatra13",
+      "sha256": "ada10f1fee3d78b72f7738d18b9ed3b461197e69d8bd6c99a3e4a41d97380b5c"
+    }
+  ],
+  "EX01": [
+    {
+      "path": "assets/knowledge-v14/EX01-rotary.jpg",
+      "title": "旋转轴式电位器实物（轴、外壳与三个接线端）",
+      "kind": "photo",
+      "caption": "Evan-Amos · 作者声明全球公共领域 · Wikimedia 预览尺寸；无其他改动",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Electronic-Component-Potentiometer.jpg",
+        "https://commons.wikimedia.org/wiki/File:Electronic-Component-Potentiometer.jpg#Licensing"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Electronic-Component-Potentiometer.jpg/960px-Electronic-Component-Potentiometer.jpg",
+      "license": "作者声明全球公共领域",
+      "author": "Evan-Amos",
+      "sha256": "401ba814bd18f126794a6dfdad26b3515b41e428b782082cc80cb6b3d1d3b19a"
+    }
+  ],
+  "EX02": [
+    {
+      "path": "assets/knowledge-v14/EX02-trimpots.jpg",
+      "title": "单圈和多圈微调电位器实物合集（识别多圈需查具体料号）",
+      "kind": "photo",
+      "caption": "Junkyardsparkle · CC0 1.0 · 原图；无修改",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:12_board_mounted_potentiometers.jpg",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/f/f4/12_board_mounted_potentiometers.jpg",
+      "license": "CC0 1.0",
+      "author": "Junkyardsparkle",
+      "sha256": "b769eee9dbe9abdda071876c664959188d20a6d48baeace4e567861b0653905d"
+    }
+  ],
+  "RE13": [
+    {
+      "path": "assets/knowledge-v14/RE13-network.jpg",
+      "title": "Beckman 898-3-R33 双列直插厚膜电阻网络实物",
+      "kind": "photo",
+      "caption": "Mister rf · CC BY-SA 4.0 · Wikimedia 预览尺寸；无其他改动",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:898-3-R33.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/898-3-R33.jpg/960px-898-3-R33.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Mister rf",
+      "sha256": "acd0c7d450e4245454c73e2132ae67ba7c71814bf9eaea91318dc769974b478d"
+    }
+  ],
+  "S01": [
+    {
+      "path": "assets/knowledge-v14/S01-Fig2.png",
+      "title": "实验样品：650 V 平面栅 SiC MOSFET SEM 剖面（a）与开腔 TO-247 实物（b）",
+      "kind": "photo",
+      "visualKinds": [
+        "structure",
+        "appearance"
+      ],
+      "caption": "© 2022 Shengnan Zhu, Tianshi Liu, Junchong Fan, Hema Lata Rao Maddi, Marvin H. White, Anant K. Agarwal, Materials 2022, 15, 5995 · DOI 10.3390/ma15175995 · 原图，CC BY 4.0。图2 为作者制造和封装的研究样机，不是某个商品型号的通用外观。",
+      "sourceRefs": [
+        "https://www.mdpi.com/1996-1944/15/17/5995",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "dataType": "真实研究样品照片（不是商业产品料号对应外观）",
+      "imageURL": "https://mdpi-res.com/materials/materials-15-05995/article_deploy/html/images/materials-15-05995-g002.png",
+      "license": "CC BY 4.0",
+      "author": "Shengnan Zhu, Tianshi Liu, Junchong Fan, Hema Lata Rao Maddi, Marvin H. White, Anant K. Agarwal, Materials 2022, 15, 5995",
+      "sha256": "ebf37a70d319903193a2234608569dd4bcf2ab2779a9058a694f1f76116a2de9"
+    },
+    {
+      "path": "assets/knowledge-v14/S01-Fig3.png",
+      "title": "研究样品转移特性：栅压与漏极电流、JFET区宽度与阈值的实测关系",
+      "kind": "characteristic",
+      "visualKinds": [
+        "characteristic"
+      ],
+      "caption": "© 2022 Shengnan Zhu, Tianshi Liu, Junchong Fan, Hema Lata Rao Maddi, Marvin H. White, Anant K. Agarwal, Materials 2022, 15, 5995 · DOI 10.3390/ma15175995 · 原图，CC BY 4.0。图3：研究样品的转移特性，在 VDS=100 mV 下测量，阈值定义为 ID=1 mA 时的 VGS；见原文 §3.2、§4.1，非其他型号规格。",
+      "sourceRefs": [
+        "https://www.mdpi.com/1996-1944/15/17/5995",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "dataType": "开源论文实测数据（非原厂商业料号规格）",
+      "imageURL": "https://mdpi-res.com/materials/materials-15-05995/article_deploy/html/images/materials-15-05995-g003.png",
+      "license": "CC BY 4.0",
+      "author": "Shengnan Zhu, Tianshi Liu, Junchong Fan, Hema Lata Rao Maddi, Marvin H. White, Anant K. Agarwal, Materials 2022, 15, 5995",
+      "sha256": "e685850bdf1165924f86c9b41f99e29c7486a3242791682a6034ac130f0daf74"
+    },
+    {
+      "path": "assets/knowledge-v14/S01-Fig4.png",
+      "title": "研究样品输出特性：漏源电压与漏电流、比导通电阻随 JFET 区变化",
+      "kind": "characteristic",
+      "visualKinds": [
+        "characteristic"
+      ],
+      "caption": "© 2022 Shengnan Zhu, Tianshi Liu, Junchong Fan, Hema Lata Rao Maddi, Marvin H. White, Anant K. Agarwal, Materials 2022, 15, 5995 · DOI 10.3390/ma15175995 · 原图，CC BY 4.0。图4：研究样品输出特性，VGS=20 V、VDS 扫描 0–2 V；原文在 VDS=1.5 V 提取导通电阻。见 §3.2、§4.2，非其他型号规格。",
+      "sourceRefs": [
+        "https://www.mdpi.com/1996-1944/15/17/5995",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "dataType": "开源论文实测数据（非原厂商业料号规格）",
+      "imageURL": "https://mdpi-res.com/materials/materials-15-05995/article_deploy/html/images/materials-15-05995-g004.png",
+      "license": "CC BY 4.0",
+      "author": "Shengnan Zhu, Tianshi Liu, Junchong Fan, Hema Lata Rao Maddi, Marvin H. White, Anant K. Agarwal, Materials 2022, 15, 5995",
+      "sha256": "2a29acf137a94fc272798f5c709570c755deadc7c37f71922edd6836580b8299"
+    }
+  ],
+  "EX41": [
+    {
+      "path": "assets/photos/mechanical-relay-omron.jpg",
+      "title": "Omron G5V-1 信号继电器实物（电路板上的小信号继电器）",
+      "kind": "photo",
+      "caption": "Raimond Spekking · CC BY-SA 4.0 · 既有授权照片，调整显示尺寸及 JPEG 编码；本轮纠正归属为信号继电器。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Emmerich_ISTEC_1003_-_board_-_Omron_G5V-1-5270.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://commons.wikimedia.org/wiki/File:Emmerich_ISTEC_1003_-_board_-_Omron_G5V-1-5270.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Raimond Spekking",
+      "sha256": "5c24b547328bfa6c2152a11a1ab5a44c9aeed9e4e4b46a0b173f682e316d7f91"
+    }
+  ],
+  "RY02": [
+    {
+      "path": "assets/knowledge-v14/RY02-G5LE.jpg",
+      "title": "Omron G5LE-14 功率电磁继电器：控制板上的真实样品（从原始照片裁切的授权版本）",
+      "kind": "photo",
+      "caption": "Jean-Etienne Minh-Duy Poirrier · CC BY-SA 2.0 · 原Commons文件显示版本，无额外裁切/修改。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Inside_garageio_black_box_(cropped).jpg",
+        "https://creativecommons.org/licenses/by-sa/2.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/6/63/Inside_garageio_black_box_(cropped).jpg",
+      "license": "CC BY-SA 2.0",
+      "author": "Jean-Etienne Minh-Duy Poirrier",
+      "sha256": "fdd3e7e159aa4deddaab588f4423b4bbf907b756ab066a6d2b196f12b042a653"
+    }
+  ]
+}

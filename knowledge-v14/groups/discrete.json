@@ -1,0 +1,1731 @@
+{
+  "QB01": {
+    "intro": "一股小的基极电流，可以控制一股较大的负载电流。NPN 三极管既能放大小信号，也能像按钮一样让继电器吸合；负载能量来自电源，不是三极管产生的。",
+    "appearance": "常见黑色三脚贴片或小塑封直插件。先查丝印和确切料号，再从原厂顶视图找基极 B、集电极 C、发射极 E；只凭三只脚或外形无法判断 NPN。电路符号的发射极箭头向外。",
+    "structure": "N 型发射区、很薄的 P 型基区、N 型集电区挨在一起，形成两个半导体结。发射区负责注入电子，薄基区减少途中复合，集电区负责收集电子和承担反向电压。三块材料并不是两只普通二极管拼接。",
+    "principle": "① 截止：基极和发射极之间未获得充分正向偏压，只有很小的漏电。② 放大：发射区把电子送进薄基区，多数被集电区收走，外部传统电流方向为 C→E。③ 饱和：基极驱动继续增大，两个结都正向偏置；负载开始限制集电极电流，再加驱动主要增加存储电荷。",
+    "terms": [
+      {
+        "term": "NPN / BJT",
+        "meaning": "N-P-N 掺杂顺序；BJT 是双极型结型晶体管。"
+      },
+      {
+        "term": "hFE / 强迫 β",
+        "meaning": "前者是在指定放大区条件下的直流增益；后者是电路实际集电极电流与基极电流之比。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "QB02",
+        "difference": "PNP 发射极箭头向内，常放在正电源一侧，基极相对发射极拉低才开。"
+      },
+      {
+        "id": "M02",
+        "difference": "沟槽 N 沟道 MOSFET 以栅源电压建立沟道，稳态栅极不需像 BJT 一样持续供给基极电流；切换时要搬移栅电荷。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "控制器驱动继电器",
+        "role": "Q1 串在线圈和地之间，既放大驱动能力，又承担关断时的端电压。",
+        "why": "逻辑引脚只提供基极电流，不必直接承担整股线圈电流；D1 给断电线圈留出回路。",
+        "without": "去掉 Q1 而让控制器直接带线圈，输出电流及反向尖峰可能超限；只开路拆掉 Q1，线圈不会吸合。",
+        "alternative": "可用栅压匹配的 N 沟道 MOSFET 代替低边开关，但不能照搬基极驱动和饱和压降。",
+        "diagram": "discrete-relay-low.svg",
+        "target": "transistor"
+      },
+      {
+        "title": "把微弱交流信号放大",
+        "role": "集电极电阻把电流变化变成输出电压变化，形成反相输出。",
+        "why": "偏置网络让管子停在放大区，两端保留向上、向下变化的余量。",
+        "without": "失去正确偏置，输出可能贴近电源或地，信号削顶。",
+        "alternative": "运算放大器可提供闭环增益，但电源范围、输入输出摆幅及外围不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "基极电流加大，线圈电流就一直增大吗？",
+        "a": "不会。进入负载限制后，电流主要由电源、线圈电阻和管压降决定。"
+      },
+      {
+        "q": "是不是任何 NPN 一导通就有 0.2 V 压降？",
+        "a": "不是。饱和压降要看实际集电极电流、基极电流和温度；典型曲线也不是保证上限。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "onsemi MMBT3904LT1G 数据表",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf",
+        "locator": "引脚和器件符号；Electrical Characteristics 中的直流增益与饱和压降。"
+      }
+    ]
+  },
+  "D01": {
+    "intro": "让电流主要朝一个方向通过的普通整流管，常把缓慢交替的交流变成单向脉动电流。它也能在继电器断电时，暂时给原来的线圈电流提供回路。",
+    "appearance": "A（阳极）、K（阴极），轴向封装色环一般标记K；以封装图为准。 同尺寸外观不能识别标准恢复或快速恢复工艺。",
+    "structure": "硅中的 P 区和 N 区形成结；功率器件中较轻掺杂的一段主要承担反向电压。",
+    "principle": "正向接通时电子和空穴进入对侧；突然加反压时，要先清走部分存储电荷才完全阻断。频率越高，不能忽略这一过程。",
+    "terms": [
+      {
+        "term": "A / K",
+        "meaning": "阳极 / 阴极；正向传统电流由 A 流向 K。"
+      },
+      {
+        "term": "整流",
+        "meaning": "把交替改变方向的电流变成方向固定的电流。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "D02",
+        "difference": "同样靠 PN 结整流，快恢复器件更重视短时间内清除电荷。"
+      },
+      {
+        "id": "D04",
+        "difference": "硅肖特基不依靠同样的少数载流子注入，通常正向压降低，但漏电与耐压边界不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "继电器线圈的释放回路",
+        "role": "D1 反向并在线圈上，通电时不短接线圈，关断后绕回去续流。",
+        "why": "电流不能突变；没有这条路，开关节点会抬高，直到其他元件吸收磁能。",
+        "without": "Q1 关断尖峰可能超出额定，触点释放时间也会因钳位方式改变。",
+        "alternative": "稳压管串二极管可在较高电压下较快释放，但提高开关耐压要求。",
+        "diagram": "discrete-relay-low.svg",
+        "target": "flyback"
+      },
+      {
+        "title": "工频低压整流",
+        "role": "放在变压器次级，令负载只接收同一方向的电流。",
+        "why": "工频换向较慢，普通整流管常可胜任；旁接电容后还会出现充电脉冲。",
+        "without": "开路导致少半周或无输出；反接可能使电容承受反压。",
+        "alternative": "桥堆集成四只整流管；肖特基可降低低压降损耗，但反压要重新核对。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "壳体上的色环是电流起点吗？",
+        "a": "常见轴向整流管的色环标记阴极；正向传统电流是流向这一端，而非从这里流出。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "1N4001–1N4007 General Purpose Plastic Rectifier",
+        "url": "https://www.vishay.com/docs/88503/1n4001.pdf",
+        "locator": "p.1–4"
+      }
+    ]
+  },
+  "D02": {
+    "intro": "普通整流管从“开”到“关”可能拖一小段时间。快恢复二极管缩短了这段换班时间，让开关电源少承受一部分反向电流。",
+    "appearance": "A阳极、K阴极，色环为阴极；一般无门极。 不同恢复等级可能具有相同封装；不能由封装判定恢复速度。",
+    "structure": "通过调节硅漂移区内载流子寿命，控制原来导通时积存的电荷；寿命不是越短越好，正向压降也会受影响。",
+    "principle": "开关断开时二极管正向输能。主开关重新导通时，二极管先出现一段反向恢复电流，再转为挡住反压。与开关同时承担的电流有关。",
+    "terms": [
+      {
+        "term": "反向恢复",
+        "meaning": "由导通切换到反偏后，清除存储载流子的过渡过程。"
+      },
+      {
+        "term": "trr",
+        "meaning": "反向恢复时间；比较时要看电流、换向速度与判定终点。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "D01",
+        "difference": "工频整流管常未保证高频恢复性能；只对比耐压电流不够。"
+      },
+      {
+        "id": "D03",
+        "difference": "超快恢复通常进一步缩短恢复过程，但软硬程度和电荷不只由产品标签决定。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "升压变换器输出整流",
+        "role": "Q 关断时给储能电感和负载接通通路；Q 导通时阻止电容倒灌。",
+        "why": "开关再次导通会迫使整流管反偏，因此恢复速度直接影响换流。",
+        "without": "开路会切断电感输能路径，开关节点可能出现过压。",
+        "alternative": "超快硅管或 SiC 肖特基可用，但应比较实际电流、温度、压降和电容。",
+        "diagram": "discrete-boost-fast.svg",
+        "target": "rect"
+      },
+      {
+        "title": "脉冲变压器次级整流",
+        "role": "每个正向次级脉冲导通，脉冲反向时尽快退出。",
+        "why": "慢恢复可能让刚反向的绕组有不必要的冲击电流。",
+        "without": "恢复过慢时尖峰与发热可能上升。",
+        "alternative": "耐压足够时可比较肖特基，同时查高温反漏。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "写着快恢复，就一定更省电吗？",
+        "a": "不一定。正向导通损耗与换向损耗是两部分，电流、频率和温度都会改变结果。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "1N4933–1N4937 Fast Recovery Rectifiers",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/1n4933-d.pdf#page=2",
+        "locator": "p.1–3"
+      },
+      {
+        "title": "TI：非同步降压、升压及其他开关级的电流通路",
+        "url": "https://www.ti.com/document-viewer/lit/html/slvafj5",
+        "locator": "Buck 与 Boost 小节的开关状态、功率级原理图；本站独立重绘并简化。"
+      }
+    ]
+  },
+  "D03": {
+    "intro": "超快恢复管也是单向阀，特别关心的是在很快的电压反转时能否及时、平顺地关住。",
+    "appearance": "A阳极、K阴极；TO-220AC两端器件；裸露金属与引脚连接依具体原厂图。 常用于高频功率，封装寄生参数仍需审查。",
+    "structure": "依靠 PN 结和耐压漂移区，配合载流子寿命和分布设计，在导通压降、恢复电荷和软度之间折中。",
+    "principle": "二极管从正向电流过零后，反向电流先加深再回落。峰值、回落形状与整个反向电流面积分别说明不同问题。",
+    "terms": [
+      {
+        "term": "Qrr",
+        "meaning": "反向恢复电荷，等于规定区间内反向电流的时间积分。"
+      },
+      {
+        "term": "恢复软度",
+        "meaning": "反向电流从峰值回落是否陡峭；不同厂家可有不同定义。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "D02",
+        "difference": "不能只看系列叫法。相同测试下，比较恢复电荷、时间和波形软度。"
+      },
+      {
+        "id": "D05",
+        "difference": "SiC 肖特基的电荷主要与结电容充放电有关，不能照搬硅 PN 管寿命解释。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "高压升压输出",
+        "role": "在电感释放能量时导通，在主开关再开通时迅速收尾。",
+        "why": "电荷若在主开关导通期间继续清除，电流叠加在开关上。",
+        "without": "慢器件会带来额外开通损耗；断开则不能正常给母线供能。",
+        "alternative": "可比较 SiC 二极管；硅超快管不一定在任何电流和频率都较差。",
+        "diagram": "discrete-boost-ultrafast.svg",
+        "target": "rect"
+      },
+      {
+        "title": "硬开关桥臂的反并联续流",
+        "role": "负载是电感，死区内仍需给反向相电流一条路径。",
+        "why": "另侧开关导通会发生换流，恢复软度影响压尖峰及电磁干扰。",
+        "without": "无适合续流元件时开关节点由寄生路径钳位，可能过压。",
+        "alternative": "集成反并联二极管的 IGBT 模块可承担此任务，须匹配极性和恢复条件。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "两只器件 trr 一样，换流就一样吗？",
+        "a": "不会。反向峰值、回落斜率及总电荷都可能不同，且 trr 本身必须在一致的测试条件下比较。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "STTH8R06 Turbo 2 ultrafast high voltage rectifier",
+        "url": "https://www.st.com/resource/en/datasheet/stth8r06.pdf",
+        "locator": "p.2–4"
+      },
+      {
+        "title": "TI：非同步降压、升压及其他开关级的电流通路",
+        "url": "https://www.ti.com/document-viewer/lit/html/slvafj5",
+        "locator": "Buck 与 Boost 小节的开关状态、功率级原理图；本站独立重绘并简化。"
+      },
+      {
+        "title": "ST：Characteristics of power semiconductors",
+        "url": "https://www.st.com/resource/en/application_note/cd00003917-characteristics-of-power-semiconductors-stmicroelectronics.pdf",
+        "locator": "p.2，功率 PN 二极管的少数载流子存储、寿命控制和恢复电荷。"
+      },
+      {
+        "title": "ST AN5028：超快二极管关断过程及损耗",
+        "url": "https://www.st.com/resource/en/application_note/dm00380483-calculation-of-turnoff-power-losses-generated-by-a-ultrafast-diode-stmicroelectronics.pdf",
+        "locator": "pp.3–4 Fig.1，反向恢复波形、抽取电荷、反向阻断的演变。"
+      }
+    ],
+    "figures": [
+      {
+        "file": "discrete-D03-carrier.svg",
+        "caption": "典型硅 PN/PIN 结构与正向注入、反向恢复后段；载流子位置为定性示意。",
+        "type": "structure"
+      }
+    ]
+  },
+  "D04": {
+    "intro": "硅肖特基二极管用金属和半导体的接触形成单向通路。在低压大电流回路里，少一点正向压降就可能少不少发热。",
+    "appearance": "A阳极与K阴极；轴向/贴片常以色环或丝印指示K。TO-220AC型号引脚与金属片连接见原厂封装图。 双管封装和单管封装可能外观相近，必须确认内部连接。",
+    "structure": "金属接触轻掺杂硅形成肖特基势垒；外围终端和芯片面积也影响漏电、反压及电容。",
+    "principle": "正偏降低多数载流子越过势垒的难度，反偏扩大耗尽区。换向时少子存储通常较小，但结电容仍要充放电。",
+    "terms": [
+      {
+        "term": "势垒",
+        "meaning": "载流子要跨过的有效能量障碍。"
+      },
+      {
+        "term": "反漏",
+        "meaning": "反向偏置时仍流过器件的小电流，常强烈依赖温度。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "D01",
+        "difference": "PN 整流管有少数载流子存储；肖特基的低压降并不表示热态反漏一定小。"
+      },
+      {
+        "id": "D05",
+        "difference": "都使用肖特基原理，但 SiC 耐高电场，常用于更高反压；不能按同一压降估算。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "低压降压电源续流",
+        "role": "肖特基阳极接地、阴极接开关节点，在高侧关闭时续流。",
+        "why": "低压输出时，二极管压降占输出电压的比例可能很大。",
+        "without": "开路会迫使电感电流寻找其他路径；极性反接会在高侧导通时造成严重过流。",
+        "alternative": "同步 MOSFET 可降低导通损耗，但要增加时序和驱动。",
+        "diagram": "discrete-buck-schottky.svg",
+        "target": "rect"
+      },
+      {
+        "title": "两路电源自动择高供电",
+        "role": "两路电源各串二极管并到输出，高电位支路供电，另一支路受反压隔离。",
+        "why": "使一组电源不直接向另一组倒灌。",
+        "without": "若直接短接两路，电压差会导致环流。",
+        "alternative": "理想二极管控制器可减少压降，但要另配功率器件并核对反向响应。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "没有明显少子恢复，为什么仍看到换向尖峰？",
+        "a": "结电容位移电流、寄生电感和探头耦合都可能形成尖峰。不能把全部反向瞬态都称为少子恢复。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "STPS10L60 low-drop power Schottky rectifier",
+        "url": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+        "locator": "p.1–4"
+      },
+      {
+        "title": "TI：非同步降压、升压及其他开关级的电流通路",
+        "url": "https://www.ti.com/document-viewer/lit/html/slvafj5",
+        "locator": "Buck 与 Boost 小节的开关状态、功率级原理图；本站独立重绘并简化。"
+      }
+    ]
+  },
+  "D05": {
+    "intro": "碳化硅肖特基管是一种能承受较高反压、换向较利落的整流器，常用在快速开关的高压输出通路。",
+    "appearance": "A阳极和K阴极；外壳金属与端子连接以封装图为准。 本条已覆盖SiC整流元件；与SiC MOSFET、SiC场效应晶体管关联，但不可把晶体管的体二极管数据直接套入。",
+    "structure": "金属与碳化硅形成势垒，高场强材料承担反压；有些器件采用结势垒或混合结构改善漏电和浪涌，并非所有芯片都相同。",
+    "principle": "正向通常以多数载流子传输为主；反偏时仍需改变耗尽区电荷。电压变化很快，即使少子恢复很小也有反向位移电流。",
+    "terms": [
+      {
+        "term": "SiC",
+        "meaning": "碳化硅，一种宽禁带半导体。"
+      },
+      {
+        "term": "Qc",
+        "meaning": "指定反压下的电容电荷；不能无条件等同 PN 二极管的少子恢复电荷。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "D03",
+        "difference": "超快硅 PN 管关断需清除少子；SiC 肖特基换向电荷常以结电容成分为主。"
+      },
+      {
+        "id": "D04",
+        "difference": "同为势垒器件，硅肖特基和 SiC 肖特基的常用耐压、正向压降与成本不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "高压母线的升压整流",
+        "role": "主开关关断时，把电感电流送入母线；再次开通时承受反向电压。",
+        "why": "硬换流时减小少子恢复给主开关带来的额外负担。",
+        "without": "失去整流通路时无法继续给母线正常充电，开关管可能过压。",
+        "alternative": "超快硅管可连接在同一位置，仍需比较正向损耗、结电容和实际换流损耗。",
+        "diagram": "discrete-boost-sic.svg",
+        "target": "rect"
+      },
+      {
+        "title": "高频隔离电源的高压次级",
+        "role": "次级电压交替换向时只选出需要方向的电流送给输出。",
+        "why": "高反压和快速换流要同时兼顾。",
+        "without": "不满足反压额定会击穿，恢复或电容损耗过大则会升温。",
+        "alternative": "同步有源桥能双向送电，但要增加绝缘驱动和控制，不是两脚直接替换。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "SiC 管能保证反向电流绝对为零吗？",
+        "a": "不能。反偏结电容要充放电，高温漏电也存在；混合结构在强浪涌下还可能有双极参与。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "STPSC6H065 650V power Schottky silicon carbide diode",
+        "url": "https://www.st.com/resource/en/datasheet/stpsc6h065.pdf",
+        "locator": "p.2–5"
+      },
+      {
+        "title": "AN4242 New generation of 650 V SiC diodes",
+        "url": "https://www.st.com/resource/en/application_note/an4242-new-generation-of-650-v-sic-diodes-stmicroelectronics.pdf",
+        "locator": "p.10–11、p.14–15、p.17"
+      },
+      {
+        "title": "TI：非同步降压、升压及其他开关级的电流通路",
+        "url": "https://www.ti.com/document-viewer/lit/html/slvafj5",
+        "locator": "Buck 与 Boost 小节的开关状态、功率级原理图；本站独立重绘并简化。"
+      }
+    ]
+  },
+  "D06": {
+    "intro": "场效应整流器看似也是一只二极管：只需接阳极和阴极，不必从控制芯片再拉一根门极线。它利用内部电场设计改善整流性能。",
+    "appearance": "A（阳极）、K（阴极）；FERD20H100STS为TO-220AB，两个A物理端按原厂 p.2 要求外部并接，中间K；不能由端子图推断芯片内部短接细节。 A的两个物理引脚不是两只独立二极管或独立G极；散热片电气连接须按具体原厂封装图。",
+    "structure": "特定公开实现用沟槽与内部电极调节电场；专利示意不等于该料号的实际芯片照片或唯一结构。",
+    "principle": "外部正、反偏改变器件内部势垒和电场。与带独立控制端的同步整流 MOSFET 不同，其通断由两端电路条件自行决定。",
+    "terms": [
+      {
+        "term": "FERD",
+        "meaning": "场效应整流二极管，功能端为阳极与阴极。"
+      },
+      {
+        "term": "同步整流",
+        "meaning": "用受控制的晶体管代替自然整流二极管。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "D04",
+        "difference": "两者都可作两端整流器，但实现势垒与电场控制的结构不同，要看压降与热态漏电。"
+      },
+      {
+        "id": "M02",
+        "difference": "同步整流的沟槽 MOSFET 带外部门极，误驱动时可能出现反向电流或直通。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "降压续流支路",
+        "role": "关断期间的电感电流从地经 FERD 流入开关节点。",
+        "why": "要求无需驱动即可接续电流，又希望控制压降、反漏与温升。",
+        "without": "续流断路时电感拉低开关节点，可能损坏开关或触发不希望的寄生导通。",
+        "alternative": "可比较肖特基，但要按同温度、同电流核对；同步管须另外驱动。",
+        "diagram": "discrete-buck-ferd.svg",
+        "target": "rect"
+      },
+      {
+        "title": "低压大电流次级整流",
+        "role": "放在变压器次级正向送能支路，利用端电压自行整流。",
+        "why": "在不增加门极驱动及其同步时序情况下减少部分整流损耗。",
+        "without": "若封装有多个 A 引脚却未按手册并接，电流分配可能不符合额定条件。",
+        "alternative": "两只二极管的共阴封装不能仅凭脚数直接代用，必须核对内部电路。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "三个物理引脚就是有一个门极吗？",
+        "a": "不是。所引 FERD20H100STS 的两个 A 腿需按手册外部并接；第三腿是 K，不是栅极。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "FERD20H100S field-effect rectifier diode",
+        "url": "https://www.st.com/resource/en/datasheet/ferd20h100s.pdf",
+        "locator": "p.1–4，p.14"
+      },
+      {
+        "title": "EP4102545A1，Field-effect diode（原始公开专利）",
+        "url": "https://patents.google.com/patent/EP4102545A1/en",
+        "locator": "Fig.1–2、16–17，详细说明"
+      },
+      {
+        "title": "TI：非同步降压、升压及其他开关级的电流通路",
+        "url": "https://www.ti.com/document-viewer/lit/html/slvafj5",
+        "locator": "Buck 与 Boost 小节的开关状态、功率级原理图；本站独立重绘并简化。"
+      }
+    ]
+  },
+  "M01": {
+    "intro": "平面栅功率 MOSFET 用电压在硅表面“开出”一段导电沟道，让较大的电流从器件顶部穿过芯片到达背面。",
+    "appearance": "G、D、S；功率或散热端与辅助源参照具体封装图。 外形相似不代表相同栅技术。",
+    "structure": "绝缘栅铺在表面，下面是体区与源区。表面的横向沟道连接到承担反压的纵向漂移区。",
+    "principle": "增强型 N 沟道在零栅压时没有导通沟道；升高栅对源电压吸引电子形成沟道，电流经沟道转入纵向漂移区。撤去驱动后阻断一个方向，反向仍有体二极管。",
+    "terms": [
+      {
+        "term": "MOSFET",
+        "meaning": "金属-氧化物-半导体场效应晶体管，通过绝缘栅电场控制导电。"
+      },
+      {
+        "term": "漂移区",
+        "meaning": "关断时主要承担电压、导通时也是电阻来源的轻掺杂区。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "M02",
+        "difference": "平面栅的沟道沿表面，沟槽栅沿沟槽侧壁排布，有效沟道密度及电容权衡不同。"
+      },
+      {
+        "id": "M04",
+        "difference": "超结属于耐压区结构分类，不与平面栅互斥。超结靠交替掺杂柱分担电场。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "低侧升压开关",
+        "role": "Q 导通时接通输入电感到地的回路；关断时允许电感把节点抬高。",
+        "why": "栅极能控制储能和释放的交替，而输出二极管负责阻止倒灌。",
+        "without": "开路时失去主动升压能力；短路时电感形成危险的持续充磁通路。",
+        "alternative": "同额定沟槽 MOSFET 可考虑，但栅电荷、驱动电压和反向换流都要核对。",
+        "diagram": "discrete-boost-fast.svg",
+        "target": "switch"
+      },
+      {
+        "title": "小型直流负载的低边开断",
+        "role": "串在灯或电磁阀和地之间，由栅压决定负载电流能否返回电源。",
+        "why": "电路需要一个能承受负载电流、由逻辑控制的功率元件。",
+        "without": "直接由逻辑引脚供电会超过引脚能力；感性负载还需续流回路。",
+        "alternative": "NPN 也能作低边开关，但要持续基极电流并检查饱和压降。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "栅极达到阈值就能跑额定电流？",
+        "a": "阈值只表明小测试电流开始流过；低导通电阻要查厂家实际保证的栅压。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "IRF540N 原厂规格书",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf540n-datasheet-en.pdf",
+        "locator": "型号原厂页表"
+      },
+      {
+        "title": "对应型号原厂平面元胞说明",
+        "url": "https://www.infineon.com/part/IRF540N",
+        "locator": "技术说明"
+      },
+      {
+        "title": "功率 MOSFET 工作原理",
+        "url": "https://www.infineon.com/product-information/how-does-a-mosfet-work",
+        "locator": "原理段"
+      },
+      {
+        "title": "TI：非同步降压、升压及其他开关级的电流通路",
+        "url": "https://www.ti.com/document-viewer/lit/html/slvafj5",
+        "locator": "Buck 与 Boost 小节的开关状态、功率级原理图；本站独立重绘并简化。"
+      }
+    ]
+  },
+  "M02": {
+    "intro": "沟槽栅把控制电极嵌入硅中的细沟，让许多沟道并排工作。它很适合低压大电流，但紧密结构也带来电容和换流的权衡。",
+    "appearance": "G、D、S；功率或散热端与辅助源参照具体封装图。 外形相似不代表相同栅技术。",
+    "structure": "源区在顶部，沟道沿刻蚀沟槽的侧壁形成，再通向下面的漂移区。沟槽栅不一定都有独立屏蔽电极。",
+    "principle": "正栅压在侧壁形成反型层。栅开启后沟道也可反向传流；关断的死区里，N 沟道低侧管的体二极管先接续电流。",
+    "terms": [
+      {
+        "term": "沟槽栅",
+        "meaning": "控制栅及绝缘层沿芯片沟槽布置。"
+      },
+      {
+        "term": "死区",
+        "meaning": "半桥上下开关都被命令关断的一小段时间，避免电源直通。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "M01",
+        "difference": "平面栅沟道沿表面；沟槽栅沿侧壁，可在单位面积布置更多沟道。"
+      },
+      {
+        "id": "M03",
+        "difference": "屏蔽栅在沟槽内引入另一电极以减弱漏极与控制栅耦合，具体接法需看结构资料。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "同步降压的低侧续流管",
+        "role": "在高侧关断后打开低侧沟道，让电流由地流回开关节点。",
+        "why": "受控沟道可代替长时间经过体二极管，从而减少续流压降。",
+        "without": "若只去掉低侧 MOS 而不补续流支路，电感回路被破坏；死区过短则两管直通。",
+        "alternative": "肖特基可自然续流但持续有压降；要按损耗和控制复杂度选择。",
+        "diagram": "discrete-sync-buck.svg",
+        "target": "ls"
+      },
+      {
+        "title": "电池端低压大电流全桥",
+        "role": "桥臂交替开通，将电池直流变换成交流方波施加给变压器。",
+        "why": "低压侧电流大，沟道和封装的导通损耗都很重要。",
+        "without": "一只管不开会丢失部分桥状态；上下管同时开会短路电池。",
+        "alternative": "其他低阻硅管可以候选，不能只按标称电阻选，要看热态、封装和实际栅压。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "反向电流是不是只可能走体二极管？",
+        "a": "不是。栅已充分增强时沟道能双向导电；未驱动的死区才经常由体二极管先承担。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "IPT015N10N5 原厂规格书",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf",
+        "locator": "型号原厂页表"
+      },
+      {
+        "title": "OptiMOS 原厂沟槽技术架构",
+        "url": "https://www.infineon.com/product-information/optimos-infineons-power-mosfet-family-architecture-explained",
+        "locator": "技术说明"
+      },
+      {
+        "title": "TI：非同步降压、升压及其他开关级的电流通路",
+        "url": "https://www.ti.com/document-viewer/lit/html/slvafj5",
+        "locator": "Buck 与 Boost 小节的开关状态、功率级原理图；本站独立重绘并简化。"
+      }
+    ]
+  },
+  "M03": {
+    "intro": "屏蔽栅 MOSFET 在控制栅与漏区之间再放一道电场屏障，让漏极迅速变压时不那么容易牵动驱动端。",
+    "appearance": "G、D、S；功率或散热端与辅助源参照具体封装图。 外形相似不代表相同栅技术。",
+    "structure": "典型分裂沟槽内，上方控制栅负责沟道，下方屏蔽电极与源极等节点连接。具体连接、氧化层和工艺跟产品有关。",
+    "principle": "开通时控制沟槽侧壁形成通路；换向时屏蔽电极承担部分电场耦合，常有利于降低栅漏电荷，但输出电荷仍要搬移。",
+    "terms": [
+      {
+        "term": "SGT",
+        "meaning": "屏蔽栅沟槽结构。"
+      },
+      {
+        "term": "米勒电荷 Qgd",
+        "meaning": "改变漏端电压时，驱动器通过栅漏耦合需要提供或带走的电荷。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "M02",
+        "difference": "普通沟槽强调侧壁沟道；不能仅凭沟槽栅名称判断它有屏蔽电极。"
+      },
+      {
+        "id": "M04",
+        "difference": "超结通过交替 P/N 柱支撑高压，不是“多一根屏蔽控制栅”。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "同步降压的高侧开关",
+        "role": "控制输入母线何时接到开关节点，高侧栅极的电压参考随源极移动。",
+        "why": "高频切换时既关心导通电阻，也关心栅漏耦合带来的驱动与开关损耗。",
+        "without": "失去高侧开关，输出无法按要求取能；误开可能使两管直通。",
+        "alternative": "普通沟槽管可同功能替换，但需在相同工况比较热阻、Qgd、输出电荷与电阻。",
+        "diagram": "discrete-sync-buck.svg",
+        "target": "hs"
+      },
+      {
+        "title": "开关电源中的低侧硬开关",
+        "role": "每个周期拉低漏端，关断时节点被其他器件抬高。",
+        "why": "屏蔽结构可减弱部分漏极变化耦合到栅极的效应，不等于消除误开通。",
+        "without": "驱动阻抗过高或公共源极电感大，仍可能出现尖峰或误开。",
+        "alternative": "平面栅可做同样的开关，实际开关能量与布局仍需核对。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "屏蔽电极需要接第二路 PWM 吗？",
+        "a": "常见源极连接的屏蔽结构不需要。不要把内部屏蔽电极当成第二个可独立控制的引脚。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "FDP2D3N10C 原厂规格书",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/fdp2d3n10c-d.pdf",
+        "locator": "型号原厂页表"
+      },
+      {
+        "title": "AN-4158 屏蔽栅实际技术资料（PDF第6页图9）",
+        "url": "https://www.onsemi.com/download/application-notes/pdf/an-4158.pdf",
+        "locator": "技术说明"
+      },
+      {
+        "title": "TI：非同步降压、升压及其他开关级的电流通路",
+        "url": "https://www.ti.com/document-viewer/lit/html/slvafj5",
+        "locator": "Buck 与 Boost 小节的开关状态、功率级原理图；本站独立重绘并简化。"
+      }
+    ]
+  },
+  "M04": {
+    "intro": "高压硅管要同时挡住高电压、又想少发热。超结 MOSFET 用交替的 P、N 柱分担电场，使导通时的耐压区不必像普通硅管那样高阻。",
+    "appearance": "G、D、S；功率或散热端与辅助源参照具体封装图。 外形相似不代表相同栅技术。",
+    "structure": "交错的 P/N 柱位于耐压漂移区，栅、源和沟道在上部；超结描述的是漂移区，不是栅的外形。",
+    "principle": "关断时相邻柱侧向耗尽，一起承担电压；导通时电子主要沿 N 柱流动。柱电荷平衡影响耐压，输出电容还可能明显随电压改变。",
+    "terms": [
+      {
+        "term": "超结 SJ",
+        "meaning": "Super Junction，利用互补掺杂柱的电荷平衡来支撑电场。"
+      },
+      {
+        "term": "耗尽",
+        "meaning": "可移动载流子离开该区域，留下带电的固定杂质。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "M01",
+        "difference": "传统高压硅管依靠低掺杂、厚漂移区抗压，导通电阻受此限制明显。"
+      },
+      {
+        "id": "S01",
+        "difference": "碳化硅 MOSFET 借材料较高临界电场实现耐压，栅极驱动和反向导电特性不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "高压升压功率级",
+        "role": "作为主开关交替接通和切断电感到地的回路，关断时承担输出母线附近的电压。",
+        "why": "需兼顾高阻断电压、热态导通损耗与每次切换所需的电荷。",
+        "without": "若换成低耐压开关，关断时可能击穿；失去关断能力将造成持续过流。",
+        "alternative": "SiC MOSFET 可比较，但驱动、过压和高速布局不能照抄。",
+        "diagram": "discrete-boost-sic.svg",
+        "target": "switch"
+      },
+      {
+        "title": "谐振半桥的母线开关",
+        "role": "交替对谐振网络施加母线电压，死区中电流需给两管输出电容换电。",
+        "why": "高压开关要在允许的时序和电流下完成节点电压转换。",
+        "without": "换流电荷不足时下次开通仍带电压，开关损耗上升。",
+        "alternative": "不同超结系列 Coss、体二极管及恢复速度不同，不能把同耐压视为等效。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "超结等于沟槽栅吗？",
+        "a": "不是。一个术语主要描述耐压区，另一个主要描述控制栅的几何形状。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "IPW65R041CFD7 原厂规格书",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipw65r041cfd7-datasheet-en.pdf",
+        "locator": "型号原厂页表"
+      },
+      {
+        "title": "原厂 CoolMOS 平面/SJ结构原理资料",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-application-note-600v-coolmos-c7-applicationnotes-en.pdf",
+        "locator": "技术说明"
+      },
+      {
+        "title": "TI：非同步降压、升压及其他开关级的电流通路",
+        "url": "https://www.ti.com/document-viewer/lit/html/slvafj5",
+        "locator": "Buck 与 Boost 小节的开关状态、功率级原理图；本站独立重绘并简化。"
+      }
+    ]
+  },
+  "M05": {
+    "intro": "P 沟道功率管适合从正电源一侧给负载接电：栅极比源极低才打开，拉回源极电位便关闭。",
+    "appearance": "G、D、S。IRF4905PbF TO-220 背片为 D；按原厂图核对引脚。 P 沟道所有带符号源漏规格按原厂条件理解，不用 N 沟道正值套用。",
+    "structure": "典型 P 沟道器件的体区、漂移区和主要导电载流子与 N 沟道相反。集成的体二极管方向也相反。",
+    "principle": "源极接正电源时，负的栅源电压建立空穴沟道。关断只消除可控沟道，体二极管并未消失。",
+    "terms": [
+      {
+        "term": "高边开关",
+        "meaning": "位于正电源与负载之间的开关。"
+      },
+      {
+        "term": "VGS",
+        "meaning": "栅极电压减源极电压；P 沟道开通时通常为负。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "QB02",
+        "difference": "PNP 也能做高边，但持续需要基极电流；MOSFET 切换时主要需提供栅电荷。"
+      },
+      {
+        "id": "M02",
+        "difference": "N 沟道高侧一般要把栅极抬到源极以上，需要浮动或升压驱动。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "低压电源分路开断",
+        "role": "源极接电源，漏极接负载，控制器经下拉控制负栅压。",
+        "why": "从高边切断时负载的接地参考仍保持不变。",
+        "without": "无上拉或驱动悬空可能误开；栅源超压会损坏绝缘层。",
+        "alternative": "低阻 N 沟道加高侧驱动效率可更高，但驱动电源和关断对策不同。",
+        "diagram": "discrete-p-high.svg",
+        "target": "pmos"
+      },
+      {
+        "title": "电池反接保护",
+        "role": "改变器件朝向，先利用体二极管在正确极性下建立电位，再开启沟道降低压降。",
+        "why": "要在正接时低损耗供电，接反时让体二极管及沟道均不形成正向通路。",
+        "without": "若把普通高边开关图机械照搬，体二极管可能给出意外通路。",
+        "alternative": "肖特基串联更直观但持续有压降；背靠背 MOS 还能实现双向阻断。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "为什么断开开关仍可能测到反向电流？",
+        "a": "单管固有的体二极管会在特定外加电压下正向导通。真正双向关断通常需要背靠背器件。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "IRF4905PbF 数据表",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf4905-datasheet-en.pdf",
+        "locator": "pp1–4"
+      },
+      {
+        "title": "设计功率 MOSFET",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-designing-with-power-mosfets-applicationnotes-en.pdf",
+        "locator": "p19"
+      },
+      {
+        "title": "P沟道应用技术",
+        "url": "https://www.infineon.com/products/power/mosfet/p-channel",
+        "locator": "P-channel 工作与应用"
+      }
+    ]
+  },
+  "M06": {
+    "intro": "这种 MOSFET 不给栅压就已经有通道。让栅极比源极更负，才会逐渐“关小”，所以它适合上电启动或自偏置限流。",
+    "appearance": "G/D/S，按具体封装图。DN2540N5-G TO-220；背片连接 D。 关断需要足够负 VGS。",
+    "structure": "绝缘栅下面预先形成一条 N 型沟道，零栅源电压时能导电。",
+    "principle": "电流流经源极电阻会把源极抬高，栅极留在低电位，产生负栅源电压。沟道逐渐耗尽，电流不再随电源电压简单成比例增加。",
+    "terms": [
+      {
+        "term": "耗尽型",
+        "meaning": "在本例 N 沟道中，零栅压有通路，加足够负栅压才截止。"
+      },
+      {
+        "term": "自偏置",
+        "meaning": "用器件自身电流在电阻上的压降产生控制电压。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "M01",
+        "difference": "增强型零偏通常无沟道，不能代替耗尽管做无辅助电源的常开启动支路。"
+      },
+      {
+        "id": "EX44",
+        "difference": "结型场效应管也常开，但栅是 PN 结，不是绝缘氧化层。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "自偏置恒流负载",
+        "role": "管子和源极电阻串在电源与负载之间，以负反馈缓和电流变化。",
+        "why": "源极电流越大，产生的负栅压越强，从而限制通流。",
+        "without": "换成增强型，零偏时多半根本无法启动；去掉源极反馈，电流离散增大。",
+        "alternative": "JFET 可做类似限流，但耐压、栅结条件和电流范围不同。",
+        "diagram": "discrete-depletion-current.svg",
+        "target": "active"
+      },
+      {
+        "title": "开关电源上电启动支路",
+        "role": "在控制芯片还没有偏置电源时，常开管从高压输入给启动电容送电。",
+        "why": "此时依赖“先有驱动才能导通”的管子会陷入启动死锁。",
+        "without": "启动电容充不上去，控制芯片会停在欠压锁定或周期重启。",
+        "alternative": "高值启动电阻更简单，但启动速度与持续待机损耗互相制约。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "掉电时常开安全吗？",
+        "a": "不是必然安全或危险，要看负载。若系统必须失电关闭，常开器件不能单独承担这一安全功能。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "DN2540 原厂规格书",
+        "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/DN2540-Vertical-DMOS-FET-Data-Sheet-DS20006717.pdf",
+        "locator": "pp1–2,p14"
+      },
+      {
+        "title": "Depletion-mode MOSFET",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/OTH/ApplicationNotes/ApplicationNotes/AN-D66.pdf",
+        "locator": "p1–2"
+      }
+    ]
+  },
+  "M07": {
+    "intro": "射频横向扩散 MOSFET 用栅极的小信号调制一个更大的高频漏极电流，把直流电源的能量交给射频负载。",
+    "appearance": "MRF101AN：1 G，2 S，3 D；背部金属和安装片也为 S。 MRF101BN 镜像引脚，禁止沿用 AN 的漏栅脚序。",
+    "structure": "沟道和漂移区沿芯片表面横向延展，源与漏的有源区域主要在同一侧。部分射频封装用金属背面接源极；不能按普通纵向 MOS 管猜背片电位。",
+    "principle": "给栅极加直流偏置，再叠加射频信号，漏极电流随信号变化。输入、输出匹配网络把晶体管看到的阻抗与外部负载相协调。",
+    "terms": [
+      {
+        "term": "LDMOS",
+        "meaning": "横向双扩散金属氧化物场效应晶体管。"
+      },
+      {
+        "term": "射频匹配",
+        "meaning": "用电感、电容或传输线变换端口阻抗；不是简单把每个端子接到相同电阻。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "M01",
+        "difference": "纵向功率管的主要电流穿过芯片厚度；射频 LDMOS 更强调工作频率、增益、线性及匹配。"
+      },
+      {
+        "id": "N01",
+        "difference": "射频与功率 GaN 器件也有横向结构，但材料、栅结构、偏置与负载匹配都不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "射频功率放大器",
+        "role": "漏端从直流电源取能，输出匹配网络把被调制的射频功率送给负载。",
+        "why": "表现取决于偏置、匹配和频段，不能只看导通电阻。",
+        "without": "偏置不当会截止、失真或过热，负载失配可使漏端峰值电压超限。",
+        "alternative": "射频 GaN 可承担类似功率放大，但通常须重做匹配、偏置和散热。",
+        "diagram": "discrete-rf-pa.svg",
+        "target": "ld"
+      },
+      {
+        "title": "工业射频激励级",
+        "role": "放大受控振荡源的信号，以匹配网络向工业负载提供交变电磁能。",
+        "why": "负载阻抗可能随加工过程变化，器件需留出允许失配和散热边界。",
+        "without": "负载变化若不监控，会影响输出功率或产生反射应力。",
+        "alternative": "专用射频模块可内置匹配，频段和允许反射功率需单独确认。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "射频管标注的功率等于低频开关可传的功率吗？",
+        "a": "不是。厂家给出的射频功率对应频率、偏置、匹配、工作类别和散热条件。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "MRF101AN 数据表",
+        "url": "https://www.nxp.com/docs/en/data-sheet/MRF101AN.pdf",
+        "locator": "p1–4、p5 Table8"
+      },
+      {
+        "title": "Lateral / vertical MOSFET 分类",
+        "url": "https://www.microchip.com/en-us/products/power-management/discretes/mosfets/small-signal",
+        "locator": "Lateral/vertical 结构段"
+      },
+      {
+        "title": "NXP MRF101AN 射频功率管评估电路快速指引",
+        "url": "https://www.nxp.com/docs/en/quick-reference-guide/MRF101ANEKITQRC.pdf",
+        "locator": "p.3，栅偏置、漏极电源及输出负载设置。"
+      }
+    ]
+  },
+  "R01": {
+    "intro": "桥堆把四只二极管按桥形接好。不管两个交流输入端此刻谁高谁低，接在正负输出端的负载都能得到方向固定的电流。",
+    "appearance": "两只 ~（AC1、AC2）、+（DC+）和 −（DC−）。四个外部电气节点，无控制端。通用符号为四二极管菱形；+ 接两只阴极，− 接两只阳极。 以本页 GBPC3506-E4/51 为例，倒角附近是正端，外观照片与端子尺寸见原厂；不是所有桥堆都采用相同端子排序。壳体是否绝缘需核对 VISO。",
+    "structure": "桥内两只二极管的阴极汇到正端，两只阳极汇到负端；各桥臂中点是交流端。 本页图解给出内部电气连接及导通路径；尚无核实许可的针对该器件模块的真实内部装配剖面/拆解图，不能将电气结构示意等同于实际封装工艺。",
+    "principle": "第一半周从较高的交流端经上方二极管进入正端，流过负载，再经对角的下方二极管返回。极性反转后，另两只管接替。",
+    "terms": [
+      {
+        "term": "桥堆",
+        "meaning": "把一组已按整流桥接线的二极管装在一个封装内。"
+      },
+      {
+        "term": "全波整流",
+        "meaning": "正、负两个半周都给同方向的负载电流作贡献。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "R02",
+        "difference": "三相桥有三个交流端、六只管，理想连续电流时每周期形成六个脉段。"
+      },
+      {
+        "id": "R03",
+        "difference": "双管模块只有两个整流元件，不能单独构成四臂单相桥。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "变压器次级全波整流",
+        "role": "桥堆负责轮换两条路径，把交流变成固定正负极性。",
+        "why": "要不依赖中心抽头即可利用两个半周。",
+        "without": "一臂开路可能只剩一个半周；输出电容纹波随之增大。",
+        "alternative": "四只相同规格的分立二极管可搭成等效桥，但布局与散热不同。",
+        "diagram": "discrete-bridge-1p.svg",
+        "target": "module"
+      },
+      {
+        "title": "不分极性的低压输入口",
+        "role": "把外部两根线接桥的交流端，内部电路从正负端取电。",
+        "why": "插头极性反转时，另一组对角管仍给内部提供同一极性。",
+        "without": "直接连接会让内部极性随外接电源反转。",
+        "alternative": "MOSFET 理想桥可减少两只二极管压降，但控制电路复杂。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "为什么整流后的电压不是平直的？",
+        "a": "桥只统一方向。要减小波动通常还要储能或调节，电容也会使输入变为脉冲充电。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Glass Passivated Single-Phase Bridge Rectifier",
+        "url": "https://www.vishay.com/docs/88612/gbpc12.pdf",
+        "locator": "p.1–4; Fig.1–8"
+      }
+    ]
+  },
+  "R02": {
+    "intro": "三根相线的瞬时电压轮流变化。三相桥自动把电位最高的相接到直流正端，把最低的相接到直流负端。",
+    "appearance": "L1/L2/L3（三相交流，常标 ~）、P/+、N/−（DC 母线）。六只二极管的桥符号相当于三个带上下二极管的桥臂；无中性线端。 五个功能端子不代表实际针脚一定只有五根；某些模块并联多个接点。按具体型号 pinout 与端子标记连接，壳体绝缘需核对。",
+    "structure": "六个整流元件分成三个上、下桥臂。每一相接在对应上下管的中点，普通桥没有可调门极。 本页图解给出内部电气连接及导通路径；尚无核实许可的针对该器件模块的真实内部装配剖面/拆解图，不能将电气结构示意等同于实际封装工艺。",
+    "principle": "任一时刻主要由一只上管和不同相的一只下管导通。三相轮流换班，在连续直流电流近似下形成六脉波。实际换相可能因线路电感存在重叠。",
+    "terms": [
+      {
+        "term": "相电压",
+        "meaning": "某相相对中性点的电压；桥实际上利用相与相之间的电位差。"
+      },
+      {
+        "term": "六脉波",
+        "meaning": "理想连续电流三相桥每工频周期由六段线电压包络接续。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "R01",
+        "difference": "单相桥每周期两次脉动，三相桥连续取线电压，脉动形式不同。"
+      },
+      {
+        "id": "R06",
+        "difference": "可控桥通过门极改变导通时刻；普通二极管桥只按电位换向。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "变频器前端母线整流",
+        "role": "三相 AC 经桥向直流母线送能，再由另一组受控开关产生交流。",
+        "why": "桥自动选择输入相对，不需要六路栅极命令。",
+        "without": "缺相或一臂开路会导致脉动与器件分担恶化。",
+        "alternative": "有源整流器可控制网侧电流并可能回馈，但需要开关、驱动及控制。",
+        "diagram": "discrete-bridge-3p.svg",
+        "target": "module"
+      },
+      {
+        "title": "三相发电机直流整流输出",
+        "role": "把三相绕组产生的交变电压变成单向电流供给直流负载。",
+        "why": "三相绕组交替贡献功率，免于逐相机械换向。",
+        "without": "绕组相线直接接到直流负载无法得到固定极性。",
+        "alternative": "可控桥有调压能力，不能在没有触发系统时直接替换。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "这个桥能把母线能量主动送回交流侧吗？",
+        "a": "普通二极管桥不能主动逆送功率。需要能量回馈时通常要另选拓扑及控制。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "VS-26MT, VS-36MT series",
+        "url": "https://www.vishay.com/docs/93565/vs-36mtseries.pdf",
+        "locator": "p.1–3，Fig.1–2"
+      }
+    ]
+  },
+  "R03": {
+    "intro": "双二极管模块在一个功率外壳里装两只整流元件。它们可能共用阳极、共用阴极或首尾串联，看脚数不能断定接法。",
+    "appearance": "共阴：A1、A2、K；共阳：A、K1、K2；串联：A1→中点（K1=A2）→K2。独立双管可能为四端。 Vishay VSK91 家族内 D/C/J/E 为不同电路代码，不能用封装或脚号外观推断极性。",
+    "structure": "内部铜连接把两颗整流芯片按特定极性连到主端子；外部的大电流端和散热底板不一定同电位。 本页图解给出内部电气连接及导通路径；尚无核实许可的针对该器件模块的真实内部装配剖面/拆解图，不能将电气结构示意等同于实际封装工艺。",
+    "principle": "以共阴型为例，哪个阳极比公共阴极更正，该支路就能向输出送电；互相交替时两路电流在同一个端子汇合。",
+    "terms": [
+      {
+        "term": "共阴",
+        "meaning": "两只二极管的阴极连接到同一个节点。"
+      },
+      {
+        "term": "中心抽头",
+        "meaning": "绕组中间引出一个端子，两端相对该点的交流电压可交替变为正。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "R01",
+        "difference": "桥堆对没有中心抽头的交流做全波整流；共阴双管可与中心抽头配合但少了两个桥臂。"
+      },
+      {
+        "id": "R05",
+        "difference": "混合模块中有可触发的晶闸管，门极回路和自然二极管不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "中心抽头次级全波整流",
+        "role": "两绕组端分别接两个阳极，公共阴极是正输出，中心抽头供回流。",
+        "why": "两个半周分别由一只二极管送能；负载电流方向相同。",
+        "without": "任一支路开路都使对应半周丢失；共阳模块接在此处会造成极性错误。",
+        "alternative": "两只分立管可按共阴连接；普通四管桥的绕组接法不同。",
+        "diagram": "discrete-center-tap.svg",
+        "target": "module"
+      },
+      {
+        "title": "两路整流电源合流",
+        "role": "两个输出各送入一个独立阳极，电位较高者通过共阴端供电。",
+        "why": "利用单向性减小一路掉电时由另一路倒灌。",
+        "without": "将两个输入直接短接可能引起环流和反灌。",
+        "alternative": "有源理想二极管可降低压降，但需确认关断及反向隔离时序。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "双管就能承受两倍电流吗？",
+        "a": "不一定。两芯片有不同结温和内部热耦合，额定可能按每臂给出；不能直接把标称数字相加。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "VS-VSKD91, VS-VSKC91, VS-VSKJ91, VS-VSKE91 series",
+        "url": "https://www.vishay.com/docs/94627/vs-vsk91.pdf",
+        "locator": "p.1–2, Fig.11, p.7"
+      }
+    ]
+  },
+  "R04": {
+    "intro": "双晶闸管模块像两道需要发令才能打开的单向门。发令成功并锁定后，撤走门极命令不等于关门。",
+    "appearance": "通常有三个粗主端（两个外端和共享节点），每只SCR各自G端以及相应K参考端；也可能为其它接线。以TT162N系列p.3为例：TT型主流路径3→1→2，两侧门极G分别是6、4，回流辅助K分别是7（与1同节点）、5（与2同节点）。TT-K为共阴，TT-A为共阳，均需查其独立接线图。 外壳上大电流螺柱、门极插片和辅助阴极形状不同；辅助K不用于承担主功率电流。通用TT标签不能替代料号电路图，后缀KOF也不能误读成该系列TT-K接线后缀。",
+    "structure": "两个由四层半导体构成的晶闸管封装在一起，各自有门极和阴极参考。串联型的中间大端子把两管首尾相接。 本页图解给出内部电气连接及导通路径；尚无核实许可的针对该器件模块的真实内部装配剖面/拆解图，不能将电气结构示意等同于实际封装工艺。",
+    "principle": "以一组串联管作桥臂时，交流输入接中点。相应半周只有正向的管接到足够门极电流并建立锁定电流，才能为负载送能。",
+    "terms": [
+      {
+        "term": "SCR",
+        "meaning": "硅控整流器，即普通单向晶闸管。"
+      },
+      {
+        "term": "锁定电流",
+        "meaning": "门极撤除后仍能维持已建立导通所需的主电流条件。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "R05",
+        "difference": "双 SCR 的两个支路都需触发；混合模块只有其中的晶闸管可触发。"
+      },
+      {
+        "id": "R06",
+        "difference": "双管通常只是一个桥臂，完整可控整流桥可集成几个桥臂。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "两个串联双管模块组成单相全控桥",
+        "role": "每个模块形成一个桥臂；同一半周由不同模块的两只对角管送电。",
+        "why": "要改变电阻负载每半周的导通时刻，不能只靠自然整流。",
+        "without": "门极参考接错可能根本不触发，或触发了错误桥臂。",
+        "alternative": "半控模块可减少触发通道，但可控范围和电流续流方式会改变。",
+        "diagram": "discrete-bridge-tt.svg",
+        "target": "module"
+      },
+      {
+        "title": "三相相控整流器的一个桥臂",
+        "role": "每相一个串联双管模块，把共节点接相线，上、下管分别接直流正、负母线。",
+        "why": "模块能缩短主回路连接，但两门极仍按各自阴极参考驱动。",
+        "without": "少一臂或少一组触发信号会破坏正常换相与输出。",
+        "alternative": "全桥模块减少外部连接，但机械安装、维修粒度与热耦合不一样。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "模块有共同功率端，门极就能共地吗？",
+        "a": "不能由此推断。串联型两只管的阴极通常不是同一节点，需按内部接线图安排驱动回路。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "TT162N/TD162N相控晶闸管模块规格书",
+        "url": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-tt162n-datasheet-en.pdf?fileId=db3a304412b407950112b42f789a4bb5",
+        "locator": "pp.1–3 电气、绝缘和内部接法；pp.5–13 热/浪涌/门极特性曲线"
+      },
+      {
+        "title": "TT162N16KOF原厂产品页",
+        "url": "https://www.infineon.com/part/TT162N16KOF",
+        "locator": "Product details 与型号表"
+      },
+      {
+        "title": "电网相控晶闸管/二极管模块命名规则",
+        "url": "https://www.infineon.com/dgdl/Infineon-Naming_system_Type_designation_thyristor_and_diode_modules-AP-v01_00-EN.pdf?fileId=5546d462636cc8fb0163ac578d241b18",
+        "locator": "p.1 命名表"
+      }
+    ]
+  },
+  "R05": {
+    "intro": "这是一种混装功率模块：一条支路只靠电压方向整流，另一条支路除了方向正确还要收到触发命令。",
+    "appearance": "通常有3个主电流端，SCR一侧G和辅助K，二极管只需A与K，不具备G。TD162N系列p.3：TD型SCR从1→2、二极管从3→1，端4为G，端5为对应K（2）。TD-A变体两只芯片共享A（1），SCR从1→2而D从1→3。 识别SCR与二极管符号的箭头样式、正负极和门极；有二极管不代表一定能续流或对SCR实现零电流关断。端子编号以该系列p.3图为例。",
+    "structure": "同一封装内有一颗 PN 整流芯片和一颗 PNPN 晶闸管芯片，连接形式取决于后缀。只有晶闸管带门极。 本页图解给出内部电气连接及导通路径；尚无核实许可的针对该器件模块的真实内部装配剖面/拆解图，不能将电气结构示意等同于实际封装工艺。",
+    "principle": "半控桥正向半周内，上臂晶闸管等门极触发，下臂二极管随外部电位自动导通；负半周换另一组承担。",
+    "terms": [
+      {
+        "term": "半控桥",
+        "meaning": "一部分桥臂受门极控制，其余为自然整流器件的桥。"
+      },
+      {
+        "term": "自然换流",
+        "meaning": "由外部交流电压、电流变化让原导通支路退出，不靠门极强制关断。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "R04",
+        "difference": "双晶闸管模块的两个支路均可选触发时刻；混合模块中的二极管不能。"
+      },
+      {
+        "id": "R03",
+        "difference": "双二极管完全无门极，不能靠控制脉冲决定平均输出。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "半控整流的一条桥臂",
+        "role": "示意采用二极管在下、SCR 在上串联，模块中点接交流输入。",
+        "why": "上管提供调压，下管提供自然回流，少用一组触发电路。",
+        "without": "错用内部方向相反的模块，可能令某半周无回路或产生意外导通。",
+        "alternative": "分立 SCR 加二极管可复现接法，但要核对散热、绝缘和布线。",
+        "diagram": "discrete-bridge-td.svg",
+        "target": "module"
+      },
+      {
+        "title": "受控母线充电",
+        "role": "在合适的交流半周才触发上臂，让储能电容分段获得充电机会。",
+        "why": "电容刚上电时电压低，受控触发有助于管理充电脉冲；仍需限制峰值。",
+        "without": "改为无控制导通可能产生高浪涌；熔断器和限流仍需独立设计。",
+        "alternative": "预充电电阻与旁路继电器也可限制初始浪涌，但不具相位调节能力。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "有二极管的模块必然自带续流路吗？",
+        "a": "不一定。要沿实际接线追踪电感负载关断后的闭合回路，不能仅凭模块名称判断。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "TT162N/TD162N相控晶闸管模块规格书",
+        "url": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-tt162n-datasheet-en.pdf?fileId=db3a304412b407950112b42f789a4bb5",
+        "locator": "pp.1–3 电气、绝缘和内部接法；pp.5–13 热/浪涌/门极特性曲线"
+      },
+      {
+        "title": "TD162N16KOF原厂产品页",
+        "url": "https://www.infineon.com/part/TD162N16KOF",
+        "locator": "Product details 与OPN型号"
+      },
+      {
+        "title": "电网相控晶闸管/二极管模块命名规则",
+        "url": "https://www.infineon.com/dgdl/Infineon-Naming_system_Type_designation_thyristor_and_diode_modules-AP-v01_00-EN.pdf?fileId=5546d462636cc8fb0163ac578d241b18",
+        "locator": "p.1 命名表"
+      }
+    ]
+  },
+  "R06": {
+    "intro": "可控整流桥不仅改变电流方向，还可以决定某个交流半周从什么时候开始给负载送电。",
+    "appearance": "单相交流两端、三相交流三个端，另有DC+与DC−、若干G及对应阴极参考。IXYS VHF28 p.1半控单相桥：4/6为AC、2为DC+、8为DC−、1/3为两只上臂SCR门极，另有反并联在直流输出的续流D。VTO39/VVZ39 p.1三相桥：I/L/N为三相、F为DC+、A为DC−；两型的上臂G为H/J/M，VTO全控另有下臂G B/E/G。各G的阴极参考由其原厂桥图识别（不是所有门极以DC−为参考）。 单相半控、三相半控及三相全控外形可能相似；端子字母和编号是示例料号，模块可能有额外续流管、NTC/软启动支路或独立阴极参考，应按各自数据手册识别。",
+    "structure": "模块内部把若干晶闸管组成全控桥，或把晶闸管与二极管组成半控桥。输入相数、续流管和触发端安排随型号不同。 本页图解给出内部电气连接及导通路径；尚无核实许可的针对该器件模块的真实内部装配剖面/拆解图，不能将电气结构示意等同于实际封装工艺。",
+    "principle": "交流开始某一半周时，正向晶闸管暂不导通。收到触发并达到锁定后才输出本半周剩余部分。电感会改变电流何时过零，不能把电压过零当作通用关断时刻。",
+    "terms": [
+      {
+        "term": "触发角",
+        "meaning": "相对交流参考过零点延迟触发的电角度。"
+      },
+      {
+        "term": "全控 / 半控",
+        "meaning": "整流桥所有主臂都受控，或只有部分主臂受控。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "R01",
+        "difference": "普通单相桥无法主动延迟导通；只要电压和负载条件满足就导通。"
+      },
+      {
+        "id": "R04",
+        "difference": "双 SCR 是桥臂元件，完整桥内有多个臂，并可能另集成续流元件。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "可调直流加热电源",
+        "role": "图中的单相半控桥让电阻在每个半周只接入一段时间。",
+        "why": "通过改变导通时刻来改变平均加热功率，不必机械切换变压器抽头。",
+        "without": "丢失一路门极信号可能导致半周不对称，负载功率下降。",
+        "alternative": "普通桥加下游 PWM 可实现调节，但开关噪声与滤波方式不同。",
+        "diagram": "discrete-bridge-half.svg",
+        "target": "module"
+      },
+      {
+        "title": "可控直流电机电枢供电",
+        "role": "利用相控调节电枢的平均电压；电枢电感使电流可能跨半周延续。",
+        "why": "速度与转矩调节需要可改变的供电，还需考虑续流和闭环。",
+        "without": "只换功率模块、不核对门极时序，可能造成换流失败或失控。",
+        "alternative": "有源整流加逆变可扩大控制能力，但并非同端子互换。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "半控桥都能把电机能量回馈电网吗？",
+        "a": "不能这样理解。半控桥通常用于单象限整流；回馈需要适当的拓扑、电源与换流控制。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "VHF28单相半控整流桥规格书",
+        "url": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vhf28-datasheet?assetguid=5d9048a0-5255-499e-b5ec-d6bf0eb5dce9",
+        "locator": "pp.1–4（电路、条件表、FO-F封装、Fig.1–2）"
+      },
+      {
+        "title": "VTO39/VVZ39三相整流桥",
+        "url": "https://www.littelfuse.com/assetdocs/littelfuse-power-semiconductors-vto39-vvz39-datasheet?assetguid=5151f6b1-dc79-42d9-a4a7-a42f5d92c566",
+        "locator": "pp.1–2"
+      },
+      {
+        "title": "Power Semiconductor Selection Guide 2026",
+        "url": "https://www.littelfuse.com/assetdocs/power-semiconductor-selection-guide-2026-edition?assetguid=09ab0fa7-ee68-4903-a97c-1c596867b6f2",
+        "locator": "p.108"
+      }
+    ]
+  },
+  "DS03": {
+    "intro": "稳压二极管故意反着接，在规定电流范围内利用反向击穿把两端电压限制在附近。它能分走多余电流，但不能凭空给负载提供电流。",
+    "appearance": "A、K；BZX84-C5V1 SOT23脚1=A、脚2不连接、脚3=K（原厂p.2） 按极性和实际封装图连接，不能把三脚封装看成三极管。",
+    "structure": "掺杂和结区电场经过设计，使反向击穿发生在指定范围；实际机理随电压等级而可能包括隧穿和雪崩两种成分。",
+    "principle": "电压不够时只有漏电。达到击穿区后，多一点反向电流只需小幅增加端电压；必须串联限流元件，保持功率和温度在限制内。",
+    "terms": [
+      {
+        "term": "Vz",
+        "meaning": "厂家在规定测试电流下给出的稳压值，不等于任意电流下的实际电压。"
+      },
+      {
+        "term": "动态电阻",
+        "meaning": "工作点附近电压变化量与电流变化量之比；不为零，因此稳压不是绝对不变。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "F01",
+        "difference": "TVS 也可利用反向击穿，但更关心短时浪涌钳位能力，不能按相同标称电压直接替代稳压管。"
+      },
+      {
+        "id": "AD11",
+        "difference": "可调并联基准用反馈维持参考电压，精度和偏置条件与简单稳压结不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "低功耗并联稳压",
+        "role": "稳压管反向并在负载上，输入电阻限制总电流并分配给负载和稳压支路。",
+        "why": "简单的小电流节点需要把过高输入降到一个相对稳定的范围。",
+        "without": "串联电阻太小可能烧管；过大时一加负载就掉出稳压区。",
+        "alternative": "并联基准可提高精度，但需满足最小偏置电流和稳定性要求。",
+        "diagram": "discrete-zener.svg",
+        "target": "z"
+      },
+      {
+        "title": "MOSFET 栅源过压限制",
+        "role": "对 N 沟道正向栅驱动，把稳压管阴极接栅、阳极接源，使正栅压异常升高时分流。",
+        "why": "薄栅氧对暂态过压敏感，外部钳位可限制可达电压；还需门极限流与合适布局。",
+        "without": "栅极过压可能引发栅氧失效，反之选择过低又可能使正常驱动不足。",
+        "alternative": "专用栅极 TVS 可吸收脉冲，但需核对其钳位而非仅看击穿标称值。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "为什么表上写的 5.1 V 在板上不一定测到 5.1 V？",
+        "a": "标称值附有容差、测试电流和温度。工作电流不足时可能位于拐点下方，压差更显著。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "BZX84 series voltage regulator diodes",
+        "url": "https://assets.nexperia.com/documents/data-sheet/BZX84_SER.pdf",
+        "locator": "p.1–5"
+      },
+      {
+        "title": "Nexperia AN90031：稳压二极管物理机理、参数及应用",
+        "url": "https://assets.nexperia.com/documents/application-note/AN90031.pdf",
+        "locator": "pp.2–3，窄势垒中隧穿、高场雪崩、电压与掺杂的关联，两效应可同时存在。"
+      }
+    ],
+    "figures": [
+      {
+        "file": "discrete-DS03-breakdown.svg",
+        "caption": "稳压结的隧穿与雪崩电离机制；示意耗尽区宽度及反向电流，不是实测或能带仿真。",
+        "type": "structure"
+      }
+    ]
+  },
+  "QB02": {
+    "intro": "PNP 三极管适合在负载上方控制供电。发射极在较高电位，把基极拉得比发射极低，它才会向负载送电。",
+    "appearance": "B/C/E；示例SOT23脚1=B，脚2=E，脚3=C（p.1） 不同型号不同封装的脚序不能按三极管通用猜测。",
+    "structure": "两侧是 P 型材料，中间是薄 N 型基区。它是 NPN 的互补结构，以空穴从发射区注入为主要机制。",
+    "principle": "释放基极时，上拉电阻让基极靠近发射极，管子截止；从基极抽出电流使发射结正偏，主电流从发射极经集电极到负载。基极和集电极的极性均应相对发射极判断。",
+    "terms": [
+      {
+        "term": "PNP",
+        "meaning": "P-N-P 掺杂排列的双极型晶体管。"
+      },
+      {
+        "term": "上拉",
+        "meaning": "通过电阻把节点牵引回较高电位，避免悬空。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "QB01",
+        "difference": "NPN 常用作低边电流汇，箭头向外；PNP 高边向负载提供电流，箭头指向基极。"
+      },
+      {
+        "id": "M05",
+        "difference": "P 沟道 MOSFET 也能作高边，驱动看负栅源电压；PNP 开通时需要持续从基极抽电流。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "正电源一侧切断负载",
+        "role": "PNP 发射极接电源，集电极向负载供电，控制端通过 RB 下拉基极。",
+        "why": "能在保持负载地连接的同时断开正极；上拉电阻让控制器释放后可靠关闭。",
+        "without": "管子若接反或缺少上拉，可能出现关不断或带载能力不足。",
+        "alternative": "P 沟道 MOSFET 可替代高边开关，但栅压额定及反接通路须重新核对。",
+        "diagram": "discrete-pnp-high.svg",
+        "target": "pnp"
+      },
+      {
+        "title": "互补推挽级中的下拉支路",
+        "role": "经典互补射极跟随器中，PNP 集电极靠近负电源，发射极连接输出，负责向下驱动负载。",
+        "why": "交流输出不仅需向负载供电，也需吸收反向的负载电流。",
+        "without": "失去 PNP 支路会导致一侧驱动薄弱、波形不对称或失真。",
+        "alternative": "互补 MOS 管可做推挽，但偏置、跨导及交越区不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "控制器给出低电平，为什么 PNP 仍不够饱和？",
+        "a": "要看实际基极电流、上拉分流、负载电流和电源差；不能只看逻辑电平名称。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "MMBT3906LT1G General Purpose Transistor",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbt3906lt1-d.pdf",
+        "locator": "p.1–7"
+      }
+    ]
+  },
+  "EX14": {
+    "intro": "单向晶闸管像一扇会自锁的电门：给门极一个适当脉冲可以开；一旦主电流建立，拿掉这个脉冲也不一定关。",
+    "appearance": "A（Anode，阳极）、K（Cathode，阴极）、G（Gate，门极）。主电流传统方向A→K，门极触发通常G→K；门极参考K而不是系统地。TYN612RG的p.1示例外观依次标K、A、G且散热片连接A，其他料号不可套用。 符号是单向整流二极管式主电流路径，加一条接近K端的门极引线。已有TO-220通用三维外形只反映封装轮廓，不能据此识别芯片结构及绝缘属性。",
+    "structure": "P-N-P-N 四层形成可再生的内部反馈结构，阳极、阴极是主电流端，门极从靠阴极的区域引出。",
+    "principle": "正向阻断时内部结承担电压；门极注入触发主电流，在达到锁定要求后内部反馈自持。电流降到维持值以下并留足恢复时间，才能重新阻断。",
+    "terms": [
+      {
+        "term": "门极 G",
+        "meaning": "触发端；普通 SCR 的门极电流以阴极 K 为回路参考。"
+      },
+      {
+        "term": "维持电流 IH",
+        "meaning": "已经锁定导通后，维持通态所需的最小主电流条件。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX15",
+        "difference": "TRIAC 能控制交流两个方向；普通 SCR 只单向导通。"
+      },
+      {
+        "id": "QB01",
+        "difference": "NPN 普通开关需持续基极驱动，普通 SCR 锁定后有自持效应。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "交流正半周的受控整流",
+        "role": "SCR 串在电阻负载前，在正半周选定时刻触发后允许主电流流过。",
+        "why": "相同幅度的交流输入，也能通过延迟接通调节平均供电。",
+        "without": "若门极脉冲过早结束、主电流未达锁定条件，器件可能重新关断。",
+        "alternative": "二极管只能自然整流；要控制正负半周可选 TRIAC 或两只反并联 SCR。",
+        "diagram": "discrete-scr-half.svg",
+        "target": "scr"
+      },
+      {
+        "title": "过压撬棒保护",
+        "role": "监测电路发现输出异常后触发跨接电源的 SCR，使电源限流或配合上游保护断开。",
+        "why": "锁定后不依赖监测端持续驱动，能强制把故障能量导入设计好的保护路径。",
+        "without": "没有协调的限流或熔断措施可能造成严重过流，SCR 不能当连续稳压管。",
+        "alternative": "TVS 通常用来吸收限定的瞬态能量，不承担同样的锁定隔离机制。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "门极拉低可以随时关断吗？",
+        "a": "普通 SCR 不行。需要主电流降到维持条件以下，并满足恢复时间；能门极关断的是不同器件。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "TYN612系列标准12 A SCR规格书",
+        "url": "https://www.st.com/resource/en/datasheet/tyn612.pdf",
+        "locator": "pp.1–5，Tables 1–4，Fig.1–7"
+      },
+      {
+        "title": "AN4607：SCR的结构与应用",
+        "url": "https://www.st.com/resource/en/application_note/dm00140123-basics-on-the-thyristor-scr-structure-and-its-application-stmicroelectronics.pdf",
+        "locator": "pp.2–4，Fig.1–2"
+      },
+      {
+        "title": "AN303：晶闸管和TRIAC锁定电流",
+        "url": "https://www.st.com/resource/en/application_note/an303-thyristors-and-triacs-latching-current-stmicroelectronics.pdf",
+        "locator": "p.1 Fig.1；pp.2–3 Fig.2–3"
+      }
+    ]
+  },
+  "EX15": {
+    "intro": "双向晶闸管在交流两个方向都可被触发，常用在交流电热器或调光器里，像每半周重新开一次的电门。",
+    "appearance": "MT1/A1（主端1）、MT2/A2（主端2）、G（Gate）。门极驱动参考MT1；MT2对MT1的极性和流入G的电流极性共同定义触发象限，不能任意交换主端。BTA16系列p.1标示A1、A2、G。 符号表现相反方向的两个主路通道及共用门极。BTA16采用绝缘散热片结构；BTB16裸露金属片对应A2，实际端子以具体型号图为准。TO-220外形本身不能证明电气绝缘等级。",
+    "structure": "通常在一片多层硅内实现双向再生导通结构，外面有主端 MT1、MT2 与门极 G；等效双向示意不是实物芯片的两颗独立开关。",
+    "principle": "MT2 对 MT1 的正负和门极电流方向定义触发象限。成功锁定后电流主要由负载决定，主电流过零附近才有机会退出通态。",
+    "terms": [
+      {
+        "term": "TRIAC",
+        "meaning": "双向交流晶闸管，可在两个主电流方向触发。"
+      },
+      {
+        "term": "触发象限",
+        "meaning": "主端与门极相对 MT1 的极性组合；各象限灵敏度不一定相等。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX14",
+        "difference": "单只 SCR 只导一个方向；两只反并联可控制双向交流，但一般需要独立门极参考。"
+      },
+      {
+        "id": "EX16",
+        "difference": "交流固态继电器还包含输入隔离和触发，可能带过零开通；裸 TRIAC 不是隔离继电器。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "交流电热负载调功",
+        "role": "让开关在正、负半周对称触发，调节电阻吸收的平均功率。",
+        "why": "电流每半周有自然过零，适合使用有锁定特性的开关。",
+        "without": "只有一个半周能触发会引入不对称；掉门极脉冲也不能立刻切断主电流。",
+        "alternative": "继电器可做较慢的整周期通断，但不适合逐半周相控。",
+        "diagram": "discrete-triac-ac.svg",
+        "target": "triac"
+      },
+      {
+        "title": "可调光且兼容相控的交流灯负载",
+        "role": "按规定延迟触发，从每个半周中截取送给灯的部分。",
+        "why": "白炽灯等适配负载的平均功率可通过导通角改变。",
+        "without": "小电流电子灯可能达不到锁定或维持要求，引发闪烁和误调。",
+        "alternative": "反向串联 MOSFET 可做后沿调光，但驱动、保护和控制方式完全不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "在直流电路中拿掉门极脉冲就能熄灭吗？",
+        "a": "不一定。若直流负载电流持续高于维持要求，缺少自然过零就不会自动关断。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "BTA16/BTB16/T1610/T1635/T1650规格书",
+        "url": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+        "locator": "pp.1–5 Tables 1–5，Fig.6–11；p.13"
+      },
+      {
+        "title": "AN4363：TRIAC、ACS和ACST选型",
+        "url": "https://www.st.com/resource/en/application_note/an4363-how-to-select-the-triac-acs-or-acst-that-fits-your-application-stmicroelectronics.pdf",
+        "locator": "pp.9–10 Fig.10–12、Table 2"
+      },
+      {
+        "title": "AN5649：TRIAC快速瞬变免疫机理",
+        "url": "https://www.st.com/resource/en/application_note/an5649-how-to-evaluate-and-improve-triacs-immunity-to-eft-bursts-stmicroelectronics.pdf",
+        "locator": "pp.7–8 Fig.7–8"
+      }
+    ],
+    "figures": [
+      {
+        "file": "discrete-EX15-two-paths.svg",
+        "caption": "TRIAC 单片硅的两条再生导通路径；依原厂通用结构机理绘制，非具体型号剖面。",
+        "type": "structure"
+      }
+    ]
+  },
+  "EX38": {
+    "intro": "小信号开关二极管像一个灵敏的小闸门，适于引导小电流、夹住信号峰值或快速切换信号路径，而不是承担大功率母线整流。",
+    "appearance": "A、K（玻璃管色环/图标识K） 同封装的双管、普通整流或肖特基型号需从标识区分。",
+    "structure": "较小的硅 PN 结和适当工艺控制电荷存储及电容。具体结形状由厂家决定，不能由玻璃外壳推断。",
+    "principle": "正常信号范围内反向截止，超过参考电位加正向压降时开始把电流引到另一端。反向切换还受存储电荷与结电容影响。",
+    "terms": [
+      {
+        "term": "钳位",
+        "meaning": "超过边界时分流，使一个节点的电压不再随激励无限增大。"
+      },
+      {
+        "term": "结电容",
+        "meaning": "反偏结两侧电荷随电压变化形成的等效电容，在高速信号中不可忽略。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "D01",
+        "difference": "普通整流管适合更高平均电流和工频换向；开关管通常强调小电荷、小结电容与快速切换。"
+      },
+      {
+        "id": "DS03",
+        "difference": "这里利用正向导通对参考端钳位；稳压管则多用反向击穿电压定义工作点。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "模拟接口的上限夹位",
+        "role": "信号超过基准端约一个正向压降时，二极管经限流电阻把过量电流引走。",
+        "why": "保护后级或限制幅度，同时希望在正常信号范围内尽量不干扰输入。",
+        "without": "若基准不能吸收电流，参考电位本身会被抬高，后级仍有过压风险。",
+        "alternative": "肖特基可更早导通，但热态漏电或结电容可能不合适。",
+        "diagram": "discrete-signal-clamp.svg",
+        "target": "sig"
+      },
+      {
+        "title": "小电流控制信号的二极管或门",
+        "role": "多个逻辑源通过各自二极管接一公共节点，配合下拉形成正逻辑择一有效。",
+        "why": "防止一个输出驱动另一个输出，同时实现简单组合。",
+        "without": "直接短接推挽输出可能产生争用；二极管压降也要留出逻辑门限。",
+        "alternative": "专用逻辑门能恢复电平并改善驱动，代价是需要供电与占板面积。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "它能替换大信号端口的 TVS 吗？",
+        "a": "不能仅凭“都能钳位”替换。小信号管的脉冲能量和参考端能否吸流，与 TVS 的浪涌额定完全不同。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "1N4148/1N4448 high-speed diodes",
+        "url": "https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf",
+        "locator": "p.2–6"
+      }
+    ]
+  },
+  "EX44": {
+    "intro": "结型场效应管用一只反向偏置的 PN 结，从两边“挤窄”原本就存在的导电通道。它常用于微弱信号、偏置或模拟开关。",
+    "appearance": "G门极、D漏极、S源极；原厂封装确定引脚，部分小信号JFET D/S设计可对称但不通用。 区分栅结PN导电与绝缘栅；核对G电压绝对上限。",
+    "structure": "以 N 沟道为例，源、漏之间有导电的 N 型沟道；两侧 P 型栅区与沟道相接，形成结型而非氧化层绝缘的栅。",
+    "principle": "栅相对源更负时，栅结耗尽区扩宽，导电截面减小。常见 N 沟道器件在栅源零偏时导通，关断需要负偏；栅结正偏时会明显流电流。",
+    "terms": [
+      {
+        "term": "JFET",
+        "meaning": "结型场效应晶体管，以反偏 PN 结的耗尽区控制通道。"
+      },
+      {
+        "term": "IDSS",
+        "meaning": "此类器件在规定漏压、零栅源电压下的漏电流；不是增强型 MOSFET 的关断漏电。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "M06",
+        "difference": "两者都可有零偏通道；耗尽型 MOS 管的栅有氧化层，而 JFET 栅结不能任意正偏。"
+      },
+      {
+        "id": "S03",
+        "difference": "SiC 功率 JFET 面向较高功率和耐压；小信号硅 JFET 的封装、驱动和适用范围不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "自偏置小电流负载",
+        "role": "源极电阻把电流转成负栅源偏压，并以负反馈限制电流变化。",
+        "why": "在端电压有余量时，可以比单纯串电阻更稳定地给一个支路供偏置。",
+        "without": "选用零偏电流过低或关断电压不适合的器件，支路无法达到预期工作点。",
+        "alternative": "耗尽型 MOSFET 也可自偏置，但栅结和漏压额定必须重新核对。",
+        "diagram": "discrete-jfet-current.svg",
+        "target": "active"
+      },
+      {
+        "title": "低电平模拟信号静音",
+        "role": "将适配的 JFET 并在信号线路上：常开时把信号旁路到参考地，负栅压使其退出。",
+        "why": "失去偏置时可获得预期的静音状态，信号电压必须服从栅结偏置范围。",
+        "without": "信号摆幅让栅结正偏会产生失真或泄漏，关断电容也会串入高频。",
+        "alternative": "集成 CMOS 模拟开关的驱动更容易，但电源轨、导通电阻和失电状态不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "“夹断”就一定是完全没有漏极电流？",
+        "a": "不是。输出特性中漏端附近夹断可对应近似恒流区；把栅源控制电压调至截止是另一种条件。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "J111/J112/J113 N-channel switch series",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/mmbfj113-d.pdf#page=1",
+        "locator": "p.1–4"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2198 @@
+{
+  "RY02": {
+    "intro": "它是“用电拉动的小开关”：一侧用较小的电流吸动铁片，另一侧的金属触点替负载接通或断开。两侧不必共用电源。",
+    "appearance": "PCB 功率继电器多是带外壳的方块。先照原厂引脚图辨线圈和触点；底视图不能当顶视图。带内置二极管的线圈有极性。",
+    "structure": "漆包线绕成线圈，磁轭和铁芯把磁通引到可动衔铁。弹簧让衔铁回位；导电的是独立的动、静触点，不是线圈。",
+    "principle": "断电时弹簧保持常态；线圈通电后磁力超过弹簧力，衔铁吸合，常开触点闭合。关断时磁场衰减、弹簧释放；跨线圈二极管续流抑制尖峰，但会延长释放。",
+    "terms": [
+      {
+        "term": "COM / NO / NC",
+        "meaning": "公共触点／未励磁时断开／未励磁时闭合；不是电源的正负端。"
+      },
+      {
+        "term": "触点弹跳",
+        "meaning": "触点碰合后短暂分合，数字输入可能读成多次切换。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RY03",
+        "difference": "磁保持型靠永久磁体等结构保持状态，换向动作只需脉冲；常规单稳态型失去线圈电源便回到常态。"
+      },
+      {
+        "id": "EX16",
+        "difference": "交流固态继电器用半导体导通，无机械弹跳，但有漏电流、通态压降且对负载类别有限制。"
+      },
+      {
+        "id": "EX18",
+        "difference": "接触器为较大功率和频繁操作配置触点及灭弧结构；不能只按一个通流安数互换。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "直流负载的隔离通断",
+        "role": "控制器驱动晶体管给 K1 线圈供电，K1 的 NO 触点把独立负载电源接到电阻负载。",
+        "why": "控制器不必承载负载电流；线圈和触点可使用不同电压。",
+        "without": "移除触点而不开桥，负载一直断电；若短接替代，便失去受控断开功能。",
+        "alternative": "隔离固态开关可减少机械磨损，但需核对关断漏电与导通发热。",
+        "diagram": "analog-relay.svg",
+        "target": "relay"
+      },
+      {
+        "title": "预充电阻的旁路",
+        "role": "母线先经电阻限流充电，再闭合与电阻并联的触点，使稳态电流绕过电阻。",
+        "why": "限流只在启动阶段需要；旁路后减小电阻的持续发热。",
+        "without": "触点若不闭合，负载继续经限流电阻供电；若粘连，下次启动失去预充限流。",
+        "alternative": "较大电压或电流时可能需选有相应直流开断额定的接触器，不能照搬交流额定。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "线圈写着 12 V，就只能切 12 V 吗？",
+        "a": "不是。线圈电压决定励磁；实际能切多大的负载电压、电流，要查触点额定、负载类型和开断寿命。"
+      },
+      {
+        "q": "为什么断线圈后触点没有立刻断？",
+        "a": "线圈仍有储能，铁件和触点也需要运动时间。线圈抑制方式改变磁场消退速度。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "G5LE PCB功率继电器中文目录",
+        "url": "https://omronfs.omron.com/zh_CN/ecb/products/pdf/K100-CN-01.pdf",
+        "locator": "p.1 线圈/订货"
+      }
+    ]
+  },
+  "RY03": {
+    "intro": "给它一次短脉冲，它就把开关拨到另一边。撤掉线圈电源，触点仍记住刚才的位置。",
+    "appearance": "外形往往与普通小继电器相似。按底视引脚图确认是单线圈反向驱动，还是 SET/RESET 两个线圈。",
+    "structure": "永久磁体和磁路让衔铁存在两个稳定位置；脉冲改变净磁力，弹片与触点跳到另一端。",
+    "principle": "脉冲产生的磁通与永久磁体共同改变衔铁运动方向，达到另一个稳定位置后无需持续电流。；单线圈正反方向励磁实现SET/RESET；双线圈分别励磁指定绕组，驱动电路和极性条件依型号。；脉冲需满足幅值和最短时间，掉电不自动复位；重新启动时要能确认或明确初始化触点，不能假设上次状态。",
+    "terms": [
+      {
+        "term": "SET/RESET",
+        "meaning": "置位/复位，即两种稳定触点状态"
+      },
+      {
+        "term": "脉冲极性",
+        "meaning": "单线圈方案用相反方向励磁改变状态"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RY02",
+        "difference": "单稳态需持续励磁维持吸合，失电恢复；磁保持型持续状态不依赖电源。"
+      },
+      {
+        "id": "EX17",
+        "difference": "PhotoMOS 用连续光驱动维持通道并有漏电，磁保持触点靠机械力保持。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "间歇供电仪表的负载切换",
+        "role": "控制器只在改变负载状态时给线圈一个脉冲。",
+        "why": "电池供电时不用一直提供吸合电流。",
+        "without": "若只有普通继电器，掉电会回到默认位；若直接短接就不能切换。",
+        "alternative": "普通继电器反而适用于要求失电自动释放的场合。",
+        "diagram": "analog-latch.svg",
+        "target": "latch"
+      },
+      {
+        "title": "量程切换保持",
+        "role": "双稳态触点把前级接到上次选择的分压网络。",
+        "why": "关机期间无需保持电流即可留下接线状态。",
+        "without": "换成不保持开关时，重启前后的量程可能改变。",
+        "alternative": "电子模拟开关动作快，但需要电源且有导通电阻和电荷注入。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "断电后一定回到常开吗？",
+        "a": "不会。磁保持继电器保留上一次动作结果，不应把失电作为安全复位。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "G6K系列数据手册",
+        "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf",
+        "locator": "p.2–3,7"
+      },
+      {
+        "title": "OMRON G6A：单线圈与双线圈磁保持继电器",
+        "url": "https://components.omron.com/eu-en/sites/components.omron.com.eu/files/datasheet_pdf/K020-E1.pdf",
+        "locator": "型号分类及接线图（Double-winding latching）；应用图仅画一个常开触点支路。"
+      }
+    ]
+  },
+  "EX16": {
+    "intro": "它没有会碰撞的金属触点，而是用控制信号命令半导体接通交流负载。",
+    "appearance": "面板型往往分别标输入极性与交流负载端；不能看到两个大端子便当成任意干接点。",
+    "structure": "输入调理与隔离接收控制输出级；常见输出为双向晶闸管或反并联晶闸管，热量需通过底面和散热路径排出。",
+    "principle": "输入LED调制隔离耦合器，零过压型延迟到线电压接近零点再触发；随机开启型可在其他相角触发。；可控硅类输出只在电流低于保持条件后退出自持导通；控制关闭不代表输出即时断电。；断态器件及RC缓冲可漏电，导通产生半导体压降与热；负载电流不足时也可能不能可靠维持导通。",
+    "terms": [
+      {
+        "term": "SSR",
+        "meaning": "固态继电器，没有可动触点"
+      },
+      {
+        "term": "过零型",
+        "meaning": "输入有效后等待交流电压接近零的窗口再触发"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RY02",
+        "difference": "机械触点开态漏电小，SSR 高频操作无机械磨损但有通态压降。"
+      },
+      {
+        "id": "EX17",
+        "difference": "背靠背 MOS 输出可切直流，普通晶闸管交流 SSR 在直流下未必能关断。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "加热器周波控制",
+        "role": "把交流 SSR 串入加热电阻，控制器选择通过若干整周。",
+        "why": "热惯性允许周波调功，过零开通可降低部分干扰。",
+        "without": "直接接入电源时加热器无法按控制信号断开。",
+        "alternative": "接触器适合较低切换频率，频繁动作会造成触点磨损。",
+        "diagram": "analog-ssrac.svg",
+        "target": "ssr"
+      },
+      {
+        "title": "交流灯组开关",
+        "role": "电源允许后接通灯组支路，SSR 承担负载通流和浪涌。",
+        "why": "需要隔离命令而不希望有机械声；仍要评估浪涌和关断漏电。",
+        "without": "省去开关后灯组不能受逻辑控制。",
+        "alternative": "继电器漏电较小，可能更适合对关态微亮敏感的灯具。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "拿掉输入，输出立刻为零吗？",
+        "a": "交流晶闸管输出通常等负载电流过零才关断，关态仍可能有漏电。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "G3NA 原厂规格表",
+        "url": "https://www.ia.omron.com/products/family/992/specification.html",
+        "locator": "Ratings / Characteristics"
+      },
+      {
+        "title": "SSR类型及过零功能",
+        "url": "https://www.ia.omron.com/support/guide/31/classifications.html",
+        "locator": "Zero cross"
+      }
+    ]
+  },
+  "EX17": {
+    "intro": "它用光来“合上”两只电子开关，让隔离的两端接通；不需要机械衔铁。",
+    "appearance": "小型多引脚封装两端通常标 LED 输入，另一侧为一对输出端；输出方向与型式需查原厂图。",
+    "structure": "LED 光照到光伏单元产生栅压；常见双 MOS 管反向串联，使关断时两种电压方向均可阻断。",
+    "principle": "输入LED使光伏阵列产生栅源偏置，控制输出两个MOSFET；关灯后栅极通过内部电路放电。；共源结构中两体二极管的阳极共接在S，两个阴极各接外侧D；无论外端哪边为正，均有一只二极管反偏。；输出沟道开启后可承载双向电流，导通阻抗为两器件及引线综合，关断的电容/漏电会影响高阻或高速信号。",
+    "terms": [
+      {
+        "term": "PhotoMOS",
+        "meaning": "光伏驱动的 MOS 场效应管输出固态继电器"
+      },
+      {
+        "term": "关断电容",
+        "meaning": "关态两端仍能耦合快速变化信号的寄生电容"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX16",
+        "difference": "晶闸管型 SSR 依赖电流过零，背靠背 MOSFET 可主动切断直流。"
+      },
+      {
+        "id": "EX41",
+        "difference": "金属信号触点关态电容与导通特性不同，PhotoMOS 无弹跳。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "隔离切换测量信号",
+        "role": "输入 LED 受控制，输出两个端口串在信号与测量端之间。",
+        "why": "控制电流不进入被测信号地，可切换不同参考电位的低电流信号。",
+        "without": "若把输入直接接控制器，就会破坏隔离；若移除输出则采样断路。",
+        "alternative": "簧片或信号继电器漏电可能更小，但有机械动作。",
+        "diagram": "analog-photomos.svg",
+        "target": "photomos"
+      },
+      {
+        "title": "负载检测支路接入",
+        "role": "只在测量窗口把辅助检测电阻接到被测电源。",
+        "why": "避免检测支路长期耗电并与控制侧保持绝缘。",
+        "without": "永久并联会增加待机耗电，永久断开则无法测量。",
+        "alternative": "光耦晶体管只能按允许方向导电，不能视为双向触点。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "可以把输出当成零欧姆吗？",
+        "a": "不能。导通电阻、关态漏电和输出电容都可能影响高阻测量。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "AQY212G2S PhotoMOS产品规格",
+        "url": "https://industry.panasonic.com/global/en/products/control/relay/photomos/number/aqy212g2s",
+        "locator": "Specific product specs"
+      }
+    ]
+  },
+  "EX18": {
+    "intro": "接触器是面向主电路的电磁开关。线圈吸合时几副较大的触点一同动作。",
+    "appearance": "典型接线标记 A1/A2 为线圈，L1/L2/L3、T1/T2/T3 为主回路；线圈额定可与主回路完全不同。",
+    "structure": "线圈、衔铁和复位弹簧构成驱动；主触点、灭弧结构分担较大电流的接通和分断，辅助触点用于反馈或联锁。",
+    "principle": "线圈吸合衔铁联动多个主触点与辅助触点；断电靠弹簧复位。；触点断开需足够间隙并用灭弧室分割/冷却电弧；AC自然过零有助熄弧，专用DC结构可用磁吹或其他措施，且可能极性相关。；不同负载的开启浪涌、切断电流与功率因数决定操作等级。AC-1与AC-3在同一型号上额定不同；辅助触点需单独查。",
+    "terms": [
+      {
+        "term": "利用类别",
+        "meaning": "按负载种类及合分工况规定的使用类别"
+      },
+      {
+        "term": "辅助触点",
+        "meaning": "用于控制和反馈而非带主负载的触点"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RY02",
+        "difference": "功率继电器体积较小，接触器按主回路负载类别和寿命设计。"
+      },
+      {
+        "id": "EX16",
+        "difference": "SSR 没有电弧和机械寿命问题，但关断不形成同样的机械开口。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "三相电机主回路",
+        "role": "三个联动主触点同时控制进入电机的三根相线。",
+        "why": "控制侧可用线圈完成三极联动的大电流操作。",
+        "without": "若只用控制按钮承载主回路，按钮未必具有分断能力。",
+        "alternative": "可改用合适电机启动器，但仍要按启动与分断工况选型。",
+        "diagram": "analog-contactor.svg",
+        "target": "k"
+      },
+      {
+        "title": "储能系统直流母线隔离",
+        "role": "具有相应直流开断能力的接触器在主回路连接电池与母线。",
+        "why": "故障或停机时可建立机械断口。",
+        "without": "电池可能持续向故障支路供电。",
+        "alternative": "交流接触器不能照搬，直流没有自然过零，需对应额定与极性。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "标称通流电流就是可分断的短路电流吗？",
+        "a": "不是。短路保护和正常接通分断是不同任务，必须与保护器配合。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "LC1D09BD Product Data Sheet",
+        "url": "https://iportal2.schneider-electric.com/Contents/docs/SQD-LC1D09BD.PDF",
+        "locator": "p.1 Main"
+      }
+    ]
+  },
+  "EX41": {
+    "intro": "它专门切换微弱信号。不仅要能开断，还要让小电压、小电流通过触点时不失真。",
+    "appearance": "小型 DIP 或贴片封装会把线圈与一组或两组转换触点排在一起。确认 COM、NO、NC 与底视方向。",
+    "structure": "微型电磁机构带动小质量簧片；双触点、贵金属表面等做法因型号而异，用于低电平接触可靠性。",
+    "principle": "触点表面膜可能在微小电流下表现为高接触电阻；低电平专用材料及几何减少这一风险。；两处接触可提供冗余通路，但仍受污染、机械磨损及过负载损害。贵金属表面不是用于承受任意大电弧。；热电势、泄漏、寄生电容及接触弹跳影响精密/高频测量；信号继电器、RF继电器和功率继电器各自有专用指标。",
+    "terms": [
+      {
+        "term": "微小负载",
+        "meaning": "接触面可能没有足够清洁电弧的低电平工况"
+      },
+      {
+        "term": "接触电阻",
+        "meaning": "闭合触点仍存在的有限阻抗"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RY02",
+        "difference": "功率继电器承载大负载，但触点材料并不保证微安级信号可靠性。"
+      },
+      {
+        "id": "EX17",
+        "difference": "PhotoMOS 无弹跳，关断漏电和导通电阻则可能更影响高阻信号。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "两路传感器选通",
+        "role": "转换触点把同一个采样通道接到输入 A 或 B。",
+        "why": "机械触点隔离控制和信号，不需要信号跨地驱动。",
+        "without": "直接并接两路可能互相拉扯，测量读数失真。",
+        "alternative": "模拟开关速度更高，但信号必须在允许电源轨范围内。",
+        "diagram": "analog-signal-relay.svg",
+        "target": "k"
+      },
+      {
+        "title": "电阻档量程切换",
+        "role": "触点选择不同的标准电阻支路。",
+        "why": "降低多量程测量中通路漏电造成的误差。",
+        "without": "无选择器则量程固定，或多个电阻同时接入。",
+        "alternative": "高阻测量可考虑簧片继电器，但选型需看绝缘与热电势。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "有动作声就代表接触可靠？",
+        "a": "不代表。金属机构动作不保证微小负载下接触电阻和长时间稳定性。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "G6K series surface mounting relay",
+        "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf",
+        "locator": "p.2–4"
+      }
+    ]
+  },
+  "FU01": {
+    "intro": "玻璃管里的一根细熔体是电路的薄弱环节：短路时先熔断，使故障支路停止取电。",
+    "appearance": "透明管身能看到熔体，但外观不能证明电气完好；读端帽和原厂系列确认快慢断、额定电压与分断能力。",
+    "structure": "玻璃管封装熔体并由端帽接出；过流积热使熔体断开。高故障电流下能否安全熄弧取决于额定分断能力。",
+    "principle": "两端帽与内部熔丝形成路径；过流持续产生热。；常见快断为简化熔体；慢断可能用热容/储热、绕线组合。最终须查F/T和t-I标记。；熔体熔化后可能形成电弧，玻璃外观无法确认分断容量。",
+    "terms": [
+      {
+        "term": "分断能力",
+        "meaning": "指定电压与条件下可安全切断的最大预期故障电流"
+      },
+      {
+        "term": "时间–电流曲线",
+        "meaning": "电流幅值与熔断时间的关系"
+      }
+    ],
+    "compare": [
+      {
+        "id": "FU02",
+        "difference": "同尺寸陶瓷管可用填料提高灭弧能力，不能凭外观与尺寸替换。"
+      },
+      {
+        "id": "FU09",
+        "difference": "PPTC 升阻限流可冷却恢复，不能代替一次性熔断器的安全断口。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "低压仪表电源支路",
+        "role": "熔断器串在正电源进入负载前，支路故障电流必经熔体。",
+        "why": "让故障能量在允许范围内被切断。",
+        "without": "短路电流将依赖上游保护，细导线或铜箔可能先受损。",
+        "alternative": "贴片熔断器可节省空间，须有匹配的电压、曲线和分断能力。",
+        "diagram": "analog-fuse.svg",
+        "target": "fuse"
+      },
+      {
+        "title": "小变压器次级保护",
+        "role": "串在次级供电支路，持续过载使熔体按曲线动作。",
+        "why": "保护细绕组和支路布线；需避开允许的正常启动浪涌。",
+        "without": "上游一次保护未必能及时保护单个次级支路。",
+        "alternative": "可恢复保护器适用于某些低压限流，但动作和故障隔离不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "看见熔丝仍在就一定正常？",
+        "a": "不一定，断点可能在端帽内；外观也无法验证安全分断能力。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "217 5×20 fast fuse",
+        "url": "https://www.littelfuse.com/assetdocs/fuse-217-datasheet?assetguid=af55be94-c42e-41b1-ad43-e070e09443fe",
+        "locator": "p.1–4"
+      }
+    ]
+  },
+  "FU02": {
+    "intro": "陶瓷管保险丝同样靠熔体断开；它常用在需要更高灭弧能力的支路。",
+    "appearance": "陶瓷管不透明，看不到断点。即使外形同为 5×20 毫米，也要分清额定电压、快慢断和分断等级。",
+    "structure": "耐热绝缘管内可加入灭弧砂等填料；熔体断开后，填料吸热并分割电弧。有没有填料、可分断多大电流按型号。",
+    "principle": "电流由端帽与内部熔体承担。；熔体达到熔化条件形成断口，电弧未灭之前故障仍通流；填料抑制弧道和吸热。；达到电流中断及绝缘恢复后才完成分断；AC额定不可当DC额定。",
+    "terms": [
+      {
+        "term": "HBC",
+        "meaning": "高分断能力，必须以规格表给出的条件为准"
+      },
+      {
+        "term": "预期故障电流",
+        "meaning": "不装此保护器时故障点可能出现的电流"
+      }
+    ],
+    "compare": [
+      {
+        "id": "FU01",
+        "difference": "玻璃管常用于较低分断需求，等尺寸不代表等故障功率。"
+      },
+      {
+        "id": "FU06",
+        "difference": "螺栓式直流熔断器适用于另一种系统电压、安装和故障能量条件。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "带压敏保护的交流入口",
+        "role": "前级熔断器串入输入线；下游若出现持续短路，熔断器负责切断。",
+        "why": "浪涌分流器并不能独自清除持续故障。",
+        "without": "压敏支路失效成低阻时可能持续取电并过热。",
+        "alternative": "热脱扣 MOV 处理自身过热，不能自动等同上游过流保护。",
+        "diagram": "analog-mov.svg",
+        "target": "fu"
+      },
+      {
+        "title": "台式设备输入熔断保护",
+        "role": "高分断型装在有较高可预期短路电流的设备入口。",
+        "why": "确保熔体断开后电弧也能被处理。",
+        "without": "低分断器件可能在大故障电流下破裂或持续弧光。",
+        "alternative": "小型断路器可复位，但动作曲线和分断能力必须重新协调。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "陶瓷管就必然是高分断吗？",
+        "a": "不是。外壳材料只是一部分，认准原厂认证和额定测试条件。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "216 5×20 fast-acting high-breaking fuse",
+        "url": "https://www.littelfuse.com/assetdocs/littelfuse_fuse_216_datasheet.pdf?assetguid=69cb9c39-1497-4ecc-b09a-c0168520688e#page=2",
+        "locator": "p.2"
+      }
+    ]
+  },
+  "FU03": {
+    "intro": "贴片保险丝把一次性熔断保护放到了电路板上，适合在一个小支路入口阻止持续的异常电流。",
+    "appearance": "长方体外观可能像贴片电阻。用位号、物料表和标记核实，不能把零欧姆电阻当保险丝。",
+    "structure": "微型熔体与焊端集成在贴片封装中。开断能力与封装、熔体和灭弧设计有关。",
+    "principle": "端头把PCB电流引入熔体；熔断部位集中发热。；焊料、铜箔、基板和邻近热源影响通流及动作；切换封装不能保持同样性能的假设。；熔体断裂及电弧熄灭后断路，额定分断必须匹配电压。",
+    "terms": [
+      {
+        "term": "I²t",
+        "meaning": "电流平方对时间积分，用于比较指定脉冲热应力"
+      },
+      {
+        "term": "额定电压",
+        "meaning": "熔断后可按规定条件切断的电压上限"
+      }
+    ],
+    "compare": [
+      {
+        "id": "FU01",
+        "difference": "贴片型体积小，热耦合与更换方式不同。"
+      },
+      {
+        "id": "FU09",
+        "difference": "PPTC 以高阻限制电流，不是一次性开断。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "板级传感器供电分支",
+        "role": "贴片熔断器串在连接外部模块的电源线上。",
+        "why": "只把故障支路切离，不让整板走线承受外部短路。",
+        "without": "外部短路可能拉低系统总电源。",
+        "alternative": "若允许持续残余电流和自动恢复，可另评估 PPTC。",
+        "diagram": "analog-smd-fuse.svg",
+        "target": "fuse"
+      },
+      {
+        "title": "并联负载的分支保护",
+        "role": "每个负载分支独立串联熔体。",
+        "why": "单个支路异常时可优先隔离，而非完全依赖总保护。",
+        "without": "某条细支路可能在总电流尚不大时过载。",
+        "alternative": "电子限流芯片可提供诊断，但需供电并检查失效模式。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "同样尺寸的零欧姆电阻能代替吗？",
+        "a": "不能。零欧姆跨接件没有相同的时间–电流及安全分断保证。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "451/453 very fast-acting fuse",
+        "url": "https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1#page=2",
+        "locator": "p.2–3"
+      }
+    ]
+  },
+  "FU06": {
+    "intro": "直流电池能向短路点输送很大的电流。螺栓式熔断器用牢固端子串进主回路，目标是在规定故障范围内安全切断。",
+    "appearance": "带螺栓孔的熔断体应看安装扭矩、端子接触面与电压类别，不按“越大越安全”判断。",
+    "structure": "金属熔片与灭弧介质置于绝缘壳内，大截面端子承载主电流并传热。没有自然过零的直流需要专门灭弧结构。",
+    "principle": "螺栓端与母排形成接触，接触电阻和扭矩影响局部发热。；过流时狭颈优先发热形成多个熔化断口；预弧时间结束不代表故障清除。；填料帮助限制和冷却弧道；直流L/R影响分断。某些高速熔断型有最小分断电流，低于它不能保证切断。",
+    "terms": [
+      {
+        "term": "直流分断能力",
+        "meaning": "指定直流电压与时间常数等条件的安全分断极限"
+      },
+      {
+        "term": "接触热阻",
+        "meaning": "安装面影响温升的热通路之一"
+      }
+    ],
+    "compare": [
+      {
+        "id": "FU02",
+        "difference": "管式交流保险丝不能直接替代高压直流主熔断器。"
+      },
+      {
+        "id": "EX18",
+        "difference": "接触器按命令切换，不能默认替代大短路电流的熔断保护。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "电池到母线的主熔断",
+        "role": "熔断体紧靠能源侧串联于电池主电流路径。",
+        "why": "母线故障时，电池侧必须具备相应直流分断手段。",
+        "without": "接线端与电缆可能持续承受电池短路能量。",
+        "alternative": "直流断路器需要相应直流电压和分断额定，不能用普通交流型。",
+        "diagram": "analog-dc-fuse.svg",
+        "target": "dcfuse"
+      },
+      {
+        "title": "多簇电池支路防反灌故障",
+        "role": "每簇串熔断器，使其他簇向故障支路反灌的电流也可在布置允许时被切断。",
+        "why": "仅在总输出端安装一个熔断器未必覆盖簇间路径。",
+        "without": "故障簇可能承受其他簇持续注入的电流。",
+        "alternative": "电池管理系统发出断开命令，仍需考虑接触器焊死等失效。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "螺钉松一点会只影响机械强度吗？",
+        "a": "不会，接触电阻升高会显著改变端子发热与熔断器的热环境。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Eaton EV fuse catalogue EMOB0062",
+        "url": "https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/fuses/bussmann-electric-vehicles-fuses/catalogs/eaton-ev-fuse-catalogue-emob0062-en-us.pdf#page=9",
+        "locator": "p.9–11"
+      },
+      {
+        "title": "Eaton EV fuse/pyro fuse comparison",
+        "url": "https://www.eaton.com/jp/ja-jp/catalog/emobility/eaton-ev-pyro-fuse.html",
+        "locator": "Design comparison"
+      }
+    ]
+  },
+  "FU08": {
+    "intro": "温度保险丝感知的是自己所在位置的温度；温度到达动作条件后断开，通常不能复位。",
+    "appearance": "细长轴向外形常带温度标记，可能由绝缘套固定在绕组或发热体旁。关注安装位置及允许焊接热量。",
+    "structure": "热敏材料达到转变条件后释放机构或熔断路径，触点分离或导电材料断开。不同系列的内部结构不同。",
+    "principle": "SF型有机感温颗粒位于金属壳内部；周围热量通过壳和引线传递。；颗粒熔化使弹簧与滑动接触机构释放，电极断开并保持；不同温度保险丝也可用低熔点合金结构。；动作由器件本体温度而非远处传感器温度决定。动作温度、保持温度、动作后承受温度及载流电压必须分开。",
+    "terms": [
+      {
+        "term": "动作温度",
+        "meaning": "规定条件下发生永久断开的温度指标"
+      },
+      {
+        "term": "热耦合",
+        "meaning": "热源的温升能否传到器件本体"
+      }
+    ],
+    "compare": [
+      {
+        "id": "FU01",
+        "difference": "电流保险丝主要因自身过流积热而动作；温度保险丝针对外部被保护部位过温。"
+      },
+      {
+        "id": "H07",
+        "difference": "热敏电阻提供温度信号，不等于独立永久断口。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "加热器失控保护",
+        "role": "温度保险丝与加热器串联，并与被保护热源正确热耦合。",
+        "why": "控制器失效但负载电流仍正常时，普通电流保险丝可能不会动作。",
+        "without": "控温器短路后可能持续加热。",
+        "alternative": "可复位温控器能反复动作，但不具相同的一次性最终断开行为。",
+        "diagram": "analog-thermal.svg",
+        "target": "tco"
+      },
+      {
+        "title": "变压器绕组过温切断",
+        "role": "热熔断体贴近或埋在规定绕组位置并串入供电通路。",
+        "why": "绕组局部过热可能早于外壳温升。",
+        "without": "只在外部测温可能滞后。",
+        "alternative": "热敏电阻加控制器可提前报警，但依赖供电与控制链。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "为什么离发热体稍远就不可靠？",
+        "a": "动作看本体温度，不是热源温度；热阻和热滞后会推迟动作。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Application Instructions SEFUSE SF-R",
+        "url": "https://media.schott.com/api/public/content/40179e114d8344099c14551c1d60378f?download=true&v=3e0875ee#page=1",
+        "locator": "p.1"
+      },
+      {
+        "title": "SEFUSE SF及SM产品类型",
+        "url": "https://www.schott.com/en-us/products/sefuse-p1000292/product-variants",
+        "locator": "产品系列"
+      },
+      {
+        "title": "SEFUSE thermal links catalogue（西语版）",
+        "url": "https://media.schott.com/api/public/content/8e5cebe38a5845299a0698c8fb7c60f0?download=true&v=1a67d786#page=7",
+        "locator": "p.7 SF-R"
+      }
+    ]
+  },
+  "FU09": {
+    "intro": "这类器件过热后会从低电阻变成高电阻，让故障电流大幅下降；冷却后可能恢复。",
+    "appearance": "常见圆片引线或贴片型，需区分聚合物 PPTC、陶瓷 PTC 与一次性保险丝。",
+    "structure": "聚合物中导电颗粒在低温形成通路，自热使材料膨胀，导电网络被拉开，电阻显著增大。",
+    "principle": "导电填料颗粒形成贯通网络，端到端电阻低。；自热超过材料转变区，聚合物体积变化使导电路径断续；不保证电隔离。；故障移除/供电降低后温度下降，路径逐渐重建，动作后电阻可能与初值不同。",
+    "terms": [
+      {
+        "term": "PPTC",
+        "meaning": "聚合物正温度系数保护器"
+      },
+      {
+        "term": "保持电流",
+        "meaning": "规格表在规定环境中可维持低阻的电流条件"
+      }
+    ],
+    "compare": [
+      {
+        "id": "FU03",
+        "difference": "一次性熔断后理想上电路断开；PPTC 高阻状态仍有电流且可复位。"
+      },
+      {
+        "id": "EX03",
+        "difference": "陶瓷 PTC 的材料与温阻转变机制不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "外接低压端口短路限流",
+        "role": "PPTC 串在端口电源与负载之间。",
+        "why": "当短路持续，自热抬升电阻，撤除供电并冷却后可恢复服务。",
+        "without": "短路可能牵连设备其余低压支路。",
+        "alternative": "电子限流开关动作通常更可控，但要核对反灌和供电状态。",
+        "diagram": "analog-pptc.svg",
+        "target": "ptc"
+      },
+      {
+        "title": "电池小信号配件供电",
+        "role": "将 PPTC 串在用户可接触配件的供电支路。",
+        "why": "适合需要处理可解除过流且不便人工换保险丝的应用。",
+        "without": "硬短路对接插件及支路线缆的热应力上升。",
+        "alternative": "若系统要求确定的永久隔离，应采用合适熔断器。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "故障时是否完全没电？",
+        "a": "不是。高阻状态可能靠残余电流维持温度，不应当作安全断开。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Bourns MF-R series PPTC",
+        "url": "https://www.bourns.com/docs/product-datasheets/mf-r.pdf#page=1",
+        "locator": "p.1–2、使用限制"
+      }
+    ]
+  },
+  "F01": {
+    "intro": "瞬态抑制二极管是线路的短时电压“泄压阀”：平时几乎不取电，电压冲高时让脉冲电流走旁路。",
+    "appearance": "常见黑色贴片封装；条纹在单向型常表示阴极。双向、单向和普通整流管外观相近，应认完整料号。",
+    "structure": "PN 结在规定方向雪崩导通，结面积和封装决定可承受的脉冲；双向型适合信号会正负摆动的节点。",
+    "principle": "正常电压低于VRWM，只有规定范围漏电。；超过击穿后，脉冲电流通过TVS泄放；实际端电压升高，VC对应指定IPP与波形。；双向TVS在两极性均可反偏钳位；单向型另一方向为普通正向导通。",
+    "terms": [
+      {
+        "term": "TVS",
+        "meaning": "瞬态电压抑制二极管"
+      },
+      {
+        "term": "钳位电压",
+        "meaning": "在规定脉冲电流下 TVS 两端的电压，并非固定阈值"
+      }
+    ],
+    "compare": [
+      {
+        "id": "F02",
+        "difference": "MOV 为陶瓷非线性电阻，老化、容值与大能量响应不同。"
+      },
+      {
+        "id": "F03",
+        "difference": "气体放电管点火后折返到低弧压，TVS 雪崩钳位通常不出现同样的低弧压状态。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "两线接口的残压限制",
+        "role": "双向 TVS 并在接收端与回线之间，分担浪涌通过后的局部能量。",
+        "why": "走线电感会造成额外过压，保护支路需靠近端口并有短回路。",
+        "without": "上游即使有大能量保护，接收端仍可能承受过高残压。",
+        "alternative": "气体放电管适合一级泄流，但单用未必能把接收端限制到足够低。",
+        "diagram": "analog-surge.svg",
+        "target": "tvs"
+      },
+      {
+        "title": "直流输入的单向钳位",
+        "role": "选单向型时阴极接正常正端，阳极接回线。",
+        "why": "正常保持反偏，正向电源尖峰时转为雪崩分流。",
+        "without": "敏感输入可能超绝对最大值。",
+        "alternative": "普通稳压管必须另证对应脉冲功率和钳位条件，不能只比标称电压。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "手册的击穿电压就是最大钳位电压吗？",
+        "a": "不是，两者在不同电流下定义；实际残压还含回路寄生电感的影响。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "SMBJxxA/CA 600W TVS",
+        "url": "https://www.st.com/resource/en/datasheet/smbj33ca.pdf#page=3",
+        "locator": "p.1、p.3"
+      },
+      {
+        "title": "Nexperia：ESD Application Handbook – Automotive Edition",
+        "url": "https://www.nexperia.com/dam/jcr%3A34d76aab-f203-49de-8693-2168d2117f98/Nexperia_ESD_Application_Handbook_Automotive_Edition.pdf#page=79",
+        "locator": "2 章：二极管端口特性；第 79 页：电源线 TVS 的击穿及钳位。"
+      }
+    ],
+    "figures": [
+      {
+        "file": "analog-tvs-structure.svg",
+        "caption": "硅 PN 结的反偏耗尽区，以及单向、双向 TVS 的端口等效；不是特定芯片剖片。",
+        "type": "structure"
+      }
+    ]
+  },
+  "F02": {
+    "intro": "压敏电阻在正常电压下像很大的电阻；两端电压升高时，电阻会急剧变小，把浪涌电流引走。",
+    "appearance": "常见圆片带两根引线，也有热保护组合件；圆片外观容易与陶瓷电容或 NTC 混淆。",
+    "structure": "氧化锌晶粒间许多势垒形成强非线性导电路径，脉冲能量使器件升温并可能逐步老化。",
+    "principle": "ZnO晶粒、晶界层、两面电极和绝缘涂覆层构成器件；晶界分布决定非线性。；低场漏电小；高场多个晶界通路导通，电阻下降但钳位电压仍升高。；浪涌次数及热历史可能改变晶界参数；持续过压会引起过热；不能将单次Imax当重复额定。",
+    "terms": [
+      {
+        "term": "MOV",
+        "meaning": "金属氧化物压敏电阻"
+      },
+      {
+        "term": "最高持续工作电压",
+        "meaning": "长期加在器件端子间允许的交流有效值或直流值"
+      }
+    ],
+    "compare": [
+      {
+        "id": "F01",
+        "difference": "TVS 依据半导体结雪崩钳位，规格中的测试波形和钳位点不等于 MOV。"
+      },
+      {
+        "id": "F03",
+        "difference": "气体放电管在点火后弧压较低，恢复时要注意续流。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "交流入口线间浪涌分流",
+        "role": "将适用的 MOV 并在经过保护的 L、N 两线之间。",
+        "why": "正常负载电流不经过 MOV，短时浪涌产生另一路泄流。",
+        "without": "浪涌可能直接到达整流桥与输入滤波器。",
+        "alternative": "需要组合 SPD 时还要考虑保护级别、热切离和接地，不是简单换一片更大圆片。",
+        "diagram": "analog-mov.svg",
+        "target": "mov"
+      },
+      {
+        "title": "有感负载触点抑弧",
+        "role": "在适当的交流负载或触点两端接合适 MOV，限制断开瞬间感应电压。",
+        "why": "减小触点两端的电压应力，但不能消除全部电弧。",
+        "without": "触点可能出现更严重的电弧和干扰。",
+        "alternative": "RC 吸收支路也可减小变化率，但有静态漏电与不同能量路径。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "可以用标称压敏电压作为允许长期电压吗？",
+        "a": "不能。标称压敏电压是在规定小电流下读取的测试点，应另查最大持续工作电压。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "SIOV leaded varistors StandarD",
+        "url": "https://www.tdk-electronics.tdk.com/inf/70/db/var/SIOV_Leaded_StandarD.pdf#page=9",
+        "locator": "p.9–10"
+      },
+      {
+        "title": "StandarD characteristic table",
+        "url": "https://www.tdk-electronics.tdk.com/inf/70/db/var/SIOV_Leaded_StandarD.pdf?ref_disty=digikey#page=10",
+        "locator": "p.10"
+      }
+    ]
+  },
+  "F03": {
+    "intro": "气体放电管像一个在严重过压时才点亮的气体间隙。点火后形成导电通道，把浪涌引向回线。",
+    "appearance": "陶瓷管、片式或引线型都常见。两极器件只跨两个节点，三极通信保护器不可对照两极引脚使用。",
+    "structure": "密封气体与两个金属电极形成间隙；气体击穿后先辉光再可能转入电弧，其维持电压比起始点火电压低得多。",
+    "principle": "气体通常高阻，端间电容小。；局部气体电离产生放电；随着电流增大可进入弧光区，端电压降低。；外部电源足以维持弧光时GDT不会立即恢复高阻，直流系统尤其关注保持网络条件。",
+    "terms": [
+      {
+        "term": "GDT",
+        "meaning": "气体放电管"
+      },
+      {
+        "term": "冲击击穿电压",
+        "meaning": "以指定电压上升率施加脉冲时的点火电压"
+      }
+    ],
+    "compare": [
+      {
+        "id": "F01",
+        "difference": "TVS 连续地钳位于电流相关电压，不依赖气体点火。"
+      },
+      {
+        "id": "SP08",
+        "difference": "半导体放电管也有折返，但工作电压、结电容与续流条件不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "线间分级浪涌保护",
+        "role": "气体放电管放在前端分流较大能量，后级经协调阻抗由 TVS 限制残压。",
+        "why": "端口需要同时考虑承受的能量与后级耐压。",
+        "without": "后级小 TVS 可能承受超过额定的浪涌能量。",
+        "alternative": "MOV 有不同的漏电、电容和老化特性，需重做配合。",
+        "diagram": "analog-surge.svg",
+        "target": "gdt"
+      },
+      {
+        "title": "长线传感器端口泄放",
+        "role": "在符合保护模式的两端设置放电间隙，碰到严重过压后建立临时旁路。",
+        "why": "正常低电容有利于减小对信号的影响。",
+        "without": "长线耦合的浪涌可能损坏接口隔离层。",
+        "alternative": "低电容 TVS 对较小快速尖峰有优势，却不必然承受同等浪涌。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "为什么标称电压低于瞬间测到的点火峰值？",
+        "a": "气体电离需要时间，动态击穿随上升率、历史状态等改变，应看冲击击穿规格。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "2027-xx-SM 2 electrode GDT",
+        "url": "https://www.bourns.com/docs/product-datasheets/2027-xx-sme.pdf#page=1",
+        "locator": "p.1"
+      }
+    ]
+  },
+  "SP08": {
+    "intro": "半导体放电管不是只把过压“压在某个数值”。它触发后会跳进一个低压导通区，让受保护端电压迅速下降。",
+    "appearance": "贴片两端封装常与 TVS 外观相似。分清关断工作电压、转折电压和维持电流，不能凭封装判断。",
+    "structure": "双向半导体保护结构在转折点触发再生导通；外部电流跌到维持条件以下才恢复高阻。",
+    "principle": "正常电压不越VDRM，只有漏电。；越过VS后内部再生进入低阻状态；电压下降并非输入浪涌消失。；低于IH及恢复条件后重新阻断。电源可维持足够电流时可能保持导通。",
+    "terms": [
+      {
+        "term": "TSS",
+        "meaning": "晶闸管型浪涌抑制器"
+      },
+      {
+        "term": "折返",
+        "meaning": "触发后端电压由高点降到较低导通电压"
+      }
+    ],
+    "compare": [
+      {
+        "id": "F01",
+        "difference": "雪崩型 TVS 沿钳位曲线工作，TSS 触发后有低压保持状态。"
+      },
+      {
+        "id": "F03",
+        "difference": "气体间隙点火而半导体结构再生，恢复时间与电容均不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "低电流通信线保护",
+        "role": "双向保护器跨线路输入，级间阻抗与电源内阻共同决定触发后的续流。",
+        "why": "折返能使受保护端在浪涌期间保持较低电压。",
+        "without": "后端接收器可能承受过压；若缺少协调，保护管触发后可能长期维持。",
+        "alternative": "低电容 TVS 可钳位不锁存，但残压与脉冲能力应重新评估。",
+        "diagram": "analog-sid.svg",
+        "target": "thy"
+      },
+      {
+        "title": "模拟线路设备的二级保护",
+        "role": "把可恢复折返器件布在一级泄流元件之后。",
+        "why": "一级负责大能量，二级进一步限制内部线路端口。",
+        "without": "一级点火前后的剩余应力可能传至终端。",
+        "alternative": "GDT 适合前端大能量防护，却有不同冲击点火与续流条件。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "浪涌消失，保护管就一定复位吗？",
+        "a": "若外部电源仍能提供超过维持电流的续流，可能不能立即恢复。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "SIDACtor DO-214AA baseband protection",
+        "url": "https://www.littelfuse.com/~/media/electronics/datasheets/sidactors/littelfuse_sidactor_do_214_datasheet.pdf.pdf#page=2",
+        "locator": "p.2–3"
+      },
+      {
+        "title": "P2300SCLRP-E product page",
+        "url": "https://www.littelfuse.com/products/overvoltage-protection/sidactor-protection-thyristors/connectivity-sidactor-protection-thyristors/pxxx0sxl/p2300sclrp-e",
+        "locator": "Specifications"
+      }
+    ]
+  },
+  "EX43": {
+    "intro": "组合式浪涌保护器是一整组并在配电或设备端口的保护部件。它给浪涌安排短路径，正常时不承担负载通流。",
+    "appearance": "导轨模块有接线端、状态窗，部分带遥信端。先看保护模式和系统接地方式，不把遥信端当主端子。",
+    "structure": "不同产品组合限压或放电元件、热脱离与状态指示等，具体内部方案以厂家图为准，不把所有组合模块都认作同一串并联结构。",
+    "principle": "MOV在大电流下限制端电压，气隙在触发后形成低阻泄放路径；串接或其他组合由产品决定。；持续故障或热失效时专用脱离元件使保护支路退出，后备保护依原厂；状态/遥信触点不承载浪涌主电流。；Phoenix VAL-MS 230 VF/FM明确串联MOV与充气火花间隙、可插拔基础与遥信；示意脱离功能不确认其精确内部位置。",
+    "terms": [
+      {
+        "term": "SPD",
+        "meaning": "浪涌保护器"
+      },
+      {
+        "term": "Up",
+        "meaning": "在规定试验下的电压保护水平，不等于设备实际端电压"
+      }
+    ],
+    "compare": [
+      {
+        "id": "F02",
+        "difference": "独立 MOV 只是元件，不等于经配电等级验证的 SPD 成品。"
+      },
+      {
+        "id": "F03",
+        "difference": "单个 GDT 尚未定义保护模式、脱离、后备保护与安装系统。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "配电入口的泄流支路",
+        "role": "按制造商规定的保护模式，将 SPD 连在相应导体与等电位网络之间。",
+        "why": "短而直接的泄流回路降低引线电感附加电压。",
+        "without": "浪涌可能沿长线进入末端电源。",
+        "alternative": "一颗 MOV 不能自动具备模块的额定、脱离和状态指示。",
+        "diagram": "analog-spd.svg",
+        "target": "spd"
+      },
+      {
+        "title": "设备前端的协调级保护",
+        "role": "在上游 SPD 后布置匹配的设备端保护级，控制设备实际端电压。",
+        "why": "从配电柜到设备的线缆可能再耦合浪涌。",
+        "without": "仅靠远处保护，末端有效保护水平可能不足。",
+        "alternative": "板级 TVS 是末端元件，不能取代所有上游能量分担。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "上游装了 SPD 就能忽略接地线长度吗？",
+        "a": "不能。泄流回路的电感会在电流陡变时产生额外电压。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "VAL-MS 230 VF/FM 2839143",
+        "url": "https://www.phoenixcontact.com/zh-tw/products/type-2-surge-protection-device-val-ms-230-vf-fm-2839143",
+        "locator": "产品描述及技术资料"
+      },
+      {
+        "title": "Bourns：Surge Protection for AC and DC Powered Systems",
+        "url": "https://www.bourns.com/docs/technical-documents/technical-library/isomov/application-notes/Surge_Protection_for_AC_and_DC_Powered_Systems_appnote.pdf#page=7",
+        "locator": "第 7 页，图 7–8（前沿电压与 MOV/GDT 串联支路）"
+      }
+    ],
+    "figures": [
+      {
+        "file": "analog-spd-structure.svg",
+        "caption": "两个保护元件以串联支路跨接输入端：气隙先触发，压敏电阻限压。仅是一个已有组合法，并非所有 SPD 的内部接线。",
+        "type": "structure"
+      }
+    ]
+  },
+  "OP01": {
+    "intro": "发光二极管把一部分通电能量变成光。它需要合适的电流，并不是只要接到一个标称电压上就能稳定工作。",
+    "appearance": "常见透明或有色圆头与贴片封装。长脚、切边只是线索，应核对 A 阳极与 K 阴极的原厂极性图。",
+    "structure": "正向注入的电子与空穴在有源区复合发光；半导体材料决定波长，反射杯、封装和透镜影响出光方向。",
+    "principle": "p型、n型区域载流子注入有源区，复合将能量以光子释放。；有源材料/结构及温度决定光谱与峰值；人眼亮度还由光谱加权。；芯片、反射杯、封装折射率和透镜/散射层改变出光角和外部光通量。；电流和温度改变光效、VF与寿命；持续额定和脉冲额定独立。",
+    "terms": [
+      {
+        "term": "LED",
+        "meaning": "发光二极管"
+      },
+      {
+        "term": "正向压降",
+        "meaning": "给定正向电流和温度下的端电压"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX25",
+        "difference": "光电二极管负责接收光并输出电流，LED 主要把电流变成光。"
+      },
+      {
+        "id": "OC01",
+        "difference": "光耦把 LED 和接收晶体管封在一起，让光在绝缘边界内传信。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "电源状态指示",
+        "role": "LED 与电阻串联在低压电源上，发光表示该支路存在足够正向电流。",
+        "why": "电阻限制电流，二极管自身的陡峭伏安特性不适合直接稳流。",
+        "without": "去掉 LED 则无光提示，短接限流电阻可能损坏 LED。",
+        "alternative": "氖灯或灯泡的驱动与工作电压不同，不能原位替换。",
+        "diagram": "analog-led.svg",
+        "target": "led"
+      },
+      {
+        "title": "光电检测的发射端",
+        "role": "用受控 LED 照亮被测物，接收器读取透射或反射光。",
+        "why": "受控光源可用调制和背景扣除区分环境光。",
+        "without": "不发射光时接收器只能读到背景和暗电流。",
+        "alternative": "激光二极管方向性不同且涉及光安全，不能仅按颜色替换。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "不同颜色 LED 可以共用同一串联电阻吗？",
+        "a": "不一定，各颜色的正向压降和允许电流不同，实际亮度也取决于光效。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "WP7113ID原厂规格资料",
+        "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "OC01": {
+    "intro": "光耦把控制电流变成光，再让另一侧的一只晶体管导通。因此两边不用拉一根共同的信号地线。",
+    "appearance": "四脚或多通道 IC 外形，看定位点和引脚编号：A/K 是 LED，C/E 是输出晶体管。",
+    "structure": "封装内的 LED 对准光敏晶体管，光路跨过绝缘材料；输出电流由输入光强和晶体管增益共同决定。",
+    "principle": "正向IF决定发光强度，温度与老化改变耦合。；光生载流子在接收晶体管结形成基极驱动，外部C-E电流从本地电源得到。；在指定VCE下CTR表示IC/IF的比例；若输出负载迫使进入饱和不再线性。；晶体管结电容、光生载流子和饱和存储影响响应，上拉电阻与负载也影响边沿。",
+    "terms": [
+      {
+        "term": "CTR",
+        "meaning": "在指定条件下的集电极电流与输入 LED 电流之比"
+      },
+      {
+        "term": "开集输出",
+        "meaning": "输出能下拉，需外部上拉形成高电平"
+      }
+    ],
+    "compare": [
+      {
+        "id": "OC02",
+        "difference": "达林顿级使小输入电流获得大输出，但通常关断更慢。"
+      },
+      {
+        "id": "OC08",
+        "difference": "数字隔离器重建逻辑并需两侧供电，不依靠模拟 CTR。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "隔离开关量输入",
+        "role": "输入 LED 串限流，输出光敏管把上拉节点拉低。",
+        "why": "让不同地电位的控制线路传递开关状态。",
+        "without": "直接用导线跨接会丢失电气隔离，移除上拉则关态电平不确定。",
+        "alternative": "数字隔离器适合高速逻辑，但需提供两侧电源并定义掉电默认态。",
+        "diagram": "analog-opto.svg",
+        "target": "opto"
+      },
+      {
+        "title": "隔离电源反馈通道",
+        "role": "误差放大器改变 LED 电流，原边用光敏管电流调节控制器反馈节点。",
+        "why": "传反馈而不跨接安规隔离边界。",
+        "without": "开环可能导致输出偏离目标，具体保护结果由控制器决定。",
+        "alternative": "原边采样辅助绕组可省光耦，但反馈精度和负载关系不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "CTR 越大就总是越好吗？",
+        "a": "不一定。过度饱和会增加储荷并拖慢关断，CTR 还随电流、温度与老化改变。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "VO617A-3原厂规格资料",
+        "url": "https://www.vishay.com/docs/83430/vo617a.pdf",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "OC02": {
+    "intro": "它在隔离接收端用了两级晶体管，让比较小的输入 LED 电流也能产生较大输出电流。代价通常是速度。",
+    "appearance": "封装可能与普通晶体管光耦脚数相同，务必查内部原理图是否画有达林顿级。",
+    "structure": "第一只受光晶体管的发射电流驱动第二只的基极，形成达林顿连接，两级放大并积累载流子。",
+    "principle": "红外LED发光被Q1接收，形成光生基极电流。；Q1发射极驱动Q2基极，共集电极输出可提高电流增益；实际结构可能含泄放电阻。；两级结偏置与共集连接使终端VCE饱和与普通单BJT不同。；光消失后内节点电荷需释放，深饱和和达林顿增益可能拉长关断时间。",
+    "terms": [
+      {
+        "term": "达林顿",
+        "meaning": "两个晶体管按第一级发射极驱动第二级基极连接"
+      },
+      {
+        "term": "饱和储荷",
+        "meaning": "深导通时积累的电荷，需在关断时清除"
+      }
+    ],
+    "compare": [
+      {
+        "id": "OC01",
+        "difference": "普通光晶体管只有一级增益，饱和压降与响应条件不同。"
+      },
+      {
+        "id": "OC03",
+        "difference": "逻辑光耦依靠有源接收整形，更适合明确延迟的高速数字信号。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "微弱控制电流的隔离状态检测",
+        "role": "将达林顿集电极接上拉，低输入 LED 电流也可用于拉低检测节点。",
+        "why": "控制源电流有限且状态变化较慢。",
+        "without": "普通低 CTR 光耦若直接替换，可能无法把节点拉到所需电平。",
+        "alternative": "可增大上拉阻值，但噪声、关断速度与漏电裕量会改变。",
+        "diagram": "analog-darlington.svg",
+        "target": "opto"
+      },
+      {
+        "title": "慢速故障触点信号回传",
+        "role": "故障指示链仅偶尔翻转，光耦放大小 LED 激励后传给控制端。",
+        "why": "优先满足隔离和低输入功耗而非高速边沿。",
+        "without": "故障指示可能不能跨不同电源域被读取。",
+        "alternative": "数字隔离通道速度更高，但需独立输入侧供电。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "可以直接用于高速 PWM 吗？",
+        "a": "先看最大传播延时、释放条件和饱和程度；高 CTR 不能替代速度指标。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "TLP627M(D4,E原厂规格资料",
+        "url": "https://toshiba.semicon-storage.com/info/TLP627M_datasheet_en_20250708.pdf?did=163903&prodName=TLP627M",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "OC03": {
+    "intro": "它传的是“高或低”，而不是把一束光按比例变成输出电流。接收器帮助恢复清晰的数字边沿。",
+    "appearance": "常见多脚封装除了 A/K 还需要输出电源、地、逻辑输出，部分带使能端。",
+    "structure": "LED 和高速光检测器用光跨越绝缘层，输出侧的放大、门控与整形电路由本地电源供能。",
+    "principle": "LED电流输入转换为光，接收器由输出侧VCC供电。；光电检测和放大器转换微弱光电流，比较/整形产生逻辑电平；省去普通BJT深饱和延迟机制。；6N137接收输出反相（使能有效时LED导通使输出低），使能无效时按真值表。；开集只能拉低；高电平和上升时间受上拉电阻及CL影响，tPLH与tPHL应分别核定。",
+    "terms": [
+      {
+        "term": "传播延迟",
+        "meaning": "输入跃迁到输出达到指定门限的时间"
+      },
+      {
+        "term": "脉宽失真",
+        "meaning": "上升和下降传播时间不同导致脉宽变化"
+      }
+    ],
+    "compare": [
+      {
+        "id": "OC01",
+        "difference": "晶体管光耦常以 CTR 设定工作点，不保证相同逻辑传播延时。"
+      },
+      {
+        "id": "OC08",
+        "difference": "数字隔离器也重建电平，但输入不是 LED，跨障方式与默认态不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "隔离脉冲输入",
+        "role": "用高速光耦把编码器数字脉冲传到不同地的控制器，输出经本侧上拉读取。",
+        "why": "比普通饱和光晶体管更适合传有时序约束的边沿。",
+        "without": "可能出现脉宽偏差、漏计数，或直连导致隔离消失。",
+        "alternative": "数字隔离器可替代逻辑功能，但要复核输入电源、默认态与时延。",
+        "diagram": "analog-logiciso.svg",
+        "target": "opto"
+      },
+      {
+        "title": "开关控制逻辑跨域",
+        "role": "只跨越启停或 PWM 命令，输出另接功率驱动级。",
+        "why": "信息隔离与门极能量供给是两个任务。",
+        "without": "不同地的 PWM 可能叠加共模干扰。",
+        "alternative": "隔离栅驱能把隔离和驱动合并，不能把小逻辑输出当门极推挽级。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "接收侧还要供电吗？",
+        "a": "有源逻辑接收器需要，开集电极型号通常还要外部上拉。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "6N137原厂规格资料",
+        "url": "https://docs.broadcom.com/doc/6N137-HCNW137-2601-2611-HCPL-0600-0601-0611-0630-0631-0661-2601-2611-2630-2631-4661-High-CMR-High-Speed-TTL-Compatible-Optocouplers-DS",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "OC04": {
+    "intro": "线性光耦传的不是单个开关状态，而是随输入变化的光强。要想准确，先让输入侧也“量一量自己的光”。",
+    "appearance": "通常有多组 A/K、反馈与输出二极管端子。看到双接收器内部符号才可确认不是双通道开关光耦。",
+    "structure": "一只 LED 同时照射两只匹配光电二极管：第一只供反馈，第二只在绝缘边界另一侧供读出。",
+    "principle": "外部控制器依据Vin和PD1电流误差调节LED电流。；同侧PIN接收光，给负反馈提供实际光通量信息，减弱LED温漂和老化。；隔离侧匹配光二极管接受相同发射，产生与光通量对应的电流；外部转换为电压。；两管转移比K1、K2及比值K3定义比例，APD增益或普通CTR不是此结构。",
+    "terms": [
+      {
+        "term": "光伺服",
+        "meaning": "用反馈接收器修正 LED 光强"
+      },
+      {
+        "term": "K3",
+        "meaning": "规定条件下两路光电传输增益之比"
+      }
+    ],
+    "compare": [
+      {
+        "id": "OC01",
+        "difference": "普通晶体管光耦没有双光二极管匹配反馈，CTR 漂移更直接影响模拟传输。"
+      },
+      {
+        "id": "H06",
+        "difference": "隔离电压传感器也传模拟量，但内部技术与外接电路并不相同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "模拟电压隔离",
+        "role": "输入放大器根据 PD1 电流调节 LED，PD2 的光电流在另一侧转回电压。",
+        "why": "反馈削弱 LED 光效漂移，输入输出之间不接信号地。",
+        "without": "省掉反馈仍有光输出，但线性和温漂会更受 LED 影响。",
+        "alternative": "隔离放大器集成功能更多，范围、供电与带宽仍要核对。",
+        "diagram": "analog-opto-linear.svg",
+        "target": "opt"
+      },
+      {
+        "title": "低频模拟指令跨隔离边界",
+        "role": "将缓慢变化的调节命令变为 LED 光强，在另一侧重建模拟指令。",
+        "why": "不必先变成 PWM 或数字协议。",
+        "without": "直接共地可能产生地环路或破坏安全边界。",
+        "alternative": "隔离 ADC 后传数字码可减少模拟漂移，但增加采样延迟和编码环节。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "两只接收器是为了传两路信号吗？",
+        "a": "不是。经典线性光耦用一路闭环控制，另一路跨隔离层传递。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "IL300-F原厂规格资料",
+        "url": "https://www.vishay.com/docs/83622/il300.pdf",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "OC08": {
+    "intro": "数字隔离器把逻辑状态编码后穿过绝缘层，再在另一侧重建高低电平。绝缘层不是给负载供电的通道。",
+    "appearance": "两侧各有电源和地，箭头或通道方向由具体型号确定；后缀可能改变输入失电时的输出。",
+    "structure": "芯片根据具体技术以电容耦合或微型变压器传递编码变化，由接收电路解码并处理静态保持与失效默认态。",
+    "principle": "输入经过编码/调制，以电容耦合将状态/刷新传至另一域。；接收器由VCC2供能并整形成数字输出；DC输入可通过调制保持信息。；当远端供电或信号丢失时由具体芯片默认规则决定高/低；ISO7741F在满足本侧供电时默认低。；两地快速跃迁导致屏障位移电流，CMTI说明指定斜率下逻辑可靠；认证、持续工作电压另查。",
+    "terms": [
+      {
+        "term": "CMTI",
+        "meaning": "共模瞬变抗扰度，表示两侧电位快速相对变化时保持正确信号的能力"
+      },
+      {
+        "term": "传播延迟",
+        "meaning": "从输入翻转到输出响应的时间"
+      }
+    ],
+    "compare": [
+      {
+        "id": "OC03",
+        "difference": "高速光耦通过 LED 发光，数字隔离器的输入功耗与供电要求不同。"
+      },
+      {
+        "id": "V03",
+        "difference": "隔离驱动器还承担门极充放电，而数字隔离器多输出逻辑电平。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "控制器间逻辑跨域",
+        "role": "输入和输出分别以本侧供电为基准，中间只传数字信息。",
+        "why": "在地电位不同的系统中切断直流信号地通路。",
+        "without": "直接连接时共模电压可能超出输入引脚范围。",
+        "alternative": "高速光耦也可跨域，但输入侧驱动和极性不同。",
+        "diagram": "analog-digiso.svg",
+        "target": "iso"
+      },
+      {
+        "title": "隔离 SPI 接口",
+        "role": "隔离时钟、数据和片选，返回链路按实际方向配置。",
+        "why": "既要断开地回路，又要保证往返传播延迟满足采样窗口。",
+        "without": "只隔离数据、漏掉时钟或回传路径，链路不能正常工作。",
+        "alternative": "隔离收发器适合某些总线，不意味着可替代所有 SPI 通道。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "数据能传过去，能量也会过去吗？",
+        "a": "普通数字隔离器不为另一侧供电；有集成隔离电源的型号需另外识别。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "ISO7741FDWR规格书",
+        "url": "https://www.ti.com/lit/ds/symlink/iso7741.pdf",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "EX25": {
+    "intro": "光照到 PIN 光电二极管，会产生与接收光功率有关的小电流。读到的是光电流，不是由光“自动给出固定电压”。",
+    "appearance": "透明窗口或光学封装让光进入敏感面积，按照原厂图识别阴极、阳极与受光面。",
+    "structure": "P、低掺杂吸收区、N 构成宽耗尽区域；光产生的电子和空穴被电场分开，形成端口电流。",
+    "principle": "光从窗口进入耗尽/低掺杂i区产生电子和空穴。；反向电场使电子向n端、空穴向p端漂移，形成反向光电流。；i层加宽降低电容的同时影响吸收、渡越时间；反偏有助于完全耗尽。；跨阻/负载将光电流转换为电压，实际带宽还受结电容和外电路影响。",
+    "terms": [
+      {
+        "term": "响应度",
+        "meaning": "指定波长下光电流与入射光功率之比"
+      },
+      {
+        "term": "暗电流",
+        "meaning": "没有光照时仍流过的电流"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX26",
+        "difference": "APD 增加高场倍增，弱信号灵敏度与噪声、偏置复杂度同时变化。"
+      },
+      {
+        "id": "EX27",
+        "difference": "光敏三极管有晶体管电流放大，速度和线性通常不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "光强电阻读出",
+        "role": "光二极管反偏，光电流经取样电阻变成电压。",
+        "why": "控制器电压输入不能直接读取极小电流。",
+        "without": "没有明确回路和读出负载，节点电压无可靠意义。",
+        "alternative": "跨阻放大器可将输入维持在小电压变化并优化带宽。",
+        "diagram": "analog-pin.svg",
+        "target": "pd"
+      },
+      {
+        "title": "透射式编码检测",
+        "role": "光束穿过码盘窗口时产生电流脉冲，再由比较器判定。",
+        "why": "光电二极管能较快跟随明暗变化。",
+        "without": "无接收器则机械位置不能转换为电信号。",
+        "alternative": "光敏三极管信号较大，但过饱和和恢复时间可能影响高速计数。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "必须反向加电压才能发出信号吗？",
+        "a": "不必须，零偏光伏模式也能检测；反偏常为减小电容、改善速度，但也影响暗电流。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "BPW34原厂规格资料",
+        "url": "https://www.vishay.com/doc/?81521",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "EX26": {
+    "intro": "雪崩光电二极管在受控的强电场中，把最初由光产生的一点电流在器件内部放大。",
+    "appearance": "光窗器件可能与普通光电二极管相似，但需专用反偏电路。不要凭封装推断击穿电压或温度补偿。",
+    "structure": "光先产生载流子，载流子进入倍增区撞击电离，形成新的电子空穴对；线性工作与超过击穿的盖革模式不同。",
+    "principle": "入射光在吸收区产生初级电子/空穴。；载流子进入高电场区域被加速，通过冲击电离产生更多载流子，形成内部增益M。；提高反偏更接近击穿使M上升，线性区仍应受控低于击穿。VBR随温度变化，固定偏压时增益也变。；随机碰撞造成过剩噪声，暗电流也可被倍增；高增益、带宽、偏温稳定存在取舍。",
+    "terms": [
+      {
+        "term": "APD",
+        "meaning": "雪崩光电二极管"
+      },
+      {
+        "term": "倍增因子",
+        "meaning": "给定偏置与温度下相对未倍增光电流的增益"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX25",
+        "difference": "PIN 无有意内部雪崩增益，偏置简单，乘性噪声较小。"
+      },
+      {
+        "id": "EX27",
+        "difference": "光敏三极管由基极激励放大，不是高场撞击倍增。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "微弱光脉冲接收",
+        "role": "受控偏置建立倍增区，读出前端把放大的光电流变成信号。",
+        "why": "在某些前置放大器噪声占主导的系统中，内部增益有助于检测。",
+        "without": "用同面积普通 PIN 时输出可能不足，也可能因取消倍增噪声而更合适。",
+        "alternative": "PIN 加低噪声跨阻放大器可作替代，不能只按“倍增越大越好”判断。",
+        "diagram": "analog-apd.svg",
+        "target": "apd"
+      },
+      {
+        "title": "测距接收端",
+        "role": "检测反射光脉冲的到达时刻，前端带宽和偏置稳定性共同影响结果。",
+        "why": "回波较弱且需要时间分辨。",
+        "without": "检测可能淹没在噪声中；调高偏置若失控会进入错误工作区。",
+        "alternative": "SPAD 的淬灭及计数机制不同，不可按线性 APD 原接法替换。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "雪崩是否意味着器件已损坏？",
+        "a": "不等于。在限定电压、电流和热条件下的受控倍增是工作机制，失控击穿才危险。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "S8664-55原厂规格资料",
+        "url": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/si_apd_kapd0001e.pdf",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "EX27": {
+    "intro": "光敏三极管像一只用光而不是外部基极电流驱动的三极管。照得越亮，集电极通常越能吸电流。",
+    "appearance": "常见透明小灯形封装，外形可能像 LED。查 C/E 引脚以及是否引出基极。",
+    "structure": "光在集电结附近产生载流子，相当于给基区提供激励，晶体管作用进一步放大输出。",
+    "principle": "在反偏C-B附近生成电子空穴对；收集产生光生基极电流。；光生基极驱动改变NPN发射极向基区电子注入，集电极收集产生更大电流。；外部VCE及负载限制IC；光太强可能使管进入饱和，输出不再与光成比例。；少子存储和结电容影响响应，光晶体管通常比无内部放大的PIN速度低，具体型号需核。",
+    "terms": [
+      {
+        "term": "集电极光电流",
+        "meaning": "规定光照条件下的输出电流"
+      },
+      {
+        "term": "饱和",
+        "meaning": "外部上拉已限制输出，光再增强也难继续按比例变化"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX25",
+        "difference": "PIN 以结光电流直接读出，不具晶体管增益，线性与速度侧重点不同。"
+      },
+      {
+        "id": "OC01",
+        "difference": "光耦内部自带配对 LED 并封闭光路，独立光敏管接收外界光。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "遮光位置开关",
+        "role": "集电极有上拉，照光时光敏管使输出电压下降。",
+        "why": "可把槽轮、挡片位置变成逻辑判据。",
+        "without": "无上拉时暗态输出悬空，不能可靠当高电平。",
+        "alternative": "PIN 加比较器可做高速位置检测，前端增益需另设计。",
+        "diagram": "analog-light-transistor.svg",
+        "target": "pt"
+      },
+      {
+        "title": "反射检测",
+        "role": "旁置 LED 照亮目标，光敏管接收反射光，用信号差判断物体存在。",
+        "why": "发射与接收位于同侧，适合无法对射的位置。",
+        "without": "只有发射而无接收，无法判定反射变化。",
+        "alternative": "霍尔开关不受环境光影响，但需要磁目标。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "为什么亮到一定程度再加光，输出几乎不变？",
+        "a": "负载限制使光敏管进入饱和，输出不再适合线性测光，关断也会变慢。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "BPW85C原厂规格资料",
+        "url": "https://www.vishay.com/docs/81531/bpw85a.pdf",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "OA01": {
+    "intro": "运算放大器比较两个输入的细微电压差。把一部分输出送回负输入，它会调节输出，使这个差尽量小。",
+    "appearance": "识别 IN+、IN−、OUT 和两个供电脚；双运放芯片中两个通道可能共享供电，但不共享输出。",
+    "structure": "差分输入级读取差值，后续电压增益级与输出级驱动负载；维持闭环还受供电、带宽及稳定性限制。",
+    "principle": "两输入端的细小差分改变差分对电流；有有限输入共模电位范围。；中间放大与补偿使负反馈下可稳定工作，频率上升会降低环路增益。；输出级从供电轨拉/灌电流；高端与低端摆幅随负载变化。；外部反馈让差分误差趋近零，仅在线性范围且稳定时成立。",
+    "terms": [
+      {
+        "term": "负反馈",
+        "meaning": "输出变化反过来抵消输入误差"
+      },
+      {
+        "term": "共模范围",
+        "meaning": "两个输入端共同电压可正常工作的范围"
+      }
+    ],
+    "compare": [
+      {
+        "id": "CP01",
+        "difference": "比较器为阈值判决，通常不作线性负反馈。"
+      },
+      {
+        "id": "EX39",
+        "difference": "仪表放大器专门保证差分测量的输入阻抗与共模抑制。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "传感器跟随缓冲",
+        "role": "输出回接负输入，传感器接正输入，复制电压给后级。",
+        "why": "传感器不必直接承担 ADC 采样或后级驱动电流。",
+        "without": "高源阻抗传感器可能被后级负载拉低。",
+        "alternative": "单位增益缓冲 IC 也可使用，但共模范围、驱动和稳定性需匹配。",
+        "diagram": "analog-follower.svg",
+        "target": "amp"
+      },
+      {
+        "title": "有源低通滤波",
+        "role": "运放与 RC 网络在闭环中设定频率响应并隔离前后级。",
+        "why": "需要在滤波同时维持输出驱动或设定增益。",
+        "without": "仅一个 RC 的增益和截止点会受下级负载影响。",
+        "alternative": "纯无源滤波更简单，但不能提供缓冲和电压增益。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "“虚短”是不是指两输入被导线短接？",
+        "a": "不是。只在负反馈、线性工作和足够环路增益时，两端电压相近；输入仍是独立节点。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "LM358BIDR规格书",
+        "url": "https://www.ti.com/lit/ds/symlink/lm358.pdf",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "CP01": {
+    "intro": "比较器只回答一个问题：正输入是否比负输入高。它通常输出两种状态，而不是按比例放大输入。",
+    "appearance": "芯片符号也像三角形，需靠料号区分运放和比较器；看输出级是开集还是推挽。",
+    "structure": "差分输入级感知电压差，判决级驱动输出；LM393 类开集电极只能主动下拉，必须外部上拉。",
+    "principle": "IN+大于IN−时原厂非反相判决输出开放；差分方向反转令拉低管导通。；晶体管导通将OUT拉向V−；截止时高阻，只有外部RPU把OUT抬高。；内置或外置正反馈使翻转后的阈值偏移；上/下行不同，减少噪声附近反复跳变。；传播延时由过驱动、温度和负载决定；开集上升还随上拉阻值和负载电容。",
+    "terms": [
+      {
+        "term": "开集电极",
+        "meaning": "输出晶体管可吸电流，关断时靠外部上拉"
+      },
+      {
+        "term": "迟滞",
+        "meaning": "上升和下降的翻转门限不同"
+      }
+    ],
+    "compare": [
+      {
+        "id": "OA01",
+        "difference": "运放提供线性闭环增益，比较器强调过驱及传播延迟。"
+      },
+      {
+        "id": "EX22",
+        "difference": "ADC 给出多位量化结果，单个比较器只输出相对门限的一位判断。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "过压门限检测",
+        "role": "被测信号送正端，阈值送负端；判决经上拉形成逻辑电平。",
+        "why": "不依赖软件不停采样即可快速得到越限状态。",
+        "without": "控制器将失去这一路独立门限信号。",
+        "alternative": "ADC 可读取电压数值，但响应时序与失效模式不同。",
+        "diagram": "analog-comparator.svg",
+        "target": "cmp"
+      },
+      {
+        "title": "带迟滞温控",
+        "role": "比较热敏分压和参考，增加正反馈建立启动与停止两个温度门限。",
+        "why": "避免温度接近阈值时输出反复抖动。",
+        "without": "若仅用理想单门限，噪声可反复触发继电器。",
+        "alternative": "带迟滞的专用温控开关可替代部分功能，但门限可调性不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "为什么接示波器却看不到高电平？",
+        "a": "先确认开集电极上拉、供电和共模电压；关断并不主动提供高电压。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "LM393BIDR规格书",
+        "url": "https://www.ti.com/lit/ds/symlink/lm393.pdf",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "EX39": {
+    "intro": "仪表放大器要找的是两根信号线之间的一小点差别，而不是它们相对地都处在多高的电压。",
+    "appearance": "常见引脚 IN+、IN−、OUT、REF、电源，部分另有 RG 对。区分 REF 参考输入与负电源。",
+    "structure": "高输入阻抗前级分别读取两端，再由匹配差分级抵消共同变化；外接或集成增益网络决定比例，REF 设置输出参考。",
+    "principle": "两个高阻输入缓冲/增益级保持传感器负载小，外部RG改变差分增益。；精密匹配电阻网络提取前级差值、抑制共同信号。；后级输出基准决定零差分时的输出位置，REF自身精度和阻抗会影响结果。；前级内部输出也有供电轨；输入VCM、差分、增益及输出摆幅必须共同允许。",
+    "terms": [
+      {
+        "term": "共模抑制比 CMRR",
+        "meaning": "放大差分信号但拒绝共同信号的能力"
+      },
+      {
+        "term": "RG",
+        "meaning": "指定架构的增益设定电阻"
+      }
+    ],
+    "compare": [
+      {
+        "id": "OA01",
+        "difference": "普通运放配四个电阻也可作差分放大，但电阻匹配和输入负载往往决定精度。"
+      },
+      {
+        "id": "EX40",
+        "difference": "电流检测放大器特别针对分流器和相应共模范围，未必适合高阻桥传感器。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "桥式传感器读出",
+        "role": "两个桥中点接差分输入，小信号叠加在共同电位上。",
+        "why": "高输入阻抗减小桥臂加载，差分放大抑制共同变化。",
+        "without": "直接测一个桥中点会把激励漂移或共模当作测量变化。",
+        "alternative": "精密差分 ADC 可能直接采桥，但输入范围、激励与增益需核对。",
+        "diagram": "analog-ina.svg",
+        "target": "ina"
+      },
+      {
+        "title": "远端低电平差分探头",
+        "role": "两条线分别接收探头两端的电压，不把某一信号线当理想地。",
+        "why": "长线感应到的共同噪声可部分抵消。",
+        "without": "单端测量可能把地电位差带入结果。",
+        "alternative": "隔离放大器能处理更大的隔离需求，但成本、偏移和带宽不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "有很高 CMRR 就可以测任意共模电压吗？",
+        "a": "不能。先满足输入共模和输出摆幅范围，CMRR 才描述该工作区间的误差抑制。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "INA826AIDR原厂规格资料",
+        "url": "https://www.ti.com/lit/ds/symlink/ina826.pdf",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "EX40": {
+    "intro": "它读取大电流经过一小段已知电阻产生的微小压降，把该差值放大供控制器读取。",
+    "appearance": "常见端子 IN+、IN−、OUT、REF 或 REF1/REF2、供电和地。放大器测量脚不走负载电流。",
+    "structure": "输入级容许指定共模范围并读取两个 Kelvin 取样端；匹配增益级和参考引脚把微小差值变成输出电压。",
+    "principle": "主电流经过分流器，两个独立小电流端读取差分，放大器输入并不承载主功率。；内部耐压和匹配网络使两输入高共模在范围内仍提取小差分，有限CMRR产生误差。；固定精密增益和参考端决定输出偏置及方向，对应极性依IN端连接。；高斜率共模跃迁可产生瞬时输出扰动；增强PWM抑制是特殊前端能力而非所有CSA通用。",
+    "terms": [
+      {
+        "term": "CSA",
+        "meaning": "电流检测放大器"
+      },
+      {
+        "term": "开尔文取样",
+        "meaning": "专用细取样线直达分流电阻端点，减少大电流铜箔压降混入"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX39",
+        "difference": "仪表放大器强调高阻差分测量，CSA 更针对规定母线共模与开关瞬变。"
+      },
+      {
+        "id": "H02",
+        "difference": "霍尔传感器以磁场测流，可提供隔离，偏置与带宽特性不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "高侧支路电流监控",
+        "role": "分流器在电源正端串联，两条取样线把压差送入放大器。",
+        "why": "共模电压可能远大于分流压差，需要专门前端抑制共同电位。",
+        "without": "直接用单端 ADC 采高侧端子可能超范围或无法分辨小压差。",
+        "alternative": "低侧分流使共模较低，但负载地被抬升且故障路径覆盖不同。",
+        "diagram": "analog-csa.svg",
+        "target": "amp"
+      },
+      {
+        "title": "桥臂电流反馈",
+        "role": "取样电阻跟随开关节点时，放大器需在 PWM 跃迁后足够快地恢复。",
+        "why": "电流环需要有意义的采样窗口而不是瞬变尖峰。",
+        "without": "普通差分电路可能在高共模阶跃后长时间失真。",
+        "alternative": "隔离或霍尔方案减少共模限制，但也要评估延迟和磁偏差。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "只要增益正确就是准确电流吗？",
+        "a": "还要考虑分流器容差、热漂、输入失调、参考引脚和取样布线。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "INA240A2DR原厂规格资料",
+        "url": "https://www.ti.com/lit/ds/symlink/ina240.pdf",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "V01": {
+    "intro": "控制器给出开关命令，栅极驱动器负责在低边功率管的栅极中迅速送入和抽走电荷。",
+    "appearance": "引脚常写 VDD、GND、IN、OUT。带分立 OUTH/OUTL 的型号不能忽略原厂推荐门阻接法。",
+    "structure": "逻辑接收器驱动内部推挽级；上拉管接驱动电源，下拉管接源极参考，分开的开通/关断输出视型号而定。",
+    "principle": "施密特/逻辑接收PWM，可设正反逻辑。；VDD去耦提供能量，上拉级从OUTH向G注入电荷，电容电流回S/GND。；下拉级通过OUTL吸走栅电荷并返回GND；上下输出门阻可独立设置。；UVLO保证供电不足时按芯片规则拉低输出；输出回路的共源寄生会改变实际VGS。",
+    "terms": [
+      {
+        "term": "低边",
+        "meaning": "功率管源极接近系统负母线"
+      },
+      {
+        "term": "推挽",
+        "meaning": "有源向外供电流和向内吸电流的输出级"
+      }
+    ],
+    "compare": [
+      {
+        "id": "V02",
+        "difference": "半桥型还具有随开关节点浮动的高侧通道。"
+      },
+      {
+        "id": "V03",
+        "difference": "隔离型让命令跨越绝缘边界，输出侧仍需本地供电。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "低边 MOS 开关驱动",
+        "role": "栅驱贴近源极参考，经门阻把栅极接到 VDD 或地。",
+        "why": "逻辑输出往往无法在目标时间内为门极提供足够脉冲电流。",
+        "without": "直接用 MCU 引脚可能造成边沿缓慢或过流，实际需看电荷和频率。",
+        "alternative": "小门电荷低频器件可能可直驱，但要验证逻辑电压与引脚限流。",
+        "diagram": "analog-driver-low.svg",
+        "target": "drv"
+      },
+      {
+        "title": "同步整流低侧开关",
+        "role": "控制逻辑按换流时序命令低侧管，驱动器快速拉低栅压避免错误导通。",
+        "why": "开关节点变化时米勒耦合会向栅极注入电流。",
+        "without": "过弱下拉可能增加误导通和交叉导通风险。",
+        "alternative": "具有米勒钳位的驱动器适用于部分器件，不能替代正确布局。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "宣传的峰值驱动电流就是持续电流？",
+        "a": "不是，门极充放电为脉冲，电流由驱动阻抗、门阻及瞬时栅压共同决定。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "UCC27511DBVR原厂规格资料",
+        "url": "https://www.ti.com/lit/ds/symlink/ucc27511.pdf",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "V02": {
+    "intro": "半桥有一只源极随中点跳动的上管和一只参考地的下管。半桥驱动器为两只管提供各自正确的栅源电压。",
+    "appearance": "HB、HS、HO 组成浮动域，LO、VSS 属低侧域。把 HO 对系统地量出的电位误当 VGS 会误判。",
+    "structure": "低侧推挽级参考 VSS，高侧输出 HO 参考开关节点 HS；电平移位通道传上管控制，自举电容或其他浮动电源给高侧供能。",
+    "principle": "HS处在低电位时，VDD→自举二极管→HB→CBOOT→HS，形成充电条件。；HS向母线高电位移动，HB随HS抬升，高边输出驱动门极，HO−HS由HB−HS供电。；LO以VSS为参考，直接从VDD供电；高低两域通过电平移位传输逻辑。；CBOOT在高边持续期间消耗电荷，周期内需刷新；独立HI/LI不自动保证死区。",
+    "terms": [
+      {
+        "term": "自举",
+        "meaning": "开关节点较低时给浮动电容充电，再随节点抬升供能"
+      },
+      {
+        "term": "死区",
+        "meaning": "上下管换向间都不命令导通的时间"
+      }
+    ],
+    "compare": [
+      {
+        "id": "V01",
+        "difference": "低侧驱动器没有适应高共模摆动的高侧电平移位。"
+      },
+      {
+        "id": "V03",
+        "difference": "隔离栅驱可用独立隔离电源支持不同工作占空与绝缘要求。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "同步 Buck 半桥",
+        "role": "HO 驱动上管、LO 驱动下管，HS 对应开关中点。",
+        "why": "上管应由相对源极的电压增强，而不是由固定对地电压增强。",
+        "without": "若上管门极只能拉到固定低压，源极升高后会失去驱动。",
+        "alternative": "独立隔离高侧电源可替代自举供能，但成本与寄生电容不同。",
+        "diagram": "analog-driver-bridge.svg",
+        "target": "drv"
+      },
+      {
+        "title": "全桥每个桥臂的高低侧驱动",
+        "role": "两个半桥通道分别控制各桥臂，并按策略安排互锁。",
+        "why": "确保上下管独立参考并避免同一桥臂直通。",
+        "without": "单靠控制器逻辑电平无法解决浮动参考。",
+        "alternative": "独立隔离驱动适用于更高绝缘或瞬态要求，仍要设置安全时序。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "自举高侧能否长期保持 100% 导通？",
+        "a": "要看浮动电源是否能刷新；仅靠自举电容会因静态耗流和漏电而掉压。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "UCC27211ADRMT原厂规格资料",
+        "url": "https://www.ti.com/lit/ds/symlink/ucc27211a.pdf",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "V03": {
+    "intro": "隔离栅驱一边接控制器，另一边贴着功率管。它把命令越过绝缘带，但给门极充电的电源留在功率侧。",
+    "appearance": "同一封装上输入 VCCI/GND 与输出 VDD/VSS 之间有隔离距离。双通道并不表示两个输出必然共地。",
+    "structure": "绝缘屏障传递编码信号，接收级和推挽级由输出侧电源供能；不同家族采用电容、磁或光耦技术。",
+    "principle": "输入逻辑与滤波由VCCI/GND供给，编码器把状态转为跨屏障的信号。电容、磁耦或光耦是不同实现；隔离屏障不应形成直流连接。；输出侧接收、译码由独立VDDA/VSSA供电，输出上拉/下拉器件为栅极充放电。另一通道同理且可参考不同VSS。；开通时本地去耦电容→上拉→OUT→外部门阻→栅极/源（发射极）→VSS；关断时栅电荷经OUT下拉回VSS。不能把逻辑输入地当功率回流。；输入与输出供电分别监测；任一域欠压时，原厂定义输出默认安全态。禁用、DESAT、软关断、米勒钳位是否存在按具体芯片确认，不是隔离必备。；开关节点相对另一侧地快速跃迁，共模位移电流可能扰动接收机。CMTI表明指定状态和共模斜率下信号正确，传播延时/失配影响桥臂时序。",
+    "terms": [
+      {
+        "term": "CMTI",
+        "meaning": "开关节点快速变动时仍能保持正确信号的能力"
+      },
+      {
+        "term": "UVLO",
+        "meaning": "欠压锁定，电源不足时禁止不可靠驱动"
+      }
+    ],
+    "compare": [
+      {
+        "id": "OC08",
+        "difference": "数字隔离器通常只能提供小逻辑电流，不能取代门极功率输出级。"
+      },
+      {
+        "id": "V04",
+        "difference": "光耦栅驱用 LED 接收命令，输入驱动与老化特性不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "浮动功率管驱动",
+        "role": "PWM 命令跨绝缘带，输出以功率管源极为参考，经门阻驱动栅极。",
+        "why": "主开关节点可相对控制地快速变化，需分离信号与功率参考。",
+        "without": "跨域直连会丧失隔离，或让引脚遭遇过高共模电压。",
+        "alternative": "数字隔离器加独立本地栅驱也可实现，需核对延迟与失效状态。",
+        "diagram": "analog-driver-iso.svg",
+        "target": "drv"
+      },
+      {
+        "title": "逆变器桥臂安全关断",
+        "role": "输出供电不足或控制关闭时，驱动器处于料号规定状态，使功率管退出开通。",
+        "why": "低栅压下功率管可能损耗过大，需要明确欠压行为。",
+        "without": "若控制链上电顺序不可预测，可能出现意外开通。",
+        "alternative": "隔离光耦驱动可选，但应重新核对阈值、隔离工作电压与脉冲能力。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "隔离耐压高就代表抗开关干扰强吗？",
+        "a": "不是。长期绝缘、耐压试验、爬电距离和 CMTI 是不同指标。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "UCC21520 / UCC21520A 双通道隔离驱动规格书",
+        "url": "https://www.ti.com/lit/ds/symlink/ucc21520.pdf",
+        "locator": "pp1,4,8–10,18；p43修订记录"
+      },
+      {
+        "title": "产品及订货信息",
+        "url": "https://www.ti.com/product/UCC21520",
+        "locator": "UCC21520DWR"
+      }
+    ]
+  },
+  "V04": {
+    "intro": "光耦栅极驱动器把输入脉冲先变成光，再让功率侧的推挽输出给门极充放电。",
+    "appearance": "A/K 属于输入 LED；VCC/VEE、VO 是功率侧。不要把电源和发光二极管两端当成同一回路。",
+    "structure": "输入 LED 与光接收 IC 隔着绝缘层，光检测后由本地供电的输出晶体管放大门极充放电电流。",
+    "principle": "正向LED电流产生光，电输入域保持与输出域隔离。；接收IC探测光信号并整形，阈值和延时不同于CTR型光耦。；功率输出级从本地VCC拉电流、向VEE灌电流完成栅充放。；ACPL-312T有UVLO，隔离、CMR、门峰值和LED电流均需按额定条件核对。",
+    "terms": [
+      {
+        "term": "IF",
+        "meaning": "输入 LED 的正向电流"
+      },
+      {
+        "term": "脉宽失真",
+        "meaning": "开通/关断通道延迟不同引起门极脉宽相对输入偏差"
+      }
+    ],
+    "compare": [
+      {
+        "id": "V03",
+        "difference": "非光学隔离栅驱用编码电信号跨绝缘层，输入接口不直接要求 LED 电流。"
+      },
+      {
+        "id": "OC01",
+        "difference": "普通晶体管光耦不能直接提供同样的推挽门极电流。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "功率 MOSFET 的隔离门极控制",
+        "role": "串联限流电阻向输入 LED 发命令，输出本地供电经门阻驱动门极。",
+        "why": "控制器与功率参考隔离，又要在开关瞬间提供栅极电流。",
+        "without": "普通光电晶体管直接驱动可能慢且缺乏强下拉。",
+        "alternative": "数字隔离栅驱可替代逻辑任务，阈值、供电与时延要重新校核。",
+        "diagram": "analog-driver-opt.svg",
+        "target": "drv"
+      },
+      {
+        "title": "电机驱动功率级的脉冲分配",
+        "role": "为每个浮动开关建立相对发射极或源极的本地驱动回路。",
+        "why": "减少共模摆动对控制侧的耦合并保持命令隔离。",
+        "without": "把参考端接到错误地会使真实栅压偏离预期。",
+        "alternative": "脉冲变压器能隔离脉冲，但伏秒与长占空支持条件不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "光脉冲能直接给门极充电吗？",
+        "a": "能量主要来自输出侧电源；光用于传递命令，不是门极能量源。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "ACPL-312T-000E原厂规格资料",
+        "url": "https://docs.broadcom.com/wcs-public/products/data-sheets--technical-specifications/data-sheet/734/432/av02-1275en-ds-acpl-312t-24mar2011.pdf",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "AD10": {
+    "intro": "串联电压基准给电路提供一把相对稳定的电压尺；它通常不是用来给整块板子供大电流的稳压器。",
+    "appearance": "常见 IN、OUT、GND，有些型号另有降噪或微调端。看清基准输出与测温端，不按三脚外形代接。",
+    "structure": "内部温补参考、误差放大与输出缓冲从输入供电并控制输出；漂移、噪声与负载能力决定参考品质。",
+    "principle": "内部带隙或特定参考结构形成温度补偿目标；具体工艺不公开。；目标与输出取样比较，改变调整级导通；反馈维持规定输出。；从IN经调整级抵达OUT和负载后回地；内部静态电流另经GND。；输入余量不足或负载越界时输出不再保证精度，去耦和输出负载按原厂。",
+    "terms": [
+      {
+        "term": "温漂",
+        "meaning": "基准电压随温度变化的指标"
+      },
+      {
+        "term": "线性调整率",
+        "meaning": "输入电压变化对输出基准的影响"
+      }
+    ],
+    "compare": [
+      {
+        "id": "AD11",
+        "difference": "并联基准靠吸走电流稳压，必须有外部限流。"
+      },
+      {
+        "id": "PM02",
+        "difference": "LDO 着重给负载供电，精度、噪声和温漂目标未必相同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "ADC 参考源",
+        "role": "输出接模数转换器 VREF，定义满量程电压。",
+        "why": "稳定量尺才能让不同温度、电源下的采样结果可比较。",
+        "without": "若用纹波较大的电源代替，输入不变时转换码也可能变化。",
+        "alternative": "可用芯片内部参考，但精度、温漂和缓冲能力需比较。",
+        "diagram": "analog-vref.svg",
+        "target": "ref"
+      },
+      {
+        "title": "比较器精密门限",
+        "role": "用参考电压或其分压作为比较阈值。",
+        "why": "当供电变化时仍希望门限保持稳定。",
+        "without": "直接按不稳定供电分压会使门限随输入电源漂移。",
+        "alternative": "并联基准同样可提供稳定门限，但需要偏置电流与串联阻抗。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "参考输出能驱动任意大的电容吗？",
+        "a": "不能。容性稳定范围、启动时间及 ADC 参考端脉冲电流都要核对。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "REF5025AQDRQ1规格书",
+        "url": "https://www.ti.com/lit/ds/symlink/ref5025a-q1.pdf",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  },
+  "AD11": {
+    "intro": "并联基准像一个会自动调节的分流阀：电压偏高就多吸一点电流，靠前面的限流阻抗把节点电压拉回来。",
+    "appearance": "识别 REF、K、A 三端。即使名字只差一个后缀，引脚次序也可能不同。",
+    "structure": "基准核心比较 REF 与内部目标，调整阴极 K 到阳极 A 的电流；TL431 类可通过外部分压设定调节电压。",
+    "principle": "VIN经R串到K，电流在负载支路与基准分流支路分配。；REF读取K侧分压；与内部参考比较。；REF偏高使内部K→A吸流增加，从而使R上压降增大、K节点下降；反之亦然。；阴极电流不足、VKA超限或阴极电容进入不稳定区时不能保证稳压。",
+    "terms": [
+      {
+        "term": "阴极电流",
+        "meaning": "从 K 流入并联支路的电流"
+      },
+      {
+        "term": "最小调节电流",
+        "meaning": "保证反馈正常工作的偏置下限"
+      }
+    ],
+    "compare": [
+      {
+        "id": "AD10",
+        "difference": "串联基准有独立输入端并向负载供电；并联基准吸流而非主动向负载供电。"
+      },
+      {
+        "id": "DS03",
+        "difference": "稳压二极管结构简单，TL431 类通过参考和反馈调整吸流。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "低功耗参考节点",
+        "role": "电源经限流电阻供节点，基准和负载并联；图中 REF 接 K。",
+        "why": "输入与负载变化时，以改变分流电流维持节点电压。",
+        "without": "若去掉限流电阻会形成过流，去掉基准则节点失去调节。",
+        "alternative": "串联基准无需同样的静态分流，但供电余量与负载能力不同。",
+        "diagram": "analog-shunt-ref.svg",
+        "target": "ref"
+      },
+      {
+        "title": "隔离反激次级反馈",
+        "role": "输出分压送 REF，阴极电流改变光耦 LED 电流，将误差信息跨隔离送回控制器。",
+        "why": "让输出闭环围绕参考电压而非光耦 CTR 本身调节。",
+        "without": "误差信号无法按期望调节，可能触发保护或输出偏离。",
+        "alternative": "集成次级调节器可简化外围，但补偿和偏置条件不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "把 REF 接输出就能带任意负载吗？",
+        "a": "不能。限流电阻给出的总电流由基准和负载分配，需在最大负载时仍满足最小调节电流。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "TL431BIDBZR规格书",
+        "url": "https://www.ti.com/lit/ds/symlink/tl431.pdf",
+        "locator": "特性/端口/内部框图"
+      }
+    ]
+  }
+}

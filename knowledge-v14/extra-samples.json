@@ -1,0 +1,30 @@
+{
+  "QB01": [
+    {
+      "file": "sample-qb01-states.svg",
+      "caption": "NPN 三个工作区的 PN 结偏置、电子注入和外部传统电流；定性原理图，非器件截面实测。",
+      "type": "principle"
+    }
+  ],
+  "C02": [
+    {
+      "file": "sample-c02-reservoir.svg",
+      "caption": "整流峰附近电源充电、峰间电容供电，端电压呈小起伏；波形仅作定性示意。",
+      "type": "principle"
+    }
+  ],
+  "EX09": [
+    {
+      "file": "sample-ex09-interleave.svg",
+      "caption": "反向磁耦合的两相 Buck，连续导通、约 50% 占空比时的两阶段；点标定义互感，两路磁势相反不保证完全抵消。",
+      "type": "principle"
+    }
+  ],
+  "RY02": [
+    {
+      "file": "sample-ry02-motion.svg",
+      "caption": "常开电磁功率继电器失电、励磁闭合、关断释放的分状态机械示意。",
+      "type": "principle"
+    }
+  ]
+}

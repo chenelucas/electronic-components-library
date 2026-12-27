@@ -1,0 +1,108 @@
+{
+  "PM01": [
+    {
+      "path": "assets/knowledge-v14/digital-lm317.jpg",
+      "title": "LM317 三端可调线性稳压器",
+      "kind": "photo",
+      "caption": "普通线性稳压实例；仅凭三引脚外形不能确定引脚或压差。 摄影：Retired electrician · CC0 1.0 · 按屏幕尺寸缩放、转存 JPEG。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:LM317_(OnSemi)_01.jpg",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "https://www.onsemi.com/pdf/datasheet/lm317-d.pdf"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/2/25/LM317_%28OnSemi%29_01.jpg",
+      "license": "CC0 1.0",
+      "author": "Retired electrician",
+      "sha256": "271a948d962f2c6aadb5986e160a2549a75410f78cccea63344772a5df5585d2"
+    }
+  ],
+  "IF01": [
+    {
+      "path": "assets/knowledge-v14/digital-max232.jpg",
+      "title": "MAX232：电路板上的 RS-232 收发器",
+      "kind": "photo",
+      "caption": "由板上的数字串口电平转换为 RS-232 线路电平；不是 USB 转串口桥。 摄影：Raimond Spekking · CC BY-SA 4.0 · 按屏幕尺寸缩放、转存 JPEG。改编图沿用原许可。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Wavetec_Radar_Solutions_WTC_LP_-_board_-_Maxim_Integrated_MAX232-5059.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://www.analog.com/en/products/max232.html"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Wavetec_Radar_Solutions_WTC_LP_-_board_-_Maxim_Integrated_MAX232-5059.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Raimond Spekking",
+      "sha256": "e428d2dcaf6dba432a25bab1e09c12d81a0a890c0fb7e1eee01e88844ef61bc0"
+    }
+  ],
+  "MM01": [
+    {
+      "path": "assets/knowledge-v14/digital-24c02.jpg",
+      "title": "24C02：打印机控制板上的串行 EEPROM",
+      "kind": "photo",
+      "caption": "可看见 SO8 封装周围的焊脚。外观不足以区分同封装的 Flash；应查型号和接口。 摄影：Raimond Spekking · CC BY-SA 4.0 · 按屏幕尺寸缩放、转存 JPEG。改编图沿用原许可。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Hewlett-Packard_DeskJet_710C_-_controller_board_-_STMicroelectronis_24C02-7811.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://eclass.uowm.gr/modules/document/file.php/ECE377/24C02-datasheet.pdf"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Hewlett-Packard_DeskJet_710C_-_controller_board_-_STMicroelectronis_24C02-7811.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Raimond Spekking",
+      "sha256": "23a9d86862472e1a7f2f6b46fb1215173796392b62108c23518ce8b724afd0f3"
+    },
+    {
+      "path": "assets/knowledge-v14/digital-24c02-die.jpg",
+      "title": "ST 24C02 的裸片显微俯视照片",
+      "kind": "structure",
+      "caption": "这是打开封装后拍摄的芯片表面，不是纵向剖面，也不能用来识别单个存储位的状态。 摄影：Cole L · CC BY-SA 2.0 · 按屏幕尺寸缩放、转存 JPEG。改编图沿用原许可。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:ST_24C02_Die_Shot_(Serial_EEPROM)_(52871939743).png",
+        "https://creativecommons.org/licenses/by-sa/2.0/",
+        "https://eclass.uowm.gr/modules/document/file.php/ECE377/24C02-datasheet.pdf"
+      ],
+      "dataType": "实物裸片显微照片（俯视，非剖面）",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/0/00/ST_24C02_Die_Shot_%28Serial_EEPROM%29_%2852871939743%29.png",
+      "license": "CC BY-SA 2.0",
+      "author": "Cole L",
+      "sha256": "ce4be2f97f92db0b4bb8d9f9aee5e91183ac7ec06900e815f1f15d72d3294e5b"
+    }
+  ],
+  "MM04": [
+    {
+      "path": "assets/knowledge-v14/digital-sram.jpg",
+      "title": "HY6264ALJ-70：硬盘控制板上的静态存储器",
+      "kind": "photo",
+      "caption": "宽体封装容纳并行地址和数据引脚。原厂历史数据手册为第三方存档。 摄影：Raimond Spekking · CC BY-SA 4.0 · 按屏幕尺寸缩放、转存 JPEG。改编图沿用原许可。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Seagate_ST351A-X_-_controller_-_Hyundai_HY6264ALJ-70-1946.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://www.ardent-tool.com/datasheets/Hyundai_HY6264A.pdf"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Seagate_ST351A-X_-_controller_-_Hyundai_HY6264ALJ-70-1946.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Raimond Spekking",
+      "sha256": "3e1ea32f32e8f559852d66aa006b69ef401d7b866267d12efa2775a69ffaf130"
+    }
+  ],
+  "MC01": [
+    {
+      "path": "assets/knowledge-v14/digital-pic16f84.jpg",
+      "title": "PIC16F84：双列直插封装的单片机",
+      "kind": "photo",
+      "caption": "两侧的金属引脚能用于电源、时钟、复位与通用输入输出，但引脚定义必须按该型号核对。 摄影：Wollschaf · CC BY-SA 3.0 · 按屏幕尺寸缩放、转存 JPEG。改编图沿用原许可。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Integrated_Circuit.jpg",
+        "https://creativecommons.org/licenses/by-sa/3.0/",
+        "https://www.microchip.com/en-us/product/PIC16F84"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/9/97/Integrated_Circuit.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Wollschaf",
+      "sha256": "867074cdd69de350d6739eb35d38a2c4deaea662cc852b84e2165a416f2c8b43"
+    }
+  ]
+}

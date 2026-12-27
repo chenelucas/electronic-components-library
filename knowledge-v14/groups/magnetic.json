@@ -1,0 +1,2013 @@
+{
+  "EX09": {
+    "intro": "把两只电感的绕组放上同一副磁芯，一路电流变化就能影响另一路。这类器件既储存磁能，又用两绕组之间的联系改变纹波。",
+    "appearance": "常见四个焊端；先按原厂接线图找到两对绕组，再找同名端圆点。两对端子之间测得绝缘，不等于取得了安规隔离认证。",
+    "structure": "两绕组共享主磁路，也各自带有漏磁通。气隙或分布气隙帮助承受直流偏磁；具体磁柱和气隙位置取决于型号。",
+    "principle": "图中两相电流都向右，第一相流入圆点，第二相流出圆点，平均磁势方向相反。只看一路：主开关接通，输入经绕组供电；主开关断开而电流尚未归零，电流由低侧二极管续流。另一路的电压还通过互感改变本路电流斜率，两相并不必然等流。",
+    "terms": [
+      {
+        "term": "同名端（●）",
+        "meaning": "表示两绕组的相对极性，不是电源正极。"
+      },
+      {
+        "term": "互感",
+        "meaning": "一路电流改变，在另一路产生感应电压。"
+      },
+      {
+        "term": "漏感",
+        "meaning": "未同时穿过两个绕组的磁通产生的等效电感。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX10",
+        "difference": "共模扼流圈让正常去回电流的磁势抵消，给同向干扰提供阻抗；这里的绕组分别承载储能支路，必须核对偏磁和饱和。"
+      },
+      {
+        "id": "EX05",
+        "difference": "常规高频变压器利用变化磁通传递电能，磁化储能通常不是目标；耦合电感则要承受支路直流电流。"
+      },
+      {
+        "id": "LM03",
+        "difference": "两只独立电感的磁路基本互不影响，控制独立，但不会利用共享磁路改变相纹波。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "两相交错降压电源",
+        "role": "每相电感都把开关节点的脉动电压转换成连续变化的电流，两路在输出汇合。",
+        "why": "共享磁路可让设计者利用互感改变各相电流斜率，并兼顾磁件体积；收益取决于接法和负载。",
+        "without": "绕组开路会使相应功率支路不再供电；用导线短接则失去限制电流变化的能力，不能试作替代。",
+        "alternative": "两只经偏磁和纹波校核的独立电感可实现相同降压功能，但互感项消失，纹波与控制响应要重新核对。",
+        "diagram": "magnetic-coupled-buck.svg",
+        "target": "coupled"
+      },
+      {
+        "title": "SEPIC 同极性升降压",
+        "role": "输入绕组承载输入电流，另一绕组参与输出侧储能；交流耦合电容阻断直流。",
+        "why": "一个输入电压可能高于也可能低于输出，这两只储能绕组可以在同一磁芯实现。",
+        "without": "任何一支储能路径中断都会破坏相应的能量转移，不能靠耦合电容单独稳压。",
+        "alternative": "SEPIC 也可用分立电感；同名端接法、漏感、纹波和饱和条件不同，不宜直接换件。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "反向耦合是否一定能把纹波消掉？",
+        "a": "不能。直流磁势、每相交流纹波和输出合成纹波不是同一个量。不等流、某相停机、占空比偏离及漏感都会改变结果。"
+      },
+      {
+        "q": "为什么外形和共模扼流圈很像，却不能互换？",
+        "a": "相同的四个端子没有说明磁芯材料、气隙、绕组极性或允许的直流偏磁。应看器件规定的工作电流和端口测法。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Coilcraft｜A Guide to Coupled Inductors",
+        "url": "https://www.coilcraft.com/ko-kr/edu/series/a-guide-to-coupled-inductors/",
+        "locator": "Applications / Coupling discussion"
+      },
+      {
+        "title": "Coilcraft｜NSC3113 Coupled Inductors",
+        "url": "https://www.coilcraft.com/en-us/products/power/coupled-inductors/multi-phase-coupled-inductors/nsc/nsc3113/",
+        "locator": "Product details / Specifications / Performance curves"
+      }
+    ]
+  },
+  "LM01": {
+    "intro": "像一根绕成圈的细导线，它会阻碍电流突然改变。射频用绕线贴片电感尤其看重在目标频率上少损耗，不是看到“电感”就可当大电流储能件。",
+    "appearance": "小型两端片式外壳；有些能见到绕线，有些完全封装。查清系列属于信号还是功率电感。",
+    "structure": "漆包导线绕在陶瓷或磁性芯柱，线头接端电极。相邻线匝除了磁耦合也有微小寄生电容。",
+    "principle": "电流逐渐变化时磁场储能或回送；接近自谐振后匝间电容参与，元件不再像一只理想电感。",
+    "terms": [
+      {
+        "term": "品质因数 Q",
+        "meaning": "表示某频率储能相对耗散的能力；不能脱离频率比较。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "LM02",
+        "difference": "叠层型用印制导体与通孔代替绕线，可做得更小；同体积的品质因数和自谐振频率还要比实测曲线。"
+      },
+      {
+        "id": "LM09",
+        "difference": "磁珠希望在噪声频带耗散能量，不追求谐振电路的高品质因数。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "天线匹配网络",
+        "role": "在射频源和天线之间串入绕线电感，与并联电容一起改变端口所见阻抗。",
+        "why": "在目标频带需要补偿负载的无功成分，而不希望大量能量变成热。",
+        "without": "移除串联元件会断路；若改短接，原匹配会偏移并增加反射。",
+        "alternative": "可换符合频率与品质因数要求的叠层电感，但需重新核对寄生和匹配点。",
+        "diagram": "magnetic-rf-match.svg",
+        "target": "coil"
+      },
+      {
+        "title": "选频谐振支路",
+        "role": "电感与电容共同决定接收机选频网络的响应。",
+        "why": "低损耗有助于区分相邻频带。",
+        "without": "旁路此电感会改变谐振条件，不能维持原选频。",
+        "alternative": "可用可用频带合适的叠层件，线圈损耗和带宽并不相同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "射频小电感能拿来给负载大电流滤波吗？",
+        "a": "不能只看标称感量；导线发热、自谐振和允许电流是不同限制。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RF电感三种结构及Q对照",
+        "url": "https://www.murata.com/products/inductor/chip/overview/feature/rf",
+        "locator": "Wire wound / Multilayer / Film、Fig.1"
+      },
+      {
+        "title": "电感型号参数表",
+        "url": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-ind-s-2506.ashx?cvid=20250805040459000000&la=en-gb",
+        "locator": "pp.9,35 型号参数表"
+      },
+      {
+        "title": "电源线电感结构和选型特征",
+        "url": "https://www.murata.com/en-global/products/inductor/power/overview/feature/power",
+        "locator": "Wire wound / Multilayer"
+      }
+    ]
+  },
+  "LM02": {
+    "intro": "这是一只把线圈“印”进多层薄片里的电感。用于手机等紧凑电路时，节省面积是它的优势之一。",
+    "appearance": "两端片式外形，常与电阻、电容或磁珠相似，不能靠颜色认出感量。",
+    "structure": "每层印一段弯折导体，用垂直通孔连接；层间介质与导体图形共同决定储能和杂散电容。",
+    "principle": "许多小段合成一个线圈；高频时层间电容分流，损耗和谐振限制可用频带。",
+    "terms": [
+      {
+        "term": "通孔 via",
+        "meaning": "上下导体层间的金属化连接。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "LM01",
+        "difference": "绕线型由连续导线成匝，叠层型可更小；匹配选型看各自目标频率的阻抗和损耗。"
+      },
+      {
+        "id": "LM09",
+        "difference": "外观相像，但磁珠在目标频段以损耗抑噪，叠层电感可用于选频。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "射频低通滤波器",
+        "role": "两端小电容之间的叠层电感串在信号线上，组成电容—电感—电容形滤波网络。",
+        "why": "希望保留通带，抑制更高频的成分，并压缩占板面积。",
+        "without": "将电感短接后，仅剩并联电容网络，阻带斜率和匹配都变了。",
+        "alternative": "绕线贴片电感可在某些频带取代，但尺寸、品质因数与自谐振需重看。",
+        "diagram": "magnetic-rf-pi.svg",
+        "target": "coil"
+      },
+      {
+        "title": "接收机输入匹配",
+        "role": "小封装叠层电感与天线端电容共同调节接收端输入阻抗。",
+        "why": "射频线路短，器件本身及焊盘寄生都很重要。",
+        "without": "缺失该串联或并联支路会使原匹配失谐。",
+        "alternative": "分布式微带可实现匹配，但通常占用更多布板面积且依赖基材。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "叠层是不是一定能储存很大的电流？",
+        "a": "不是。高频陶瓷片式电感与叠层功率电感的芯材、导体和供电能力不同。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RF电感三种结构及Q对照",
+        "url": "https://www.murata.com/products/inductor/chip/overview/feature/rf",
+        "locator": "Wire wound / Multilayer / Film、Fig.1"
+      },
+      {
+        "title": "电感型号参数表",
+        "url": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-ind-s-2506.ashx?cvid=20250805040459000000&la=en-gb",
+        "locator": "pp.9,35 型号参数表"
+      },
+      {
+        "title": "电源线电感结构和选型特征",
+        "url": "https://www.murata.com/en-global/products/inductor/power/overview/feature/power",
+        "locator": "Wire wound / Multilayer"
+      }
+    ]
+  },
+  "LM03": {
+    "intro": "开关电源一通一断，一体成型电感把这些急变电压变成较平缓的负载电流。",
+    "appearance": "通常是带两个宽焊端的模压块，内部绕组不可见。外壳大小不能代替饱和及温升曲线。",
+    "structure": "线圈埋在磁粉复合体里，颗粒间的绝缘区形成分散的磁阻，线圈和磁体结合紧密。",
+    "principle": "高边开关闭合时电感电流爬升；在降压电源的续流阶段，两端电压反向，电流下降但不会突然归零。",
+    "terms": [
+      {
+        "term": "饱和电流 Isat",
+        "meaning": "厂商以偏磁下感量下降到指定比例定义的电流，不是发热极限。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "LM04",
+        "difference": "工字芯绕组周围的漏磁场通常较强；模压磁路包住绕组，但仍有铜损和磁损。"
+      },
+      {
+        "id": "LM02",
+        "difference": "高频叠层信号电感的电流和能量能力不等同于模压功率电感。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "降压电源的输出储能",
+        "role": "图中模压电感串在开关节点与输出电容之间，承担负载直流分量。图示二极管承担续流；同步降压则主要用受控低侧开关续流。",
+        "why": "输出电容不能单独约束开关节点脉冲引起的电流跃变。",
+        "without": "若以导线短接电感，开关导通时输入可能直接冲击输出电容。",
+        "alternative": "工字芯功率电感也可设计用于此处，漏磁、偏置感量与温升不同。",
+        "diagram": "magnetic-buck.svg",
+        "target": "coil"
+      },
+      {
+        "title": "大电流负载点供电",
+        "role": "电感紧贴低压处理器附近的电源输出，给快速变化的负载送直流电流。",
+        "why": "小回路和受控漏磁减少对旁边信号线路的影响。",
+        "without": "失去储能通路，调压器不能按预期向负载交付电流。",
+        "alternative": "屏蔽绕线电感可作候选，实装面积与热路径需核对。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "额定电流相同，为什么两款温升仍不一样？",
+        "a": "厂家使用的板面、环境和允许温升可能不同，交流纹波还会增加损耗。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "XAL5030-222原厂规格",
+        "url": "https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xal/xal50xx/xal5030-222/",
+        "locator": "Specifications and curves"
+      },
+      {
+        "title": "电源线电感结构和选型特征",
+        "url": "https://www.murata.com/en-global/products/inductor/power/overview/feature/power",
+        "locator": "Wire wound / Multilayer"
+      }
+    ]
+  },
+  "LM04": {
+    "intro": "把线绕在像线轴的工字芯上，就是常见的经济型功率电感。它容易制造，但周围也可能有明显变化磁场。",
+    "appearance": "能见到上下法兰和绕线的直插件最有辨识度；也有带套管或罩壳的型号。",
+    "structure": "绕组包在中柱，磁通沿中柱穿行，部分回路通过磁芯外部空气。屏蔽罩有无须分清。",
+    "principle": "电流增大时线圈周围磁场建立；退磁时能量回到负载。外部漏磁可在邻近采样回路感应干扰。",
+    "terms": [
+      {
+        "term": "漏磁",
+        "meaning": "未被预期磁路充分约束、穿过外部空间的磁通。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "LM03",
+        "difference": "包覆式磁性材料可改善磁场约束，但模压结构和成本不同。"
+      },
+      {
+        "id": "LM05",
+        "difference": "环芯的闭合路径有助减小外漏，绕线、装配方式也不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "辅助电源的二级输出滤波",
+        "role": "工字电感串联在已有直流轨与敏感负载之间，负载旁的电容为纹波提供短回路。",
+        "why": "小功率辅助供电希望衰减开关纹波又允许直流通过。",
+        "without": "若短接此电感，负载端将看见更多上游纹波；串联支路开路则断供。",
+        "alternative": "模压屏蔽电感可减少附近漏磁，需确认电感偏置与滤波谐振。",
+        "diagram": "magnetic-lc-filter.svg",
+        "target": "coil"
+      },
+      {
+        "title": "小功率异步降压",
+        "role": "在开关和负载之间，线圈按开关周期暂存和释放能量。",
+        "why": "离散工字芯容易实现所需电感和绕线截面。",
+        "without": "绕组开路时即使开关还在动作，输出也不能正常供电。",
+        "alternative": "可改采用合适额定的屏蔽绕线件，但不可直接用抑噪磁珠替代储能电感。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "把它靠近电流采样放大器可以吗？",
+        "a": "要考虑漏磁耦合；朝向、距离和采样回路面积都会改变误差。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "WE-TI 7447720047规格书",
+        "url": "https://www.we-online.com/components/products/datasheet/7447720047.pdf",
+        "locator": "p.1 及特性页"
+      },
+      {
+        "title": "电源线电感结构和选型特征",
+        "url": "https://www.murata.com/en-global/products/inductor/power/overview/feature/power",
+        "locator": "Wire wound / Multilayer"
+      }
+    ]
+  },
+  "LM05": {
+    "intro": "让导线一圈圈穿过圆环，磁通沿环芯绕圈。选对磁材和气隙，它可以承担大电流储能。",
+    "appearance": "环形磁芯与穿芯绕线通常可见；同为环形的互感器或共模扼流圈不一定是储能件。",
+    "structure": "绕组包在闭合磁环上；金属粉芯可带分布气隙，铁氧体也有不同开隙形式。",
+    "principle": "开关接通时绕组储能，关断时向后级交付；直流偏置过大仍会使有效感量下降。",
+    "terms": [
+      {
+        "term": "直流偏磁",
+        "meaning": "平均电流带来的磁化工作点偏移。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX10",
+        "difference": "共模扼流圈的两条负载线路抵消磁势；单绕组储能环形电感不能靠这种抵消工作。"
+      },
+      {
+        "id": "LM04",
+        "difference": "工字芯在外部空气中回磁，常比均匀绕线的闭合环芯更容易影响附近电路。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "升压级输入储能",
+        "role": "图中电感在输入到开关节点之间；开关闭合时充磁，断开后经二极管把能量送到较高电压输出。",
+        "why": "需要在输入电流上叠加有限纹波，而非直接短接电源。",
+        "without": "若旁路电感，开关闭合等于短接输入；开路则断供。",
+        "alternative": "开隙铁氧体或模压电感可替代环芯，但磁通、散热和结构明显不同。",
+        "diagram": "magnetic-boost.svg",
+        "target": "coil"
+      },
+      {
+        "title": "直流母线的差模滤波",
+        "role": "允许直流通过的环形电感串在一路导体上，与后级电容一起阻止交流纹波。",
+        "why": "大电流线圈需兼顾铜耗、偏磁与空间。",
+        "without": "短接会弱化滤波，若误用不耐直流偏磁的闭合高磁导环，感量可能大幅下降。",
+        "alternative": "匹配的两路共模扼流圈主要作用于共模干扰，不能因外形相同就取代。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "环形件一定不会饱和吗？",
+        "a": "形状不决定直流能力，磁材、匝数、偏置和温度才决定剩余裕量。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "WE-TORPFC 760801102规格书",
+        "url": "https://www.we-online.com/components/products/datasheet/760801102.pdf",
+        "locator": "pp.1–2"
+      },
+      {
+        "title": "电源线电感结构和选型特征",
+        "url": "https://www.murata.com/en-global/products/inductor/power/overview/feature/power",
+        "locator": "Wire wound / Multilayer"
+      }
+    ]
+  },
+  "LM09": {
+    "intro": "磁珠是串在线路里的“高频消声器”：低频工作电流通过，而某段高频干扰被磁性材料耗散。",
+    "appearance": "两个贴片焊端，经常没有印字；需依靠位号、物料表和阻抗曲线辨认。",
+    "structure": "导体穿过或印在有损铁氧体里，高频磁化损耗形成阻抗的实部。",
+    "principle": "低频时压降主要取决于导体电阻；频率升高后阻抗的电阻性成分可吸收噪声，直流偏置会改变效果。",
+    "terms": [
+      {
+        "term": "阻抗 Z",
+        "meaning": "交流电压与电流之比，包含电阻与电抗，必须指明频率。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "LM01",
+        "difference": "高品质绕线电感追求少损耗；磁珠希望在噪声频带出现足够的阻性损耗。"
+      },
+      {
+        "id": "EX10",
+        "difference": "磁珠串在单根线上，共模扼流圈约束两根或多根线的共模电流。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "模数转换器的模拟供电隔离",
+        "role": "磁珠串在数字供电轨与模拟支路之间，靠近模拟芯片的去耦电容接本地参考地。",
+        "why": "高频噪声应尽量留在数字电源一侧，不能切断模拟直流供电。",
+        "without": "短接会降低高频隔离；串联开路则模拟部分掉电。",
+        "alternative": "低值电阻也会耗散噪声，但引入较大的直流压降；LC滤波还需注意共振。",
+        "diagram": "magnetic-bead.svg",
+        "target": "bead"
+      },
+      {
+        "title": "连接器附近的单线高频抑制",
+        "role": "把磁珠串入受干扰的低速控制线，以目标频带的阻性成分抑制振铃。",
+        "why": "要求降低窄带干扰，同时保留有用信号边沿。",
+        "without": "直接短接可能保留尖峰；随意加大阻抗又可能让边沿过慢。",
+        "alternative": "小串阻可阻尼过冲，但直流和低频影响与磁珠不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "标着某欧姆，直流也会掉那么多电压吗？",
+        "a": "标称阻抗通常对应指定高频；直流压降按直流电阻估算。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "BLM21_N系列参考规格",
+        "url": "https://www.murata.com/products/productdata/8796738977822/ENFA0005.pdf?1653276712000=",
+        "locator": "p.1"
+      },
+      {
+        "title": "磁珠抑噪基础",
+        "url": "https://article.murata.com/en-us/article/basics-of-noise-countermeasures-lesson-4",
+        "locator": "Fig.1–4"
+      },
+      {
+        "title": "磁珠使用注意",
+        "url": "https://article.murata.com/en-us/article/basics-of-noise-countermeasures-lesson-10",
+        "locator": "Fig.1"
+      }
+    ]
+  },
+  "EX04": {
+    "intro": "工频变压器靠随交流改变的磁通，把一个绕组的电压送到另一组彼此绝缘的导线上。",
+    "appearance": "较重的叠片铁芯和线包，初次级引出线分组；不可只按线色判断安全绕组和绝缘等级。",
+    "structure": "相互绝缘的硅钢薄片叠成磁路，绕组隔绝缘，薄片阻碍大面积涡流。",
+    "principle": "交流电压维持往复磁通，在次级感应电压；接入负载后原边吸取相应电流和功率。",
+    "terms": [
+      {
+        "term": "涡流",
+        "meaning": "变化磁场在导电磁芯内感应的循环电流，会引起发热。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX05",
+        "difference": "高频变压器常用铁氧体并按开关频率和绝缘设计，不能仅按同匝比替换工频件。"
+      },
+      {
+        "id": "EX06",
+        "difference": "反激件有意在开关周期内储能再释能，工频变压器以同时传能为主。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "隔离式低压控制电源",
+        "role": "工频交流接初级，低压次级再送整流桥及滤波电容；接线须按器件安规及引脚。",
+        "why": "要求低压控制域与交流输入域之间由额定绝缘分隔。",
+        "without": "直接跨接原副边会破坏隔离，不是可接受的替代连接。",
+        "alternative": "经认证的隔离开关电源模块能提供同类功能，但频率、体积与失效模式不同。",
+        "diagram": "magnetic-line-xfmr.svg",
+        "target": "transformer"
+      },
+      {
+        "title": "工频接触器控制电源",
+        "role": "控制变压器用额定低压次级给交流线圈供电，功率线路与操作回路分开。",
+        "why": "线圈吸合电流和电压要求须由合适的次级承担。",
+        "without": "缺少合适变压比，线圈可能欠压不吸合或过压发热。",
+        "alternative": "若控制系统改用直流线圈可换合适的隔离直流源，不能把直流直接等同于交流额定。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "额定交流电压下可以接同数值直流吗？",
+        "a": "不能。稳态直流不会维持周期复位，电流可能很快仅受绕组电阻限制。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "VPL12-400原厂规格",
+        "url": "https://catalog.triadmagnetics.com/Asset/VPL12-400.pdf",
+        "locator": "p.1"
+      },
+      {
+        "title": "Transformer Core Material Considerations",
+        "url": "https://www.triadmagnetics.com/transformer-core-material-considerations/",
+        "locator": "Silicon steel / core geometry"
+      }
+    ]
+  },
+  "EX05": {
+    "intro": "高频电源变压器让开关产生的交流电压跨越绝缘屏障，并利用匝数关系改变电压和电流尺度。",
+    "appearance": "通常有铁氧体芯和多脚骨架，两侧焊脚分区；同名端、绝缘等级及引脚需查图。",
+    "structure": "原副绕组缠在共享磁芯上，绕组间留绝缘层。主磁通、漏磁通与绕组间电容分别对应不同耦合。",
+    "principle": "主桥交替在原边加正、负电压，次级随之感应电压；能量方向还取决于次级电流和整流或有源控制。",
+    "terms": [
+      {
+        "term": "伏秒",
+        "meaning": "电压对时间的累积，决定绕组所推动的磁通变化。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX06",
+        "difference": "反激储能在原边开通、副边释放；普通桥式变换器常在原边加压时同时传能。"
+      },
+      {
+        "id": "EX07",
+        "difference": "平面变压器是绕组实现方式，也可属于高频电源变压器，而非互斥原理。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "隔离全桥开关电源",
+        "role": "等效交流源代表全桥产生的正负电压；高频变压器把交流功率传给浮地整流侧。",
+        "why": "需要电压变换与绝缘，同时希望磁件在高频下保持可接受体积。",
+        "without": "原副绕组开路不能传能；直接短接跨越隔离边界不成立。",
+        "alternative": "平面或传统线绕均可实现，漏感、寄生电容与绝缘须针对拓扑校核。",
+        "diagram": "magnetic-hf-xfmr.svg",
+        "target": "transformer"
+      },
+      {
+        "title": "双有源桥储能变换器",
+        "role": "两侧桥的交流端经高频变压器和串联电感连接，允许受控地双向传递功率。",
+        "why": "电池与母线电压和参考地不同，且充放电方向会改变。",
+        "without": "失去隔离变比后原来的传功控制与电流应力不再成立。",
+        "alternative": "另一个独立隔离变换拓扑可以实现功能，但不是用一只普通电感替代磁件。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "匝比正确就可以互换吗？",
+        "a": "还要核对频率、伏秒、漏感、绝缘和实际损耗，不能只比匝比。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "DA2303-ALD原厂隔离变压器",
+        "url": "https://www.coilcraft.com/en-us/products/transformers/power-transformers/isolation/da230x/da2303-al/",
+        "locator": "Specifications / schematic"
+      },
+      {
+        "title": "Ferrites and accessories – Application notes",
+        "url": "https://www.tdk-electronics.tdk.com/download/531536/badc7640e8213233c951b4540e3745e2/pdf-applicationnotes.pdf",
+        "locator": "磁芯形状与应用"
+      }
+    ]
+  },
+  "EX06": {
+    "intro": "反激变压器可以看成隔着绝缘层配合工作的储能电感：先“存”，再从另一绕组“放”。",
+    "appearance": "有初级、次级，常有独立辅助绕组；外形与普通高频变压器近似，要看点标和应用电路。",
+    "structure": "两个或多个绕组共用具有储能能力的磁路。常用集中的气隙，储能主要在低磁导区域。",
+    "principle": "开关闭合时初级电流增加，此时次级二极管反偏；断开后极性反转，次级二极管导通，储能送至输出。",
+    "terms": [
+      {
+        "term": "励磁电感",
+        "meaning": "由共同磁通产生、在此用于存储开关周期能量的等效电感。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX05",
+        "difference": "桥式传能磁件一般不是先全部储存再释放；反激还需要明确储能和退磁条件。"
+      },
+      {
+        "id": "EX09",
+        "difference": "二者都可视为耦合电感，隔离电源还需满足绕组绝缘与相应安规。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "单路隔离反激辅源",
+        "role": "主开关导通时磁件在原边电流中存能；开关断开后副边二极管和电容接收能量。",
+        "why": "同一只磁件承担储能和电隔离，适合较小功率隔离供电。",
+        "without": "缺少磁件则没有规定的储能与隔离途径；误把副边绕向反接会改变整流时序。",
+        "alternative": "普通正激变压器不能按相同感量或匝比直接替代，必须有可用储能能力。",
+        "diagram": "magnetic-flyback.svg",
+        "target": "transformer"
+      },
+      {
+        "title": "多路隔离驱动供电",
+        "role": "在同一反激磁芯上加独立次级，经各自整流电容给不同浮地驱动供电。",
+        "why": "每路都需要隔离参考地，却希望共用一套原边控制。",
+        "without": "某一路绕组开路会让对应驱动失供，其他路电压也可能因交叉调整而变化。",
+        "alternative": "分别使用隔离电源模块可改善独立性，但空间和成本上升。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "漏感储能也都会传给输出吗？",
+        "a": "不一定，未耦合部分常造成开关尖峰，要由钳位或吸收网络处理。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "WE-FLYLT 750311660规格书",
+        "url": "https://www.we-online.com/components/products/datasheet/750311660.pdf",
+        "locator": "p.1"
+      },
+      {
+        "title": "Ferrites and accessories – Application notes",
+        "url": "https://www.tdk-electronics.tdk.com/download/531536/badc7640e8213233c951b4540e3745e2/pdf-applicationnotes.pdf",
+        "locator": "Power magnetics"
+      }
+    ]
+  },
+  "EX07": {
+    "intro": "把绕组摊成一层层铜箔或印在电路板上，磁芯从中穿过，就能做成低矮的高频变压器。",
+    "appearance": "矮平磁芯夹住多层板或扁铜组件；可能集成于主板，不能按“低高度”直接判定内部层叠。",
+    "structure": "铜层和过孔组成匝数；层间介质承担绝缘。磁芯合拢形成回路，层序影响漏感、寄生电容和电流分布。",
+    "principle": "电磁传能与绕线变压器相同；改变层间距离或交错布置，会同时影响磁耦合和电场耦合。",
+    "terms": [
+      {
+        "term": "绕组间电容",
+        "meaning": "隔着介质的原副铜层形成的电容，可传递高频共模电流。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX05",
+        "difference": "转移能量的物理机理相同，平面绕组在高度、可重复性及层间电容上有独特取舍。"
+      },
+      {
+        "id": "EX04",
+        "difference": "工频叠片变压器主要在较低频率传能，不应只按高度和匝比替换。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "低高度隔离变换器",
+        "role": "剖面图中各PCB铜层围绕同一磁柱形成原副绕组，电气功能仍是跨绝缘传递交流能量。",
+        "why": "板高受限时，以平面铜层形成可重复的绕组间距和端子布局。",
+        "without": "移除绕组或磁芯会破坏规定耦合，只有叠层铜板无法按原变压器传能。",
+        "alternative": "线绕高频变压器也可实现变比与隔离，但高度、端接、层间电容不同。",
+        "diagram": "magnetic-planar.svg",
+        "target": "winding"
+      },
+      {
+        "title": "板集成大电流整流级",
+        "role": "低匝数次级使用宽铜与并行过孔，把电流送至整流器或同步整流开关。",
+        "why": "低压大电流侧对绕组与端接的电阻、散热都敏感。",
+        "without": "若过孔或并联层连接欠缺，部分导体可能承受过高电流。",
+        "alternative": "铜箔绕组也可降低电阻，但改变装配工艺和寄生参数。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "平面绕组一定比线绕漏感小吗？",
+        "a": "不一定；层序、间距、绕组重叠和端接都参与决定。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "WE-PLN 750341195",
+        "url": "https://www.we-online.com/components/products/datasheet/750341195.pdf",
+        "locator": "p.1"
+      },
+      {
+        "title": "Ferrites and accessories Application notes",
+        "url": "https://www.tdk-electronics.tdk.com/download/531536/badc7640e8213233c951b4540e3745e2/pdf-applicationnotes.pdf",
+        "locator": "p.15 Planar devices"
+      }
+    ]
+  },
+  "EX08": {
+    "intro": "脉冲变压器给控制信号搭一座隔离桥：它能传递变化的脉冲，却不能原样传递静止的直流电平。",
+    "appearance": "一般体积较小，有标明绕组端和相位的小型封装；先查伏秒、绕组绝缘和工作波形。",
+    "structure": "低漏感绕组共享磁芯；励磁电感、绕组电容和负载共同制约脉冲形状。",
+    "principle": "交变驱动使磁通来回变化，次级得到相应极性的脉冲。若长时间只施加单一极性，磁通累积并可能饱和。",
+    "terms": [
+      {
+        "term": "磁通复位",
+        "meaning": "用另一极性电压使磁通返回下一周期可用的工作区。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "V03",
+        "difference": "隔离驱动芯片可以传递直流逻辑状态，往往需要次级供电；脉冲磁件要平衡伏秒。"
+      },
+      {
+        "id": "EX05",
+        "difference": "电源变压器强调交付功率；脉冲变压器尤其关注边沿和脉宽保真。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "隔离脉冲驱动",
+        "role": "双极性驱动向原边交替施压，次级经栅极电阻向器件控制端充放电；图中用栅源等效电容表示输入。",
+        "why": "快速脉冲需跨越不同电位域，且不希望原副两侧有直流导通路径。",
+        "without": "拆掉变压器后没有跨隔离的驱动；以导线跨接会破坏绝缘。",
+        "alternative": "独立供电的隔离驱动器可传递长静态命令，但需要相应的隔离电源。",
+        "diagram": "magnetic-pulse.svg",
+        "target": "transformer"
+      },
+      {
+        "title": "隔离晶闸管触发",
+        "role": "把窄触发脉冲送至浮动的门极与阴极之间，门极回路在本地闭合。",
+        "why": "触发参考点随主电路变化，公共控制地不适合作直接回流。",
+        "without": "缺少脉冲耦合时器件可能无法按时触发。",
+        "alternative": "光隔离触发器可承担隔离，但输出电流、传播延迟及维持条件不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "能把占空比长期固定在100%吗？",
+        "a": "没有额外复位措施不能；还需区分变压器可传的波形与负载要求。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "DA2319-ALC原厂规格",
+        "url": "https://www.coilcraft.com/en-us/products/transformers/power-transformers/gate-drive/da23xx/da2319-al/",
+        "locator": "Specifications"
+      },
+      {
+        "title": "A Guide to Gate Drive Transformers",
+        "url": "https://www.coilcraft.com/en-us/edu/series/a-guide-to-gate-drive-transformers/",
+        "locator": "Volt-time, leakage"
+      }
+    ]
+  },
+  "EX10": {
+    "intro": "让去线和回线各绕过同一块磁芯。正常电流大致互相抵消，同方向跑进来的干扰则受到阻碍。",
+    "appearance": "常见四端双绕组，按图把两条线分别串入；电源共模件和高速数据共模件外观、带宽不同。",
+    "structure": "两个匹配绕组在同一磁路上。实际还存在漏感、绕组电容及绝缘限制。",
+    "principle": "差模工作电流一去一回，磁势近似抵消；对机壳地同向的共模电流磁势相加，遇到更大的阻抗。",
+    "terms": [
+      {
+        "term": "共模",
+        "meaning": "相对于同一参考地，两条线路上同向出现的干扰。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX09",
+        "difference": "耦合储能电感承担正常相电流储能；共模器件主要阻止同向干扰。"
+      },
+      {
+        "id": "LM09",
+        "difference": "单线磁珠会作用于该线所有频带内电流，没有双线互感的选择性。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "直流两线接口的共模抑制",
+        "role": "图中电源去线与回线分别串接一支绕组，工作电流方向相反，来自两线对机壳同向的干扰受阻。",
+        "why": "希望不显著妨碍负载直流，同时提高共模通路阻抗。",
+        "without": "直接短接两支绕组会失去共模抑制；只反接一绕组会改变磁势关系。",
+        "alternative": "单线磁珠对每线电流都呈阻抗，不能完全保留这种模式选择。",
+        "diagram": "magnetic-cm.svg",
+        "target": "windings"
+      },
+      {
+        "title": "差分通信接口抗干扰",
+        "role": "匹配的共模扼流圈串入两条差分线，主要抑制对地同向的噪声。",
+        "why": "想保留两线间的高速差分信号，同时控制共模辐射。",
+        "without": "省略后可能增加共模发射，但错误带宽或不对称器件同样会畸变数据。",
+        "alternative": "适合接口速率的片式共模滤波器可替代大磁件；电源共模器件通常不可直接用于高速信号。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "两个绕组能随意对换一侧首尾吗？",
+        "a": "不能。反接一支可能让正常负载磁势相加，失去原本抑制共模的接法。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Common Mode Filter Design Guide",
+        "url": "https://www.coilcraft.com/en-us/resources/application-notes/common-mode-filter-design-guide/",
+        "locator": "Common and differential mode"
+      },
+      {
+        "title": "MSD1260 Common Mode Chokes",
+        "url": "https://www.coilcraft.com/getmedia/c6d9e4ee-662c-4501-bbc6-9c8c66a985b2/msd1260_cm.pdf",
+        "locator": "pp.2–3"
+      }
+    ]
+  },
+  "EX11": {
+    "intro": "软磁铁氧体像一条便于交变磁通走的“路”，电阻率较高，适合不少高频磁器件。它本身没有电气引脚。",
+    "appearance": "深色、硬脆的磁芯，有E形、环形、鼓形等；相似外观不能辨别材料牌号。",
+    "structure": "原料烧结成软磁陶瓷。锰锌与镍锌等配方在磁导率、电阻率和适用频带上不同。",
+    "principle": "绕组磁势使材料磁化并引导磁通；频率、磁通摆幅和温度都会改变损耗，开气隙会改变整个磁路而非材料本征磁导。",
+    "terms": [
+      {
+        "term": "磁导率",
+        "meaning": "磁场驱动材料建立磁通的能力，随材料、频率及工作点变化。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX12",
+        "difference": "金属粉芯的绝缘颗粒形成分布磁阻；常用高磁导铁氧体储能时可能需要另设空气隙。"
+      },
+      {
+        "id": "EX13",
+        "difference": "纳米晶用金属带材卷制而非烧结陶瓷，其磁性和机械应力敏感性不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "平面高频变压器磁芯",
+        "role": "两半铁氧体从多层板两侧扣合，中心柱穿过绕组窗口，为原副绕组提供低磁阻闭合路径。",
+        "why": "需要稳定主磁通并限制特定频率下的磁芯损耗。",
+        "without": "只有印制绕组而缺少正确磁芯，励磁电感、漏磁与电流会发生显著变化。",
+        "alternative": "合适的其他铁氧体牌号可以评估，但不能凭磁芯几何相同直接互换。",
+        "diagram": "magnetic-planar.svg",
+        "target": "core"
+      },
+      {
+        "title": "高频共模磁路",
+        "role": "两线绕组套在同一铁氧体环上，让共模信号产生较大磁通耦合与阻抗。",
+        "why": "需要在目标噪声频带兼顾磁导与损耗。",
+        "without": "无磁芯时互感及共模阻抗通常大大降低。",
+        "alternative": "纳米晶环也常用于共模抑制，频率范围、应力与成本取舍不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "同样尺寸和颜色的两副磁芯能直接替换吗？",
+        "a": "不能，仅有尺寸还缺牌号、气隙、励磁及温度条件。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "N87 SIFERRIT材料数据",
+        "url": "https://www.tdk-electronics.tdk.com/download/528882/990c299b916e9f3eb7e44ad563b7f0b9/pdf-n87.pdf",
+        "locator": "pp.2–4"
+      },
+      {
+        "title": "K1 SIFERRIT材料数据",
+        "url": "https://www.tdk-electronics.tdk.com/download/187216/df0caad70ee5a0b56cf1d51084fc1fc2/pdf-k1.pdf",
+        "locator": "p.2"
+      },
+      {
+        "title": "Ferroxcube Signal/filter materials",
+        "url": "https://www.ferroxcube.com/en-global/ak_material/index/signal",
+        "locator": "Material table"
+      }
+    ]
+  },
+  "EX12": {
+    "intro": "绝缘包覆的磁性金属粉末压成磁芯，颗粒之间分散的磁阻使它能在直流偏置下渐进地改变感量。",
+    "appearance": "常见环形或模压形状，外层颜色不能跨厂家当作牌号；它是材料件，没有固定引脚。",
+    "structure": "磁性颗粒和颗粒间非磁区形成复合磁路；不同合金及配方兼顾损耗、偏磁和成本。",
+    "principle": "绕组电流提供磁势，分布的非磁区承受部分磁场并储能。平均直流偏置增大，有效磁导率通常逐渐下降。",
+    "terms": [
+      {
+        "term": "分布气隙",
+        "meaning": "分散在材料微结构中的非磁性磁阻，不是一条外部可见的大缝。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX11",
+        "difference": "铁氧体可以通过集中气隙储能；粉芯通常以分布磁阻承担偏置，各自高频损耗要看牌号。"
+      },
+      {
+        "id": "EX13",
+        "difference": "高磁导纳米晶环通常用于共模抑制与检测，不自动等价于储能粉芯。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "大电流储能电感磁芯",
+        "role": "装配图中的磁粉环让单绕组电流的磁通沿环闭合，颗粒间分布磁阻承受直流偏磁。",
+        "why": "主功率支路带显著平均电流，希望在规定偏置后仍有可用感量。",
+        "without": "换成未校核的高磁导闭环材料，感量可能在小得多的偏置下下降。",
+        "alternative": "开集中气隙的铁氧体也可储能，但局部边缘场、绕组损耗与温升需另看。",
+        "diagram": "magnetic-powder.svg",
+        "target": "core"
+      },
+      {
+        "title": "开关电源的高纹波输出扼流圈",
+        "role": "将耐偏置的粉芯放在输出滤波绕组内，允许直流负载上叠加开关纹波。",
+        "why": "需要同时考虑储能和规定频率、摆幅下的材料损耗。",
+        "without": "若只追求高初始磁导而忽略偏磁，满载时滤波电感可能不足。",
+        "alternative": "换成金属复合材料模压件可减小尺寸，但有效截面积、偏置曲线和热路径改变。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "没有明显断崖式饱和就不会过热吗？",
+        "a": "不会。高频磁芯损耗、绕组损耗和散热可能先成为极限。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Learn More About Kool Mµ",
+        "url": "https://www.mag-inc.com/products/powder-cores/kool-mu-cores/learn-more-about-kool-mu-cores",
+        "locator": "Material composition"
+      },
+      {
+        "title": "Powder Core Shapes Bulletin",
+        "url": "https://www.mag-inc.com/Media/Magnetics/File-Library/Product%20Literature/Powder%20Core%20Literature/Magnetics-Powder-Core-Shapes-Bulletin-EN.pdf",
+        "locator": "p.4 Fig.1"
+      }
+    ]
+  },
+  "EX13": {
+    "intro": "很薄的铁基金属带卷成磁环并热处理，得到容易被磁化的纳米晶磁芯。它常用来检测微弱磁场或抑制共模干扰。",
+    "appearance": "常见带保护壳的卷绕磁环，也有切口形式。护壳保护脆性带材，外壳本身不是磁路。",
+    "structure": "退火让细小晶粒分布在非晶基体中，带材叠层限制部分涡流；应力与热处理会影响磁性。",
+    "principle": "很小的磁势就可能建立较大磁通，适合耦合和检测；大直流单向偏磁仍会把工作点推向饱和。",
+    "terms": [
+      {
+        "term": "磁滞",
+        "meaning": "磁感应对磁化历史的依赖，交变磁化会带来能量耗散。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX11",
+        "difference": "铁氧体是烧结陶瓷，纳米晶是薄金属带；损耗与磁导须按具体频率、温度和牌号对照。"
+      },
+      {
+        "id": "EX12",
+        "difference": "分布气隙粉芯多用于承受明显直流偏磁的储能回路，不宜直接换成高磁导闭合环。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "逆变器输入共模扼流圈的磁环",
+        "role": "两条电源线绕在纳米晶卷绕磁环上，利用高磁导形成共模阻抗；图中磁环与两支电气绕组分开标识。",
+        "why": "希望在有限体积内获得较高共模电感，并保持两线工作电流磁势抵消。",
+        "without": "更换为磁导或应力特性不合适的磁环可能让共模阻抗频带偏移。",
+        "alternative": "铁氧体共模磁芯是另一方案，需比较实际频率阻抗、偏磁和温度条件。",
+        "diagram": "magnetic-cm.svg",
+        "target": "core"
+      },
+      {
+        "title": "精密交流电流互感器磁芯",
+        "role": "让被测导体与次级线圈共享高磁导磁环，减少为建立主磁通所需的励磁电流。",
+        "why": "计量时希望比例与相位误差小，磁芯、负载和绕组需配套。",
+        "without": "剩磁或过强直流偏置使磁芯工作点变化，仍可出现测量误差。",
+        "alternative": "合适牌号铁氧体也可用于互感器，但精度、损耗与饱和条件不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "磁导率越高就越适合直流储能吗？",
+        "a": "不一定。这有利于小磁势耦合，却可能让无气隙环在较小偏置下饱和。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "VITROPERM材料说明",
+        "url": "https://www.vacuumschmelze.com/products/soft-magnetic-materials-and-stamped-parts/nanocrystalline-material-vitroperm",
+        "locator": "Annealing / material properties"
+      },
+      {
+        "title": "VITROPERM 800/500",
+        "url": "https://vacuumschmelze.com/03_Documents/Brochures/Datasheet%20VITROPERM%20500%20-%20800.pdf",
+        "locator": "p.1 Fig.1及表"
+      }
+    ]
+  },
+  "H02": {
+    "intro": "在载流导体旁放一个“磁场读数器”，就能把电流变为电压或数字信号，直流也能读。",
+    "appearance": "有穿孔式传感器，也有把一次导体集成在芯片内的封装。电源、输出、一次侧方向必须按型号确认。",
+    "structure": "霍尔片处在被测导体的磁场里；磁芯、气隙或无磁芯布置因型号而异，闭环式还增加补偿绕组。",
+    "principle": "导体的磁场让有偏置电流的霍尔片产生横向电压。放大器输出随磁场变化的信号，允许分辨电流方向。",
+    "terms": [
+      {
+        "term": "霍尔效应",
+        "meaning": "运动电荷在磁场中偏转，在材料两侧建立电压。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "H04",
+        "difference": "电流互感器靠变化磁通，不能长期测恒定直流；霍尔器件要供电，却能看见直流。"
+      },
+      {
+        "id": "H03",
+        "difference": "磁通门利用周期励磁与磁芯非线性，适合精密低偏置读数，结构较复杂。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "电池双向电流读数",
+        "role": "被测电池支路的单根导体穿过检测窗；低压电子部分给模数转换器送出带方向的信号。",
+        "why": "充电与放电都有持续直流，不能只看变化量。",
+        "without": "去掉传感器后闭环系统失去电流反馈；一次通路是否中断取决于穿孔或集成导体结构。",
+        "alternative": "分流电阻也能读直流，但有插入损耗，跨电位读取时还需隔离。",
+        "diagram": "magnetic-hall.svg",
+        "target": "sensor"
+      },
+      {
+        "title": "电机相线反馈",
+        "role": "把一相电机导体置于霍尔检测窗，驱动器取得包括低频在内的相电流用于调节。",
+        "why": "要求控制侧不直接承载相线电流。",
+        "without": "缺少有效反馈可能导致调节和限流失效。",
+        "alternative": "CT适合相应频带的交流检测，却不能保证低速或直流分量准确。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "穿过孔的两根去回线能测到负载电流吗？",
+        "a": "若两根同时穿过且电流相反，理想读到的是代数和，通常接近零。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Hall 电流/电压传感器原理",
+        "url": "https://www.lem.com/en/hall-effect-current-sensors",
+        "locator": "开环与闭环"
+      },
+      {
+        "title": "ACS712 产品资料",
+        "url": "https://www.allegromicro.com/en/products/sense/current-sensor-ics/integrated-current-sensors/acs712",
+        "locator": "型号表"
+      }
+    ]
+  },
+  "H03": {
+    "intro": "磁通门传感器主动把检测磁芯交替磁化，再看正负两半周是否对称，由此发现很小的直流磁场。",
+    "appearance": "常见带测量孔及供电、信号插座的模块；需要区分原边母排与小信号输出。",
+    "structure": "被测导体、励磁与检测绕组围绕可饱和磁芯；精密直流传感器常用补偿绕组形成零磁通反馈。",
+    "principle": "被测电流打破两半周的磁化对称性；解调得到误差，补偿电流把净磁通拉回零附近，读补偿量即可推断被测量。",
+    "terms": [
+      {
+        "term": "解调",
+        "meaning": "从受控激励下的响应中提取与被测量有关的成分。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "H02",
+        "difference": "霍尔片直接感知磁场，不必利用检测芯的周期饱和；成本、漂移和带宽要按型号比较。"
+      },
+      {
+        "id": "H05",
+        "difference": "无磁芯罗氏线圈测电流变化率，不能替代磁通门测稳态直流。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "精密直流源闭环监测",
+        "role": "励磁和补偿单元围绕载流导体工作；反馈电流经测量电阻形成低压读数。",
+        "why": "希望分辨较小直流误差，控制漂移和温度影响。",
+        "without": "无补偿反馈时所示零磁通型不能按标称比例给出读数。",
+        "alternative": "闭环霍尔可选，但需对比零点、噪声、带宽和温漂，而不是只比量程。",
+        "diagram": "magnetic-fluxgate.svg",
+        "target": "sensor"
+      },
+      {
+        "title": "剩余电流监测",
+        "role": "将去回导体同时穿入规定的检测结构，读取其代数和而非任一支路电流。",
+        "why": "希望识别没有沿正常回路返回的微小直流或低频分量。",
+        "without": "只穿一根负载线会让大工作电流淹没差额。",
+        "alternative": "适用交流漏电的CT不能自动覆盖平滑直流；必须按系统要求选择检测技术。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "既然叫零磁通，输出为什么不为零？",
+        "a": "反馈抵消的是检测磁芯内的净磁通；维持抵消所需的补偿电流正是读数。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "电流传感技术：Fluxgate",
+        "url": "https://www.lem.com/en/innovations",
+        "locator": "Fluxgate"
+      },
+      {
+        "title": "DS50UB-10V",
+        "url": "https://danisense.com/products/ds50ub-10v/",
+        "locator": "Features/Description"
+      }
+    ]
+  },
+  "H04": {
+    "intro": "把一根交流导线穿过有次级绕组的磁环，就能得到按匝比缩小的交流电流，这就是电流互感器。",
+    "appearance": "有开口或闭口磁环，也有板载封装。一次方向和次级同名端关系到相位，次级负载需明确。",
+    "structure": "原边通常是一匝穿心导体，次级多匝绕组围绕高磁导率磁芯，并连接负载电阻或规定电流输入。",
+    "principle": "原边交流促使次级产生反向安匝；闭合负载把次级电流转换为小电压。稳态直流不能这样传过去。",
+    "terms": [
+      {
+        "term": "负载电阻 burden",
+        "meaning": "连接在次级、把测量电流转换成电压的阻值。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "H05",
+        "difference": "罗氏线圈没有磁性芯，不易磁饱和，但原始量是电流变化率，需要积分。"
+      },
+      {
+        "id": "H02",
+        "difference": "霍尔可测持续直流；CT通常无需额外励磁电源。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "交流导体的隔离电流检测",
+        "role": "一次导线穿过磁芯，次级和负载电阻构成闭合回路，读电阻两端的交流电压。",
+        "why": "无需把高压侧导线接到低压采样地，仍能测得交流电流。",
+        "without": "一次通流时次级断开可能产生危险高压；不能将拆负载当成无害操作。",
+        "alternative": "霍尔传感器可以补充直流能力，但需要供电并引入零点误差。",
+        "diagram": "magnetic-ct.svg",
+        "target": "sensor"
+      },
+      {
+        "title": "开关电源脉冲电流检测",
+        "role": "次级整流和负载把规定方向的脉冲送给控制器，并为磁通复位留出条件。",
+        "why": "想在开关周期内获得低插损的快速电流信息。",
+        "without": "省略复位路径或超出伏秒能力会导致磁芯饱和和漏判过流。",
+        "alternative": "低侧分流电阻可以读出脉冲与直流，但耗能且采样参考受拓扑限制。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "为什么有一次电流时不能开路次级？",
+        "a": "次级失去抵消磁势的通路，可能产生危险高压并使磁芯饱和，不能把开路当成测量方式。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "CST1/CST2数据手册",
+        "url": "https://www.coilcraft.com/getmedia/2c236066-2181-41e4-b318-e664c14962a3/cst.pdf",
+        "locator": "pp.1–2"
+      },
+      {
+        "title": "Current Sense Transformers for Switched-mode Power Supplies",
+        "url": "https://www.coilcraft.com/en-us/resources/application-notes/current-sense-transformers-for-switched-mode-power/",
+        "locator": "Burden resistor / transformer selection"
+      }
+    ]
+  },
+  "H05": {
+    "intro": "柔性的空芯线圈绕住导体，可看见快速变化的大电流；持续不变的直流不会给出持续读数。",
+    "appearance": "开合环把单根导体包在中间，线圈电缆接积分器。未完全闭合、导体偏位或邻近导体都会影响精度。",
+    "structure": "均匀绕组沿闭合的非磁性骨架布置，回线有助降低外场影响；没有铁磁芯的主磁饱和限制。",
+    "principle": "变化的电流磁场在线圈中感应电压；积分器把与变化率有关的信号恢复成其带宽内的电流波形。",
+    "terms": [
+      {
+        "term": "积分器",
+        "meaning": "将输入随时间累积的电路，在规定频带内还原被测电流。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "H04",
+        "difference": "CT在负载上直接输出与交流电流近似成比例的量，但可能出现磁芯饱和。"
+      },
+      {
+        "id": "H03",
+        "difference": "磁通门能测直流，罗氏线圈不能；后者可围住大母排且不需断开主回路。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "母排交流纹波测量",
+        "role": "柔性空芯线圈绕住一条母排，原始端电压送入积分器，输出才与交流电流近似成比例。",
+        "why": "母排不易拆开且峰值电流大，空芯结构避免铁芯磁饱和。",
+        "without": "省去积分器后读到的是变化率，不是原电流波形。",
+        "alternative": "宽带CT可在规定频带替代，但有磁芯饱和、孔径及开路限制。",
+        "diagram": "magnetic-rogowski.svg",
+        "target": "sensor"
+      },
+      {
+        "title": "脉冲电流观测",
+        "role": "环绕电力电子开关的一条支路，用带宽合适的积分器读取脉冲。",
+        "why": "希望不串入明显的取样阻抗，且能放到狭小的导体旁。",
+        "without": "线圈未闭合或测量带宽不足，会使波形幅值和基线失真。",
+        "alternative": "分流器与差分测量能读直流，但高频寄生与测量回路布局不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "为什么不论电池电流多大，稳定后都没有读数？",
+        "a": "线圈感应的是磁通的变化，恒定直流不是它的被测量。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "What is a Rogowski coil?",
+        "url": "https://www.pemuk.com/support/the-rogowski-coil",
+        "locator": "Principle / integrator / bandwidth"
+      },
+      {
+        "title": "CWT探头",
+        "url": "https://www.pemuk.com/products/cwt-range/cwt",
+        "locator": "Performance"
+      }
+    ]
+  },
+  "H06": {
+    "intro": "隔离电压传感器把高压侧电压变成低压侧可读取的信号，中间不需要一根把两侧地线直接连起来的测量线。",
+    "appearance": "磁式模块有原边输入、补偿供电和输出端；额定绝缘、外接限流电阻与输出负载要按选定型号核对。",
+    "structure": "以闭环磁式为例，原边限流电阻和绕组把被测电压变成磁势；隔离侧检测并补偿该磁势。其他技术也可用隔离放大。",
+    "principle": "输入越高，原边电流随总电阻变化；反馈绕组的电流使检测磁通接近零，负载电阻将补偿量换为低压信号。",
+    "terms": [
+      {
+        "term": "隔离",
+        "meaning": "两电气域无预期直流导通路径；耐压与连续工作电压不是同一指标。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "H02",
+        "difference": "普通电流传感器测一次导体电流；电压传感还需确定限流/转换比例和输入阻抗。"
+      },
+      {
+        "id": "OC08",
+        "difference": "数字隔离器只传已编码的逻辑状态，不能单独把模拟高压转为精确读数。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "直流母线的隔离电压采样",
+        "role": "母线经外接限流电阻和传感器原边绕组形成小电流；隔离侧补偿输出在测量电阻上形成信号。",
+        "why": "控制板需要知道高压母线电压，又不能把两侧参考地直接相连。",
+        "without": "漏装原边限流可能严重过载；若整个采样支路开路，则读数失效。",
+        "alternative": "阻性分压加隔离放大器也能完成，输入阻抗、误差和供电方式不同。",
+        "diagram": "magnetic-volt-sense.svg",
+        "target": "sensor"
+      },
+      {
+        "title": "电网电压反馈",
+        "role": "在额定范围内以同类磁式电压变换通道测量交流线路的瞬时电压，供同步与保护读取。",
+        "why": "需要电气隔离，也需要明确频带和相位误差。",
+        "without": "只有隔离而没有合适转换比例，采样链不能还原线电压。",
+        "alternative": "工频电压互感器适合交流但不测稳态直流，体积及相位误差也不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "是否任意隔离模块都能直接跨接直流母线？",
+        "a": "不能。磁式电压传感器可能需要外接限流网络，绝缘和额定输入必须分别满足。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "LV 25-P 规格书",
+        "url": "https://www.lem.com/sites/default/files/products_datasheets/lv_25-p_v21.pdf",
+        "locator": "pp1-4"
+      },
+      {
+        "title": "隔离传感技术",
+        "url": "https://www.lem.com/en/innovations",
+        "locator": "Voltage Sensors"
+      }
+    ]
+  },
+  "A02": {
+    "intro": "覆铜陶瓷像一块兼顾布线和导热的绝缘夹层：上面走功率电流，热可以穿过陶瓷到冷却侧。",
+    "appearance": "常见两面有铜的陶瓷片，上表面铜被蚀刻成不同电位岛。外观不能证明陶瓷种类和绝缘等级。",
+    "structure": "铜通过直接键合或活性金属钎焊连到陶瓷。陶瓷隔绝上下电位，铜层负责互连和扩热。",
+    "principle": "电流沿上表面相应铜岛走，不应纵向穿过绝缘陶瓷；热却能从芯片经铜、陶瓷和底部散热结构流走。",
+    "terms": [
+      {
+        "term": "DBC/AMB",
+        "meaning": "直接键合铜/活性金属钎焊，是铜与陶瓷结合的不同工艺。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "A03",
+        "difference": "导热界面材料用于补齐接触空隙，不承担上层载流布线；它不能替代陶瓷绝缘基板。"
+      },
+      {
+        "id": "EX29",
+        "difference": "层叠铜排重点是大电流互连和低环路电感，不是给芯片提供陶瓷安装面。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "功率模块芯片到冷板的绝缘载体",
+        "role": "截面中功率芯片焊在图形化铜岛上，陶瓷支撑铜层并隔开基板底侧，同时传热。",
+        "why": "封装内的电位岛要互相区分，热还要高效向冷却结构流出。",
+        "without": "没有合理绝缘支撑可能短接带电芯片与底板；铜岛也失去安装和互连基础。",
+        "alternative": "绝缘金属基板可以用于某些功率板，但介质、电压应力、热循环和装配工艺不同。",
+        "diagram": "magnetic-thermal.svg",
+        "target": "substrate"
+      },
+      {
+        "title": "高功率整流器多芯片装配",
+        "role": "多颗二极管分布在不同铜岛上，铜走主电流，陶瓷维持岛对底部的绝缘。",
+        "why": "整流桥的节点电位不同，但可能需要共用散热器。",
+        "without": "绝缘与爬电路径若不匹配，不能只靠大散热器保证可靠性。",
+        "alternative": "分立绝缘封装可将绝缘移到单颗器件，布线与热路径也随之变化。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "铜有两面，底面一定可以摸吗？",
+        "a": "不能以材料名称判断安全性；须看模块绝缘系统、额定工作电压和安装条件。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "直接键合铜",
+        "url": "https://www.rogerscorp.com/advanced-electronics-solutions/technical-expertise/direct-bond-copper",
+        "locator": "DBC"
+      },
+      {
+        "title": "活性金属钎焊",
+        "url": "https://www.rogerscorp.com/advanced-electronics-solutions/technical-expertise/active-metal-brazing",
+        "locator": "AMB"
+      },
+      {
+        "title": "curamik Thermal",
+        "url": "https://www.rogerscorp.com/advanced-electronics-solutions/curamik-ceramic-substrates/curamik-thermal",
+        "locator": "Features"
+      }
+    ]
+  },
+  "A03": {
+    "intro": "两块金属看似贴紧，其实很多地方夹着空气。导热界面材料填进这些微小空隙，让热更容易到达散热器。",
+    "appearance": "形态包括硅脂、相变片和有厚度的导热垫；相似颜色不能认定导电或绝缘。",
+    "structure": "柔顺基体或可流动物质与导热填料组成界面层；材料类型决定厚度、压缩量和长期稳定性。",
+    "principle": "装配压力让材料接触两面，空气被替换。热要穿过界面层及两侧接触边界，过厚或压力不足可能反而增大热阻。",
+    "terms": [
+      {
+        "term": "热阻",
+        "meaning": "给定传热路径上单位耗散功率产生的温差。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "A02",
+        "difference": "陶瓷基板是刚性的绝缘载体并有铜互连；界面材料通常是柔顺层，不替代主承力和布线。"
+      },
+      {
+        "id": "P02",
+        "difference": "功率模块是热源所在器件，界面材料改善模块到冷板的接触，不降低芯片本身的电损耗。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "功率模块和冷板之间的填隙层",
+        "role": "薄层材料置于模块底板和冷板间，填平粗糙接触面的空气隙。",
+        "why": "空气间隙导热差，即使紧固后两金属面也不是处处接触。",
+        "without": "省去规定界面材料可能提高壳到冷板热阻；材料过量同样会变厚。",
+        "alternative": "硅脂、相变材料或垫片均可考虑，但间隙、绝缘、压力和泵出效应不同。",
+        "diagram": "magnetic-thermal.svg",
+        "target": "tim"
+      },
+      {
+        "title": "顶面散热封装与机壳",
+        "role": "在功率管散热顶面与金属机壳之间使用适配厚度和压缩量的界面材料。",
+        "why": "兼顾器件高度公差、绝缘需求和实际受力，不能让焊点承担异常载荷。",
+        "without": "接触不足会形成局部热点；带电散热面若误用导电材料还会短接机壳。",
+        "alternative": "绝缘陶瓷加两侧薄界面层是一种结构选择，但会新增接触界面和厚度。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "垫片越厚散热越好吗？",
+        "a": "不是。厚度应与间隙、压缩和绝缘要求匹配，过厚可显著增加传热距离。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "TGP 1500产品资料",
+        "url": "https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-gap-pad-tgp-1500/112217IB.html",
+        "locator": "Overview & Technical"
+      },
+      {
+        "title": "TGP HC3000产品资料",
+        "url": "https://next.henkel-adhesives.com/us/en/products/thermal-management-materials/central-pdp.html/bergquist-gap-pad-tgp-hc3000/112215IB.html",
+        "locator": "Overview & Technical"
+      }
+    ]
+  },
+  "EX28": {
+    "intro": "一对配合的金属触点让两块板插上就接通，拔开就分离。",
+    "appearance": "辨认公母配对、定位、板距及大电流触点；不能把相似节距当成兼容。",
+    "structure": "板上焊脚接触刀片或弹性触指，配合压力在微小接触点处建立导电通路，绝缘壳定位。",
+    "principle": "电流经板铜、焊点、配对触点传到另一块板；高接触电阻会发热，多个触点也未必均流。",
+    "terms": [
+      {
+        "term": "接触电阻",
+        "meaning": "配对界面及规定端接路径呈现的电阻，按厂家测量位置理解。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX30",
+        "difference": "螺纹端子通过压紧连接，拆装较慢；板间插接更便于模块维护，但需配对和接触寿命验证。"
+      },
+      {
+        "id": "EX36",
+        "difference": "PCB接线端子夹裸线或端套，不是两块PCB间的成对插接。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "可抽换功率板的板间接口",
+        "role": "插座焊在母板、配对触片焊在子板，电流跨过弹性接触区而不是绝缘壳。",
+        "why": "模块要可拔换，同时要有稳定的定位、接触压力与回流路径。",
+        "without": "失配或漏插会导致供电开路；局部接触不良时可能先升温而非完全断线。",
+        "alternative": "母排螺接适合高电流固定连接，但维护和装配空间不同。",
+        "diagram": "magnetic-boardmate.svg",
+        "target": "mate"
+      },
+      {
+        "title": "电源背板热插拔模块的供电连接",
+        "role": "选用明确支持相应插拔条件的连接器承接电源模块与背板的主电流。",
+        "why": "插针次序、额定和接触寿命必须配合系统热插拔设计。",
+        "without": "普通不允许带载分断的接头可能在插拔时拉弧或提前损坏。",
+        "alternative": "固定线束可靠但不具备同等盲插维护能力；并非任意板间插头都支持热插拔。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "四个相同触点就能按单触点电流乘四吗？",
+        "a": "不一定。载流降额曲线、同时通流数量、焊盘散热和分流均影响温升。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "PowerStrip目录",
+        "url": "https://suddendocs.samtec.com/catalog_english/pes.pdf",
+        "locator": "额定及双刀片说明"
+      },
+      {
+        "title": "MPSC型号页",
+        "url": "https://www.samtec.com/products/mpsc-02-24-02-01-03-l-ra-lc-sd",
+        "locator": "Features"
+      }
+    ]
+  },
+  "EX29": {
+    "intro": "层叠铜排把大电流的去路与回路贴近叠放，在绝缘隔开的前提下让换流环路变小。",
+    "appearance": "平板状多层铜导体与薄绝缘层，端部留有不同电位的螺接点；外形通常随设备定制。",
+    "structure": "正负铜层大面积重叠，中间夹绝缘膜；转接、开孔和引出端会打断理想对称。",
+    "principle": "高频换流时相近的去回电流产生部分抵消的外部磁场，减小环路所储磁能；端子和电容的相对位置仍很重要。",
+    "terms": [
+      {
+        "term": "环路电感",
+        "meaning": "整个闭合电流路径的寄生电感，不是仅算一片铜自身长度。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX31",
+        "difference": "压接端子处理线束到螺柱的连接，不等同于把去回流大面积重叠。"
+      },
+      {
+        "id": "A02",
+        "difference": "陶瓷基板内的铜岛给芯片布线，层叠铜排则通常连接电容和多个功率端子。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "直流母线电容到半桥的换流环",
+        "role": "正负铜层在绝缘膜两侧重叠，分别连接电容两极和模块直流端，形成相邻去回路径。",
+        "why": "开关电流变化快，降低环路电感有助于控制尖峰。",
+        "without": "若改为两条相距很远的长导线，端口过压和电磁干扰可能增大。",
+        "alternative": "紧耦合PCB电源层可在短距离承担此功能，但载流、热与机械接口不同。",
+        "diagram": "magnetic-busbar.svg",
+        "target": "laminate"
+      },
+      {
+        "title": "多模块并联配电",
+        "role": "大截面层叠导体把同一电源引到多个模块端子，并使每个分支尽可能对称。",
+        "why": "需要同时处理低压降、绝缘和支路阻抗差。",
+        "without": "支路几何不对称时即使铜排很厚也可能均流不良。",
+        "alternative": "多根等长电缆更灵活，但端接与回路布局对阻抗影响更大。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "只把正极做得很宽，就能得到低电感吗？",
+        "a": "不能。回流若绕远，换流环面积仍大，端子和电容引出也会主导寄生。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Laminated bus bar",
+        "url": "https://www.mersen.com/en/products/bus-bars",
+        "locator": "Design and construction"
+      },
+      {
+        "title": "低电感母排白皮书",
+        "url": "https://us.mersen.com/sites/default/files/files_imported_ep/AR-Laminated-Bus-Bars-Reduce-Inductance-and-Manufacturing-Costs.pdf",
+        "locator": "p2"
+      },
+      {
+        "title": "Bus bar设计资料",
+        "url": "https://us.mersen.com/en/resources/bus-bars-expert-corner/design-guide-bus-bars",
+        "locator": "Design guide"
+      }
+    ]
+  },
+  "EX30": {
+    "intro": "这是焊在电路板上的导电螺纹端子。螺纹提供夹紧力，实际电流还要穿过接触面、焊点和板铜。",
+    "appearance": "观察螺纹、外径、焊接底面和安装位置。M3等代号说的是螺纹尺寸，不是额定电流。",
+    "structure": "金属端子底部焊在覆铜焊盘，上表面和环形端子或铜排紧贴；螺钉维持压力，电流分配视接触结构而定。",
+    "principle": "从外接铜件到端子、底部焊点和PCB铜箔形成连续路径；任一窄颈或高阻接触都可成为局部热源。",
+    "terms": [
+      {
+        "term": "焊盘",
+        "meaning": "PCB上用于将器件焊接并接入铜箔的金属区域。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX28",
+        "difference": "板对板连接靠配对弹性触点；贴片螺母靠端面压紧，对机械装配和焊盘受力要求不同。"
+      },
+      {
+        "id": "EX31",
+        "difference": "环形端子在导线末端，常与贴片螺母配合，不是同一个零件。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "线束或铜排转接到功率PCB",
+        "role": "图中环形端子由螺钉压紧到贴片螺母端面，螺母底面焊盘接入板铜。",
+        "why": "不能把大电流仅按固定螺钉处理，整个压接—端面—焊盘路径都要可靠。",
+        "without": "焊面或接触面不完整会让端子升温；只增加螺钉扭矩未必解决。",
+        "alternative": "压入式或通孔端子可承担连接，但焊盘、板厚和装配工艺不同。",
+        "diagram": "magnetic-lug.svg",
+        "target": "nut"
+      },
+      {
+        "title": "变压器引线转接板到主板",
+        "role": "多个导电端子形成可拆接口，使磁件与主功率板可分别装配。",
+        "why": "磁件引线较硬时，拆卸接口能减轻装配困难。",
+        "without": "失去一个并联端子会把电流转移到其他端子；不能假设平均分流。",
+        "alternative": "板间连接器或铜排接口可以替代，但要核对温升、回流、振动及空间。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "通流是不是仅取决于螺纹直径？",
+        "a": "不是。端面、材料、焊盘、铜厚、温升条件和交流分流都会改变结果。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "7466003R规格书",
+        "url": "https://www.we-online.com/components/products/datasheet/7466003R.pdf",
+        "locator": "p1"
+      },
+      {
+        "title": "WP-SMBU系列",
+        "url": "https://www.we-online.com/en/components/products/WP-SMBU_THROUGH-HOLE",
+        "locator": "型号表"
+      }
+    ]
+  },
+  "EX31": {
+    "intro": "环形端子把绞合导线末端变成结实的“铜耳”，能压在螺柱或母排上。",
+    "appearance": "有压线筒和带孔舌片；线径范围、筒形、孔径与压接模具都要匹配。",
+    "structure": "压接让线股和金属筒受控制地塑性变形，舌片把电流送到受压接触面。",
+    "principle": "线股、压接区、舌片与母排是串联路径。螺钉松动或压接不良均可能出现压降和温升。",
+    "terms": [
+      {
+        "term": "压接",
+        "meaning": "用专用模具将端子筒和导体塑性压紧，不等同于随意用钳子压扁。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX36",
+        "difference": "螺钉接线端子夹持线端，不用环孔套螺柱；两者的导线处理和振动约束不同。"
+      },
+      {
+        "id": "EX30",
+        "difference": "贴片螺母提供板端螺纹接口，环形端子提供线端压接接口，二者可配合。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "电池线束连接螺柱母排",
+        "role": "剥去规定长度绝缘，用匹配压模将线股压入筒内，再用环形舌片与母排端面压紧。",
+        "why": "柔性导线不能直接依靠一颗螺钉压住松散线股来稳定传流。",
+        "without": "压接不良可产生热斑；紧固力不合适也会提高端面接触电阻。",
+        "alternative": "笼式夹线端子可接导体，但允许线径、电流与维护方式不同。",
+        "diagram": "magnetic-lug.svg",
+        "target": "ring"
+      },
+      {
+        "title": "机柜保护连接线的环形端接",
+        "role": "按适用规范及认证选用的端子将保护导体连接到专用接地点。",
+        "why": "需要明确、可检查、抗意外脱落的机械与电气路径。",
+        "without": "失去保护连接可能使故障电流无可靠回路，不得与普通信号线混用。",
+        "alternative": "经认可的专用接地夹可实现保护连接，但须满足同一安全功能，不能仅以孔径匹配替代。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "孔径合适就能选这只端子吗？",
+        "a": "还需匹配导体截面、线材、压接工具、材料和温升要求。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "51864-1型号",
+        "url": "https://www.te.com/en/product-51864-1.html",
+        "locator": "Product details"
+      },
+      {
+        "title": "压接质量图解",
+        "url": "https://www.te.com/content/dam/te-com/documents/application-tooling/global/65784_Crimp%20Quality%20Poster_ENGLISH_26x13%20version.pdf",
+        "locator": "导体与绝缘压接"
+      }
+    ]
+  },
+  "EX36": {
+    "intro": "把外部电线可靠地接到电路板上，常用带螺钉夹框的PCB接线端子。",
+    "appearance": "外壳有进线口和螺钉口，底部有焊脚。节距相同不保证电流、扭矩及线径范围相同。",
+    "structure": "螺钉驱动金属夹框把导线压向载流簧片或导电排，外壳用于定位和绝缘。",
+    "principle": "夹紧后电流从导线经金属接触件到焊脚和PCB，周围塑料不是载流段。松动会提高接触电阻。",
+    "terms": [
+      {
+        "term": "扭矩",
+        "meaning": "螺钉拧紧时的转动力矩，过松和过紧都可能损害连接。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX31",
+        "difference": "环形端子先压接到线端，再用螺栓连接；直接夹线式接线端子要核对允许的线端处理。"
+      },
+      {
+        "id": "EX28",
+        "difference": "板对板连接器用于板间插接，不能用裸线代替规定配对件。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "控制柜线束接入PCB输入",
+        "role": "导线从正面插入夹框，螺钉施力把导线压向有焊脚的导电件，板铜继续传递电流。",
+        "why": "安装方需要可拆线的现场端接，并控制线股、防松和绝缘间距。",
+        "without": "少拧或夹住绝缘层都会使接触不可靠甚至局部发热。",
+        "alternative": "弹簧接线端子可免拧紧扭矩，但线径、端套和载流要求可能不同。",
+        "diagram": "magnetic-screw-terminal.svg",
+        "target": "terminal"
+      },
+      {
+        "title": "驱动器低压控制信号接线",
+        "role": "将外部传感器的电源、信号和回线分别引入标记明确的相邻极位。",
+        "why": "清楚分隔各节点并便于检修，端子节距与保护要求仍要核实。",
+        "without": "误接或把多根线塞进不支持的端位，会使信号或供电异常。",
+        "alternative": "板线插拔连接器适合预制线束，但须使用配对壳体和压接触点。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "多股线的线头先上锡会更可靠？",
+        "a": "不要默认这样做。许多螺钉端子不允许搪锡线端，应按端子说明选择裸线或规定端套。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "MKDS 1715721原厂型号",
+        "url": "https://www.phoenixcontact.com/en-pc/products/pcb-terminal-block-mkds-15-2-508-1715721",
+        "locator": "Electrical/Connection properties"
+      }
+    ]
+  },
+  "EX32": {
+    "intro": "石英晶体是一个很挑频率的机械谐振器，不带电源也不会自己输出时钟。",
+    "appearance": "常见金属盖贴片或直插件；两端或者四焊盘，四焊盘也可能含外壳接地脚，不能仅凭脚数认作有源。",
+    "structure": "石英晶片及电极形成压电转换结构，机械支撑、切型和封装影响频率与稳定性。",
+    "principle": "交变电场推动晶体振动，振动再产生电荷；接上放大器和反馈网络后，在特定频带维持振荡。",
+    "terms": [
+      {
+        "term": "负载电容 CL",
+        "meaning": "厂家标称频率所对应的外部等效负载，非单只电容直接照填。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX33",
+        "difference": "有源晶振把放大器和输出缓冲也放入封装，需要供电；无源晶体本身无逻辑时钟输出。"
+      },
+      {
+        "id": "EX34",
+        "difference": "陶瓷谐振器用压电陶瓷，常可集成负载电容，但不同系列频率容差与稳定度不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "微控制器的皮尔斯晶体振荡器",
+        "role": "无源石英跨接振荡放大器输入和输出，两个负载电容连到本地地；放大器负责补偿损耗。",
+        "why": "逻辑系统需要稳定的参考频率，晶体本身不提供能量。",
+        "without": "去掉晶体后外部振荡回路一般无法按目标频率起振。",
+        "alternative": "有源晶振可以驱动芯片的外部时钟输入，但接法不是占用原来两个晶体端。",
+        "diagram": "magnetic-pierce.svg",
+        "target": "xtal"
+      },
+      {
+        "title": "实时时钟参考",
+        "role": "低频石英与实时时钟芯片的低功耗振荡级组成持续走时的基准。",
+        "why": "此处看重起振余量、负载与电流消耗，不能只比标称频率。",
+        "without": "频偏会积累成走时误差；不起振则计时停滞。",
+        "alternative": "带内置振荡器的专用时钟模块可替代，供电与功耗条件不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "图里的两个负载电容必须与 CL 数值相等吗？",
+        "a": "不等同。两个电容与寄生共同构成晶体看到的等效负载。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "石英晶体原理",
+        "url": "https://www.epsondevice.com/crystal/en/techinfo/column/crystal-unit/",
+        "locator": "Fig.5–6, load capacitance"
+      },
+      {
+        "title": "FA-238产品参数索引",
+        "url": "https://www.epsondevice.com/crystal/en/product-search/crystal-unit.html?model=FA-238",
+        "locator": "Q22FA23801885"
+      }
+    ]
+  },
+  "EX33": {
+    "intro": "给有源晶振合适的电源，它就能从输出脚提供稳定的重复时钟信号。",
+    "appearance": "常见贴片金属封装，标明电源、地、输出，有的还有使能脚；引脚与无源晶体不同。",
+    "structure": "石英谐振器、振荡放大器、输出缓冲及配套电路同封装，部分型号提供使能输入。",
+    "principle": "上电后内部反馈建立振荡，缓冲级将内部小信号转换成规定接口的时钟；接收端只接时钟输入。",
+    "terms": [
+      {
+        "term": "输出制式",
+        "meaning": "时钟电气接口，例如 CMOS 或差分输出，并非有频率就一定兼容。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX32",
+        "difference": "无源石英需要外部振荡放大器和负载网络；有源晶振则按时钟输出接口连接。"
+      },
+      {
+        "id": "EX35",
+        "difference": "温补晶振属于有源晶振，增加温度校正以减小频率随温度的变化。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "处理器外部参考时钟",
+        "role": "有源晶振的电源旁路后，输出直接送至处理器规定的外部时钟输入引脚。",
+        "why": "时钟源已包含振荡与输出级，不需处理器内部晶体放大器参与。",
+        "without": "缺少选定时钟源，依赖该时钟的逻辑无法按原设计运行。",
+        "alternative": "无源晶体要接入两端振荡引脚并配负载网络，不能替换时钟输出脚接法。",
+        "diagram": "magnetic-osc.svg",
+        "target": "osc"
+      },
+      {
+        "title": "多器件共用参考频率",
+        "role": "晶振输出先送时钟缓冲器，再按接口规范分发给多个接收端。",
+        "why": "扇出较大时须控制负载和信号边沿，不能无条件直接并联。",
+        "without": "输出过载会恶化摆幅和抖动。",
+        "alternative": "多输出时钟发生芯片可减少外置缓冲，但配置和相位噪声特性不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "可以把有源时钟输出接在任意两个晶体引脚上吗？",
+        "a": "不可以。应选芯片规定的外部时钟输入脚与旁路模式，另一端按手册处理。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "SG-210STF规格书",
+        "url": "https://download.epsondevice.com/td/pdf/td_spxo_spso_mhz/SG-210STF_X1G0041710403_en.pdf",
+        "locator": "pp1–2"
+      }
+    ]
+  },
+  "EX34": {
+    "intro": "陶瓷谐振器用压电陶瓷的机械振动选定时钟频率，适用于允许一定频偏的控制系统。",
+    "appearance": "有两端式和带负载电容的三端式；三端式中间脚常接地，实际脚序查看规格。",
+    "structure": "压电陶瓷体、电极、支撑与封装形成谐振系统，部分器件内部集成两只负载电容。",
+    "principle": "外部放大器给机械振动补充能量；谐振器让反馈主要在接近自身谐振频率处维持。",
+    "terms": [
+      {
+        "term": "频率容差",
+        "meaning": "规定测试条件下初始实际频率与标称频率的允许偏差。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX32",
+        "difference": "石英晶体通常更适合较严的频率稳定度要求，但启动和负载网络同样需匹配。"
+      },
+      {
+        "id": "EX33",
+        "difference": "完整有源振荡器直接提供时钟；陶瓷谐振器本身无缓冲输出。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "带内置电容的三端陶瓷谐振器",
+        "role": "两端连接振荡器输入输出，中间公共端连接地，图中两只负载电容位于谐振器封装内。",
+        "why": "在允许频偏的控制场合，可减少外部电容及布板面积。",
+        "without": "公共端漏接或误接将改变负载条件，起振与频率都可能不可靠。",
+        "alternative": "两端石英通常需合适外置电容，精度较高但不能原位不改电路替换。",
+        "diagram": "magnetic-ceramic.svg",
+        "target": "resonator"
+      },
+      {
+        "title": "一般家电的控制时基",
+        "role": "给定时与按键扫描等功能提供外部时钟，按微控制器推荐搭配选择系列。",
+        "why": "其时基要求可能容许陶瓷器件的规格范围，成本和装配简单。",
+        "without": "超出频率误差容限会影响通信或定时，并非所有接口都可使用。",
+        "alternative": "经评估的内部RC可省器件，但全温频率精度和稳定性不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "将三端器件换成两端晶体，只留两个端脚就行吗？",
+        "a": "不行。原先内部电容可能消失，振荡增益、负载和频偏都需重新核对。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "CERALOCK原理",
+        "url": "https://www.murata.com/en-global/products/timingdevice/ceralock/overview/basic/summary",
+        "locator": "Summary"
+      },
+      {
+        "title": "陶瓷谐振器产品对比",
+        "url": "https://www.murata.com/~/media/webrenewal/products/timingdevice/ceralock/nem/comparison/dr-e17-0030.ashx?la=en",
+        "locator": "p1"
+      }
+    ]
+  },
+  "EX35": {
+    "intro": "温补晶体振荡器在普通有源晶振内加入温度检测和修正，让设备冷热变化时仍能获得较稳定的时钟。",
+    "appearance": "通常与普通贴片振荡器相似，仅凭外壳不能分辨。核对 TCXO 标识、供电及输出接口。",
+    "structure": "晶体与振荡电路、温度传感、补偿电路共封装；采用电容牵引或其他校正方式依产品。",
+    "principle": "温度使石英频率漂移，补偿通路作相反方向的调整。补偿后仍有初始误差、温度残差、老化与供电影响。",
+    "terms": [
+      {
+        "term": "TCXO",
+        "meaning": "Temperature Compensated Crystal Oscillator，温度补偿晶体振荡器。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX33",
+        "difference": "普通晶振不一定主动修正温漂，不能用常温频率相同推断全温表现。"
+      },
+      {
+        "id": "EX32",
+        "difference": "被动石英没有输出驱动与补偿电路，不能独立给接收端送时钟。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "无线接收机的温度稳定参考",
+        "role": "温补晶振将时钟送给射频合成器；内部温度传感和补偿电路抵消部分晶体温漂。",
+        "why": "参考漂移会转移到本振频率，影响频道捕获或频偏裕量。",
+        "without": "如果换成未补偿源，常温可能正常而全温偏差增大。",
+        "alternative": "恒温晶振也能提高稳定度，但功耗、预热、体积和成本不同。",
+        "diagram": "magnetic-tcxo.svg",
+        "target": "tcxo"
+      },
+      {
+        "title": "精密采样系统的时间基准",
+        "role": "给采样时钟合成或计时逻辑送稳定参考，以减少温度变化引起的时间尺度漂移。",
+        "why": "频率比例的长期准确度与单次边沿抖动是两项不同误差。",
+        "without": "换用普通晶振需重新核查全温频率；温补本身也不能消除抖动。",
+        "alternative": "可校准的普通晶振在温度变化较小的环境可用，但需保留校准与漂移预算。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "使用温补后是不是不再需要校准？",
+        "a": "不是。初始偏差、老化、焊接应力和负载变化仍可能影响精度。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "TCXO技术概览",
+        "url": "https://www.epsondevice.com/crystal/en/products/crystal-oscillator/tcxo/",
+        "locator": "direct/indirect types"
+      },
+      {
+        "title": "TG2016SKA产品资料",
+        "url": "https://download.epsondevice.com/td/pdf/app/TG2016SKA_en.pdf",
+        "locator": "p1"
+      }
+    ]
+  },
+  "EX42": {
+    "intro": "把磁铁靠近或移开，霍尔位置开关把磁场变化变成明确的开、关两种电平。",
+    "appearance": "通常是小型芯片配外部磁铁，必须确认封装敏感轴、磁极方向及输出是推挽还是开漏。",
+    "structure": "霍尔感应片、放大器和带迟滞比较器集成在芯片内；开漏型号还带可拉低输出的晶体管。",
+    "principle": "沿敏感轴的磁场越过动作阈值时输出翻转；要返回另一状态，通常需越过不同的释放阈值。",
+    "terms": [
+      {
+        "term": "磁迟滞",
+        "meaning": "动作和释放不是同一阈值，使信号在临界点附近不易抖动。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "H02",
+        "difference": "线性霍尔电流传感器输出连续电流信息；位置开关只判断场是否跨过阈值。"
+      },
+      {
+        "id": "EX41",
+        "difference": "机械信号继电器靠励磁和触点动作，不能直接替代霍尔位置传感功能。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "盖板磁铁到微控制器的开关信号",
+        "role": "示例开漏输出由电阻上拉到兼容的逻辑电源，磁场越过规定阈值后芯片改变输出状态。",
+        "why": "需要不接触机构即可判断位置，同时让控制器看到确定的逻辑电平。",
+        "without": "开漏型漏装上拉会在释放时悬空；磁体方向错误则可能始终不动作。",
+        "alternative": "干簧开关可不需芯片供电，但机械触点、抖动与敏感方向不同。",
+        "diagram": "magnetic-hall-switch.svg",
+        "target": "switch"
+      },
+      {
+        "title": "无刷电机的转子位置检测",
+        "role": "安装多个霍尔开关，读取各磁极随转子经过时的状态组合。",
+        "why": "控制器需要离散的换相位置信息，而不是仅感知一个连续电压。",
+        "without": "位置或相序错误可能造成换相不正确，取决于控制策略。",
+        "alternative": "编码器可提供更丰富的位置量，但安装、接口及成本不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "任何材质的物体接近都能触发吗？",
+        "a": "不一定。它检测特定方向与强度的磁场，通常需要磁铁或经过设计的磁路。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "DRV5032规格书",
+        "url": "https://www.ti.com/lit/ds/symlink/drv5032.pdf",
+        "locator": "p1, §7 Device functional modes"
+      }
+    ]
+  }
+}

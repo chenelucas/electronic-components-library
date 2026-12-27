@@ -1,0 +1,53 @@
+{
+  "QB02": [
+    {
+      "path": "assets/knowledge-v14/discrete-2N3906.jpg",
+      "title": "2N3906：PNP 小信号三极管",
+      "kind": "photo",
+      "caption": "SparkFun Electronics · CC BY 2.0 · 等比例缩放、转为 JPEG；未改动图中标识。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:SparkFun_transistor---pnp-2n3906_15662152583_o.jpg",
+        "https://creativecommons.org/licenses/by/2.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/a/a9/SparkFun_transistor---pnp-2n3906_15662152583_o.jpg",
+      "license": "CC BY 2.0",
+      "author": "SparkFun Electronics",
+      "sha256": "db88e356fd4e5dc36fb52259058772ba39899391c5a90c6e18b846555be8f213"
+    }
+  ],
+  "EX38": [
+    {
+      "path": "assets/knowledge-v14/discrete-1N4148.jpg",
+      "title": "1N4148：小信号开关二极管",
+      "kind": "photo",
+      "caption": "Mister rf · CC BY-SA 4.0 · 等比例缩放、转为 JPEG；未改动图中标识。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:1N4148_IPRS.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/3/3d/1N4148_IPRS.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Mister rf",
+      "sha256": "fca12157e7727b394cf0dee688157a28febe59c7bb08e33ba0f4ff17e04f2781"
+    }
+  ],
+  "EX15": [
+    {
+      "path": "assets/knowledge-v14/discrete-BT138.jpg",
+      "title": "BT138：双向可控硅的封装外观",
+      "kind": "photo",
+      "caption": "Osbert Joel / Electrical Classroom · CC BY-SA 4.0 · 等比例缩放、转为 JPEG；未改动图中标识。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:TRIAC_Image.png",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/8/82/TRIAC_Image.png",
+      "license": "CC BY-SA 4.0",
+      "author": "Osbert Joel / Electrical Classroom",
+      "sha256": "a9f47ac143af5d2c4582c3cbc1f8b2073cdaa79ce165f09adc6f1c1cfab3d831"
+    }
+  ]
+}

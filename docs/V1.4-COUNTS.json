@@ -1,0 +1,40 @@
+{
+  "devices": 180,
+  "applications": 365,
+  "applicationDiagrams": 162,
+  "allNewSVG": 222,
+  "comparisons": 366,
+  "faq": 187,
+  "uniqueV14Sources": 326,
+  "newV14TechnicalSources": [
+    "https://assets.nexperia.com/documents/application-note/AN90031.pdf",
+    "https://components.omron.com/eu-en/sites/components.omron.com.eu/files/datasheet_pdf/K020-E1.pdf",
+    "https://www.bourns.com/docs/technical-documents/technical-library/isomov/application-notes/Surge_Protection_for_AC_and_DC_Powered_Systems_appnote.pdf#page=7",
+    "https://www.nexperia.com/dam/jcr%3A34d76aab-f203-49de-8693-2168d2117f98/Nexperia_ESD_Application_Handbook_Automotive_Edition.pdf#page=79",
+    "https://www.nxp.com/docs/en/quick-reference-guide/MRF101ANEKITQRC.pdf",
+    "https://www.st.com/resource/en/application_note/cd00003917-characteristics-of-power-semiconductors-stmicroelectronics.pdf",
+    "https://www.st.com/resource/en/application_note/dm00380483-calculation-of-turnoff-power-losses-generated-by-a-ultrafast-diode-stmicroelectronics.pdf",
+    "https://www.ti.com/document-viewer/lit/html/slvafj5",
+    "https://www.vishay.com/docs/28535/vy2series.pdf"
+  ],
+  "licensedAssetRelations": 45,
+  "uniqueLicensedAssets": 43,
+  "uniqueRealPhotoAssets": 40,
+  "uniquePaperCurveAssets": 2,
+  "coverage": {
+    "complete": 180,
+    "applications": 180,
+    "applicationDiagram": 180,
+    "comparison": 180,
+    "source": 180,
+    "photo": 49,
+    "structure": 174,
+    "principle": 69,
+    "principleExplanation": 180,
+    "curve": 180,
+    "oemCurve": 25,
+    "academicCurve": 1
+  },
+  "errors": [],
+  "existingRealPhotoReassigned": 1
+}

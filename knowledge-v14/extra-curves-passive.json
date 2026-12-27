@@ -1,0 +1,142 @@
+{
+  "RE01": [
+    {
+      "file": "curve-passive-re01.svg",
+      "caption": "环境升温后，额定功率怎样读。按安装条件与型号读原表；图右端未标定，不代表工作温度上限。连续功率降额不决定短时抗脉冲能力。【原创读图示意，非原厂实测；出处参见本条“功率降额”及原厂资料：p.3 Derating curve。】",
+      "type": "characteristic"
+    }
+  ],
+  "RE03": [
+    {
+      "file": "curve-passive-re03.svg",
+      "caption": "短时过载和周期过载不是同一条边界。图示仅说明波形身份；不是 RSF 允许峰值或经过测试的波形。按同系列的过载试验条件、持续时间及试后阻值变化限值核对。【原创读图示意，非原厂实测；出处参见本条“热降额”及原厂资料：p.3 Derating / p.4 Electrical。】",
+      "type": "characteristic"
+    }
+  ],
+  "RE05": [
+    {
+      "file": "curve-passive-re05.svg",
+      "caption": "初始容差与温漂为何不能互相替代。仅演示局部线性且同温漂方向的两只样品；实际温漂可正可负。TNPW 的容差、TCR、阻值范围及尺寸需同时匹配。【原创读图示意，非原厂实测；出处参见本条“额定耗散与稳定性”及原厂资料：p.1 technical / stability tables。】",
+      "type": "characteristic"
+    }
+  ],
+  "RE06": [
+    {
+      "file": "curve-passive-re06.svg",
+      "caption": "小的典型温漂，不是每只的上限。位置与宽度均为读表示意，不代表 Z 系列具体分布，也不是概率曲线。实际预算用对应料号的保证项；有功耗时还需看自身发热引起的变化。【原创读图示意，非原厂实测；出处参见本条“功率降额与型号范围”及原厂资料：p.1–2 Power derating / Model selection。】",
+      "type": "characteristic"
+    }
+  ],
+  "RE07": [
+    {
+      "file": "curve-passive-re07.svg",
+      "caption": "线绕电阻的阻抗为何会抬高。仅限寄生电容尚可忽略的频段；图中不是 AC-NI 某个料号的数据。低感与无感不是一回事，原厂典型电感亦不能套给所有阻值。【原创读图示意，非原厂实测；出处参见本条“绕制与感量”及原厂资料：p.1 AC-NI typical inductance。】",
+      "type": "characteristic"
+    }
+  ],
+  "RE08": [
+    {
+      "file": "curve-passive-re08.svg",
+      "caption": "同一水泥外壳，阻芯可能不同。按 SQP/NSP 规格书第2、5页实际系列与配置下单；不能用图填补两区间之间。特殊配置仍要确认，不能由单个阻值推断全部型号的构造。【原创读图示意，非原厂实测；出处参见本条“按阻值段选芯体”及原厂资料：p.2,5。】",
+      "type": "characteristic"
+    }
+  ],
+  "RE09": [
+    {
+      "file": "curve-passive-re09.svg",
+      "caption": "固定散热条件，同样发热会升温多少。定性说明安装条件，并非 RH/NH 的温升实测或自由空气额定值。只比较同一温度测点，按原厂指定散热板、安装及降额条件选型。【原创读图示意，非原厂实测；出处参见本条“安装条件”及原厂资料：p.1、derating/heat sink mounting。】",
+      "type": "characteristic"
+    }
+  ],
+  "RE13": [
+    {
+      "file": "curve-passive-re13.svg",
+      "caption": "两个电阻都漂移，为什么分压比仍能稳。两条阻值线为便于阅读略错开；假设示意，不是 ACAS 跟踪误差保证。原厂表分别给绝对 TCR 和相对 TCR，且两单元耗散不等可能引入温差。【原创读图示意，非原厂实测；出处参见本条“匹配等级”及原厂资料：p.3 TCR and resistance range。】",
+      "type": "characteristic"
+    }
+  ],
+  "C01": [
+    {
+      "file": "curve-passive-c01.svg",
+      "caption": "母线电容：陡电流沿为何仍有电压尖峰。不含直流电压、ESR 压降与电容本体的积分项，并未预测真实振铃。器件 ESL、连接母排与换流回路都需考虑；原厂 ESR/ESL 按具体型号读。【原创读图示意，非原厂实测；出处参见本条“频率与纹波热限”及原厂资料：p.16 型号行；额定电流/ESR/ESL 列。】",
+      "type": "characteristic"
+    }
+  ],
+  "CC04": [
+    {
+      "file": "curve-passive-cc04.svg",
+      "caption": "低 ESR 为什么能减少聚合物铝电解发热。单频、固定等效串联电阻的模型；曲线不是 25SVPF100M 的测量数据。实际有效值额定有频率与温度条件，按原厂纹波表复核。【原创读图示意，非原厂实测；出处参见本条“低温及频率”及原厂资料：25SVPF100M characteristic viewer。】",
+      "type": "characteristic"
+    }
+  ],
+  "CC05": [
+    {
+      "file": "curve-passive-cc05.svg",
+      "caption": "混合铝电解的低温表现怎样比较。只给读图方法，不虚构冷态电阻倍数。需核对具体 EEH 系列和规格。额定耐久与额定纹波是另外两项，不是此图能推出的寿命。【原创读图示意，非原厂实测；出处参见本条“温频特性”及原厂资料：Hybrid technology product information。】",
+      "type": "characteristic"
+    }
+  ],
+  "CC06": [
+    {
+      "file": "curve-passive-cc06.svg",
+      "caption": "“无极性”允许什么，不允许什么。本图只说明电压符号，不表示通用 UES 可以无限期承受图示交流应力。具体使用还需验证峰值、损耗、允许纹波及原厂对连续交流的限制。【原创读图示意，非原厂实测；出处参见本条“容量、损耗及漏电”及原厂资料：UES 25V/100µF 规格行。】",
+      "type": "characteristic"
+    }
+  ],
+  "CC07": [
+    {
+      "file": "curve-passive-cc07.svg",
+      "caption": "高温下先分清额定电压和类别电压。图不是 TAJ 的规格曲线，未给出具体电压或中间温度线性插值保证。允许端压、源阻抗和上电浪涌须分别核对；并非在端压以内就不会失效。【原创读图示意，非原厂实测；出处参见本条“温度降额”及原厂资料：Ratings & part number p.7。】",
+      "type": "characteristic"
+    }
+  ],
+  "CC08": [
+    {
+      "file": "curve-passive-cc08.svg",
+      "caption": "聚合物钽在负载突增时为何先跳再降。不含 ESL 的瞬间尖峰、控制环响应或电源对负载的补流，不是 POSCAP 实测波形。采用实际有效容量和所关注频段的 ESR；不同参数不能混为同一效应。【原创读图示意，非原厂实测；出处参见本条“频率及温度”及原厂资料：6TPE100MI characteristic viewer。】",
+      "type": "characteristic"
+    }
+  ],
+  "CC09": [
+    {
+      "file": "curve-passive-cc09.svg",
+      "caption": "超级电容降到门槛，还有多少能量用不上。图中不含 ESR 瞬时压降、漏电、自放电或转换损耗，实际可用量通常更少。Eaton 的漏电和自放电定义另见原厂，二者不等同。【原创读图示意，非原厂实测；出处参见本条“端口电压衰减”及原厂资料：Leakage current / self discharge。】",
+      "type": "characteristic"
+    }
+  ],
+  "CF02": [
+    {
+      "file": "curve-passive-cf02.svg",
+      "caption": "脉冲电容要看 dV/dt，而不只看电压有多高。理想电容、相同有效容量、线性斜坡；具体峰值与重复脉冲必须用型号等级。聚丙烯介质不能单独保证耐脉冲；要读金属化、端接与热条件。【原创读图示意，非原厂实测；出处参见本条“陡沿与交流额定”及原厂资料：B32652A3334J000型号行。】",
+      "type": "characteristic"
+    }
+  ],
+  "CF03": [
+    {
+      "file": "curve-passive-cf03.svg",
+      "caption": "读 PPS 贴片膜电容高温限值：先选容量段。示意如何读取 Panasonic ECHU(X) 第8页，不假设各段均线性或有同一拐点。回流焊短时温度与持续工作温度不是一项额定。【原创读图示意，非原厂实测；出处参见本条“容量段温度降额”及原厂资料：p.8 voltage derating。】",
+      "type": "characteristic"
+    }
+  ],
+  "CF05": [
+    {
+      "file": "curve-passive-cf05.svg",
+      "caption": "X 电容的阻抗为何不是频率越高越低。示意单一主要谐振；没有借用某个容量的谐振点，不证明 X1/X2 安全等级。原厂阻抗图按具体容量与频率读，机内噪声还取决于回路和滤波阻抗。【原创读图示意，非原厂实测；出处参见本条“阻抗对频率”及原厂资料：p.12 impedance。】",
+      "type": "characteristic"
+    }
+  ],
+  "CF06": [
+    {
+      "file": "curve-passive-cf06.svg",
+      "caption": "Y 电容量选大，工频容性电流也随之增加。仅适用于近似理想电容和正弦稳态；多个支路、接地方式与适用标准另核。不能由此推出人体接触电流、整机合规或安全类别。【原创读图示意，非原厂实测；出处参见本条“共模及泄漏”及原厂资料：p.17 Y/ground。】",
+      "type": "characteristic"
+    }
+  ],
+  "H01": [
+    {
+      "file": "curve-passive-h01.svg",
+      "caption": "分流电阻：二线与四线读数为什么不同。示意为正向直流、固定电阻且电压表不取明显电流；没有量化 WSK2512 精度。实物还会受焊盘、热电势与自身温升影响，不能用材料 TCR 代替成品误差。【原创读图示意，非原厂实测；出处参见本条“低阻范围与TCR”及原厂资料：p.1。】",
+      "type": "characteristic"
+    }
+  ]
+}

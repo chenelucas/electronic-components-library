@@ -1,0 +1,1610 @@
+{
+  "I03": {
+    "intro": "把它看成一只由低功率控制端指挥的大电流开关。场截止型绝缘栅双极晶体管（FS-IGBT）让较薄的硅片也能在关断时承受高压；它不是用“场”去截断负载电流。",
+    "appearance": "常见外形是有散热金属片的三引脚器件，也可能藏在模块里。门极 G 接驱动，集电极 C、发射极 E 接主回路；同封装未必同脚序。仅凭外壳无法识别场截止层。",
+    "structure": "从正面往背面看，前侧绝缘栅管住入口沟道，中间是承受电压的低掺杂漂移区，靠近背侧集电极有场截止层。前侧可以开沟槽，背侧场截止是另一件事。",
+    "principle": "关断时，电压分布在漂移区内，靠背面的场截止层让电场迅速减弱。加正门压时，电子进入漂移区，集电极同时注入空穴，导电能力增强；撤掉门压后，沟道先关闭，尚未离开的载流子让电流拖出一条“尾巴”。",
+    "terms": [
+      {
+        "term": "IGBT",
+        "meaning": "绝缘栅双极晶体管：用绝缘栅控制、主回路依靠电子和空穴共同导电。"
+      },
+      {
+        "term": "漂移区",
+        "meaning": "关断时支撑高电压的轻掺杂半导体层。"
+      },
+      {
+        "term": "场截止层 FS",
+        "meaning": "Field Stop：背面用于整形电场的掺杂层。"
+      },
+      {
+        "term": "拖尾",
+        "meaning": "门极已经关闭，漂移区存储的少数载流子仍在流动或复合。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "I02",
+        "difference": "经典非穿通型用较厚漂移区让电场在到达背面前自然降到零；场截止型另加背面层，使薄片设计成为可能。"
+      },
+      {
+        "id": "S01",
+        "difference": "碳化硅 MOSFET 的正向沟道以多数载流子为主，没有 IGBT 式少子拖尾；导通特性与驱动要求也不同。"
+      },
+      {
+        "id": "N01",
+        "difference": "增强型氮化镓用异质结电子沟道开关；多数载流子导电且门极允许范围随技术而异，不能照搬 IGBT 的驱动。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "有刷直流电机斩波调速",
+        "role": "Q 位于电机与负母线之间。门极接到脉冲，电机两端才周期性接上电源。",
+        "why": "绕组电流不愿突然改变；用可控开关调平均电压，同时必须保留独立的续流回路。",
+        "without": "Q 开路时电机不能获得驱动转矩；若 Q 短路则失去斩波控制；去掉二极管还会抬高关断应力。",
+        "alternative": "硅或碳化硅 MOSFET 可构成同类功率级，但需重核驱动、器件耐压、导通与换流损耗。",
+        "diagram": "power-dc-chopper.svg",
+        "target": "chop"
+      },
+      {
+        "title": "逆变电源半桥",
+        "role": "两只开关一上一下，使桥臂中点在直流母线两端之间切换，输出滤波器取其所需的低频分量。",
+        "why": "感性负载可能把电流倒送，换流时靠与开关反并的二极管承接，门极互锁防止直通。",
+        "without": "某一侧失去导通能力会造成半周失真；驱动错误让上下管同开则母线近似短路。",
+        "alternative": "用 SiC 桥臂时可提高开关速度，但不能把原 IGBT 的关断偏置和布局直接沿用。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "场截止等于关断时没有电流吗？",
+        "a": "不等于。名称说的是芯片关断后的电场分布，关断瞬间仍可能有拖尾及换流电流。"
+      },
+      {
+        "q": "有反并二极管就是逆导 IGBT 吗？",
+        "a": "不一定。独立二极管裸片同封装也可反并；逆导型要求反向通路与 IGBT 在同一芯片内实现。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "IGBT Technical Overview (APT0408)",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+        "locator": "p.2、p.4–6"
+      },
+      {
+        "title": "Switching behavior and optimal driving of IGBT³ modules",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon---an2003-03---switching-behaviour-and-optimal-driving-of-igbt3-modules.pdf",
+        "locator": "p.1 Figure 1.1，p.2–3"
+      },
+      {
+        "title": "Trench gate field-stop",
+        "url": "https://www.st.com/content/st_com/en/about/innovation-and-technology/trench-gate-field-stop.html",
+        "locator": "Technology description"
+      },
+      {
+        "title": "STGW40H120DF2 / STGWA40H120DF2 原厂规格书",
+        "url": "https://www.st.com/resource/en/datasheet/stgw40h120df2.pdf",
+        "locator": "p.1–8，p.11–14 封装图"
+      }
+    ],
+    "figures": [
+      {
+        "file": "power-igbt-path-time.svg",
+        "caption": "感性斩波中门极指令、IGBT 电流和续流二极管电流的时间关系；定性示意，非原厂实测。",
+        "type": "principle"
+      }
+    ]
+  },
+  "S01": {
+    "intro": "它是用碳化硅（SiC）制造的绝缘栅开关。平面栅指控制沟道铺在芯片表面；不是说整条电流路径都在表面。",
+    "appearance": "通常有漏极 D、源极 S、栅极 G；有的多出一个给驱动器单独回流的源极脚。封装或丝印能帮助查型号，不能凭外观看出平面还是沟槽。",
+    "structure": "栅氧化层盖在平坦的芯片表面，下面是 p 型体区和源区；相邻体区之间留有较窄的通道，通向较厚的漂移区，再向下到背面漏极。",
+    "principle": "关断时 p 型体区与漂移区的结承压。相对于源极提高栅压，表面先形成电子沟道；电子从源端横过沟道，再下行至漏端，传统电流方向相反。反向电流可经开通沟道，也可能在死区流经体二极管。",
+    "terms": [
+      {
+        "term": "SiC",
+        "meaning": "Silicon Carbide，碳化硅；可在较高电场下承压的半导体材料。"
+      },
+      {
+        "term": "MOSFET",
+        "meaning": "金属氧化物半导体场效应晶体管；用绝缘栅下的电场控制沟道。"
+      },
+      {
+        "term": "死区",
+        "meaning": "同一桥臂两只主开关均被指令关断的短时间。"
+      },
+      {
+        "term": "开尔文源极",
+        "meaning": "与主功率源极在内部相连、单独引出的驱动回流端。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "S02",
+        "difference": "平面栅的沟道沿顶面，而沟槽栅的沟道多沿槽侧壁；槽底电场、元胞密度及屏蔽方式都需按工艺判断。"
+      },
+      {
+        "id": "M04",
+        "difference": "高压超结硅 MOSFET 以硅的交替电荷柱承压，平面栅 SiC 此处以材料临界电场和纵向漂移层承压；不能只比额定电压。"
+      },
+      {
+        "id": "I03",
+        "difference": "场截止 IGBT 注入空穴以降低通态压降，但关断可能拖尾；平面 SiC MOSFET 正向以多数载流子导电。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "光伏升压级的主开关",
+        "role": "图中 Q 把电感的右端拉到负端。电感先储能，Q 断开后，电感电流经右侧二极管转向直流母线。",
+        "why": "没有受控充能区间，只靠被动二极管不能把输入稳定地升到更高输出。",
+        "without": "Q 开路时可能仍有输入经 L、D 到输出的被动通路，但不再有受控升压；短路则电感电流可能持续爬升。",
+        "alternative": "超结硅管或 IGBT 也可开关该节点；须重新比较允许的开关频率、栅驱条件和换流损耗。",
+        "diagram": "power-sic-boost.svg",
+        "target": "Q"
+      },
+      {
+        "title": "隔离直流变换器的高压侧全桥",
+        "role": "四只开关把直流交替施加到高频变压器原边；关断间隙电流需找到反向通路。",
+        "why": "为磁件施加正负伏秒要交替切换桥臂，并减少过长死区引起的反向压降。",
+        "without": "缺少一个开关会使两个极性脉冲不对称甚至丢失；不能靠体二极管替代受控正向导通。",
+        "alternative": "沟槽栅 SiC 也可使用，但是否可直接替换取决于驱动、封装、输出电荷及其测试条件。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "平面栅是否一定比沟槽栅慢？",
+        "a": "不能只凭名称判断。总栅电荷、米勒电荷、驱动阻抗、外部电感以及开关工作点都会影响实际速度。"
+      },
+      {
+        "q": "栅阈值就是推荐的开通电压吗？",
+        "a": "不是。阈值只对应规格书规定的小测试电流；应看器件规定的开通栅压及该条件下的导通电阻。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "产品型号与技术类别",
+        "url": "https://www.rohm.com/products/sic-power-devices/sic-mosfet/sct2080ke-product",
+        "locator": "产品特点/订购型号"
+      },
+      {
+        "title": "SCT2080KE datasheet",
+        "url": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct2080ke-e.pdf",
+        "locator": "pp1–3，8–11"
+      },
+      {
+        "title": "SiC Power Devices and Modules",
+        "url": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/common/sic_appli-e.pdf",
+        "locator": "p15–16，p23，p26–27"
+      }
+    ],
+    "figures": [
+      {
+        "file": "power-sic-path-states.svg",
+        "caption": "同一平面 SiC MOSFET 的三个偏置状态：正向阻断、正向沟道及反向体二极管；原理示意。",
+        "type": "principle"
+      }
+    ]
+  },
+  "I01": {
+    "intro": "穿通型绝缘栅双极晶体管（PT-IGBT）是让门极控制高压电流的一种早期结构。“穿通”描述正常阻断时电场到达的深度，不是说器件已击穿。",
+    "appearance": "标准 N 沟道 IGBT：G（绝缘栅）、C（集电极）、E（发射极）；模块可能有辅助发射极作驱动回路参考。传统电流正向 C→E。原厂 APT60GA60JD60 的 SOT-227 端子与同封装反并二极管见手册首页内部接线，不套用 TO-247 针脚。 典型传统 PT 产品有 TO-247 等分立封装以及 SOT-227 等绝缘底板模块。",
+    "structure": "传统器件在背面集电极与低掺杂漂移区之间布置较重掺杂的 n 型缓冲层。正面绝缘门控制电子通路，背面 p 型集电极向漂移区注入空穴。",
+    "principle": "门极开通，电子与空穴让漂移区更容易导电；门极关断，剩余空穴还需复合。阻断时缓冲层让电场在抵达背面后迅速降低。",
+    "terms": [
+      {
+        "term": "PT",
+        "meaning": "Punch Through，穿通：阻断电场会延伸至背侧缓冲区。"
+      },
+      {
+        "term": "缓冲层",
+        "meaning": "用掺杂分布控制电场和载流子注入的半导体层。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "I02",
+        "difference": "非穿通型以厚漂移区使电场在到背面前衰减；两类的通态压降与关断拖尾折中不同。"
+      },
+      {
+        "id": "I03",
+        "difference": "场截止型也整形背侧电场，可配合薄片和受控注入；名称相近不表示相同结构。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "传统工业直流调速",
+        "role": "PT 管作为电机低侧开关，把绕组反复接到负母线。",
+        "why": "这种单向斩波不需要功率管自身受控反向导电，但电机电流必须能续流。",
+        "without": "开路使绕组不能持续取能；去掉并联续流二极管则节点电压会急升。",
+        "alternative": "换成 FS 型时同样能斩波，但开关能量、驱动与短路承受能力不能沿用。",
+        "diagram": "power-dc-chopper.svg",
+        "target": "chop"
+      },
+      {
+        "title": "焊机逆变前级",
+        "role": "成桥的器件轮流给高频变压器施加正负电压。",
+        "why": "需要较大电流和直流高压阻断；驱动与磁件共同限定工作频率。",
+        "without": "桥臂缺相会丢失一个极性的电压脉冲，不能保持原变压器励磁状态。",
+        "alternative": "高速 SiC 桥可以采用另一频率，但通常需要重新核对磁件和换流回路。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "穿通是失效吗？",
+        "a": "此处是器件结构分类，不能和超额定电压导致击穿混为一谈。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "IGBT Technical Overview (APT0408)",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+        "locator": "p.2、p.4–6"
+      },
+      {
+        "title": "Switching behavior and optimal driving of IGBT³ modules (AN2003-03)",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon---an2003-03---switching-behaviour-and-optimal-driving-of-igbt3-modules.pdf",
+        "locator": "p.1 图 1.1、p.2"
+      },
+      {
+        "title": "APT60GA60JD60 原厂规格书",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ProductDocuments/DataSheets/APT60GA60JD60_D.pdf",
+        "locator": "p.1–3"
+      }
+    ]
+  },
+  "I02": {
+    "intro": "非穿通型绝缘栅双极晶体管（NPT-IGBT）用较厚的一段硅承受关断电压；概念上像给电场留出足够的减速距离。",
+    "appearance": "G 门极、C 集电极、E 发射极。带续流二极管型号在电路符号旁显示二极管，阳极接 E、阴极接 C；二极管常为共封装的独立芯片。 分立 TO-247、TO-263/D2PAK 和不同工业模块；HGTG11N120CND 原厂表为 TO-247-3LD / Case 340CK。",
+    "structure": "正面门极形成可控沟道。经典 NPT 背面没有传统 PT 使用的高掺杂缓冲层，额定阻断场在漂移区内逐渐减为近零。",
+    "principle": "开通后正面注入电子、背面注入空穴，降低通态漂移区电阻。关断需要清除存储电荷；能否并联和承受短路要看具体型号条件。",
+    "terms": [
+      {
+        "term": "NPT",
+        "meaning": "Non Punch Through，非穿通：正常阻断时耗尽区不必抵达背面。"
+      },
+      {
+        "term": "耗尽区",
+        "meaning": "可自由移动的电荷显著减少、可以承受电场的区域。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "I01",
+        "difference": "PT 依靠背侧缓冲层压缩电场尾部；传统 NPT 用较厚漂移区承担同类任务。"
+      },
+      {
+        "id": "I03",
+        "difference": "FS 背面引入专门场截止层，通常可把漂移层做薄；实际取舍看具体型号的通态和开关曲线。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "大电感负载斩波",
+        "role": "主开关把直流电源接入电机，并断开受控通道；感性电流由另一支路持续。",
+        "why": "用门极调节接通时间，不必连续把多余电压消耗在串联电阻上。",
+        "without": "器件开路便失去正向驱动力；若续流通路也不完整，每次关断都会产生高压。",
+        "alternative": "场截止型或模块化桥臂可替代功率位置，导通压降不应仅按外壳判断。",
+        "diagram": "power-dc-chopper.svg",
+        "target": "chop"
+      },
+      {
+        "title": "UPS 输出逆变桥",
+        "role": "两组桥臂交替把电池升压后的母线电压加到输出滤波器。",
+        "why": "桥臂要挡住母线电压，并让负载换流时的反向电流有通路。",
+        "without": "某一支路不能开通会导致输出不对称或保护停机。",
+        "alternative": "用有额定反并二极管的其他 IGBT 需另核恢复行为与散热。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "NPT 就意味着有额定反向阻断吗？",
+        "a": "不能如此推断。电场结构分类不等于厂家规定的反向额定，还要看内部二极管及边缘终端。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "IGBT Technical Overview (APT0408)",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+        "locator": "p.2、p.4–6"
+      },
+      {
+        "title": "HGTG11N120CND 原厂规格书",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/hgtg11n120cnd-d.pdf",
+        "locator": "p.1–3、Figures 7–8"
+      },
+      {
+        "title": "NGTG15N60S1 原厂产品页",
+        "url": "https://www.onsemi.com/products/discrete-power-modules/igbts/ngtg15n60s1",
+        "locator": "Description / Features"
+      }
+    ]
+  },
+  "I04": {
+    "intro": "逆导型绝缘栅双极晶体管（RC-IGBT）把受控的正向开关和反向续流二极管做在同一硅片上。反向能流过，不代表反向也是门极任意控制的。",
+    "appearance": "G（门极）、C（集电极）、E（发射极）；正向 IGBT 传统电流 C→E，反向续流二极管 E→C。Infineon IKD04N60RC2 在首页 DPAK 外观图标出 G、C（背部/焊接片）与 E；按实际安装方向核对图纸。 DPAK（PG-TO252-3）、SOT-223、TO-247 等，另可能采用模块集成；同一 RC 家族存在不同电流和耐压等级。",
+    "structure": "同一背面既有为 IGBT 注入空穴的 p 型部分，也有为二极管提供阴极通道的 n 型部分。结构与分区按系列而变。",
+    "principle": "正向时门控沟道与双极注入共同导电；电流反向时，同片二极管由发射极流向集电极。由二极管转回正向开关的恢复特性影响换流。",
+    "terms": [
+      {
+        "term": "RC",
+        "meaning": "Reverse Conducting，逆导；指同片集成反向通路。"
+      },
+      {
+        "term": "续流",
+        "meaning": "原负载电流在主开关断开的间隔经另一通路继续流动。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "I03",
+        "difference": "普通场截止器件可把独立二极管放到同一外壳；RC 指硅片内部的集成方式，不是额定电流方向的别名。"
+      },
+      {
+        "id": "I05",
+        "difference": "逆阻型要挡住反向电压；逆导型专门给反向电流通道，两者任务相反。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "驱动型 RC 的半桥降压支路",
+        "role": "正向电感电流在上管关断后，需要从负母线经下管的同片二极管回到电感。",
+        "why": "同一封装既能作正向开关又能接住死区反向电流；须选择允许该硬换流的驱动系列。",
+        "without": "若反向通路不存在且没有外加二极管，正电流会借寄生电容抬升器件应力。",
+        "alternative": "普通 IGBT 加独立快恢复二极管可实现相同功能，但二极管可以单独选型。",
+        "diagram": "power-rc-bridge.svg",
+        "target": "rc"
+      },
+      {
+        "title": "感应加热谐振级",
+        "role": "适合软换流的 RC 系列在负载电流反向时以同片二极管接住谐振电流。",
+        "why": "谐振负载的电流不总与门极指令同相，需给它连续路径。",
+        "without": "换用没有二极管的普通 IGBT 而不补续流路径，反向半周会改变。",
+        "alternative": "有二极管的分立方案也可行；软开关专用件不能直接代替硬开关逆变管。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "从电路符号能判定二极管是否同片吗？",
+        "a": "不能。共封装独立二极管可能画出相同符号，要看原厂工艺或结构说明。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Reverse Conducting RC-DA IGBT according to AEC-Q Standard",
+        "url": "https://www.infineon.com/assets/row/public/documents/10/45/infineon-reverse-conducting-rcda-igbt-productbrief-en.pdf",
+        "locator": "p.1 Reverse conducting IGBT construction"
+      },
+      {
+        "title": "Reverse-conducting IGBTs for induction cooking and resonant applications (AN2014-01)",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2014-01-reverse-conducting-igbt-applicationnotes-en.pdf",
+        "locator": "p.7、p.14–15、p.23"
+      },
+      {
+        "title": "IKD04N60RC2 Datasheet",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ikd04n60rc2-datasheet-en.pdf",
+        "locator": "p.1、3–5、9、11–12"
+      }
+    ]
+  },
+  "I05": {
+    "intro": "逆阻型绝缘栅双极晶体管（RB-IGBT）关断时既能挡正向电压，也能挡规定范围内的反向电压。单只受控导电仍是一个方向。",
+    "appearance": "单片 G、C、E。C→E 为门控开关的传统电流正向；反向电压为 E 相对 C 为正。富士 4MBI300VG-120R-50 为 M403 三电平单桥臂模块，具有 P/N 直流母线、M 中性点、U 输出及各芯片 G/E 辅助端。内部 RB T3/T4 的编号按该 PDF Figure/内部原理图，不能套用其他版本产品页面编号。 分立 IGBT 可采用常见功率封装，多个 RB 和主开关可集成专用 T 型三电平模块，例如 M403（110×80 mm）。",
+    "structure": "正向开关部分与普通 IGBT 相似；背侧结及芯片周边终端另外为反向耐压而设计。不能在它两端直接反并普通二极管后仍要求反向阻断。",
+    "principle": "门极加信号且集电极为正时正向导通。反向电压加来时背侧结阻断；两只反并，可分别控制两种电流方向。",
+    "terms": [
+      {
+        "term": "RB",
+        "meaning": "Reverse Blocking，逆阻；指额定条件下可承受反向电压。"
+      },
+      {
+        "term": "反并联",
+        "meaning": "两支器件跨接同一对节点，受控正向方向彼此相反。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "I04",
+        "difference": "RC 单片二极管会在反向导通，不能承担这里的反向阻断。"
+      },
+      {
+        "id": "N04",
+        "difference": "双向 GaN 开关可在一个封装中控制两端电流；栅参考、状态表和反向通路不能按单只 RB-IGBT 理解。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "交流功率路径选择",
+        "role": "图中两只 RB 反并；A 到 B 与 B 到 A 的电流分别由一只器件控制。",
+        "why": "交流断接需要关断两种极性的电压，接通时则要允许电流反向。",
+        "without": "少装其中一只会丢失一个受控电流方向；误装逆导件可能在禁导半周仍通。",
+        "alternative": "背靠背 MOSFET 也可双向断接；是否隔离、门极电源和通态损耗需另核。",
+        "diagram": "power-rb-ac.svg",
+        "target": "bidir"
+      },
+      {
+        "title": "T 型三电平逆变中点支路",
+        "role": "用反并的 RB 管把相端接到两段直流母线中点，形成零电平。",
+        "why": "相电流可正可负，且中点支路关闭时要隔开相端的不同电位。",
+        "without": "中点支路缺失会失去可控零电平；换流策略不能照搬普通两电平桥。",
+        "alternative": "普通 IGBT 配串联阻断二极管也能组合成开关，路径中多一个结。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "一只逆阻管等于双向开关吗？",
+        "a": "不等于。双向耐压说的是关断；正向通流、反向通流是另外两种能力。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RB-IGBT 三电平模块应用手册",
+        "url": "https://www.fujielectric.com/products/semiconductor/cn/model/power_modules/igbt/application/box/doc/pdf/MT5F30875/MT5F30875_C.pdf",
+        "locator": "p.4–9、p.23–24"
+      },
+      {
+        "title": "4MBI300VG-120R-50 原厂规格书",
+        "url": "https://americas.fujielectric.com/files/4MBI300VG-120R-50.pdf",
+        "locator": "p.1–2、p.9–10"
+      },
+      {
+        "title": "IGBT Technical Overview (APT0408)",
+        "url": "https://www.microchip.com/content/dam/mchp/documents/PSDS/ApplicationNotes/ApplicationNotes/APT0408.pdf",
+        "locator": "p.2、p.5"
+      }
+    ]
+  },
+  "S02": {
+    "intro": "沟槽栅碳化硅场效应管把绝缘栅嵌进芯片表面的槽里，让受栅控制的通路沿槽壁形成。更密的通道有利于降低导通损耗，但还要照顾槽底电场。",
+    "appearance": "G、D、S；部分封装增加Kelvin KS。SCT3040KL：1 G、2 D、3 S。 TO-247N、TO-247-4、模块和高功率表贴",
+    "structure": "栅电极与槽壁之间是绝缘层；p 型体区和源区位于靠前侧区域。不同厂家用屏蔽区、非对称侧壁或独立源沟槽保护栅底，不能说所有沟槽管都有“双沟槽”。",
+    "principle": "加门压时槽壁附近形成电子沟道，连通源区与漂移区。关断时漂移区支撑高电压，槽底几何形状会集中电场；能否可靠运行由具体结构和栅压边界决定。",
+    "terms": [
+      {
+        "term": "沟槽栅",
+        "meaning": "Trench Gate：将门极放在刻蚀槽内，利用槽壁形成沟道。"
+      },
+      {
+        "term": "栅氧",
+        "meaning": "栅极与半导体之间的绝缘层，局部电场过高可能影响可靠性。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "S01",
+        "difference": "平面栅沿顶面成沟道，槽栅沿槽壁；槽形提高元胞密度的同时引入角部电场问题。"
+      },
+      {
+        "id": "M02",
+        "difference": "两者都可称沟槽栅，硅与碳化硅的材料承压、栅界面、反向特性和驱动条件却不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "充电电源升压级",
+        "role": "关断时 Q 承受输出端附近的高电压，导通时让输入给电感充能。这一位置也可采用平面栅管。",
+        "why": "需要一种既能快速切换、又能在负载电流下控制导通损耗的开关。",
+        "without": "若 Q 失效常开路，输入仍可能经整流通路向输出充电，但不能持续受控升压。",
+        "alternative": "平面 SiC 可占相同功率位置；换型需检查栅极驱动、封装回流脚、输出电荷和热路径。",
+        "diagram": "power-sic-boost.svg",
+        "target": "Q"
+      },
+      {
+        "title": "工业逆变器上下桥臂",
+        "role": "两只管轮流驱动电机相绕组；同步开通可用沟道承接反向电流。",
+        "why": "减小反向二极管导通时间通常能减少死区损耗，但上下管必须互锁。",
+        "without": "失去上侧或下侧开关会破坏相电压合成。",
+        "alternative": "IGBT 桥一般依赖独立反并二极管续流，不能只换管子而照搬控制和死区。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "双沟槽是两条都作为栅极吗？",
+        "a": "不一定。某些双沟槽工艺用一条作为源沟槽与屏蔽结构，目的并非增加第二个独立受控栅。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "SCT3040KL产品页",
+        "url": "https://www.rohm.com/products/sic-power-devices/sic-mosfet/sct3040kl-product",
+        "locator": "产品类别/型号"
+      },
+      {
+        "title": "SCT3040KL datasheet",
+        "url": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/mosfet/sct3040kl-e.pdf",
+        "locator": "pp1–4，9"
+      },
+      {
+        "title": "SiC应用手册",
+        "url": "https://fscdn.rohm.com/en/products/databook/applinote/discrete/sic/common/sic_appli-e.pdf",
+        "locator": "p23 Fig.3-17/p26–27"
+      },
+      {
+        "title": "CoolSiC技术",
+        "url": "https://www.infineon.com/technology/coolsic-technology-details",
+        "locator": "MOSFET technology"
+      }
+    ]
+  },
+  "S03": {
+    "intro": "碳化硅结型场效应晶体管（SiC JFET）的栅极是一个半导体结。这里的常开型不用给门极正电压就有电流通道，要施加负偏才能关断。",
+    "appearance": "G、D、S；UJ3N120070K3S 1G、2D、3S，端口与普通三端MOS相似但栅不等效。 TO-247-3、四端封装及集成级联内部裸片",
+    "structure": "高压元胞中，栅极 p 区与 n 型电子通道形成 PN 结，漂移区为关断承压留出空间。它没有与典型 MOS 栅相同的绝缘氧化层驱动界面。",
+    "principle": "零栅源电压时电子通路存在。门极变得比源极更负，PN 结反向偏置，耗尽区挤窄通道，最终夹断。门电源丢失不应被当作自然安全关断。",
+    "terms": [
+      {
+        "term": "JFET",
+        "meaning": "Junction Field-Effect Transistor，结型场效应晶体管；用栅结的耗尽区改变通道。"
+      },
+      {
+        "term": "夹断",
+        "meaning": "在指定栅偏下把通道压窄至很小电流；不等于任意电压下零漏电。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "S04",
+        "difference": "级联 SiC 把常开高压 JFET 与低压常关硅管合在一起，对外可表现为常关。"
+      },
+      {
+        "id": "S01",
+        "difference": "MOSFET 的门极靠绝缘层施加电场；此 JFET 是 PN 栅结，门极驱动极性与电流边界不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "级联功率开关中的高压级",
+        "role": "图中上半段是常开 SiC JFET；它的栅接到外部源，内部 X 节点把低压硅管的开关状态变为负栅偏。",
+        "why": "低压管能方便地关断，而大部分稳态高压需要由高压级挡住。",
+        "without": "若缺少高压管，只剩低耐压硅管会直接面对母线；若断开内部偏置连接，不能保证关断。",
+        "alternative": "耗尽型 GaN 可以采用相近连接，但栅结性质、反向路径和瞬态额定不是同一套数据。",
+        "diagram": "power-sic-cascode.svg",
+        "target": "HV"
+      },
+      {
+        "title": "负栅压直接驱动的特殊功率开关",
+        "role": "独立驱动器先向栅源建立规定负偏，再允许主母线上电；需要通流时减小负偏。",
+        "why": "保留裸 JFET 的特性，但必须在启动、断电和驱动失效时都管住常开通道。",
+        "without": "省去负偏或联锁，主电源接通时可能直接出现非预期导通。",
+        "alternative": "需要默认关闭时，可使用已验证的级联成品或常关 MOSFET，不可只把 G 悬空。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "“常开”意味着栅线悬空就能安全使用吗？",
+        "a": "不是。常开是相对于规定的零栅源偏压说的，悬空节点还会受寄生电容和噪声影响。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "UJ3N120070K3S datasheet",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/uj3n120070k3s-d.pdf",
+        "locator": "pp1–3及Fig.6–8"
+      },
+      {
+        "title": "SiC JFET技术说明",
+        "url": "https://www.onsemi.com/download/application-notes/pdf/and90329-d.pdf",
+        "locator": "p1 Fig.1–2"
+      },
+      {
+        "title": "Cascode结构",
+        "url": "https://www.onsemi.com/download/application-notes/pdf/and90328-d.pdf",
+        "locator": "p1 Fig.1–2"
+      }
+    ]
+  },
+  "S04": {
+    "intro": "级联型碳化硅开关（Cascode）内部串联两个器件，对外通常像一只常关功率管。真正承受高压的是 SiC JFET，用户直接驱动的却是低压硅 MOSFET。",
+    "appearance": "常见外G、D、S及KS；UF3C120040K4S特殊顺序D1、S2、KS3、G4，务必按原厂。 TO247-4、TO247-3及复合功率封装",
+    "structure": "从外部漏端到源端依次是常开 SiC 结型场效应管、内部节点 X 和低压硅管。高压管的栅回接外部源，内部节点不是可随便使用的第四引脚。",
+    "principle": "外部栅关断硅管后，X 受电压分配而抬高，使 JFET 的栅相对自己的源变负，通道夹断。开通硅管把 X 拉回，JFET 再次能导电。",
+    "terms": [
+      {
+        "term": "Cascode",
+        "meaning": "级联：用串接器件的内部节点为高压级建立自偏。"
+      },
+      {
+        "term": "自偏",
+        "meaning": "不用第二个外部驱动输出，利用电路自身节点形成控制电压。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "S03",
+        "difference": "单独常开 JFET 需要处理负偏和上电顺序；级联把这个控制动作交给低压硅管和内部节点。"
+      },
+      {
+        "id": "N03",
+        "difference": "两类都用低压硅管驱动高压常开级，但高压器件分别是 SiC JFET 和 GaN HEMT。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "同步降压桥臂中的上下功率开关",
+        "role": "两只复合器件按图分别位于正母线至中点、中点至负母线。正向降压时上管给电感供能，下管在续流区间受控开通。",
+        "why": "这一级既要让高压器件在关断时阻断母线，又要在电感续流时形成可控反向路径。外部常关门极使桥臂互锁成为可能。",
+        "without": "下侧续流通路若缺失，关断过渡的节点电压会被寄生参数决定；两管若同开则直接贯通直流母线。",
+        "alternative": "单片 SiC MOSFET 也能搭成此桥，但换流时不含内部低压硅管，必须重新核对反向压降与栅压。",
+        "diagram": "power-cascade-buck.svg",
+        "target": "stage"
+      },
+      {
+        "title": "交流输入电源的升压功率因数校正级",
+        "role": "复合管在电感储能阶段把开关节点接到负端，关断后电感经升压二极管送能。",
+        "why": "该节点反复承受升高的直流母线电压，既需受控关断又需合理换流。",
+        "without": "去掉该管，电源可能有被动预充电而没有受控的升压电流整形。",
+        "alternative": "可用平面或沟槽 SiC 替代功率位置，不能沿用原管的门极电阻和反向恢复数据。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "能否简单认为级联没有反向恢复？",
+        "a": "不能。内部低压硅管及各种电容都影响换流，必须按成品的电压、电流和测试条件判断。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "UF3C120040K4S datasheet",
+        "url": "https://www.onsemi.com/download/data-sheet/pdf/uf3c120040k4s-d.pdf",
+        "locator": "pp1–3；p4 Fig.5；p7 Fig.22"
+      },
+      {
+        "title": "SiC Cascode技术说明",
+        "url": "https://www.onsemi.com/download/application-notes/pdf/and90328-d.pdf",
+        "locator": "p1 Fig.1–2，pp2–3"
+      },
+      {
+        "title": "SiC JFET基础说明",
+        "url": "https://www.onsemi.com/download/application-notes/pdf/and90329-d.pdf",
+        "locator": "p1 Fig.1"
+      }
+    ],
+    "figures": [
+      {
+        "file": "power-sic-cascode.svg",
+        "caption": "内部级联接线：高压SiC JFET和低压硅 MOSFET 的节点 X 怎样控制关断。",
+        "type": "structure"
+      }
+    ]
+  },
+  "N01": {
+    "intro": "增强型氮化镓高电子迁移率晶体管（GaN HEMT）在规定的零栅压时关闭。它利用界面上一层很薄的电子通路高速开关，而不是让整个芯片充满少数载流子。",
+    "appearance": "D 1–4、S 5–6、KS 7、G 8（具体型号 IGLD65R080D2）；KS 为门极驱动回流端 PG-LSON-8；其他增强型有 QFN、TOLT 等",
+    "structure": "常见 AlGaN/GaN 异质界面产生二维电子气；增强型栅区在零偏下使门下通路中断。p 型栅、不同绝缘栅等工艺不可视为完全相同。",
+    "principle": "栅获得合适驱动后，源漏之间恢复连续的电子通道。关栅期间若源端比漏端高到一定程度，通道也可反向导电；这不需要一只硅式 PN 体二极管。",
+    "terms": [
+      {
+        "term": "HEMT",
+        "meaning": "High Electron Mobility Transistor，高电子迁移率晶体管。"
+      },
+      {
+        "term": "二维电子气",
+        "meaning": "被约束在异质结界面附近、主要沿界面移动的电子群。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "N02",
+        "difference": "耗尽型在零栅偏时有通道，要负偏关断；增强型零偏关闭。"
+      },
+      {
+        "id": "S01",
+        "difference": "常见功率 SiC 管是纵向 MOS 结构，具有体二极管；GaN HEMT 常为横向沟道，并非相同的反向机制。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "高频同步降压的上下开关",
+        "role": "上管接通时给输出电感供能，随后下管以受控沟道承接续流；两管关栅的间隙也有短暂反向导电。",
+        "why": "高频下每次换流反复发生，紧凑驱动回路和正确门压对抑制误导通尤其重要。",
+        "without": "误以为没有体二极管就没有反向电流，会漏估死区压降；少了下侧通路则开关节点异常。",
+        "alternative": "低压硅 MOSFET 半桥也可降压，但体二极管恢复及门极电荷不同。",
+        "diagram": "power-gan-buck.svg",
+        "target": "stage"
+      },
+      {
+        "title": "高功率密度适配器的高频主开关",
+        "role": "器件在合适的反激或谐振电源中控制磁件励磁电流，让能量分时送到输出。",
+        "why": "提高换流频率可缩小部分磁性元件；是否获益还受磁件、储能电容和热设计限制。",
+        "without": "主开关开路后不能继续向磁件送入受控能量。",
+        "alternative": "硅超结管常用于同样的开关位置，具体频率和驱动条件要改按实际器件。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "所有增强型 GaN 都能用同一种栅极电压吗？",
+        "a": "不能。门极工艺和驱动形态不同，允许值、正向栅电流和推荐驱动可能有明显差别。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "原厂GaN HEMT结构原理",
+        "url": "https://www.infineon.com/product-information/gan-hemt-structure-architecture-physics-operation",
+        "locator": "HEMT structure/operation"
+      },
+      {
+        "title": "IGT60R070D1 datasheet",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-igt60r070d1-datasheet-en.pdf",
+        "locator": "pp1,3,5–7；Fig.11/15/19"
+      },
+      {
+        "title": "IGT60R070D1产品状态",
+        "url": "https://www.infineon.com/part/IGT60R070D1",
+        "locator": "Product status"
+      },
+      {
+        "title": "GaN GIT驱动",
+        "url": "https://www.infineon.com/products/power/gate-driver-ics/driver-gan-hemts/driver-gan-git",
+        "locator": "GIT gate driver"
+      },
+      {
+        "title": "GaN第三象限",
+        "url": "https://www.ti.com/lit/an/snoaa36/snoaa36.pdf",
+        "locator": "p3 Fig.3–4"
+      },
+      {
+        "title": "GaN宽禁带功率技术",
+        "url": "https://www.ti.com/lit/wp/slyy091/slyy091.pdf",
+        "locator": "p15"
+      },
+      {
+        "title": "IGLD65R080D2 原厂现行数据手册",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-igld65r080d2-datasheet-en.pdf",
+        "locator": "p1,p3,p6–7"
+      },
+      {
+        "title": "IGLD65R080D2 产品页",
+        "url": "https://www.infineon.com/part/IGLD65R080D2",
+        "locator": "产品状态"
+      }
+    ]
+  },
+  "N02": {
+    "intro": "耗尽型氮化镓晶体管的电子通道本来就存在。射频功率放大器会先给它一个负门压，把静态电流调到合适位置，再叠加交流输入。",
+    "appearance": "G、D、S、可能有法兰或源参考壳体；CGH40010F端口1 G、2 D、3 S。 射频陶瓷法兰、裸片及复合开关封装内部高压芯片",
+    "structure": "异质结界面提供二维电子气。在这里讨论的常开型中，门下不需正门压也能把源和漏连起来；法兰式射频封装的底板往往承担电或热连接。",
+    "principle": "门极相对源极变负时，门下电子减少，电流下降。射频功放在偏置点附近连续改变漏流，而用作级联开关的高压级则在导通与夹断之间切换。",
+    "terms": [
+      {
+        "term": "耗尽型",
+        "meaning": "零栅源偏压时已有沟道，靠反向偏置削弱它。"
+      },
+      {
+        "term": "射频偏置",
+        "meaning": "为高频小信号设置的直流静态工作条件。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "N01",
+        "difference": "增强型 GaN 默认关闭，而这里的常开型可能在没有安全负偏时出现过大漏流。"
+      },
+      {
+        "id": "N03",
+        "difference": "级联 GaN 内部高压级虽可常开，但用户控制的是低压硅管，整体行为不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "射频功率放大输出级",
+        "role": "负栅偏置设定静态漏流，输入信号让漏流摆动；漏极直流电源提供放大后输出所需的能量。",
+        "why": "晶体管把输入电压变化转成更大的输出功率，输入、输出匹配网络负责连接所需阻抗。",
+        "without": "少了负门偏可能在没有输入信号时就出现过大静态功耗；开路则没有主动放大。",
+        "alternative": "专用射频 LDMOS 也能放大，但偏置、匹配阻抗、封装和频带不能原样沿用。",
+        "diagram": "power-rf.svg",
+        "target": "rf"
+      },
+      {
+        "title": "常关级联器件的内部高压开关",
+        "role": "功率型耗尽 GaN 的栅接在外部源，低压硅管改变它的源电位而形成负偏。",
+        "why": "利用高压 GaN 承压，又让对外端口在零驱动时关断。",
+        "without": "少了低压控制级，外部默认状态会改变；不能把任意射频管当功率级联裸片。",
+        "alternative": "SiC JFET 也可作为类似高压级，栅结构与反向导通机理不同。",
+        "diagram": "power-gan-cascode.svg",
+        "target": "HV"
+      }
+    ],
+    "faq": [
+      {
+        "q": "射频放大器中的管子也在高速开关吗？",
+        "a": "不一定。许多放大器让晶体管在静态偏置附近工作，不能把开关电源的开关波形直接套用。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "CGH40010F Datasheet",
+        "url": "https://cdn.macom.com/datasheets/CGH40010.pdf",
+        "locator": "pp1–2，p13"
+      },
+      {
+        "title": "GaN transistors biasing",
+        "url": "https://www.qorvo.com/design-hub/technical-articles/how-to-bias-gan-transistors-without-damaging-the-device-video-tutorial",
+        "locator": "N-channel depletion/Bias sequence"
+      },
+      {
+        "title": "GaNFET技术说明",
+        "url": "https://assets.nexperia.com/documents/technical-note/TN90004.pdf",
+        "locator": "p2"
+      },
+      {
+        "title": "GaN HEMT结构",
+        "url": "https://www.infineon.com/product-information/gan-hemt-structure-architecture-physics-operation",
+        "locator": "结构/载流"
+      }
+    ]
+  },
+  "N03": {
+    "intro": "级联型氮化镓开关由一只低压硅管和一只高压常开氮化镓管串接而成。外部栅像在控制硅管，高压关断任务则交给氮化镓级。",
+    "appearance": "G、S、D；以该型号封装图核对引脚编号，安装片与 S 电位相连。 该型号 TO247-3；同类亦有表贴与四脚 Kelvin 封装",
+    "structure": "从外部漏端沿电流路径，是耗尽型 GaN 高电子迁移率晶体管、内部节点及低压硅 MOSFET；GaN 栅连接外部源端。",
+    "principle": "硅管关断后中间电位上升，直到 GaN 级得到足够负的栅源偏压而截断；开通时中间点回落。换流不仅由高压材料决定，还受低压硅管及互连寄生影响。",
+    "terms": [
+      {
+        "term": "级联",
+        "meaning": "Cascode：不同器件通过内部节点联动，并非两个栅极同时接同一个驱动。"
+      },
+      {
+        "term": "动态导通电阻",
+        "meaning": "器件经历阻断及换流后测得的导通电阻；测试时间和前置偏压会影响结果。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "N01",
+        "difference": "增强型 GaN 可直接控制自身栅区；级联型先控制硅管，内部还有一组瞬态节点。"
+      },
+      {
+        "id": "S04",
+        "difference": "拓扑思路相似，SiC 级联高压段为 JFET，不能混用外形相似器件的参数。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "同步降压桥臂中的上下功率开关",
+        "role": "两只复合器件按图分别位于正母线至中点、中点至负母线。正向降压时上管给电感供能，下管在续流区间受控开通。",
+        "why": "这一级既要让高压器件在关断时阻断母线，又要在电感续流时形成可控反向路径。外部常关门极使桥臂互锁成为可能。",
+        "without": "下侧续流通路若缺失，关断过渡的节点电压会被寄生参数决定；两管若同开则直接贯通直流母线。",
+        "alternative": "增强型 GaN 无级联低压硅管，栅驱范围、反向通道和死区特性不同，不能按相同材料名称直接替代。",
+        "diagram": "power-cascade-buck.svg",
+        "target": "stage"
+      },
+      {
+        "title": "高频升压电源的开关节点",
+        "role": "复合器件开关电感电流，节点从接近负端切换到输出端附近。",
+        "why": "快速开关可以减少部分切换重叠，但需兼顾电磁干扰、过冲和动态导通电阻。",
+        "without": "若开路，输入与输出仍可能经整流支路相连，但没有受控升压。",
+        "alternative": "超结硅 MOSFET 可作替代拓扑选择；不能把 GaN 原生沟道“无 PN 反向恢复”的说法套给整只级联器件。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "封装散热片都接漏极吗？",
+        "a": "不一定。必须阅读对应型号的机械图和端子表，不能仅按外壳猜测电位。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "GAN063-650WSA Datasheet",
+        "url": "https://assets.nexperia.com/documents/data-sheet/GAN063-650WSA.pdf",
+        "locator": "pp1–7以及Fig.14"
+      },
+      {
+        "title": "GAN063-650WSA产品页",
+        "url": "https://www.nexperia.com/product/GAN063-650WSA",
+        "locator": "Product description"
+      },
+      {
+        "title": "GaN FET application note",
+        "url": "https://assets.nexperia.com/documents/application-note/AN90053.pdf",
+        "locator": "pp3–4 Fig.1–3"
+      },
+      {
+        "title": "GaNFET技术说明",
+        "url": "https://assets.nexperia.com/documents/technical-note/TN90004.pdf",
+        "locator": "p2"
+      },
+      {
+        "title": "GaN FET产品册",
+        "url": "https://assets.nexperia.com/documents/leaflet/nexperia_document_leaflet_GaNFETs_2025.pdf",
+        "locator": "p2"
+      },
+      {
+        "title": "TP65H030G4PWS 原厂数据手册",
+        "url": "https://www.renesas.com/en/document/dst/tp65h030g4pws-datasheet?r=498611",
+        "locator": "p1,p5–6"
+      },
+      {
+        "title": "TP65H030G4PWS 产品页",
+        "url": "https://www.renesas.com/en/products/tp65h030g4pws/part-details/tp65h030g4pws",
+        "locator": "产品状态 Active"
+      }
+    ],
+    "figures": [
+      {
+        "file": "power-gan-cascode.svg",
+        "caption": "内部级联接线：高压GaN HEMT和低压硅 MOSFET 的节点 X 怎样控制关断。",
+        "type": "structure"
+      }
+    ]
+  },
+  "N04": {
+    "intro": "单片双向氮化镓开关可以把两个功率端既接通又双向隔断。它主要解决“电流和电压都有两种极性”的场景，不是把两只普通管的名字并在一起。",
+    "appearance": "S1、S2，G1/KS1 对应 S1，G2/KS2 对应 S2；无外部 D 端。 IGLT65R110B2：PG-HDSOP-16 / TOLT 顶部散热。",
+    "structure": "以本库高压例为例，同片双栅与共漏区域形成两段通道，外部主端是 S1 与 S2；两个栅各有自己的参考源，并非共地逻辑输入。",
+    "principle": "两个栅按数据表状态组合，可双向阻断、双向导通，或在特定状态允许单向通路。交流电流变向时，元件主动状态和端电压共同决定通路。",
+    "terms": [
+      {
+        "term": "双向阻断",
+        "meaning": "器件关闭时，两端施加任一规定极性的电压都可阻断。"
+      },
+      {
+        "term": "共漏",
+        "meaning": "两个内部通道的漏侧相连；这个汇合点不一定引出到封装端子。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "I05",
+        "difference": "单只 RB-IGBT 可挡两种电压但只受控正向导电；常需两只反并才能完成相同开关任务。"
+      },
+      {
+        "id": "N01",
+        "difference": "普通单向 GaN HEMT 能反向导电，但并不因此具有受控的双向阻断能力。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "交流固态断接支路",
+        "role": "S1、S2 串在交流源与负载之间；两个驱动分别参考其对应功率端。",
+        "why": "当端电压反向时也要保持断态；导通则需要两个方向都可载流。",
+        "without": "错把两套栅参考并地可能既无法可靠关断又损坏驱动。开关断开也不构成安全隔离。",
+        "alternative": "一对反向串联 MOSFET 可实现类似端口行为；导通路径、寄生电容及驱动电源配置不同。",
+        "diagram": "power-bds.svg",
+        "target": "bidir"
+      },
+      {
+        "title": "双向功率变换器的可选通支路",
+        "role": "在需选择电流去向、且关闭后可能出现反向电压的位置，根据换流时序选通通道。",
+        "why": "单向开关的反向导电可能绕过期望的阻断路径。",
+        "without": "用普通单管直接替换会让不该导通的半周期出现通流；感性电流也不能被硬性切断。",
+        "alternative": "特定逆阻 IGBT 组合或背靠背器件均须验证换流、热条件和故障行为。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "顶部散热焊盘可直接当公共电极吗？",
+        "a": "不能。所举 TOLT 封装例要求散热界面满足电气隔离，不能自行推断为任一功率端或地。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "IGLT65R110B2 Datasheet",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iglt65r110b2-datasheet-en.pdf",
+        "locator": "p1, p3 Table2, p5 Table5, p5–6 Table6–7, p13 Table10–11"
+      },
+      {
+        "title": "IGLT65R110B2产品页",
+        "url": "https://www.infineon.com/part/IGLT65R110B2",
+        "locator": "产品说明"
+      },
+      {
+        "title": "高压共漏GaN BDS结构",
+        "url": "https://www.infineon.com/technology-news/2025/infpss202505-103",
+        "locator": "共漏结构介绍"
+      },
+      {
+        "title": "单片双向GaN产品系列",
+        "url": "https://www.infineon.com/products/power/gallium-nitride/gan-bidirectional-switches",
+        "locator": "双向开关系列"
+      },
+      {
+        "title": "低压单栅BDS技术参照",
+        "url": "https://www.infineon.com/technology-news/2024/infpss202406-111",
+        "locator": "40V产品说明"
+      }
+    ]
+  },
+  "P01": {
+    "intro": "单开关 IGBT 模块把一个可控制的功率位置封装起来。一个位置可以有多颗并联芯片，所以“单开关”既不等于一颗裸片，也不等于已经做好一个完整半桥。",
+    "appearance": "C、E、G 和可能的辅助 E；模块有独立温测端时按资料核对。 62 mm 等绝缘底板式单开关模块。",
+    "structure": "一个受控集电极—发射极支路固定在散热基板上；所举型号另带反并二极管。粗端子走主电流，小端子用于栅和辅助发射极回流。",
+    "principle": "开通时门极相对于本管发射极驱动主开关；关断时主电流必须有另一个允许的回路。辅助发射极减少主电流在驱动参考中造成的干扰。",
+    "terms": [
+      {
+        "term": "辅助发射极",
+        "meaning": "单独引出的门极驱动回流端，不是并联一个主电流发射极。"
+      },
+      {
+        "term": "反并二极管",
+        "meaning": "与开关跨在同一对节点，允许相反方向的非受控电流。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "P02",
+        "difference": "半桥模块在封装内预连两个开关及中点；单开关便于自由组合，但外部功率互连更多。"
+      },
+      {
+        "id": "P05",
+        "difference": "压接模块强调的是接触与散热形式，不是内部可控开关位置的数目。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "大功率直流斩波器",
+        "role": "单开关模块作图中 Q，外部二极管跨接在电机两端提供续流；模块自身反并管不是图中负载续流管。",
+        "why": "一个受控开关就可以调节平均绕组电压，独立模块有利于分开安置主端子和冷却面。",
+        "without": "拆掉 Q 会断掉主动供电路径；只依赖 Q 自身反并管不能形成此图负载关断后的续流回路。",
+        "alternative": "小功率时可用分立 IGBT；另一个半桥模块内的开关也可用于不同连接，但要检查实际端子。",
+        "diagram": "power-dc-chopper.svg",
+        "target": "chop"
+      },
+      {
+        "title": "按需拼接的逆变桥臂",
+        "role": "将两个单开关模块串在正负母线间，外部引出连接点作为相端。",
+        "why": "独立封装便于按拓扑布局及分别散热，也让母排杂散电感更值得关注。",
+        "without": "只有一只模块时不能主动把相端切换到两条母线；误接主支路会导致直通。",
+        "alternative": "双单元半桥模块内部就有中点，通常可以缩短一段外部换流连接。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "门极回流能接到任意负母线吗？",
+        "a": "不能。上管发射极随桥臂节点跳变；驱动器应按型号使用对应的发射极参考。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "FZ400R12KE4 数据表",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fz400r12ke4-datasheet-cn.pdf",
+        "locator": "p.1–7"
+      },
+      {
+        "title": "62mm 功率模块安装资料",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2012-05-mounting-instructions-62mm-applicationnotes-en.pdf",
+        "locator": "模块安装及散热接触章节"
+      }
+    ]
+  },
+  "P02": {
+    "intro": "半桥 IGBT 模块像把两道电控闸门串在直流电源两端，中间分出一条支路。想把中点推向哪一端，就控制相应那只管；两只不能同时开。",
+    "appearance": "FF300R12KT4 p.7 原厂接线：端子3=P/DC+（上管C），端子2=N/DC−（下管E），端子1=SW（上管E/下管C）；4=G_H，5=E_H辅助；6=G_L，7=E_L辅助。原厂 p.7 顶视主端子从左往右 1/2/3，并非 P/N/SW 从左到右。 典型 62 mm、EconoDUAL、EasyPACK、PrimePACK 等双单元封装。",
+    "structure": "两组 IGBT、通常各自的反并二极管、共用底板和封装互连组成一个桥臂。主端子分别是正母线、负母线和开关中点；每只管还各有门控参考。",
+    "principle": "上管开通可把中点拉向直流正端，下管开通可把中点拉向负端；电感电流不能骤停，死区实际载流者由电流方向决定。",
+    "terms": [
+      {
+        "term": "半桥",
+        "meaning": "两个功率开关串在母线间，把其中点作为功率输出。"
+      },
+      {
+        "term": "直通",
+        "meaning": "同一桥臂上下管同时导通，正负母线被低阻相连。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "P01",
+        "difference": "单开关模块需要外部连接第二只开关才能构成同样桥臂。"
+      },
+      {
+        "id": "P03",
+        "difference": "全桥内部有两个中点，负载电压是两中点电压之差；半桥自身只有一个。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "电池侧降压功率级",
+        "role": "上元件接通时从母线向电感充能，下侧反并二极管可从负端向中点续流。",
+        "why": "所需的是在两种节点电位之间切换；电流跨越关断间隙时不一定流过下 IGBT 本体。",
+        "without": "没有自由续流支路会产生电压尖峰；上下误开时则造成母线短路。",
+        "alternative": "双 MOSFET 桥臂可经开通沟道同步反向导电，开关指令与损耗判断应随器件更换。",
+        "diagram": "power-igbt-half.svg",
+        "target": "stage"
+      },
+      {
+        "title": "三相逆变器的单个相臂",
+        "role": "三只半桥共用同一对母线，分别驱动电机 U、V、W。",
+        "why": "各相中点需要独立开关；分立的三个桥臂可按布局、散热需求布置。",
+        "without": "失去一个相臂会造成相电压不平衡或触发停机，不能当正常三相运行。",
+        "alternative": "六单元三相桥收拢了相间连接，但热耦合与维修粒度不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "只看上管的门极波形能判断电流方向吗？",
+        "a": "不能。感性负载相位和二极管状态也决定实际电流；开关中点的电压不等于相电流方向。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "FF300R12KT4 technical data",
+        "url": "https://www.infineon.com/assets/row/public/documents/non-assigned/49/infineon-ff300r12kt4-datasheet-en.pdf",
+        "locator": "p.1–7"
+      },
+      {
+        "title": "62 mm module mounting instructions",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-an2012-05-mounting-instructions-62mm-applicationnotes-en.pdf",
+        "locator": "安装说明"
+      },
+      {
+        "title": "FF300R12KT4 官方产品状态与配置",
+        "url": "https://www.infineon.com/part/FF300R12KT4",
+        "locator": "Product details / Product status"
+      }
+    ]
+  },
+  "P03": {
+    "intro": "全桥 IGBT 模块同一封装内有两个半桥。把负载跨接 A、B 两个中点，不换电源极性也可以让负载两端的电压翻转。",
+    "appearance": "P/N 直流母线、A/B 交流桥端、四组独立 G/Eaux；部分模块带 NTC。 全桥一体模块如 F4-150R17ME4_B11 EconoDUAL 3。",
+    "structure": "四个受控开关分成左右两对，通常各有反并二极管。两桥臂共用正负端，但各中点和栅极参考独立。",
+    "principle": "对角开关导通时，A、B 在相反母线上，负载得到正或负电压。两端接同一条母线时，端间电压近零，原有感性电流却可能仍在。",
+    "terms": [
+      {
+        "term": "全桥 / H 桥",
+        "meaning": "两组半桥夹着一个两端负载，四只开关形似 H 形连接。"
+      },
+      {
+        "term": "零状态",
+        "meaning": "理想情况下两负载端等电位，并非负载电流立即为零。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "P02",
+        "difference": "半桥只有一个主动中点，全桥有两个；双极性负载电压来自中点之差。"
+      },
+      {
+        "id": "P04",
+        "difference": "三相桥包含三个中点，应连接三相负载，不是普通全桥增加一只开关。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "高频变压器原边励磁",
+        "role": "原边绕组跨接两中点；对角开关轮流导通，使绕组交替得到两种极性的电压。",
+        "why": "持续单向施加伏秒可能使磁通偏移；需要按拓扑维持正负伏秒平衡。",
+        "without": "一边对角支路缺失会丢掉一个电压极性，可能导致输出异常和磁通失衡。",
+        "alternative": "用两个半桥也能组全桥，但直流环路和散热安排改变。",
+        "diagram": "power-igbt-full.svg",
+        "target": "module"
+      },
+      {
+        "title": "可正反驱动的直流电机",
+        "role": "电枢跨两个中点，改变对角开关组合即可改变施加的电压方向。",
+        "why": "反转、制动或回馈时，电流可能暂时与端电压相反，需要由允许的器件通路承接。",
+        "without": "单只低侧开关只能做单向斩波，不能独立产生这两种电压极性。",
+        "alternative": "硅 MOSFET H 桥常用于低压大电流；优势与电机电流和母线电压有关。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "正电压状态一定是正电流吗？",
+        "a": "不一定。电感、电机反电动势和先前状态会使电流保持原方向。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "F4-150R17ME4_B11 datasheet",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-f4-150r17me4-b11-datasheet-en.pdf",
+        "locator": "§1–6"
+      },
+      {
+        "title": "Industrial IGBT modules technical information",
+        "url": "https://www.infineon.com/assets/row/public/documents/60/42/infineon-an2011-05-igbt-modules-explanation-applicationnotes-en.pdf",
+        "locator": "p.7 nomenclature"
+      }
+    ]
+  },
+  "P04": {
+    "intro": "三相桥模块把六组功率开关组成三个桥臂。模块不会自己产生三相电：外部控制电路安排六路开关时间，三只中点才得到不同的相电压。",
+    "appearance": "直流 P/N、交流 U/V/W、六组栅-发射极、NTC 端（若内置）。 FS75R12KT4_B11：EconoPACK 2，PressFIT。",
+    "structure": "三桥臂共接直流正负端，各自中点是 U、V、W。反并二极管承接反向电流，温度检测端和门极辅助端与主功率端功能不同。",
+    "principle": "按三相控制顺序调节三个桥臂的脉冲宽度，电机绕组把脉冲电压转换为相对平滑的三相电流；换流时二极管也可能通流。",
+    "terms": [
+      {
+        "term": "U/V/W",
+        "meaning": "三相桥的三个交流主端，各是一组上下开关的中点。"
+      },
+      {
+        "term": "PWM",
+        "meaning": "脉宽调制：用每周期不同的接通时间控制平均输出。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "P03",
+        "difference": "全桥只有两条主动桥臂，适合单个两端负载；三相负载通常需要第三个桥臂。"
+      },
+      {
+        "id": "P02",
+        "difference": "三只半桥也可搭出六开关电路，集成式减少部分互连，但共底板会使温升相互影响。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "三相电机变频器",
+        "role": "U、V、W 分别接三个绕组端，三只桥臂合成旋转磁场所需的电流。",
+        "why": "电机转矩依赖三相协调，不是把三个中点直接并到同一个相端。",
+        "without": "一个桥臂开路可能形成缺相；任意桥臂直通则使母线短路。",
+        "alternative": "三个单独半桥可组成同样电气结构，但接线、驱动回流和散热布置不同。",
+        "diagram": "power-igbt-three.svg",
+        "target": "module"
+      },
+      {
+        "title": "三相并网变流器功率级",
+        "role": "各相中点经滤波电感接入对应交流相，控制系统协调电流方向和功率交换。",
+        "why": "滤波电感和电流控制把脉冲电压转换为所需相电流，模块不能单独并网。",
+        "without": "省去滤波和保护，不能把功率端直接视为安全的电网接口。",
+        "alternative": "三电平拓扑可降低单次电压台阶，但开关数与中点控制更复杂。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "星形电机的公共点要接直流负母线吗？",
+        "a": "图示三线系统中不这样接。星点由绕组连接形成，不是桥的直流负端。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "FS75R12KT4_B11 datasheet",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-fs75r12kt4-b11-datasheet-en.pdf",
+        "locator": "p.1–8"
+      },
+      {
+        "title": "Industrial IGBT modules technical information",
+        "url": "https://www.infineon.com/assets/row/public/documents/60/42/infineon-an2011-05-igbt-modules-explanation-applicationnotes-en.pdf",
+        "locator": "p.7模块命名"
+      }
+    ]
+  },
+  "P05": {
+    "intro": "压接式 IGBT 的关键在外力：主要电流和热量通过受控压力形成的端面接触。它不是把普通螺钉模块多拧紧一点。",
+    "appearance": "主压力电极 C/E、独立 G/辅助信号端；形状与装配按原厂。 圆形/矩形压接式；5SNA 2000K450300 为 StakPak K。",
+    "structure": "多颗功率芯片由规定的压力结构、接触片等与上下电极配合。主载流端通常为相对的压接面，独立栅引线负责控制。具体整栈绝缘和失效行为依产品。",
+    "principle": "压力合适且分布均匀时，主电流与热都能跨过接触界面。压力偏斜、接触面不平或装错层次，会改变接触电阻和芯片温度分布。",
+    "terms": [
+      {
+        "term": "压接",
+        "meaning": "靠夹具持续施加规定的轴向压力建立电和热接触。"
+      },
+      {
+        "term": "整栈",
+        "meaning": "功率单元、冷却器、电极和压力机构共同构成的装配体。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "P01",
+        "difference": "普通基板模块用独立主端子载流、底面散热；压接单元的两个端面参与主电流和热传递。"
+      },
+      {
+        "id": "A03",
+        "difference": "导热界面材料只描述热连接材料，不等于能调节压接压力或承受主电流。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "高压串联阀栈的单个可控单元",
+        "role": "被压在电极/冷却接触体之间，作为多个串联单元中的一个开关位置。",
+        "why": "整栈既要让大电流通过，也要把热从接触面导出；串联均压和门控还需另外设计。",
+        "without": "接触压力不足时局部先发热，并非只损失一点散热；少了绝缘验证则不能确认整栈耐压。",
+        "alternative": "普通螺接模块可以组成另一种阀组，但机械夹紧、散热与故障旁路方式完全不同。",
+        "diagram": "power-press-stack.svg",
+        "target": "stack"
+      },
+      {
+        "title": "大功率双面冷却功率单元",
+        "role": "芯片热量可向两侧接触体扩散，冷却体和夹具共同服务于同一个器件。",
+        "why": "受压电极可能带主回路电位，冷却和绝缘必须协同；不能把任意端面直接接保护地。",
+        "without": "若省略一侧规定的接触/散热结构，实际热阻和接触压力可能偏离许可条件。",
+        "alternative": "有绝缘底板的焊接式模块可能更便于单面安装，但不能按相同热阻或压紧力互换。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "压接器件发生故障必然永久短路吗？",
+        "a": "不能普遍保证。只有明确给出相关故障模式和工作条件的型号、整栈系统，才可据此进行冗余设计。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Press-pack IGBT and diode modules",
+        "url": "https://www.hitachienergy.com/products-and-solutions/semiconductors/stakpak",
+        "locator": "产品说明、型号表"
+      },
+      {
+        "title": "Power Semiconductors",
+        "url": "https://www.hitachienergy.com/products-and-solutions/semiconductors",
+        "locator": "StakPak 产品段"
+      },
+      {
+        "title": "5SNA2000K450300 技术文件入口",
+        "url": "https://publisher.hitachienergy.com/preview?Action=Launch&DocumentID=5SYA1431&DocumentPartId=&LanguageCode=en",
+        "locator": "原厂型号下载入口"
+      }
+    ]
+  },
+  "P06": {
+    "intro": "硅 MOSFET 功率模块把若干硅场效应管做成一个或多个开关位置，常见任务是低电压下搬运较大的电流。芯片并联不等于每颗在每一瞬间都平均分流。",
+    "appearance": "D/S 或半桥 P/N/SW；每只开关 G 与辅助源（Kelvin S）按型号。 SP6C 相腿 Si FREDFET（APTM10AM02FG）；旧版原厂手册作技术例。",
+    "structure": "所举相臂模块把两组 MOSFET 组成半桥。主端子输送功率，门极和辅助源端负责驱动；封装内部铜互连、键合和引脚也具有电阻与电感。",
+    "principle": "正向时开通沟道像小电阻；反向时栅已开通也可走沟道，死区则可能先经体二极管。芯片温差和驱动环路差异会改变瞬态电流分配。",
+    "terms": [
+      {
+        "term": "相臂",
+        "meaning": "一对上下开关共享的中点支路，也称桥臂。"
+      },
+      {
+        "term": "同步整流",
+        "meaning": "用适时开通的受控沟道承接本来会流经二极管的电流。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "P02",
+        "difference": "IGBT 的正向导通与反向续流一般分属 IGBT 与二极管；MOSFET 开通后的沟道能双向通流。"
+      },
+      {
+        "id": "P07",
+        "difference": "都是 MOSFET 模块，材料和耐压、门极条件、反向特性仍需逐型号区分。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "低压蓄电池降压半桥",
+        "role": "上侧 MOSFET 接通时向输出电感给能，下侧开通时以沟道续流，减少持续走体二极管。",
+        "why": "低压大电流对毫欧级通路极敏感；模块把并联芯片集中在较短的互连路径上。",
+        "without": "若下管一直关栅，正向电感电流可能仍经体二极管续流，但损耗和温升会变化。",
+        "alternative": "多个分立低阻硅管也可并联，需另做动态分流和连接电阻验证。",
+        "diagram": "power-simos-half.svg",
+        "target": "stage"
+      },
+      {
+        "title": "低压电机逆变的单个相臂",
+        "role": "三组相臂给电机组成三相桥，模块控制其中一相对直流母线的切换。",
+        "why": "启动和峰值转矩时相电流较大；功率端、电容和电机线的接触压降同样重要。",
+        "without": "开关芯片虽额定足够，若母排或端子发热超限，系统仍不能持续运行。",
+        "alternative": "高压 IGBT 的损耗特性与低压硅管不同，不能只按模块标称电流替换。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "并联芯片越多，允许电流就能线性增加吗？",
+        "a": "不保证。端子、芯片温度分布、瞬态栅阻和散热条件都会先成为约束。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "APTM10AM02FG Phase leg MOSFET datasheet",
+        "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/APTM10AM02FG-Rev2.pdf",
+        "locator": "p.1–2及封装尺寸"
+      }
+    ]
+  },
+  "P07": {
+    "intro": "全碳化硅模块的主控功率开关采用 SiC MOSFET，而不是仅把整流二极管换成 SiC。材料改变的是承压和换流机制，不能单凭“全 SiC”判断某模块一定损耗更低。",
+    "appearance": "P/N、SW、各门 G 和源回流端（如辅助源）；模块可带 NTC。 FF6MR12W2M1H_B11：EasyDUAL 2B，PressFIT。",
+    "structure": "以常见半桥为例，两组 SiC MOSFET 与功率互连封在同一模块。MOSFET 有体二极管；是否另并独立肖特基二极管需查该型号内部电路。",
+    "principle": "按需要驱动两组栅极，中点便在母线两端之间切换。快速电压变化会通过寄生电容耦合进门极；反向电流在沟道和二极管间的分配随偏置而变。",
+    "terms": [
+      {
+        "term": "全 SiC",
+        "meaning": "功率开关采用碳化硅技术，不等于封装内每种材料都是碳化硅。"
+      },
+      {
+        "term": "寄生耦合",
+        "meaning": "非理想电容和电感把快速变化的电压或电流传到其他支路。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "P08",
+        "difference": "混合型保留硅 IGBT 主开关，只在部分二极管等处使用 SiC；IGBT 的关断拖尾仍在。"
+      },
+      {
+        "id": "P06",
+        "difference": "硅 MOSFET 模块常覆盖不同耐压与驱动范围，不可仅按相同半桥符号判断可互换。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "高压双向直流变换半桥",
+        "role": "与电感或另一侧桥臂配合，正、反功率流都由门极时序和电流方向决定。图示为正向降压区间。",
+        "why": "高压桥臂需受控切换且适应双向换流；降低布线电感有助限制快速关断过冲。",
+        "without": "省掉独立驱动回流或把主功率路径拉长，可能加重门极扰动与过压；材料本身不能补救。",
+        "alternative": "混合 IGBT 模块也可构造适合的功率级，但死区和反向路径、目标频率不能照抄。",
+        "diagram": "power-sic-half.svg",
+        "target": "stage"
+      },
+      {
+        "title": "电机驱动的单个高压相臂",
+        "role": "多个模块共同产生三相电压，开关速度决定相端电压变化率和一部分开关损耗。",
+        "why": "高频率可能减小部分无源件，但绕组绝缘、电缆共模电流与驱动抗扰度需共同考虑。",
+        "without": "不限制合适的边沿或不评估布线，会让系统出现严重电磁干扰，即使额定电流未超限。",
+        "alternative": "IGBT 桥可选择较缓边沿和另一工作频率，系统尺寸与损耗取舍不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "全 SiC 模块一定带独立 SiC 肖特基二极管吗？",
+        "a": "不一定。应区分 MOSFET 自身的体二极管与另加的一颗二极管，并查内部接线图。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "FF6MR12W2M1H_B11 datasheet",
+        "url": "https://www.infineon.com/assets/row/public/documents/60/49/infineon-ff6mr12w2m1h-b11-datasheet-en.pdf?fileId=8ac78c8c8b6555fe018b728b3af87c7a",
+        "locator": "§1–7"
+      },
+      {
+        "title": "CoolSiC MOSFET M1H for modules",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/42/infineon-coolsic-mosfet-m1h-for-modules-applicationnotes-en.pdf",
+        "locator": "§1 M1H沟槽结构 p.3；§2 门源电压 p.4–"
+      }
+    ]
+  },
+  "P08": {
+    "intro": "混合 SiC 功率模块让不同半导体分别做擅长的事。例如一条升压支路用硅 IGBT 作受控开关，用碳化硅肖特基二极管作升压整流。它不是两只 SiC MOSFET 组成的半桥。",
+    "appearance": "L1/L2、DC+1/2、DC−1/2、G1/E1、G2/E2、NTC。 DF80R07W1H5FP_B11：EasyPACK 1B、PressFIT、预涂 TIM。",
+    "structure": "具体示例含两个独立升压通道，各有受控开关与升压二极管，还含反并支路和温度检测等。端子必须按原厂图分组，不可把左右两路认成上下桥臂。",
+    "principle": "IGBT 接通时电感储能；关断时电感向升压二极管换流。下次 IGBT 再开通，SiC 肖特基的换流主要涉及结电容电荷；这并不消除硅 IGBT 关断的少子拖尾。",
+    "terms": [
+      {
+        "term": "混合 SiC",
+        "meaning": "在一个功率模块中组合硅与碳化硅功率芯片，具体拓扑不由材料名称决定。"
+      },
+      {
+        "term": "肖特基",
+        "meaning": "金属与半导体构成的整流势垒；其结电容仍需充放电。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "P07",
+        "difference": "全 SiC 更换了主动开关技术；混合模块改善的是部分整流换流行为，不是把所有开关都变成 SiC。"
+      },
+      {
+        "id": "P02",
+        "difference": "普通半桥有明确上、下管与中点；本例是两个独立 Boost 通道，禁止按桥臂接线。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "双路光伏升压器的一路",
+        "role": "每路光伏电感接自己通道的开关节点；硅 IGBT 充能、SiC 二极管给公共或各自的输出直流端送能。图仅展开一路。",
+        "why": "同一电感电流在开关与二极管之间交换，整流器的换流特性会反过来影响 IGBT 开通。",
+        "without": "若把两路误认为半桥上下管，电源与电感将接到错误端子；少升压二极管则没有设计的送能通道。",
+        "alternative": "分立 IGBT 与独立 SiC 二极管可承担相同角色，但互连寄生和热耦合会改变。",
+        "diagram": "power-hybrid-boost.svg",
+        "target": "module"
+      },
+      {
+        "title": "整流后的双相交错升压前级",
+        "role": "在明确允许共母线且控制匹配的设计中，两路电感各配一个通道，错开开关时刻分担电流。",
+        "why": "共享总功率同时让两路纹波错开；均流由电感、采样和控制决定，不是共封装自动实现。",
+        "without": "失去一路时剩余一路可能过载；直接并栅不能保证交错，也不能保证均流。",
+        "alternative": "全 SiC 主开关可形成另一种双相升压级，但须依据拓扑而非模块名称重新接线。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "SiC 二极管没有恢复损耗，所以 IGBT 就没有开关损耗了吗？",
+        "a": "不是。二极管仍有电容换流，IGBT 仍存在电压电流重叠与关断拖尾，母排寄生也会参与。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "DF80R07W1H5FP_B11 datasheet",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-df80r07w1h5fp-b11-datasheet-cn.pdf",
+        "locator": "p.1–3,p.10"
+      },
+      {
+        "title": "Advantages of the 1200V SiC Schottky diode with MPS design",
+        "url": "https://www.infineon.com/assets/row/public/documents/24/54/infineon-article-advantages-of-the-1200v-sic-schottky-diode-with-mps-design-article-en.pdf",
+        "locator": "p.1起"
+      }
+    ]
+  },
+  "P09": {
+    "intro": "氮化镓半桥功率级把上下两个 GaN 开关收进紧凑封装；有些型号连驱动器也一起集成。它只是“负责切换”的部分，不能单独产生精确稳压输出。",
+    "appearance": "VIN、PGND、SW、HI/LI、VCC、高侧自举接口和信号地等；严格使用该型号原厂引脚表。 LMG5200MOFR：QFM-9，6×8 mm。",
+    "structure": "以 LMG5200 为例，两个增强型 GaN 开关与高、低侧驱动同封装，功率端是 VIN、SW、PGND，控制和驱动供电另有引脚。此例不能代表所有 GaN 模块接线。",
+    "principle": "逻辑控制让上或下开关把 SW 节点拉到相应母线；负载电流在短死区可能经反向沟道，而非硅式体二极管。驱动集成可缩短内部路径，外部输入去耦仍极关键。",
+    "terms": [
+      {
+        "term": "功率级",
+        "meaning": "直接搬运负载能量的开关部分；反馈补偿等控制不必集成在同一封装。"
+      },
+      {
+        "term": "PGND",
+        "meaning": "Power Ground，功率地；与小信号参考的处理应遵循芯片建议。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "N01",
+        "difference": "分立增强型 GaN 只有一个开关位置，需要外部搭配驱动；半桥模块包含上下两个位置。"
+      },
+      {
+        "id": "P06",
+        "difference": "硅 MOSFET 桥的体二极管和第三象限通路并不等于 GaN 的反向沟道，死区损耗判断不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "高频同步降压的集成功率级",
+        "role": "VIN 与 PGND 接母线，SW 接输出电感，外部控制信号决定上管供能和下管续流区间。",
+        "why": "高频开关对驱动回路电感敏感，共封装减少内部回路，但输入去耦电容仍要靠近功率脚。",
+        "without": "只有模块没有电感、电容及反馈时，SW 是脉冲节点，不是可直接供负载的稳定模拟电压。",
+        "alternative": "独立 GaN 上下管配驱动也能构成半桥，但布局、时序、保护和寄生必须独立验证。",
+        "diagram": "power-intgan-half.svg",
+        "target": "stage"
+      },
+      {
+        "title": "双半桥组成的低压全桥功率变换",
+        "role": "把两只半桥的 SW 分别接到负载或高频变压器原边的两端，通过相对开关状态施加正负端电压。",
+        "why": "单个半桥只有一个主动中点，两个中点才能控制负载的差分电压。",
+        "without": "若两只模块驱动不同步或直通，输出可能有不对称伏秒或过流。集成驱动并不等于原副边隔离。",
+        "alternative": "原生全桥模块可能减少封装数，但耐压、驱动逻辑、散热和外部去耦要重新考察。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "带驱动的 GaN 半桥可以直接由一个 PWM 引脚无条件驱动吗？",
+        "a": "不能概括。某些型号有独立高低侧逻辑输入、使能和供电时序，死区由芯片或外部控制器承担，需逐项看手册。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "LMG5200 80-V 10-A GaN half-bridge power stage datasheet",
+        "url": "https://www.ti.com/lit/ds/symlink/lmg5200.pdf",
+        "locator": "p.1,3–7, §7"
+      },
+      {
+        "title": "GaN third-quadrant conduction",
+        "url": "https://www.ti.com/lit/an/snoaa36/snoaa36.pdf",
+        "locator": "§2–3 p.2–3"
+      }
+    ]
+  }
+}

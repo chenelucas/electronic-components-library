@@ -1,0 +1,65 @@
+{
+  "I01": [
+    {
+      "file": "curve-power-pt-field.svg",
+      "caption": "阻断场强沿硅片深度的两种定性分布；有助区分穿通与雪崩击穿，非测量曲线。",
+      "type": "characteristic"
+    }
+  ],
+  "I04": [
+    {
+      "file": "curve-power-rc-quadrants.svg",
+      "caption": "正向门控导通、关断阻断与反向同片二极管在不同工作象限；非实测值或反向恢复数据。",
+      "type": "characteristic"
+    }
+  ],
+  "I05": [
+    {
+      "file": "curve-power-rb-quadrants.svg",
+      "caption": "双极性阻断与单向门控导电的定性区别，明确不可把逆阻型与逆导型混用。",
+      "type": "characteristic"
+    }
+  ],
+  "N02": [
+    {
+      "file": "curve-power-depletion-bias.svg",
+      "caption": "负门压夹断、零门压导通与射频静态偏置之间的联系；无虚构阈值或电流值。",
+      "type": "characteristic"
+    }
+  ],
+  "P05": [
+    {
+      "file": "curve-power-press-window.svg",
+      "caption": "分布不均/不足、允许夹装窗口、机械过载的界面影响；没有通用的接触热阻曲线。",
+      "type": "characteristic"
+    }
+  ],
+  "P09": [
+    {
+      "file": "curve-power-gan-deadtime.svg",
+      "caption": "正输出电感电流条件下，两次死区的低侧反向导电及开关节点状态。",
+      "type": "characteristic"
+    }
+  ],
+  "EX17": [
+    {
+      "file": "curve-power-photomos-iv.svg",
+      "caption": "双向导通的有限导通阻抗与双向截止 leakage；不冒充 Panasonic 测量 I–V 数据。",
+      "type": "characteristic"
+    }
+  ],
+  "EX18": [
+    {
+      "file": "curve-power-contactor-release.svg",
+      "caption": "线圈释放、触点分离与灭弧可能不是同一时刻，未提供具体时间值。",
+      "type": "characteristic"
+    }
+  ],
+  "EX41": [
+    {
+      "file": "curve-power-signal-bounce.svg",
+      "caption": "线圈、NO 触点与可读稳定窗口的相对时间；回跳次数及时间均不代表实测。",
+      "type": "characteristic"
+    }
+  ]
+}

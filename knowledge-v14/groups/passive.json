@@ -1,0 +1,2296 @@
+{
+  "C02": {
+    "intro": "它像电路旁的小水库：电源有余力时先存电，电源短暂跟不上时，再把电送回负载。液态铝电解常见于低频整流滤波和直流母线，不适合直接接交变极性的电压。",
+    "appearance": "常见铝罐，有两根引线或底部贴片焊脚。许多径向产品的条纹标负极，但不同封装应按型号图确认；不要只凭引线长短辨极性。顶部压纹是部分罐型的泄压结构，不是正负极标志。",
+    "structure": "阳极铝箔表面被蚀刻成许多微孔，增大储电面积；箔上极薄的氧化铝才是隔开电荷的绝缘层。纸层保持电解液，液体接触氧化层，负极铝箔把这条导电路径接到负引脚。箔与纸卷绕后封在罐内。",
+    "principle": "整流峰到来时，若电源瞬时电压高于电容端压加二极管压降，二极管导通，电源给负载和电容供电。两峰之间二极管截止，电容经负载缓慢放电，输出电压出现小幅起伏，即纹波。反复充放电的电流会在内部电阻上发热，所以能承受的纹波电流不能只凭容量判断。",
+    "terms": [
+      {
+        "term": "纹波",
+        "meaning": "叠加在直流电压或电流上的周期性起伏。称纹波电流时，不是说电容承担了全部负载直流电流。"
+      },
+      {
+        "term": "ESR（等效串联电阻）",
+        "meaning": "把真实电容的交流损耗折合为串联电阻。相同纹波电流下，ESR 更大，内部发热通常更高；它不是规格表中所有频率下的阻抗幅值。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "CC04",
+        "difference": "两者以氧化铝隔开电荷；固态铝用导电聚合物形成阴极接触，常有较低串联损耗，液态型则常能以合适体积提供较大容量或较高耐压。不能只比容量。"
+      },
+      {
+        "id": "CC05",
+        "difference": "混合铝电解同时使用聚合物和液相；不是将两颗电容外部并联。低温阻抗、耐久和漏电应按系列比较。"
+      },
+      {
+        "id": "CF02",
+        "difference": "聚丙烯薄膜本身是固态介质，通常无极性，适合脉冲；同容量下体积可能更大，长时间储能与高频换流不一定用同一颗。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "低压交流整流后的滤波",
+        "role": "正端接整流节点、负端接回流。峰值区间补电，峰间给负载供电。",
+        "why": "整流只改变方向，不能填平间隙；负载连续取电，需要临时储能。",
+        "without": "输出会跟随半波脉动，后级稳压器可能因谷底电压过低而退出稳压。",
+        "alternative": "薄膜或陶瓷也能储电，但达到相同有效容量、耐压和纹波要求所需的体积与数量不同。",
+        "diagram": "passive-rectified-reservoir.svg",
+        "target": "reservoir"
+      },
+      {
+        "title": "开关电源输出的负载缓冲",
+        "role": "USB 供电板上，负载电流突然升高时，输出电容先向负载释放电荷，稳压环路随后调整。",
+        "why": "控制环路响应有限；输出端要兼顾短时供电与环路允许的容量、ESR。",
+        "without": "负载阶跃引起更深电压跌落；并非任意增大电容都能令系统稳定。",
+        "alternative": "聚合物铝电解可降低纹波压降，但要重新核对控制器允许的 ESR、浪涌和温度。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "标着 105 °C 和若干小时，是到时一定坏吗？",
+        "a": "不是。这是指定温度、电压及纹波条件下的耐久试验；实际温度、通风及芯温都会影响老化，不能把试验小时数直接当成整机寿命。"
+      },
+      {
+        "q": "纹波电流可以正负变化，是不是电容允许反接？",
+        "a": "不等于允许。电流变化方向表示充电或放电；有极性电容的端电压仍要保持正确极性，并核对峰值。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "日本贵弥功：铝电解电容使用注意",
+        "url": "https://www.chemi-con.co.jp/en/catalog/pdf/al-e/al-sepa-e/001-guide/al-precaution-e-2020.pdf",
+        "locator": "Application guidelines：极性、纹波与安装"
+      },
+      {
+        "title": "日本贵弥功：铝电解电容寿命",
+        "url": "https://www.chemi-con.co.jp/en/faq/detail.php?id=alLifetime",
+        "locator": "Lifetime of Aluminum Electrolytic Capacitors"
+      },
+      {
+        "title": "Panasonic FR 系列",
+        "url": "https://industrial.panasonic.com/content/data/CP/PDF/S_Alm_A_cap_catalog_e.pdf#page=18",
+        "locator": "FR 系列耐久及高低温阻抗条件"
+      }
+    ],
+    "figures": [
+      {
+        "file": "passive-aluminum-family.svg",
+        "caption": "从阴极接触路径理解三种铝电解的差异；灰色为铝，黄色为氧化铝介质。原创局部结构示意，不代表真实比例。",
+        "type": "comparison"
+      },
+      {
+        "file": "passive-capacitor-family.svg",
+        "caption": "多层陶瓷、薄膜与液态铝电解的电极和介质对照。三者均用电场储能，不能把同容量视为可以互换。",
+        "type": "comparison"
+      }
+    ]
+  },
+  "RE01": {
+    "intro": "把电流想成沿着一条细带前进：碳膜电阻用一层碳质材料限制电流，电能同时变成热。",
+    "appearance": "常见两端伸出直引脚，外壳有表示阻值的色环；壳色和色环不能单独证明阻膜是碳。",
+    "structure": "碳质膜覆盖绝缘陶瓷，两端由导电端帽收集电流；切槽加长有效膜带并缩窄通路。",
+    "principle": "让相同材料的电流路径更长、更窄，阻值就更大。加工时在膜上切螺旋槽，使剩余膜形成一条长通路，并非里面有一根绕线。",
+    "terms": [
+      {
+        "term": "阻值",
+        "meaning": "两端电压与电流的比例，单位为欧姆（Ω）。"
+      },
+      {
+        "term": "色环",
+        "meaning": "用颜色编码阻值、倍率和容差。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RE02",
+        "difference": "同样可用陶瓷棒和螺旋槽，金属合金膜通常更适合低噪声、低漂移支路。"
+      },
+      {
+        "id": "RE04",
+        "difference": "厚膜贴片把浆料印在片状陶瓷上，端接与装配方式不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "LED 指示灯限流",
+        "role": "与发光二极管串联，电源多余的电压落在阻体上。",
+        "why": "发光二极管导通时电流对端压很敏感，需要限定支路电流。",
+        "without": "短接电阻可能使灯过流；电阻自身开路则灯灭。",
+        "alternative": "普通金属膜也可使用，需核对阻值、功耗及电压。",
+        "diagram": "passive-led.svg",
+        "target": "limit"
+      },
+      {
+        "title": "按键上拉",
+        "role": "按键断开时，把数字输入拉向供电端；按下接地时，电阻限流。",
+        "why": "高阻抗输入不能靠浮空得到确定电平。",
+        "without": "移除后输入可能随机跳变；用导线替代，则按下时可能短路电源。",
+        "alternative": "芯片内部上拉可替代，但阻值范围及关机状态可能不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "同样色环，碳膜和金属膜就一样吗？",
+        "a": "色环主要表示阻值与容差，不说明材料噪声、温漂或允许过载。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "CFR 碳膜规格书",
+        "url": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-CFR_DATASHEET",
+        "locator": "p.2–4"
+      },
+      {
+        "title": "MRS16/MRS25 金属膜",
+        "url": "https://www.vishay.com/docs/28724/mrs16m25.pdf",
+        "locator": "p.1"
+      }
+    ]
+  },
+  "RE02": {
+    "intro": "金属膜电阻用一层很薄的合金设置电流大小，适合希望分压或偏置较稳定的低功率支路。",
+    "appearance": "常见带色环的圆柱引线件，很像碳膜；应按制造商系列及标记确认。",
+    "structure": "在高品质陶瓷芯上沉积均匀合金膜，膜的电阻率与温度特性由材料和膜品质决定。",
+    "principle": "电流沿合金膜运动并耗散热。温度变化会改变材料电阻率，稳定配方使这一变化较小，但本身发热、匹配和负载都可改变分压。",
+    "terms": [
+      {
+        "term": "温度系数",
+        "meaning": "温度改变一点时阻值的相对变化；常用每摄氏度百万分之几表示。"
+      },
+      {
+        "term": "分压",
+        "meaning": "串联阻体对总电压按阻值分配。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RE01",
+        "difference": "碳膜也可完成限流，金属膜更常用于低噪声及稳定分压。"
+      },
+      {
+        "id": "RE05",
+        "difference": "贴片薄膜可获得高精度且适合密集自动装配；不要只按体积推定参数。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "温度分压器固定上臂",
+        "role": "上接参考电压，下接热敏电阻。两臂阻值的比决定采样节点电压。",
+        "why": "固定上臂提供已知参照，ADC 才能把节点电压换成测温信息。",
+        "without": "上臂开路节点被下臂拉低；它漂移则表现为温度误差。",
+        "alternative": "精密薄膜贴片可替代，重新核对温漂、容差和自热。",
+        "diagram": "passive-thermistor-divider.svg",
+        "target": "bias"
+      },
+      {
+        "title": "音频放大器反馈",
+        "role": "与另一只电阻构成反馈分压，设定闭环电压增益。",
+        "why": "稳定的小信号增益更关心阻值比例和噪声。",
+        "without": "断开负反馈可能使输出饱和；比值变化会改变增益。",
+        "alternative": "匹配的电阻网络可改善比例跟踪，布置也不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "低温漂等于高精度吗？",
+        "a": "不等于。初始阻值容差与温度造成的变化分别规定。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "MBB/SMA 0207 Professional",
+        "url": "https://www.vishay.com/docs/28766/mbxsma.pdf",
+        "locator": "p.1–4"
+      },
+      {
+        "title": "MRS25 原有示例",
+        "url": "https://www.vishay.com/docs/28724/mrs16m25.pdf",
+        "locator": "p.1"
+      }
+    ]
+  },
+  "RE03": {
+    "intro": "金属氧化膜电阻把一层金属氧化物当成发热阻体；某些系列较耐热、耐瞬时过载。",
+    "appearance": "多为轴向圆柱封装；“阻燃外涂层”与“熔断型”是两个独立属性，不可由外观推定。",
+    "structure": "金属氧化物膜在陶瓷绝缘体上提供导电路径，保护层用于环境和阻燃性能；金属合金膜的微观组成与其不同。",
+    "principle": "电流穿过电阻膜变成热；短脉冲可能集中在修调槽附近。阻体能否承受取决于脉冲峰值、能量和重复间隔，不只看平均瓦数。",
+    "terms": [
+      {
+        "term": "阻尼",
+        "meaning": "把振荡能量耗散，使振幅较快衰减。"
+      },
+      {
+        "term": "RC",
+        "meaning": "电阻 R 与电容 C 的组合。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RE11",
+        "difference": "熔断电阻专门规定故障过载下的安全断开；普通金属氧化膜不保证熔断行为。"
+      },
+      {
+        "id": "RE07",
+        "difference": "绕线阻体承受功率的机理不同，普通绕组的寄生电感可能削弱高频阻尼。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "开关两端的 RC 阻尼支路",
+        "role": "金属氧化膜电阻和薄膜电容串联，电容接收瞬态充电电流，电阻耗散振荡能量。",
+        "why": "若支路只有电容，和寄生电感仍可能交换能量并产生新振铃。",
+        "without": "阻尼支路开路时高频尖峰、振铃或电磁干扰可能增大。",
+        "alternative": "可用额定脉冲合格且低电感的其他电阻；大功率线绕不一定适合。",
+        "diagram": "passive-rc-snubber.svg",
+        "target": "damping"
+      },
+      {
+        "title": "启动馈电限流",
+        "role": "部分电源以高阻值电阻从输入给控制器启动电容缓慢充电。",
+        "why": "避免辅助电源未建立时由输入无约束地充电。",
+        "without": "电阻开路后控制器可能一直达不到启动电压。",
+        "alternative": "主动高压启动单元可降低稳态损耗，电路与故障行为不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "耐热是不是就耐任何浪涌？",
+        "a": "不是。应看该系列给定的脉冲时间、峰值电压和重复能力。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RSF 金属氧化膜原厂规格书",
+        "url": "https://yageogroup.com/content/datasheet/asset/file/YAGEO-RSF_DATASHEET",
+        "locator": "p.1–5"
+      },
+      {
+        "title": "MRS 金属合金薄膜资料",
+        "url": "https://www.vishay.com/docs/28724/mrs16m25.pdf",
+        "locator": "p.1"
+      }
+    ]
+  },
+  "RE04": {
+    "intro": "电路板上最常见的矩形小电阻之一。厚膜不是指整个零件很厚，而是阻体用导电浆料印刷并烧结制成。",
+    "appearance": "两端有金属焊端；小封装可能没有丝印。外形与片式薄膜相似，识别应结合物料编号。",
+    "structure": "浆料中的电阻性导电相和玻璃相形成烧结膜，通路微结构与均匀薄膜不同。",
+    "principle": "电流在烧结阻层内流动，修调槽让通道变窄或变长；这使阻值可控，也会在短时过载时产生局部热点。",
+    "terms": [
+      {
+        "term": "栅极",
+        "meaning": "控制 MOSFET 导通的绝缘控制端。"
+      },
+      {
+        "term": "高阻态",
+        "meaning": "驱动端近似不主动拉高或拉低的状态。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RE05",
+        "difference": "薄膜采用沉积的连续合金膜，常有更低漂移和噪声；普通逻辑偏置常用厚膜即可。"
+      },
+      {
+        "id": "RE13",
+        "difference": "排阻把多个阻体放进同一封装，必须核对内部是否共端。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "栅源下拉",
+        "role": "驱动器未上电或输出高阻时，让 MOSFET 栅极向源极放电。",
+        "why": "绝缘栅可以保留电荷，浮空不等于可靠关断。",
+        "without": "移除后开关可能保持带电或受耦合误触发。",
+        "alternative": "驱动器若具有保证的关断钳位可承担部分作用，但掉电状态要单独核实。",
+        "diagram": "passive-pulldown.svg",
+        "target": "pulldown"
+      },
+      {
+        "title": "指示灯限流",
+        "role": "在电源、指示灯之间串联片式电阻，限制电流及亮度。",
+        "why": "相同电压的发光二极管可能因温度而产生不同电流。",
+        "without": "若短接，灯或驱动输出可能过流。",
+        "alternative": "恒流驱动器可使亮度更稳定，但比一个串联电阻复杂。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "1206 封装就表示一定能过某种启动脉冲吗？",
+        "a": "不是。膜层、修调槽及系列脉冲曲线决定其承受边界，封装不是唯一条件。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "D/CRCW e3 厚膜规格书",
+        "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+        "locator": "p.1,3,5–7"
+      },
+      {
+        "title": "TNPW e3 薄膜规格书",
+        "url": "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+        "locator": "p.1"
+      }
+    ]
+  },
+  "RE05": {
+    "intro": "薄膜贴片电阻适合在电压采样等电路里保持准确的比例。它和普通贴片长得近似，阻层却由沉积的薄合金膜做成。",
+    "appearance": "两端焊接的小矩形，无可靠的肉眼材质鉴别法。按料号查容差、温度系数及长期漂移。",
+    "structure": "薄膜在绝缘基板上形成连续金属层，经微细图形或修调获得目标阻值。",
+    "principle": "电流沿连续合金图形流动，比值稳定可减小增益偏差；并非所有薄膜电阻都承受与同尺寸厚膜一样的脉冲。",
+    "terms": [
+      {
+        "term": "容差",
+        "meaning": "新器件阻值相对于标称值的允许偏差。"
+      },
+      {
+        "term": "长期漂移",
+        "meaning": "经过一定负载、时间和温度后阻值的变化。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RE04",
+        "difference": "厚膜常用于大量普通偏置，薄膜的紧容差及小漂移更适合精密分压。"
+      },
+      {
+        "id": "RE06",
+        "difference": "金属箔通过箔与基底的热应变补偿，可进一步降低温漂，技术与成本不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "高压分压器的精密下臂",
+        "role": "接在采样点与回流之间，与高压上臂共同确定比例。",
+        "why": "低压端也会产生比值误差，不能只挑上臂精度。",
+        "without": "下臂开路时采样点可能被上臂拉高，危及模数转换器。",
+        "alternative": "匹配网络可改善跟踪，但还须满足各引脚电压并保留保护电路。",
+        "diagram": "passive-hv-divider.svg",
+        "target": "low"
+      },
+      {
+        "title": "采样前的 RC 低通",
+        "role": "在信号输入与转换器之间串联薄膜电阻，与旁路电容共同抑制带外成分。",
+        "why": "阻值漂移改变滤波时间尺度；稳定的电阻有助于保持通带一致。",
+        "without": "串联电阻短接时，一阶滤波作用减弱。",
+        "alternative": "普通厚膜也能滤波，误差要求宽松时可能足够。",
+        "diagram": "passive-precision-filter.svg",
+        "target": "series"
+      }
+    ],
+    "faq": [
+      {
+        "q": "两个阻值都很准，分压比就一定不会漂吗？",
+        "a": "初始容差好不等同温度跟踪好。两只电阻的温漂和发热差异也会改变比值。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "TNPW e3 无铅薄膜",
+        "url": "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+        "locator": "p.1,4"
+      },
+      {
+        "title": "D/CRCW e3 厚膜",
+        "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+        "locator": "p.1,7"
+      }
+    ]
+  },
+  "RE06": {
+    "intro": "金属箔电阻是把精细的金属箔走线固定到基底上，用来获得很稳定的电阻值，而不是厚铜排。",
+    "appearance": "外形随系列可为引脚或贴片，内部折返箔图形一般不能从外壳直接看出。",
+    "structure": "独立金属箔粘接基底，蚀刻/修调成折返路径。相邻段电流方向可反向，残余电感与端部几何仍存在。",
+    "principle": "温度改变合金电阻率，也改变基底对箔的应变。选用相配材料和结构可让两种效应部分抵消，使净阻值变化很小。",
+    "terms": [
+      {
+        "term": "热应变",
+        "meaning": "材料热胀冷缩引起的机械形变。"
+      },
+      {
+        "term": "自热",
+        "meaning": "电流造成阻体自身温度高于环境。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RE05",
+        "difference": "薄膜擅长小型精密用途，箔技术更重视箔和基底热效应补偿。"
+      },
+      {
+        "id": "H01",
+        "difference": "四端分流器主要确保大电流下取样准确，不等于所有箔式精密电阻都是大电流分流器。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "标准电流的参考压降",
+        "role": "精密电流源驱动箔电阻，高输入阻抗缓冲器读取其端压。",
+        "why": "要将微小电流变化与电阻自己漂移区分开。",
+        "without": "阻体漂移时在相同电流下得到错误电压；断开后失去基准。",
+        "alternative": "精密薄膜可用于较宽松要求，但需比对自热和长期漂移。",
+        "diagram": "passive-precision-reference.svg",
+        "target": "foil"
+      },
+      {
+        "title": "精密仪表增益设定",
+        "role": "作为仪表放大器的外接增益电阻，维持校准后的增益。",
+        "why": "增益设定端可能将阻值变化直接转换成量程误差。",
+        "without": "开路可能回到芯片规定的默认增益，而非原有量程。",
+        "alternative": "可用片内修调的固定增益器件，省去外阻但量程不灵活。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "温漂极小是不是不用关心散热？",
+        "a": "不是。电阻本身仍有额定功率，焊点热电势和局部热梯度也会影响精密测量。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "VPG Z 系列 Z Foil",
+        "url": "https://vpgfoilresistors.com/products/through-hole-leaded-resistors/z201/datasheet?642031a953dde5a3bca76a5c199f3a7a=1",
+        "locator": "p.1–4"
+      }
+    ]
+  },
+  "RE07": {
+    "intro": "线绕电阻将有电阻的金属丝绕在骨架上，能把相当一部分电能变成热。绕在一起也会带来电感。",
+    "appearance": "轴向或陶瓷壳等封装均可见；同样外形既可能是普通绕线，也可能是低感绕法。",
+    "structure": "绝缘骨架上绕合金电阻丝，头尾连接金属端帽，外层涂覆保护材料。普通单向螺旋与低感反向绕制的磁场叠加方式不同。",
+    "principle": "电阻丝的长度、截面和材料决定直流阻值；高频时相邻匝的磁场让它不再只是纯电阻。",
+    "terms": [
+      {
+        "term": "泄放",
+        "meaning": "电源断开后让储能电容经已知支路放电。"
+      },
+      {
+        "term": "寄生电感",
+        "meaning": "绕线及引脚不可避免储存少量磁能的效应。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RE08",
+        "difference": "“水泥”说的是壳体和填料，里面可能就是线绕，也可能是膜芯。"
+      },
+      {
+        "id": "RE09",
+        "difference": "铝壳品类强调固定到散热底板，是否线绕取决于型号。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "电容断电泄放",
+        "role": "跨在电容两端，断电后向阻体释放已储能量。",
+        "why": "没有固定通路时绝缘电容可保有电荷很久。",
+        "without": "开路会延长残压存在时间；使用前仍应实际核实电压。",
+        "alternative": "可控主动放电减少常开损耗，但增加开关和供电依赖。",
+        "diagram": "passive-discharge-load.svg",
+        "target": "bleed"
+      },
+      {
+        "title": "电源假负载",
+        "role": "接在输出端，把电流转换成热，模拟稳定的负载。",
+        "why": "部分测试或稳压状态需要已知负载。",
+        "without": "去掉会进入空载状态，电压与纹波可能与有载不同。",
+        "alternative": "电子负载可调电流，动态表现和控制回路不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "普通线绕能否替换所有吸收电路电阻？",
+        "a": "不一定；等效电感会影响高频阻尼，需核对低感结构和脉冲额定。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "AC/AC-AT/AC-NI",
+        "url": "https://www.vishay.com/docs/28730/ac_ac-at_ac-ni.pdf",
+        "locator": "p.1–2"
+      },
+      {
+        "title": "RH/NH 低感绕制",
+        "url": "https://www.vishay.com/docs/30201/rhnh.pdf",
+        "locator": "p.1"
+      }
+    ]
+  },
+  "RE08": {
+    "intro": "水泥电阻常是一块白色陶瓷壳，内部用填料固定住发热阻体。名字描述包封，并不特指一种阻体。",
+    "appearance": "典型是长方陶瓷壳和两根引线；不能凭白色、体积或重量判定无感或熔断特性。",
+    "structure": "耐热陶瓷壳中有电阻芯与填料，端部引出两根导线。芯体可以是线绕也可以是阻膜；白壳不决定内部材料。",
+    "principle": "热从阻体传至填料、陶瓷壳和空气。充电启动的一次脉冲可能很短，耗散能力还取决于阻体及允许的重复间隔。",
+    "terms": [
+      {
+        "term": "预充",
+        "meaning": "先经受控阻抗给空电容充电，再接通正常功率通路。"
+      },
+      {
+        "term": "旁路",
+        "meaning": "用另一条低阻路径绕过元件。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RE07",
+        "difference": "线绕描述芯体技术；水泥壳里可能正好是绕线芯，也可用膜芯。"
+      },
+      {
+        "id": "RE09",
+        "difference": "铝壳可与底板形成低热阻路径，白色陶瓷壳不能按同一安装功率使用。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "直流母线预充",
+        "role": "开机时空电容的充电电流先经水泥电阻，充好后闭合旁路触点。",
+        "why": "避免充电瞬间上游器件承受过高冲击。",
+        "without": "电阻开路会预充失败；在未预充时直接闭合旁路可能产生大电流。",
+        "alternative": "热敏浪涌电阻无需旁路时结构简单，但热启动限流可能不足。",
+        "diagram": "passive-precharge.svg",
+        "target": "pre"
+      },
+      {
+        "title": "设备小功率恒定负载",
+        "role": "持续接在电源输出，消耗可控电流，帮助维持最低负载。",
+        "why": "某些老式电源在轻载时稳压较差。",
+        "without": "移除后可能转入不同的轻载工作状态。",
+        "alternative": "若电源本身允许零负载，可省掉此支路并减少热损耗。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "标着若干瓦，就表示任何安装条件都可长期满功率吗？",
+        "a": "不是。环境温度、间距、板面温升和原厂降额都会限制连续功率。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "SQP/NSP 水泥电阻",
+        "url": "https://yageogroup.com/content/datasheet/asset/file/yageo-sqp_nsp_datasheet",
+        "locator": "p.2–5"
+      }
+    ]
+  },
+  "RE09": {
+    "intro": "铝壳功率电阻能把发热芯体的热摊到金属底板，用于制动或大功率耗能；铝壳一般不是电流路径。",
+    "appearance": "常见带安装孔的金属壳和两个接线端子。安装面需按手册处理，不能用壳体任意代替接地或回流端。",
+    "structure": "以常见线绕系列为例：阻丝固定在绝缘骨架上，填料将热传向铝壳并维持电隔离；铝壳经安装面向指定底板散热。",
+    "principle": "发热从阻体穿过绝缘填料和壳体，最终由底板散出；同一电阻悬空与固定到规定散热器时，允许功率可能大不相同。",
+    "terms": [
+      {
+        "term": "再生制动",
+        "meaning": "电机减速时将部分机械能送回直流母线。"
+      },
+      {
+        "term": "斩波开关",
+        "meaning": "按控制条件间歇接通制动支路的开关。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RE08",
+        "difference": "水泥陶瓷壳主要依赖自身散热环境，不可照搬铝壳底板安装功率。"
+      },
+      {
+        "id": "RE07",
+        "difference": "绕线是可能的芯体而非壳体类型，高频响应须看具体绕法。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "电机制动耗能",
+        "role": "母线升高时制动开关导通，让电流流过铝壳电阻。",
+        "why": "回馈能量若不能返回上游，就需要去处。",
+        "without": "失去耗能支路可能触发母线过压；开关短路则可能令电阻持续过热。",
+        "alternative": "有源回馈级能把能量送回电源，但不是简单位号替换。",
+        "diagram": "passive-brake.svg",
+        "target": "brake"
+      },
+      {
+        "title": "固定电源负载台",
+        "role": "将电阻按手册固定在散热底板，用稳定的电阻负载验证电源。",
+        "why": "大功率需要可预测的散热路径。",
+        "without": "若只移除底板而仍施加标称安装功率，壳温可能不可接受。",
+        "alternative": "水冷电阻或电子负载可替代，散热和故障模式不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "铝壳摸起来温度低，是不是内部就安全？",
+        "a": "不一定。芯体到外壳有热阻，脉冲时芯体先升温；必须按热条件核对。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "RH/NH 铝壳电阻",
+        "url": "https://www.vishay.com/docs/30201/rhnh.pdf",
+        "locator": "p.1–2及降额"
+      }
+    ]
+  },
+  "RE10": {
+    "intro": "高压电阻专门让电压跨过较长、合适的绝缘和阻膜路径；看起来阻值够大，不代表普通电阻可承受同样端压。",
+    "appearance": "可为较长的引线件或专用片式；高阻值表面受潮、污染还会带来漏电。",
+    "structure": "长而连续阻膜分担电位差，槽与端部需控制局部电场。",
+    "principle": "电压加在阻层和端部绝缘上，同时电流引起发热。可用工作点需同时满足最大工作电压、温度降额和允许功率。",
+    "terms": [
+      {
+        "term": "端压",
+        "meaning": "同一器件两个电端之间的电压。"
+      },
+      {
+        "term": "电压系数",
+        "meaning": "电阻实际阻值随施加电压变化的程度。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RE05",
+        "difference": "低压高精度薄膜不一定有足够端压和绝缘路径；不能仅按阻值和容差替换。"
+      },
+      {
+        "id": "RE09",
+        "difference": "大功率不等于高耐压，铝壳结构解决的首要问题是散热。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "高压采样分压上臂",
+        "role": "把输入的大部分电压分配在上臂，使下臂得到可测电压。",
+        "why": "模数转换器输入只能接收受限电平。",
+        "without": "短接上臂可能将危险电压带到采样端；开路则节点由下臂拉低。",
+        "alternative": "串联多个普通电阻可分担电压，但还要核对分压均匀、间距和故障。",
+        "diagram": "passive-hv-divider.svg",
+        "target": "high"
+      },
+      {
+        "title": "电容泄放链",
+        "role": "高阻高压元件跨接储能节点，让停机后残余电荷逐步释放。",
+        "why": "既需限制正常耗电，也需承受刚停机时的全端压。",
+        "without": "泄放开路后节点可能长期带电。",
+        "alternative": "主动放电减小待机损耗，但增加控制和失效检查。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "只要功率算出来很小，就能接高压吗？",
+        "a": "不能。工作端压、脉冲电压及爬电距离是独立限制。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "VR25/VR37/VR68 高压金属釉膜电阻",
+        "url": "https://www.vishay.com/docs/28907/vr25vr37vr68.pdf",
+        "locator": "p.1–3和功能图"
+      }
+    ]
+  },
+  "RE11": {
+    "intro": "熔断电阻身兼两职：正常时是电阻，指定的严重过载持续后则按设计断开。它不是随便一颗会烧坏的电阻。",
+    "appearance": "常为带保护涂层的引线件；应从原厂熔断曲线和阻值段确认功能，而非凭外壳颜色。",
+    "structure": "在正常电阻元件基础上，阻丝或阻膜具有设计的过载断开部位，外涂层或壳体负责抑制异常破裂与火焰；不能从壳体猜测熔断条件。",
+    "principle": "正常电流使阻体有限发热。故障达到规定条件会令设计的熔断部位开路；切断时间和安全性依赖故障电流、端压和系列。",
+    "terms": [
+      {
+        "term": "熔断窗口",
+        "meaning": "原厂规定的过载与断开时间范围。"
+      },
+      {
+        "term": "阻燃",
+        "meaning": "限制材料燃烧，不等于保证断路或隔离。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RE03",
+        "difference": "金属氧化膜电阻可能阻燃耐热，但未必规定安全开路。"
+      },
+      {
+        "id": "FU01",
+        "difference": "保险丝以过流保护为主，不能代替其在正常状态下设置阻值的作用。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "辅助电源入口异常保护",
+        "role": "正常限制启动电流，严重短路时在规定条件下断开下游电源。",
+        "why": "同时需要串联阻抗与受控故障行为。",
+        "without": "短接它会同时失去限流和该故障切断点；不能认为其他保护一定接替。",
+        "alternative": "独立保险丝加限流电阻可分工，需重新协调曲线和失效安全。",
+        "diagram": "passive-fusible.svg",
+        "target": "fuseR"
+      },
+      {
+        "title": "整流馈电支路防故障扩散",
+        "role": "在控制电源馈入支路串联规定的熔断电阻，局部故障持续时隔离支路。",
+        "why": "让小支路故障不长期由上游供能。",
+        "without": "更换为普通电阻可能发生不可预期的烧焦或开路。",
+        "alternative": "专用保护开关可限流关断，但故障条件及掉电行为不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "能当作任意直流母线的保险丝吗？",
+        "a": "不能。其安全开断能力、允许端压和认证必须覆盖具体故障，不等于任何短路都可安全切断。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "ACxx-CS 熔断型安全线绕",
+        "url": "https://www.vishay.com/docs/28909/acxxcs.pdf",
+        "locator": "p.1–5"
+      }
+    ]
+  },
+  "RE13": {
+    "intro": "把几只电阻装在同一小壳体里便成了电阻网络。先看它们是否在内部相连，再看阻值与匹配精度。",
+    "appearance": "有多只引脚或多个片式焊端；引脚数相同不代表共端位置相同。网络图比外形更可靠。",
+    "structure": "独立型每阻体两端外引，适合灵活组网；公共端内部连接以节省引出。",
+    "principle": "共端排阻把一段电路连在同一供电或地；独立阵列则分开用。专用匹配网络强调比值及温度跟踪，并不必然共用某引脚。",
+    "terms": [
+      {
+        "term": "共端",
+        "meaning": "多个阻体的一端在器件内部已连通。"
+      },
+      {
+        "term": "比值跟踪",
+        "meaning": "温度变化时多个阻值比例保持稳定的程度。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "RE04",
+        "difference": "多个分立厚膜电阻不受排阻固定引脚拓扑限制，但占更多焊点。"
+      },
+      {
+        "id": "RE05",
+        "difference": "精密薄膜网络可规定比值跟踪；普通排阻不能自动按精密网络使用。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "多路数字输入上拉",
+        "role": "每一条输入通过单独阻体上拉到同一电源。",
+        "why": "多路输入需要相同默认状态，又不应直接短接在一起。",
+        "without": "若误选共端脚，一个输入拉低可能同时干扰其他通道。",
+        "alternative": "分立电阻可完成相同上拉，布线和贴装占用增加。",
+        "diagram": "passive-resistor-array.svg",
+        "target": "array"
+      },
+      {
+        "title": "差分放大器的匹配电阻",
+        "role": "使用引脚拓扑合适、明确规定比值的匹配网络设置两路增益。",
+        "why": "共模抑制能力受两支路比值一致性影响。",
+        "without": "比值不匹配会把共模变化误当成差分信号。",
+        "alternative": "可用集成差分放大器，但输入范围、增益与电源需重选。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "一个外壳里温度都一样，就一定是高精度匹配吗？",
+        "a": "热耦合有利但不能替代原厂比值公差与温度跟踪规格。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "ACAS 0612 Precision",
+        "url": "https://www.vishay.com/docs/28751/acasprec.pdf",
+        "locator": "p.1–5"
+      }
+    ],
+    "figures": [
+      {
+        "file": "passive-network-layers.svg",
+        "caption": "薄膜阵列的一种实现，俯视原理示意；左、右两阻体独立引出。 封装中相邻阻体温度接近，有助于阻值比跟踪；具体精度由规格书给出。",
+        "type": "structure"
+      }
+    ]
+  },
+  "C01": {
+    "intro": "直流母线薄膜电容像装在功率桥旁的近端电荷仓。桥臂一开一关时，它就近给脉动电流提供往返通路。",
+    "appearance": "常为盒形封装、若干厚引脚或低感母排端子；外形本身不能证明是母线级薄膜。一般无极性，仍需按厂家端子布置安装。",
+    "structure": "两层金属化塑料薄膜错边排列并卷绕或叠层，两个相反端面分别接到正、负母线端子。膜是绝缘层，金属层是电极，宽端接用来缩小电流环路。",
+    "principle": "电压变化会让两极板之间的电场储存和释放能量。宽而靠近的引出缩短高频回路；这与只追求更大微法数不是同一件事。",
+    "terms": [
+      {
+        "term": "母线",
+        "meaning": "连接直流电源和功率变换级的一对主导体。"
+      },
+      {
+        "term": "ESL（等效串联电感）",
+        "meaning": "端子与结构引入的电感，电流越快变化，其附加电压越明显。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "C02",
+        "difference": "液态铝电解的容量密度常有优势，但慢储能与高频换流的需求不同。"
+      },
+      {
+        "id": "CF02",
+        "difference": "聚丙烯是材料，母线是用途。同为聚丙烯未必有相同端接、纹波额定或寿命。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "半桥换流的本地母线支撑",
+        "role": "靠近功率模块正、负端，闭合快速换流时的高频电流环。",
+        "why": "较长供电母排不能无延迟供给快速电流，寄生电感会产生额外电压。",
+        "without": "移除后电压尖峰和输入电源的高频脉动可能增加。",
+        "alternative": "陶瓷阵列可承担更高频的小环路，但有效容量、机械可靠性与耐压不同。",
+        "diagram": "passive-link.svg",
+        "target": "link"
+      },
+      {
+        "title": "储能逆变器直流链路",
+        "role": "并联在变换器之间，使整流或电池级与逆变级的瞬时功率差先进入电容。",
+        "why": "两级动态和电流脉动并不完全同步。",
+        "without": "总储能不足时母线起伏增加，控制裕量下降。",
+        "alternative": "电解电容可增加低频储能，需分别验证纹波寿命与高频电流路径。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "母线电容是不是越大越能消除所有尖峰？",
+        "a": "不是。极快的电流变化往往受端子和布线电感限制，应同时看物理回路。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "DC link MKP B32774M–778M",
+        "url": "https://www.tdk-electronics.tdk.com/inf/20/20/ds/MKP_B32774M_778M.pdf#page=16",
+        "locator": "p.16"
+      },
+      {
+        "title": "DC link catalog",
+        "url": "https://www.tdk-electronics.tdk.com/en/3191480/products/product-catalog/film-capacitors/capacitors-for-dc-link/search-results-deltacap-capacitors",
+        "locator": "目录按订货码查询"
+      },
+      {
+        "title": "Film capacitors general technical information",
+        "url": "https://www.tdk-electronics.tdk.com/download/530754/76160cdb800cf40be24ef767fe5082bb/pdf-generaltechnicalinformation.pdf",
+        "locator": "Construction / loss"
+      }
+    ],
+    "figures": [
+      {
+        "file": "passive-capacitor-family.svg",
+        "caption": "多层陶瓷、薄膜与液态铝电解的电极和介质对照。三者均用电场储能，不能把同容量视为可以互换。",
+        "type": "comparison"
+      }
+    ]
+  },
+  "CC02": {
+    "intro": "Ⅰ类陶瓷电容适合用来固定振荡频率、相位或小信号滤波特性，优势是所储电荷不容易随温度、偏压而变。",
+    "appearance": "常见无极性片式陶瓷，外表和大容量Ⅱ类陶瓷很相似。C0G、NP0 等标识应查订货料号及手册。",
+    "structure": "陶瓷薄层中交错埋入多层金属电极。奇、偶层分别连接两端焊端；Ⅰ类介质主要追求容量稳定，而不是最大化每立方毫米容量。",
+    "principle": "多组金属内电极与陶瓷层交错，给定电压下介质极化储能。Ⅰ类介质响应相对稳定，但同体积很难得到Ⅱ类那样的大容量。",
+    "terms": [
+      {
+        "term": "C0G/NP0",
+        "meaning": "常见温度稳定型Ⅰ类陶瓷介质标记。"
+      },
+      {
+        "term": "负载电容",
+        "meaning": "振荡器在晶体两个端点看到的外部等效电容。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "CC03",
+        "difference": "Ⅱ类利用高介电常数提高容量密度，却通常更受偏压、温度与老化影响。"
+      },
+      {
+        "id": "CF03",
+        "difference": "PPS 薄膜亦可满足某些精密滤波，体积、容量范围及焊接条件不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "石英晶体的负载电容",
+        "role": "分别从振荡器两端接地，和杂散电容一起决定晶体看到的负载。",
+        "why": "频率与起振状态对端点负载敏感。",
+        "without": "缺失后仍可能振荡，但频率或起振裕量可能偏离要求。",
+        "alternative": "有些芯片内置可编程负载电容，不应机械地再并两颗。",
+        "diagram": "passive-crystal.svg",
+        "target": "cl1"
+      },
+      {
+        "title": "谐振滤波的小容量支路",
+        "role": "与电感形成选择频率的网络，使目标频段响应稳定。",
+        "why": "需要容量随温度和信号幅度变化较小。",
+        "without": "电容漂移会令谐振点移位。",
+        "alternative": "低损耗薄膜也可选，但要核对封装寄生和频率适用范围。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "标称容量一样，能把 C0G 随便换成 X7R 吗？",
+        "a": "不能。谐振与定时要看工作偏压、温度及小信号损耗，不只是零偏容量。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Class 1 and Class 2 ceramic capacitors",
+        "url": "https://www.murata.com/en-sg/support/faqs/capacitor/ceramiccapacitor/char/0017",
+        "locator": "FAQ"
+      },
+      {
+        "title": "DC bias FAQ",
+        "url": "https://www.murata.com/support/faqs/capacitor/ceramiccapacitor/char/0005",
+        "locator": "Characteristic FAQ"
+      },
+      {
+        "title": "Aging FAQ",
+        "url": "https://www.murata.com/en-us/support/faqs/capacitor/ceramiccapacitor/char/0006",
+        "locator": "FAQ"
+      },
+      {
+        "title": "Static Model component list",
+        "url": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2506.ashx?cvid=20250805040438000000&la=ja-jp#page=177",
+        "locator": "p.177 基码表"
+      }
+    ],
+    "figures": [
+      {
+        "file": "passive-capacitor-family.svg",
+        "caption": "多层陶瓷、薄膜与液态铝电解的电极和介质对照。三者均用电场储能，不能把同容量视为可以互换。",
+        "type": "comparison"
+      }
+    ]
+  },
+  "CC03": {
+    "intro": "Ⅱ类多层陶瓷电容能在很小体积里存较多电荷，是数字芯片电源脚旁常见的快速旁路件。",
+    "appearance": "多为无标记片式陶瓷、无极性；X5R、X7R 是温度特性代码，不是具体型号的偏压曲线。",
+    "structure": "电极同样交错叠层，但常用钛酸钡系高介电常数陶瓷。两端之间许多微小电容并联，薄介质层使小封装拥有较大标称容量。",
+    "principle": "电压使介质内部电偶极排列变化。加上较大直流偏压后，小交流信号能进一步改变的极化量可能减少，因此实际有效容量下降。",
+    "terms": [
+      {
+        "term": "MLCC（多层陶瓷电容）",
+        "meaning": "由许多交错电极和薄陶瓷层叠成的电容。"
+      },
+      {
+        "term": "直流偏压",
+        "meaning": "叠加在电容上的长期直流工作电压。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "CC02",
+        "difference": "Ⅰ类陶瓷更稳定但容量密度较低；Ⅱ类更适合紧凑储能与去耦。"
+      },
+      {
+        "id": "CC04",
+        "difference": "聚合物铝电解有极性，常用作较大容量的低频补充；两者高频回路不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "数字芯片供电去耦",
+        "role": "紧贴芯片供电与回流端，负载切换时局部充放电。",
+        "why": "高频电流若需走很长供电线，端电压易起伏。",
+        "without": "移除后可能出现供电噪声、误动作或辐射增大。",
+        "alternative": "增大远端电解不一定有效；布线电感决定它能否承担快速脉冲。",
+        "diagram": "passive-logic-decouple.svg",
+        "target": "bypass"
+      },
+      {
+        "title": "稳压芯片输入旁路",
+        "role": "靠近输入开关电流环，为高频脉冲输入提供局部电荷。",
+        "why": "上游线缆阻抗使远端电源难以给出快速电流。",
+        "without": "输入电压纹波可能变大；大容量偏压衰减会使名义值失真。",
+        "alternative": "低感薄膜可承担某些较高电压脉冲，但尺寸和工作频率不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "数据表上额定 25 V，实际用 12 V，容量就等于标称值吗？",
+        "a": "不保证。偏压特性取决于具体介质、尺寸、容量和料号；应读该型号曲线。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Dynamic model component list",
+        "url": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx?cvid=20261106010000000000&la=en#page=40",
+        "locator": "p.40"
+      },
+      {
+        "title": "DC bias FAQ",
+        "url": "https://www.murata.com/support/faqs/capacitor/ceramiccapacitor/char/0005",
+        "locator": "Characteristic FAQ"
+      },
+      {
+        "title": "Class 1/2 FAQ",
+        "url": "https://www.murata.com/en-sg/support/faqs/capacitor/ceramiccapacitor/char/0017",
+        "locator": "FAQ"
+      },
+      {
+        "title": "Aging FAQ",
+        "url": "https://www.murata.com/en-us/support/faqs/capacitor/ceramiccapacitor/char/0006",
+        "locator": "FAQ"
+      }
+    ],
+    "figures": [
+      {
+        "file": "passive-capacitor-family.svg",
+        "caption": "多层陶瓷、薄膜与液态铝电解的电极和介质对照。三者均用电场储能，不能把同容量视为可以互换。",
+        "type": "comparison"
+      }
+    ]
+  },
+  "CC04": {
+    "intro": "固态铝电解保留铝氧化膜储电，把阴极接触换成导电聚合物，常能以较小内部损耗承接纹波。",
+    "appearance": "片式铝罐或树脂封装均有。它仍有正负极；极性带含义按产品外形图，不要套用钽电容标记。",
+    "structure": "阳极铝箔上生长绝缘氧化铝，氧化膜外侧用导电聚合物接触，阴极侧收集电流。储能的绝缘层不是聚合物。",
+    "principle": "负载脉动时，电流流经阴极导电通路。聚合物的电导和温度行为与液态电解质不同，所以相同纹波下的压降或发热可不同。",
+    "terms": [
+      {
+        "term": "聚合物阴极",
+        "meaning": "用导电高分子与氧化膜接触并传导电流，而不是用它充当主绝缘层。"
+      },
+      {
+        "term": "ESR",
+        "meaning": "等效串联电阻，表征部分交流损耗。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "C02",
+        "difference": "液态铝主要依靠液相阴极接触，低温阻抗和干涸老化要特别关注。"
+      },
+      {
+        "id": "CC05",
+        "difference": "混合铝兼用聚合物与液相，不是两种不同电容外部并联。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "降压转换器输出滤波",
+        "role": "电感电流和负载电流的差额流过聚合物铝电解，缓冲负载变化。",
+        "why": "纹波电流不仅使电压起伏，也在 ESR 上耗散。",
+        "without": "移除大容量支撑，负载突变压降和输出纹波通常增大。",
+        "alternative": "可用液态铝或陶瓷组合，但应复核稳压器允许的 ESR 及有效容量。",
+        "diagram": "passive-buckout.svg",
+        "target": "out"
+      },
+      {
+        "title": "低压数字板的近端储能",
+        "role": "在多颗高速芯片共同的供电支路上补充中低频电流，配合更靠近芯片的陶瓷。",
+        "why": "单个小旁路满足高频，不一定拥有足够的总储荷。",
+        "without": "长持续电流阶跃时供电轨跌落可能变深。",
+        "alternative": "聚合物钽也可做紧凑储能，但额定电压、漏电与浪涌规则不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "“固态”是不是不需要寿命和温度评估？",
+        "a": "不是。材料仍可退化，纹波升温、环境温度与工作电压仍须按系列核对。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "25SVPF100M specification",
+        "url": "https://industrial.panasonic.com/ww/products/pt/os-con/models/25SVPF100M",
+        "locator": "产品详情"
+      },
+      {
+        "title": "SVPF data sheet",
+        "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/AAB8000/AAB8000C177.pdf#page=2",
+        "locator": "p.2"
+      },
+      {
+        "title": "25SVPF100M characteristics",
+        "url": "https://util01.industrial.panasonic.com/ww/utilities/ds/chr-vw/25SVPF100M",
+        "locator": "型号曲线查看器"
+      }
+    ],
+    "figures": [
+      {
+        "file": "passive-aluminum-family.svg",
+        "caption": "从阴极接触路径理解三种铝电解的差异；灰色为铝，黄色为氧化铝介质。原创局部结构示意，不代表真实比例。",
+        "type": "comparison"
+      }
+    ]
+  },
+  "CC05": {
+    "intro": "混合铝电解在同一元件里同时使用导电聚合物和液态电解质，兼顾低阻抗与特定的温度、耐压或耐久需求。",
+    "appearance": "常见铝罐贴片；外表与液态或固态铝接近，必须按系列名和原厂结构说明识别。",
+    "structure": "经过蚀刻、成膜处理的阳极铝箔提供大面积绝缘氧化膜；阴极侧兼有聚合物导电网络和液体浸润的界面，外部由端子和封装完成连接与密封。",
+    "principle": "聚合物提供导电通道，液体浸润多孔界面并可参与氧化膜修复。材料比例和结构不同，不意味着它在所有指标都优于干式或湿式。",
+    "terms": [
+      {
+        "term": "混合阴极体系",
+        "meaning": "形成阴极侧接触和电流通路的材料既有固体聚合物，也有液相。"
+      },
+      {
+        "term": "耐久",
+        "meaning": "厂家在规定温度、电压等条件下的试验指标。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "CC04",
+        "difference": "纯聚合物体系与混合型的液相参与情况不同，应按漏电、阻抗和温度范围选择。"
+      },
+      {
+        "id": "C02",
+        "difference": "常规液态铝也能提供高容量，但低温、高纹波下不能只比容量。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "执行器控制板的直流入口",
+        "role": "接在线束之后的本地供电轨与回流之间，为脉动电流承接局部能量。",
+        "why": "线束和接插件有阻抗，执行器电流变化会拉动板端电压。",
+        "without": "入口纹波与跌落可能增大，低温时更应核对实际阻抗。",
+        "alternative": "液态铝可较经济，但需比较低温阻抗、纹波与耐久。",
+        "diagram": "passive-hybrid.svg",
+        "target": "hybrid"
+      },
+      {
+        "title": "高温控制器的降压输出",
+        "role": "在允许的 ESR 范围内承担电感纹波并稳定低压输出。",
+        "why": "工作地点温度变化大，必须把芯温与纹波一起考虑。",
+        "without": "减少输出储能可能放大阶跃偏移、改变环路特性。",
+        "alternative": "纯聚合物也可选，需分别核对耐压、漏电和环境条件。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "既有液体又有聚合物，是否一定比普通液态寿命更长？",
+        "a": "不一定。耐久试验条件、允许纹波和实际芯温应逐项对齐。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "EEHZA1V101P",
+        "url": "https://industrial.panasonic.com/ww/products/pt/hybrid-aluminum/models/EEHZA1V101P",
+        "locator": "产品规格"
+      },
+      {
+        "title": "EEHZA1V101P 中文资料",
+        "url": "https://industrial.panasonic.com/tw/products/pt/hybrid-aluminum/models/EEHZA1V101P",
+        "locator": "型号规格"
+      },
+      {
+        "title": "Conductive Polymer Hybrid Aluminum Electrolytic",
+        "url": "https://na.industrial.panasonic.com/products/capacitors/aluminum-electrolytic-capacitors/conductive-polymer-hybrid-aluminum-electrolytic",
+        "locator": "技术及产品说明"
+      }
+    ],
+    "figures": [
+      {
+        "file": "passive-aluminum-family.svg",
+        "caption": "从阴极接触路径理解三种铝电解的差异；灰色为铝，黄色为氧化铝介质。原创局部结构示意，不代表真实比例。",
+        "type": "comparison"
+      }
+    ]
+  },
+  "CC06": {
+    "intro": "无极性铝电解是为规定范围的双向电压设计的铝电容，常用于交流耦合或音频分频，不能当作随便跨市电的安规电容。",
+    "appearance": "常见引线铝罐，查找 NP、BP 等系列标记和原厂交流允许条件；罐形与普通有极性电解可能相似。",
+    "structure": "两侧铝箔均形成氧化介质，电解质/纸层构成双向条件下的界面。",
+    "principle": "两侧箔都经过形成氧化层的处理，以适应规定的电压反向条件。它仍有频率、损耗、允许交流幅值和温度限制。",
+    "terms": [
+      {
+        "term": "无极性",
+        "meaning": "在手册允许范围内两端可承受双向电压，不表示任意交流额定。"
+      },
+      {
+        "term": "分频",
+        "meaning": "让不同频段送往不同扬声器单元。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "C02",
+        "difference": "液态有极性铝电解要求端电压保持正确方向，不能直接串在双极性音频路径替代无极性品种。"
+      },
+      {
+        "id": "CF02",
+        "difference": "聚丙烯薄膜无极性且损耗较低，达到较大容量时体积可能更大。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "高音单元的高通支路",
+        "role": "与扬声器串联，让低频电流比高频更难通过。",
+        "why": "限制不合适的低频能量进入高音单元。",
+        "without": "短接后低频直接加到单元，可能超出其行程或热能力。",
+        "alternative": "无极性薄膜常可承担相同功能，但尺寸、成本与损耗不同。",
+        "diagram": "passive-speaker.svg",
+        "target": "cross"
+      },
+      {
+        "title": "交流音频级间耦合",
+        "role": "在两端平均电位会变化或极性难以固定时，隔开直流分量。",
+        "why": "避免上级直流偏置推移下级工作点。",
+        "without": "直接连通可能出现偏置偏移、削波或开关噪声。",
+        "alternative": "容量许可时用聚酯薄膜可避免电解质相关老化。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "没有正负极，就能跨接交流电网吗？",
+        "a": "不能。跨线或对地使用需相应 X/Y 安规认证和电压等级，普通音频电解不等同安规件。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Nichicon leaded catalog UES",
+        "url": "https://www.nichicon.co.jp/_assets/images/products/catalog/corporate/digital/lead.pdf#page=134",
+        "locator": "p.134 UES"
+      },
+      {
+        "title": "Aluminum electrolytic application guidelines",
+        "url": "https://www.nichicon.co.jp/english/products/pdf/aluminum-e.pdf#page=15",
+        "locator": "AC voltage application"
+      },
+      {
+        "title": "Application & mounting guidelines",
+        "url": "https://www.nichicon.co.jp/english/products/pdf/e-al_gui.pdf#page=1",
+        "locator": "注意事项"
+      }
+    ]
+  },
+  "CC07": {
+    "intro": "二氧化锰钽电容以多孔钽阳极提供很大的有效面积，在小体积内储电，但要认真限制启动浪涌。",
+    "appearance": "常为模压贴片，很多系列用条纹标正极；这与不少铝电解负极条纹相反，应查封装图。",
+    "structure": "压制、烧结钽粉形成连通多孔体，增加电极面积。阳极氧化产生Ta₂O₅介质。",
+    "principle": "孔壁上很薄的氧化钽绝缘层存储电场能量；二氧化锰构成阴极接触。缺陷处若集中发热，在高浪涌且电源供能持续时可能形成严重故障。",
+    "terms": [
+      {
+        "term": "介质",
+        "meaning": "把正负电极隔开的绝缘材料；该器件中是五氧化二钽。"
+      },
+      {
+        "term": "浪涌",
+        "meaning": "接通等瞬间出现的短时大电流。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "CC08",
+        "difference": "两者多孔钽阳极相似，聚合物钽改变阴极材料，ESR 与故障表现不同。"
+      },
+      {
+        "id": "CC03",
+        "difference": "陶瓷无极性且高频性能好，但偏压下有效容量及板弯裂纹问题不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "受控上电的模拟电源储能",
+        "role": "连接在软启动电源输出，支撑模拟前端供电。",
+        "why": "需要紧凑、有效容量较稳定的储能，并保持可控充电电流。",
+        "without": "移除后瞬态供电变弱；若忽略浪涌限制，故障风险反而上升。",
+        "alternative": "聚合物钽可提供更低 ESR，但须重新选启动条件与降额。",
+        "diagram": "passive-tantalum.svg",
+        "target": "tantalum"
+      },
+      {
+        "title": "恒定偏置测量设备的低频去耦",
+        "role": "在稳定的直流电源支路给传感放大器提供低频储荷，并与陶瓷旁路配合。",
+        "why": "靠一颗小瓷片不一定能覆盖较长负载脉冲。",
+        "without": "电源低频纹波和偏移可能加重。",
+        "alternative": "若尺寸允许，可用薄膜获得低漏电，但大容量时体积增加。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "钽电容带条纹的一端和铝电解条纹一样吗？",
+        "a": "不能套用。许多模压钽以条纹标正极，务必按具体封装说明核对。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "TAJC106M016UNJ",
+        "url": "https://spicat.kyocera-avx.com/product/TAJC106M016UNJ",
+        "locator": "型号页"
+      },
+      {
+        "title": "TAJ datasheet",
+        "url": "https://datasheets.kyocera-avx.com/TAJ.pdf#page=7",
+        "locator": "p.7"
+      },
+      {
+        "title": "High reliability tantalum",
+        "url": "https://www.kyocera-avx.com/resources/high-reliability-solid-tantalum-capacitors/",
+        "locator": "Tantalum technology"
+      },
+      {
+        "title": "MnO₂ vs polymer cathodes",
+        "url": "https://www.kyocera-avx.com/news/solid-tantalum-capacitors-mno2-vs-polymer-cathodes-for-optimal-performance-in-high-reliability-military-space-applications/",
+        "locator": "Technology comparison"
+      }
+    ]
+  },
+  "CC08": {
+    "intro": "聚合物钽用导电高分子取代二氧化锰阴极层，保留多孔钽的容量密度，常用于紧凑低压电源的局部储能。",
+    "appearance": "常为模压片式，正极需依料号标记确认；外观近似二氧化锰钽，不能凭颜色分辨阴极材料。",
+    "structure": "烧结多孔钽块的孔壁生长氧化钽膜，膜表面接触导电聚合物，再通过集流层连到阴极；不是两个实心金属块简单夹一片塑料。",
+    "principle": "电流经高分子阴极传导，其低损耗有助于减小纹波压降；氧化钽绝缘层仍可能因高场、过压或工艺应力而损坏。",
+    "terms": [
+      {
+        "term": "局部储能",
+        "meaning": "将电荷储存在靠近用电器件的位置，以响应电流变化。"
+      },
+      {
+        "term": "漏电",
+        "meaning": "直流充电趋稳后实际电容仍有的少量持续电流。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "CC07",
+        "difference": "MnO₂ 与导电聚合物阴极的导电及故障反应不同，不能套同一降额规则。"
+      },
+      {
+        "id": "CC04",
+        "difference": "聚合物铝的阳极和主介质改为铝/氧化铝，体积、漏电和耐压系列边界不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "处理器附近的低压供电缓存",
+        "role": "与就近的多层瓷片并联，承担较低频、持续较长的负载电流变化。",
+        "why": "同一电源网不同时间尺度需要不同储能及回路电感。",
+        "without": "移除后唤醒等电流阶跃可导致更大电压下陷。",
+        "alternative": "聚合物铝也可承担大容量支撑，但封装及漏电等需重新核对。",
+        "diagram": "passive-poly-tantalum.svg",
+        "target": "bulk"
+      },
+      {
+        "title": "低压滤波器输出端",
+        "role": "在供电滤波电感后提供储能，帮助降低低频纹波。",
+        "why": "滤波不仅需要电感阻碍电流变化，还需要本地电容回路。",
+        "without": "输出端高阻或纹波可能上升。",
+        "alternative": "陶瓷阵列可更低感，但有效电容、阻尼和谐振峰可能不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "低 ESR 就一定使电源更稳定吗？",
+        "a": "不一定。较低损耗会改变阻尼与环路零点，必须确认配套电源的稳定范围。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "6TPE100MI",
+        "url": "https://industrial.panasonic.com/tw/products/pt/poscap/models/6TPE100MI",
+        "locator": "产品规格"
+      },
+      {
+        "title": "POSCAP TPE datasheet",
+        "url": "https://industrial.panasonic.com/content/data/CP/PDF/POSCAP/S_POSCAP_TPE_E.pdf#page=4",
+        "locator": "p.4"
+      },
+      {
+        "title": "Cap characteristic viewer",
+        "url": "https://util01.industrial.panasonic.com/ww/utilities/ds/chr-vw/6TPE100MI",
+        "locator": "型号选择"
+      },
+      {
+        "title": "MnO₂ vs Polymer Cathodes",
+        "url": "https://www.kyocera-avx.com/news/solid-tantalum-capacitors-mno2-vs-polymer-cathodes-for-optimal-performance-in-high-reliability-military-space-applications/",
+        "locator": "技术文章"
+      }
+    ]
+  },
+  "CC09": {
+    "intro": "超级电容把电荷集中在多孔碳与电解液的巨大接触面上，适合短时保电或脉冲补能，不是一个可随便接高电压的电池。",
+    "appearance": "常见圆柱、纽扣或多单体模组。有极性，须核对每个单体的端压；模组可能另带均衡和监测。",
+    "structure": "电解质中的离子在多孔导电碳表面附近重排，两电极分别形成界面双电层。主要储能方式是界面电荷而非普通体介质极化。",
+    "principle": "充电时界面两侧聚集异号电荷和离子，形成电双层。放电时负载持续消耗电荷，端压随之下降，而不像稳压电源保持不变。",
+    "terms": [
+      {
+        "term": "电双层",
+        "meaning": "电极表面电荷和附近相反离子构成的界面储荷结构。"
+      },
+      {
+        "term": "自放电",
+        "meaning": "外部断开后端电压仍随时间自行下降。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "C02",
+        "difference": "普通铝电解用氧化膜作固体介质，容量、工作电压和短时能力范围不同。"
+      },
+      {
+        "id": "CC08",
+        "difference": "聚合物钽适合本地滤波，超级电容更偏较长时保持；漏电和动态阻抗不属于同一量级假设。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "实时时钟的短时保持",
+        "role": "主供电正常时受限充电，断开时经隔离二极管单独供保持负载。",
+        "why": "时钟或状态保持需在主供电消失后维持一段时间。",
+        "without": "备用电源缺失会使时间或易失状态丢失。",
+        "alternative": "电池可保持更久，但充电方式、寿命及更换策略不同。",
+        "diagram": "passive-hold-up.svg",
+        "target": "storage"
+      },
+      {
+        "title": "间歇无线发送的脉冲缓冲",
+        "role": "缓慢从限流电源充电，再在发射期间给负载补充峰值电流。",
+        "why": "上游平均功率足够，不代表可直接承受峰值。",
+        "without": "发送瞬间电源可能下陷、复位。",
+        "alternative": "大容量铝电解可处理更短脉冲；需按允许跌落和 ESR 检查。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "法拉数很大，就可以长时间给任何负载供电吗？",
+        "a": "不可以。可用电压窗口、负载功率、串联损耗与自放电都会减小可用时间。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "HV1030-2R7106-R",
+        "url": "https://www.eaton.com/us/en-us/skuPage.HV1030-2R7106-R.html",
+        "locator": "型号规格"
+      },
+      {
+        "title": "HV cylindrical cells datasheet",
+        "url": "https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-hv-supercapacitors-cylindrical-cells-data-sheet.pdf#page=2",
+        "locator": "p.2 Ratings / footnotes"
+      },
+      {
+        "title": "Supercapacitor application guide",
+        "url": "https://www.eaton.com/us/en-us/products/electronic-components/topics/supercapacitor-applications-guide.html",
+        "locator": "Leakage/self-discharge and life"
+      },
+      {
+        "title": "Construction of supercapacitors",
+        "url": "https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/brochure/eaton-construction-application-supercapacitors-white-paper-elx1151-en.pdf#page=2",
+        "locator": "p.2"
+      }
+    ]
+  },
+  "CF01": {
+    "intro": "聚酯薄膜电容用薄塑料膜隔开电极，无极性，常用在音频耦合和普通滤波中。",
+    "appearance": "常见带两引脚的盒状元件，外壳容量代码不够确认材料。PET 是聚对苯二甲酸乙二醇酯的简称。",
+    "structure": "在聚酯薄膜沉积薄金属层，卷绕或叠层，端面喷金接引脚，介质与电极承担不同工作。",
+    "principle": "交流信号引起电场变化，无需电子穿过绝缘膜便能在外部形成充放电电流。稳态直流则被隔开，另有微小漏电。",
+    "terms": [
+      {
+        "term": "耦合",
+        "meaning": "让希望的信号成分在两个电路级之间传递。"
+      },
+      {
+        "term": "偏置",
+        "meaning": "为器件工作预先设置的直流电压或电流。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "CF02",
+        "difference": "聚丙烯通常损耗更低、适合部分脉冲或谐振；聚酯常更紧凑。"
+      },
+      {
+        "id": "CC06",
+        "difference": "无极性电解容量密度较高，但损耗、寿命和低温表现与薄膜不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "音频前后级间隔直耦合",
+        "role": "串在信号路径，后级由自己的偏置电阻建立直流工作点。",
+        "why": "两级可能需要不同直流电位，直接连接会改变偏置。",
+        "without": "短接会传递直流偏置；开路则信号中断。",
+        "alternative": "无极性电解可提供较大容量，但频率特性及老化不同。",
+        "diagram": "passive-coupling.svg",
+        "target": "couple"
+      },
+      {
+        "title": "普通低频 RC 定时",
+        "role": "电阻给薄膜电容充电，比较器检测节点到达门槛的时刻。",
+        "why": "需要可预测的电压上升过程，而非一步跳到终点。",
+        "without": "电容开路后节点几乎立刻变化，延时失效。",
+        "alternative": "稳定陶瓷可适合较小容量；精密温度范围需比较介质特性。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "MKT 是安规认证吗？",
+        "a": "不是。它描述金属化聚酯技术；跨电网使用需单独的 X/Y 认可。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "B32529C1104K289/189",
+        "url": "https://www.tdk-electronics.tdk.com/en/3191792/products/product-catalog/film-capacitors/capacitors-for-rfi-filtering-smoothing-general-purpose/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32529C1104%2A%22%7D",
+        "locator": "型号行"
+      },
+      {
+        "title": "B32520–B32529 MKT",
+        "url": "https://www.tdk-electronics.tdk.com/inf/20/20/db/fc_2009/B32520_529.pdf",
+        "locator": "Technical data"
+      },
+      {
+        "title": "Film general technical information",
+        "url": "https://www.tdk-electronics.tdk.com/download/530754/76160cdb800cf40be24ef767fe5082bb/pdf-generaltechnicalinformation.pdf",
+        "locator": "Film characteristics"
+      }
+    ],
+    "figures": [
+      {
+        "file": "passive-capacitor-family.svg",
+        "caption": "多层陶瓷、薄膜与液态铝电解的电极和介质对照。三者均用电场储能，不能把同容量视为可以互换。",
+        "type": "comparison"
+      }
+    ]
+  },
+  "CF02": {
+    "intro": "聚丙烯薄膜电容常被选来传输脉冲或谐振电流，因为其介质损耗较低；是否适合大电流仍取决于具体电极和端接。",
+    "appearance": "常为两引脚盒装，也有专用高脉冲封装。PP 是聚丙烯，不能仅凭 PP 字样推定脉冲额定。",
+    "structure": "两套电极夹在薄聚丙烯膜之间，可以是金属化膜，也可以是独立箔。卷绕或叠层后，端接把相应电极组引出；不同工艺具有不同脉冲能力。",
+    "principle": "电极之间的薄膜在反复充放电时产生损耗。电压变化越快，充放电电流越大；电极厚度、喷金端接及散热会限制实际能力。",
+    "terms": [
+      {
+        "term": "dv/dt",
+        "meaning": "端电压随时间变化的快慢，是脉冲电容的重要应力条件。"
+      },
+      {
+        "term": "谐振",
+        "meaning": "电场与磁场的能量在电容和电感之间往返交换。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "CF01",
+        "difference": "聚酯通常更紧凑，而聚丙烯材料的低损耗有利于较大交流纹波。"
+      },
+      {
+        "id": "C01",
+        "difference": "母线薄膜电容也可能用聚丙烯，但特定端接、纹波及环境指标面向直流链路。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "开关管串联 RC 缓冲",
+        "role": "与阻尼电阻串联跨在开关两端，短时接受突变电流并配合电阻抑制振铃。",
+        "why": "需要脉冲等级合适且回路短的电容。",
+        "without": "电容开路会失去缓冲，短路则让电阻承担完全不同的持续应力。",
+        "alternative": "合适的陶瓷或其他脉冲电容可用，须检查偏压、脉冲电流和介质损耗。",
+        "diagram": "passive-rc-snubber.svg",
+        "target": "pulse"
+      },
+      {
+        "title": "串联谐振腔的谐振电容",
+        "role": "与谐振电感串联，按开关周期交替储放能并建立谐振特性。",
+        "why": "器件不仅承受峰值电压，也承受持续交流电流。",
+        "without": "容量漂移会移动谐振点，开路则阻断该支路传能。",
+        "alternative": "专用 C0G 陶瓷阵列可在部分小容量场景替代，但需验证有效值电流及热。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "薄膜都有自愈功能吗？",
+        "a": "不能一概而论。金属化薄膜的局部清除机理不同于独立金属箔电极，具体型号最可靠。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "B32652A3334J000",
+        "url": "https://www.tdk-electronics.tdk.com/en/3191428/products/product-catalog/film-capacitors/capacitors-for-snubbering-resonant-circuits-pfc/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32652A3334J000%22%7D",
+        "locator": "型号行"
+      },
+      {
+        "title": "High pulse MMKP technology",
+        "url": "https://www.tdk-electronics.tdk.com/en/374108/tech-library/articles/products-technologies/products-technologies/high-pulse-strength-and-current-capability-in-a-compact-design/1312010",
+        "locator": "Technical article"
+      },
+      {
+        "title": "Film general technical information",
+        "url": "https://www.tdk-electronics.tdk.com/download/530754/76160cdb800cf40be24ef767fe5082bb/pdf-generaltechnicalinformation.pdf",
+        "locator": "Pulse / dielectric"
+      }
+    ],
+    "figures": [
+      {
+        "file": "passive-capacitor-family.svg",
+        "caption": "多层陶瓷、薄膜与液态铝电解的电极和介质对照。三者均用电场储能，不能把同容量视为可以互换。",
+        "type": "comparison"
+      }
+    ]
+  },
+  "CF03": {
+    "intro": "聚苯硫醚薄膜电容常用于要求小信号稳定性、又需要贴片装配的滤波支路。PPS 是这种塑料介质的英文缩写。",
+    "appearance": "小型片式看起来可能像陶瓷电容；应按料号和介质标记确认，注意回流焊条件。",
+    "structure": "薄聚苯硫醚把两个电极体系隔开，卷绕或叠层并接到焊端。贴片结构的具体电极和端接按系列图，不由外形反推。",
+    "principle": "在指定温度和频率范围中，薄膜极化对小信号的响应较稳定。它适合用来保持滤波拐点，但不能据此认定所有 PPS 都是脉冲功率电容。",
+    "terms": [
+      {
+        "term": "拐点",
+        "meaning": "滤波器开始明显改变信号幅度或相位的特征频率。"
+      },
+      {
+        "term": "回流焊",
+        "meaning": "用受控热曲线熔化焊料完成贴装。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "CF01",
+        "difference": "聚酯常用于普通耦合，PPS 有部分适用于贴片精密滤波的系列。"
+      },
+      {
+        "id": "CC02",
+        "difference": "C0G 陶瓷也是稳定的小信号选择，可获得的容量、尺寸和温度特性不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "模数转换前的模拟低通",
+        "role": "在串联电阻后，把较高频的电流旁路至模拟回流。",
+        "why": "让带外干扰在采样前受衰减，容量漂移不应严重改变通带。",
+        "without": "旁路开路时带外抑制变差；短路会将被测信号拉向回流。",
+        "alternative": "C0G 陶瓷可替代部分低容量值，应比较有效带宽和误差。",
+        "diagram": "passive-precision-filter.svg",
+        "target": "filter"
+      },
+      {
+        "title": "有源音频滤波反馈支路",
+        "role": "配合电阻和运放设置特定频段的幅度、相位响应。",
+        "why": "介质稳定有助于多声道或多个滤波级保持一致。",
+        "without": "容量变化会使滤波频率或相位偏离。",
+        "alternative": "聚丙烯薄膜也是低损耗选项，贴装尺寸和回流工艺可能不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "PPS 耐热，是不是可以任意延长焊接时间？",
+        "a": "不可以。使用温度等级和焊接热历史不是同一条件。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "ECHU1H103GX5",
+        "url": "https://industrial.panasonic.com/ww/products/pt/film-cap-electroequip/models/ECHU1H103GX5",
+        "locator": "型号"
+      },
+      {
+        "title": "ECHU(X) technical catalog",
+        "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDI0000/ABD0000C127.pdf#page=8",
+        "locator": "p.8"
+      },
+      {
+        "title": "IEC 60384-20:2023",
+        "url": "https://webstore.iec.ch/en/publication/66520",
+        "locator": "Scope"
+      },
+      {
+        "title": "Film general information",
+        "url": "https://www.tdk-electronics.tdk.com/download/530754/76160cdb800cf40be24ef767fe5082bb/pdf-generaltechnicalinformation.pdf",
+        "locator": "Dielectric"
+      }
+    ]
+  },
+  "CF05": {
+    "intro": "X 安规电容跨接在交流电网两条带电导体之间，让差模高频噪声走一条就近回路。X 是认证用途，不是一种塑料。",
+    "appearance": "常见盒壳印 X1 或 X2、交流额定电压和认可标志；要核对具体型号，外形近似普通薄膜件。",
+    "structure": "X 描述安规用途，不规定唯一材料。常见金属化薄膜型由绝缘塑料膜、金属化电极、端面接触和绝缘外壳组成；材料、分段或自愈设计由型号决定。",
+    "principle": "工频时呈一定容抗，高频差模电压变化时更容易产生旁路电流。跨线位置的失效风险决定它必须按相应安规类别使用。",
+    "terms": [
+      {
+        "term": "差模噪声",
+        "meaning": "在两条线路之间出现的噪声电压，其电流沿一条线出去、另一条线回来。"
+      },
+      {
+        "term": "L/N",
+        "meaning": "交流线路中的相线和中性线。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "CF06",
+        "difference": "Y 把线路接到保护地或特定绝缘边界，失效后果不同，不能随意互换。"
+      },
+      {
+        "id": "CF02",
+        "difference": "聚丙烯是材料；普通 PP 即便耐压数字较高也不等同 X 类认证。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "交流输入 L–N 差模滤波",
+        "role": "接在负载侧两线之间，使差模干扰电流尽量局部闭合。",
+        "why": "开关电源高频脉动可能沿两线返回电网。",
+        "without": "移除后传导干扰可能增加；不能靠未经认证的同容量替代。",
+        "alternative": "应选适合类别的 X 电容，配合差模阻抗可增强滤波。",
+        "diagram": "passive-emc.svg",
+        "target": "x"
+      },
+      {
+        "title": "电机控制器交流端的干扰抑制",
+        "role": "跨接交流供电两端，与入口阻抗或滤波电感共同削弱线间噪声。",
+        "why": "控制器开关沿会把高频差模能量送向输入。",
+        "without": "设备仍可能运行，但电磁兼容余量下降。",
+        "alternative": "合适的认证组合滤波器可集成此功能，应检查接线和额定。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "两线间用了 X 电容，是否已经处理了共模噪声？",
+        "a": "没有。两线同向对地变化时，线间电压可能很小；共模需要相应的回流设计。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "B32921C3104M000",
+        "url": "https://www.tdk-electronics.tdk.com/en/3191402/products/product-catalog/film-capacitors/emi-suppression-capacitors/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32921C3104M000%2A%22%7D",
+        "locator": "型号行"
+      },
+      {
+        "title": "B32921–928 X2",
+        "url": "https://www.tdk-electronics.tdk.com/inf/20/20/db/fc_2009/X2_B32921_928.pdf#page=20",
+        "locator": "p.20"
+      },
+      {
+        "title": "B32932A MKT X2",
+        "url": "https://www.tdk-electronics.tdk.com/en/3191402/products/product-catalog/film-capacitors/emi-suppression-capacitors/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32932A3104%2A%22%7D",
+        "locator": "型号表"
+      },
+      {
+        "title": "EMC technical information",
+        "url": "https://www.tdk-electronics.tdk.com/download/3107126/7f30b0110a521bb506ace36f0c56af5c/pdf-technical-information.pdf#page=10",
+        "locator": "p.10"
+      },
+      {
+        "title": "IEC 60384-14:2023+AMD1:2025",
+        "url": "https://webstore.iec.ch/en/publication/108455",
+        "locator": "Scope"
+      }
+    ],
+    "figures": [
+      {
+        "file": "passive-x-film-stack.svg",
+        "caption": "局部展开图；真实卷芯由多层薄膜卷绕或叠放，图中不按比例。 X 表示获准跨在交流带电导体之间，不是某种固定材料。",
+        "type": "structure"
+      }
+    ]
+  },
+  "CF06": {
+    "intro": "Y 安规电容用在“有用的高频回路”和“必须保持的安全隔离”之间。它可以引导共模电流，同时也会增加容性泄漏电流。",
+    "appearance": "可为认证陶瓷圆片或薄膜盒体等。确认 Y1、Y2 等类别、交流额定和认可文件，不能仅看蓝色或尺寸。",
+    "structure": "Y 同样是安规类别而非材料。有认证陶瓷型，也有薄膜型；其介质、电极和封装必须一起满足所声明的绝缘与冲击条件。",
+    "principle": "两线相对地一起变化时，电容向参考机壳或保护地提供高频位移电流路径。正常工频也会有电流，因此容量和连接位置要受整机安全约束。",
+    "terms": [
+      {
+        "term": "共模噪声",
+        "meaning": "多条线相对于地或机壳同向变化的干扰。"
+      },
+      {
+        "term": "PE（保护接地）",
+        "meaning": "为人身防护而与设备可触及导电部分连接的保护导体。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "CF05",
+        "difference": "X 面向跨线差模；Y 所在位置关系触电安全，不能直接用 X 替代。"
+      },
+      {
+        "id": "EX10",
+        "difference": "共模扼流圈增加共模路径阻抗，Y 电容提供受控旁路，两者作用互补。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "交流入口的线路到保护地旁路",
+        "role": "将指定线路与 PE 间的高频噪声电流引入受控回路。",
+        "why": "只有 X 电容时，两线同向的共模噪声不一定得到有效抑制。",
+        "without": "移除可能恶化传导干扰；增大过多又会提高工频泄漏。",
+        "alternative": "合适的共模扼流圈可减少对 Y 容量的依赖，但并非等效替换。",
+        "diagram": "passive-emc.svg",
+        "target": "y"
+      },
+      {
+        "title": "隔离电源初次级共模回路",
+        "role": "当产品安全架构允许时，以相应等级 Y 电容跨指定绝缘边界，给高频位移电流明确路径。",
+        "why": "变压器寄生耦合会在回路不明时推高共模噪声。",
+        "without": "拆掉后次级相对一次侧的高频摆动与干扰可能变化。",
+        "alternative": "可用屏蔽绕组等手段减小耦合，须重新验证绝缘和整机安全。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "为什么不把容量做得越大越好？",
+        "a": "旁路效果会改变，但工频泄漏或接触电流也随容量增加，且受安全架构约束。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "B32021H3102M000",
+        "url": "https://www.tdk-electronics.tdk.com/en/3191402/products/product-catalog/film-capacitors/emi-suppression-capacitors/search-results-deltacap-capacitors?so=%7B%22orderingCode%22%3A%22B32021%2A%22%7D",
+        "locator": "型号"
+      },
+      {
+        "title": "Y2 B32021H/J3–B32026H/J3",
+        "url": "https://www.tdk-electronics.tdk.com/inf/20/20/ds/y2_b32021_026_hj.pdf#page=10",
+        "locator": "p.10"
+      },
+      {
+        "title": "Y2 application guidance",
+        "url": "https://www.tdk-electronics.tdk.com/inf/20/20/ds/Y2_B32032_036.pdf#page=17",
+        "locator": "p.17"
+      },
+      {
+        "title": "EMC technical information",
+        "url": "https://www.tdk-electronics.tdk.com/download/3107126/7f30b0110a521bb506ace36f0c56af5c/pdf-technical-information.pdf#page=10",
+        "locator": "p.10"
+      },
+      {
+        "title": "IEC 60384-14:2023+AMD1:2025",
+        "url": "https://webstore.iec.ch/en/publication/108455",
+        "locator": "Scope"
+      },
+      {
+        "title": "Vishay VY2：单层安规圆片电容",
+        "url": "https://www.vishay.com/docs/28535/vy2series.pdf",
+        "locator": "p.1，DESIGN 和 APPLICATIONS；陶瓷圆片两面镀银、径向引线和包封。"
+      }
+    ],
+    "figures": [
+      {
+        "file": "passive-y-disc.svg",
+        "caption": "取陶瓷圆片 Y2 作例：剖面显示两个电极贴在哪里，不代表所有 Y 电容。 线路到保护地的适用型号，需要满足相应 Y 类要求；也有获证薄膜型。",
+        "type": "structure"
+      }
+    ]
+  },
+  "EX01": {
+    "intro": "旋转电位器相当于一条带活动取样点的电阻轨。转动旋钮，滑臂就从不同位置取出电压，而不是让总阻值一直变大。",
+    "appearance": "常见一根转轴、三个电端；多联型有多组引脚。先用端子图辨认两端和滑臂，不能固定假设某一脚就是输出。",
+    "structure": "A至B之间连续阻体近似固定，W以滑动接点引出该位置电位。",
+    "principle": "两端接不同电位后，沿电阻轨形成电压分布。滑臂位置改变输出；若后级输入阻抗较低，实际比例会偏离空载曲线。",
+    "terms": [
+      {
+        "term": "滑臂",
+        "meaning": "在电阻轨上移动并与外部输出相连的触点。"
+      },
+      {
+        "term": "调节规律",
+        "meaning": "转角与分压比的关系，可按直线或近似对数分布。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX02",
+        "difference": "多圈微调更适合校准小步进；面板旋钮更便于频繁人工控制。"
+      },
+      {
+        "id": "RE13",
+        "difference": "固定电阻网络没有滑动接触，不能连续改变分压比。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "音量调节",
+        "role": "电位器两端接信号和参考，滑臂给后级输入提供不同幅度的音频。",
+        "why": "音量需要连续调节，常选择适配听感的调节规律。",
+        "without": "滑臂断续时可能出现跳变、噪音或无声。",
+        "alternative": "电子音量芯片可避免机械触点，但需要供电与控制。",
+        "diagram": "passive-rotary.svg",
+        "target": "pot"
+      },
+      {
+        "title": "面板设定值输入",
+        "role": "在稳定参考与回流之间分压，用滑臂给控制器输入速度或亮度指令。",
+        "why": "需要直观的人机调节，而不是修改固件。",
+        "without": "滑臂开路可造成输入浮空，需考虑默认安全值。",
+        "alternative": "编码器可提供数字命令，但不能直接输出连续电压。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "旋钮转到中间，输出一定是输入的一半吗？",
+        "a": "只有线性规律、跟踪准确且负载足够轻时才近似成立。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "P11L 旋转电位器",
+        "url": "https://www.vishay.com/docs/51060/p11l.pdf",
+        "locator": "p.2,4,9,11"
+      }
+    ]
+  },
+  "EX02": {
+    "intro": "多圈微调电位器把许多圈螺钉运动变成滑臂的一段行程，方便校准时“慢慢拧到位”。",
+    "appearance": "小盒顶部或侧面常有调节螺钉和三个引脚；不同侧调、顶调、脚距型号不可按外观互换。",
+    "structure": "转动螺杆使滑座缓慢移动，W 连接阻轨的不同位置。",
+    "principle": "螺杆传动减小每圈带来的滑臂位移。分压仍由阻轨位置决定，接触电阻变化和机械回差不会因为圈数多而消失。",
+    "terms": [
+      {
+        "term": "回差",
+        "meaning": "改变旋转方向时机械间隙导致的响应迟滞。"
+      },
+      {
+        "term": "门槛",
+        "meaning": "比较器输入越过某参考电压时改变输出的界限。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX01",
+        "difference": "普通旋钮适合经常使用；多圈微调更利于小幅校准但不一定适合频繁操作。"
+      },
+      {
+        "id": "RE05",
+        "difference": "固定薄膜电阻无滑动触点，量产设计可用选配固定值或数字校准替代。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "比较器报警门槛",
+        "role": "稳定参考加在电位器两端，滑臂接比较器参考输入；另一输入接传感信号。",
+        "why": "调试时能针对传感链误差准确设定动作点。",
+        "without": "滑臂接触不稳会造成门槛抖动或误报警。",
+        "alternative": "数模转换器提供可重复可编程门槛，但需数字控制与基准。",
+        "diagram": "passive-trimmer.svg",
+        "target": "pot"
+      },
+      {
+        "title": "放大器零点校准",
+        "role": "按电路允许方式给调零或偏置节点注入很小的可调电压。",
+        "why": "元件失调可能需要在出厂时消除。",
+        "without": "调节漂移会造成基线偏移，不能靠无限调节弥补电路错误。",
+        "alternative": "软件校准可用于可数字采集的系统，但不能恢复已饱和的模拟信号。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "拧了很多圈没有电压变化，表示器件损坏吗？",
+        "a": "未必。可能已到机械端点，或滑臂接错、负载过重；按手册查电气行程。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "T93 多圈微调",
+        "url": "https://www.vishay.com/docs/51026/t93.pdf",
+        "locator": "p.2–4"
+      }
+    ]
+  },
+  "EX03": {
+    "intro": "陶瓷 PTC 是一种在关心温度范围内越热阻值越大的电阻。专用过流型可用这种上升趋势限制异常电流。",
+    "appearance": "常见圆片两引脚，外观容易与压敏电阻和浪涌 NTC 混淆，使用型号、阻温曲线及用途分类确认。",
+    "structure": "半导体晶粒与晶界电阻串接。铁电转变改变介电响应与晶界势垒，使电阻在转变区迅速升高。",
+    "principle": "某些半导体陶瓷接近转变温度时，晶粒边界对电流的阻碍显著增强。持续过流产生自热，把器件推入高阻区，不是瞬间机械断开。",
+    "terms": [
+      {
+        "term": "PTC（正温度系数）",
+        "meaning": "温度升高时电阻增大的特性。"
+      },
+      {
+        "term": "晶界",
+        "meaning": "相邻陶瓷晶粒的边界，导电阻碍会随温度变化。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "FU09",
+        "difference": "自恢复保险丝常用导电聚合物复合材料，热致电阻变化机理、保持电流和恢复行为都不同。"
+      },
+      {
+        "id": "EX37",
+        "difference": "浪涌 NTC 是热后降阻，着重启动限流，与热后升阻的过流 PTC 不同。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "低压支路持续过载限流",
+        "role": "将过流型陶瓷 PTC 串入支路，持续过流自热后进入高阻状态。",
+        "why": "希望在部分故障条件下限制电流且冷却后可恢复。",
+        "without": "短接会失去这一级热限流；开路则下游不供电。",
+        "alternative": "聚合物 PPTC 可在合适条件下承担相似功能，但温度、耐压和残余电流需重核。",
+        "diagram": "passive-ptc.svg",
+        "target": "guard"
+      },
+      {
+        "title": "绕组过温检测（专用测温 PTC）",
+        "role": "将检测型 PTC 靠近绕组，外部监测电路读取电阻急升并执行停机。",
+        "why": "更关心是否超过温度门槛，而非线性精密测温。",
+        "without": "传感器失联或热耦合不良会影响报警；需定义开路诊断。",
+        "alternative": "温度开关或 NTC 加比较器也可报警，但阈值和接线不同，过流型号不能直接代用。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "进入高阻区是不是等于完全断电？",
+        "a": "不是。可能仍有维持高温的电流和端电压，必须核实负载的安全状态。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "B598 C810–C890",
+        "url": "https://www.tdk-electronics.tdk.com/inf/55/db/PTC/PTC_OC_Leaded_230V_C810_C890.pdf",
+        "locator": "p.3"
+      },
+      {
+        "title": "PTC原理技术指南",
+        "url": "https://www.tdk-electronics.tdk.com/download/539056/d78540dfe0589d2bd90cabef477c90b9/pdf-general-technical-information.pdf",
+        "locator": "p.3,5,10"
+      }
+    ]
+  },
+  "EX37": {
+    "intro": "浪涌 NTC 在冷机时像限流电阻，热起来后阻值下降，减小正常供电损耗。它的优势依赖启动时确实足够冷。",
+    "appearance": "多见圆片引线件，不能把类似外观的测温 NTC、MOV 或陶瓷 PTC 按阻值直接互换。",
+    "structure": "常见功率浪涌 NTC 由半导体氧化物陶瓷、两端电极、引线及保护涂层构成。较大的热容量帮助承受首次充电能量。",
+    "principle": "初次给空电容充电时，冷阻限制峰值。工作电流使 NTC 自热，阻值逐渐下降。断电很快再开时，热状态下的阻值仍小，限制效果减弱。",
+    "terms": [
+      {
+        "term": "NTC（负温度系数）",
+        "meaning": "温度升高、阻值降低的材料特性。"
+      },
+      {
+        "term": "热时间常数",
+        "meaning": "温度对环境或自身发热改变作出反应的时间尺度。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "H07",
+        "difference": "测温 NTC 希望自热很小，以免测错温度；浪涌型刻意让持续电流加热以降低损耗。"
+      },
+      {
+        "id": "RE08",
+        "difference": "固定预充电阻加旁路开关可控制热重启，但电路较复杂。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "直流母线首次充电",
+        "role": "与整流后的母线输入串联，空电容充电先经过冷态器件。",
+        "why": "未充电电容的初始充电电流受路径阻抗限制，可能冲击整流器和触点。",
+        "without": "短接它会增加冷启动冲击；热重启本来就可能失去足够限流。",
+        "alternative": "受控预充和旁路可提高重启一致性，需要控制及故障监测。",
+        "diagram": "passive-ntc-start.svg",
+        "target": "inrush"
+      },
+      {
+        "title": "高浪涌负载的上电保护",
+        "role": "按适用额定，在冷态启动电流较大的负载供电路径串入限流 NTC。",
+        "why": "正常运行不希望持续承担固定大电阻的损耗。",
+        "without": "选得过小可能热损坏，负载电流过小又可能无法升温到期望低阻状态。",
+        "alternative": "主动限流开关可定义电流波形，需核对瞬态功耗与工作区。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "刚关机再开机为什么冲击反而比第一次大？",
+        "a": "NTC 可能尚未冷却而阻值很低，空电容遂可能再次受到较大充电冲击。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "S237 浪涌NTC",
+        "url": "https://www.tdk-electronics.tdk.com/inf/50/db/icl_16/S237.pdf",
+        "locator": "p.2–4"
+      },
+      {
+        "title": "TDK 浪涌原理说明",
+        "url": "https://www.tdk-electronics.tdk.com/en/373562/tech-library/articles/applications-cases/applications-cases/always-on-the-safe-side/761864",
+        "locator": "NTC与PTC说明"
+      }
+    ],
+    "figures": [
+      {
+        "file": "passive-inrush-disc.svg",
+        "caption": "功率型圆片的示意剖面；NTC 是负温度系数，温度升高时电阻下降。 切断再立即上电时，热圆片的阻值仍低，不能指望重复获得冷启动保护。",
+        "type": "structure"
+      }
+    ]
+  },
+  "H01": {
+    "intro": "分流电阻把看不见的大电流变成可测的小电压。它必须串入被测通路，而不是并在电源两端。",
+    "appearance": "可能是金属条、片式合金件或有独立取压脚的四端器件。辨认载流端与测量端，按指定焊盘接线。",
+    "structure": "两个电压端接近规定的合金阻体边界；载流端铜箔、电极/焊缝的压降尽量排除。",
+    "principle": "电流经过已知阻体形成压降。四线取样用两条几乎不承载主电流的测量线读取阻体端电位，减少焊点和载流铜箔误差。",
+    "terms": [
+      {
+        "term": "Kelvin（四线取样）",
+        "meaning": "把承载主电流的路径和测量电压的路径分开。"
+      },
+      {
+        "term": "共模电压",
+        "meaning": "两测量端相对放大器参考端共同处于的电位。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "H02",
+        "difference": "霍尔传感器利用电流磁场，可提供隔离；分流器本身不隔离并产生导通损耗。"
+      },
+      {
+        "id": "RE06",
+        "difference": "低温漂精密箔电阻注重稳定性；大电流分流还要满足结构、温升和载流端设计。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "低侧回流电流采样",
+        "role": "串在负载回流，两条独立引线把小差分电压送到电流检测放大器。",
+        "why": "不分开取样时，铜箔、焊点的压降容易和目标信号同量级。",
+        "without": "短接后读数接近零且可能失去过流监测；开路会中断负载。",
+        "alternative": "霍尔磁测量无需相同串联压降，但有偏置、带宽和供电要求。",
+        "diagram": "passive-shunt.svg",
+        "target": "shunt"
+      },
+      {
+        "title": "电池充放电监测",
+        "role": "双向检测放大器读取分流压降的方向和大小，以区分充电与放电。",
+        "why": "需要观察直流和低频电流，电流互感器不能直接传递直流。",
+        "without": "取样点偏离阻体会引入随载流变化的系统误差。",
+        "alternative": "闭环磁测流可降低功耗或提供隔离，成本与结构不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "标着四端，取样线接在哪里都一样吗？",
+        "a": "不是。应按原厂引脚和推荐焊盘，从定义的取样点引出，而非从任意载流铜箔取压。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "WSK2512 四端低阻分流",
+        "url": "https://www.vishay.com/docs/30108/wsk2512.pdf",
+        "locator": "p.1–2"
+      }
+    ]
+  },
+  "H07": {
+    "intro": "测温热敏电阻把自身温度变化变成阻值变化；常用 NTC 越热，电阻越小。它测到的是自己，不一定立刻等于被测物。",
+    "appearance": "有片式、珠状、带引线探头等。相同室温标称阻值并不保证整个温区曲线相同。",
+    "structure": "小型半导体热敏陶瓷两端连导体，再做玻璃封装、树脂包封或片式端接。封装和固定方式影响与被测物之间的热耦合和响应时间。",
+    "principle": "用较小测量电流读取阻值，再根据对应的阻温关系得到温度。传感器与被测物之间的热接触、空气流动及自身发热都会产生偏差。",
+    "terms": [
+      {
+        "term": "R25",
+        "meaning": "元件在 25 ℃、规定小测量功率下的标称阻值。"
+      },
+      {
+        "term": "B 值",
+        "meaning": "描述一段温区内 NTC 阻温变化陡峭程度的材料相关参数，应附温区。"
+      }
+    ],
+    "compare": [
+      {
+        "id": "EX37",
+        "difference": "浪涌型 NTC 设计为大电流自热；测温型应避免明显自热。"
+      },
+      {
+        "id": "EX03",
+        "difference": "陶瓷 PTC 在转变区阻值上升，更适合某些温度门槛检测。"
+      }
+    ],
+    "applications": [
+      {
+        "title": "散热器温度分压测量",
+        "role": "作为分压下臂，采样电压随温升下降；器件需与散热器可靠热耦合。",
+        "why": "控制器不能直接测电阻，需要固定参照与转换关系。",
+        "without": "探头脱离时可能只反映空气温度；开短路需另设诊断。",
+        "alternative": "数字温度传感器直接输出温度，但供电、通信和安装位置不同。",
+        "diagram": "passive-thermistor-divider.svg",
+        "target": "ntc"
+      },
+      {
+        "title": "电池包温度监控",
+        "role": "将绝缘合适的探头贴近目标电芯位置，小电流测量后用于充放电许可判断。",
+        "why": "电芯位置间温差及热响应会影响判断，不能仅靠板上温度推断全部电芯。",
+        "without": "错用阻温参数会导致全温范围内的偏差，保护可能误动作或迟动作。",
+        "alternative": "半导体温度传感器或铂电阻可替代，响应、引线误差、绝缘和成本不同。",
+        "diagram": null,
+        "target": null
+      }
+    ],
+    "faq": [
+      {
+        "q": "探头电流加大，ADC 电压更明显，是不是一定更准？",
+        "a": "不一定。增大测量功率可能令探头自热，导致被测温度系统性偏高。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "NTC基本特性",
+        "url": "https://www.murata.com/en-us/products/thermistor/ntc/overview/basic/characteristic",
+        "locator": "R–T、B及热特性"
+      },
+      {
+        "title": "NTC型号表",
+        "url": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-ntc-2508.ashx?la=en-us",
+        "locator": "NCP18XH103F03RB"
+      }
+    ]
+  }
+}

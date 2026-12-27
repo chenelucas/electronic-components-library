@@ -1,0 +1,104 @@
+{
+  "EX09": [
+    {
+      "path": "assets/knowledge-v14/magnetic-ex09-coupled-inductor.jpg",
+      "title": "EE7066 两相反向耦合储能电感实验样品",
+      "kind": "photo",
+      "caption": "Jung-min Park, Hyung-jun Byun, Bum-jun Kim, Sung-hun Kim, Chung-yuen Won · CC BY 4.0 · Energies 2020, 13(11), 2775 图10(b)，原图右侧实物裁剪、缩放及JPEG转换；该气隙铁氧体样品用于两相交错Buck型直流母线均衡电路，而不是共模扼流圈。",
+      "sourceRefs": [
+        "https://doi.org/10.3390/en13112775",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://mdpi-res.com/energies/energies-13-02775/article_deploy/html/images/energies-13-02775-g010.png",
+      "license": "CC BY 4.0",
+      "author": "Jung-min Park, Hyung-jun Byun, Bum-jun Kim, Sung-hun Kim, Chung-yuen Won",
+      "sha256": "e9170f4e53f335f9ab9bf01d6ebb9659d27fd5e518be906b35592dd27167d55a"
+    }
+  ],
+  "EX11": [
+    {
+      "path": "assets/knowledge-v14/magnetic-ex11-toroid-ferrite.jpg",
+      "title": "T-10 环形铁氧体磁芯",
+      "kind": "photo",
+      "caption": "Suyash Dwivedi · CC BY-SA 4.0 (via Wikimedia Commons) · 未作内容修改。环形软磁芯的真实外观示例；具体材料牌号不明。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:T-10_Ferrite_Core_(1).jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/T-10_Ferrite_Core_(1).jpg/960px-T-10_Ferrite_Core_(1).jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Suyash Dwivedi",
+      "sha256": "a74a48ef706aac182e426a4bcb5f42a5d707a2c8e7eb3b9721add5b409c31b79"
+    }
+  ],
+  "EX28": [
+    {
+      "path": "assets/knowledge-v14/magnetic-ex28-board-to-board.jpg",
+      "title": "无线USB模块中的细间距板对板连接器",
+      "kind": "photo",
+      "caption": "© Raimond Spekking · CC BY-SA 4.0 (via Wikimedia Commons) · 未作内容修改。右下两排金属触点实物；这是细间距信号连接器示例，不表示大电流载流能力。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Huawei_E367,_O2_Surfstick_Plus_-_Electrical_connector-8493.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Huawei_E367,_O2_Surfstick_Plus_-_Electrical_connector-8493.jpg/960px-Huawei_E367,_O2_Surfstick_Plus_-_Electrical_connector-8493.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "© Raimond Spekking",
+      "sha256": "5991bc7d99d2cb23c4caaf65c725463034cd3d6e0c93e293629eebd87209b1ff"
+    }
+  ],
+  "EX04": [
+    {
+      "path": "assets/knowledge-v14/magnetic-ex04-laminated-primary.jpg",
+      "title": "工频叠片变压器（115V→6.3V）",
+      "kind": "photo",
+      "caption": "Arnold Reinhold (agr) · CC BY-SA 3.0 (via Wikimedia Commons) · 未作内容修改。可辨识铁芯薄片叠成的外形及两个绕组引线。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Transformer.filament.agr.jpg",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Transformer.filament.agr.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Arnold Reinhold (agr)",
+      "sha256": "023991802de035c5e6f3f2f492f2352a1cb16fea82e74a5a2b491f75e770f363"
+    }
+  ],
+  "EX05": [
+    {
+      "path": "assets/knowledge-v14/magnetic-ex05-dab-transformer.jpg",
+      "title": "DAB 变换器高频功率变压器",
+      "kind": "photo",
+      "caption": "Yuto Takayama, Hiroaki Yamada · CC BY 4.0 · Energies 2021, 14(20), 6786 图15，缩放及JPEG转换。原文第4节明确实际使用FINEMET FT-3M纳米晶磁芯，高频DAB隔离变压器实样，不把它当铁氧体通用样品。",
+      "sourceRefs": [
+        "https://doi.org/10.3390/en14206786",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://mdpi-res.com/energies/energies-14-06786/article_deploy/html/images/energies-14-06786-g015.png",
+      "license": "CC BY 4.0",
+      "author": "Yuto Takayama, Hiroaki Yamada",
+      "sha256": "1460029b77502d12bac9b8e3f272c947f2512616ae46b5bb68f5de054e4fa4f2"
+    }
+  ],
+  "EX13": [
+    {
+      "path": "assets/knowledge-v14/magnetic-ex13-nc-core.jpg",
+      "title": "未涂保护层的纳米晶带绕磁芯",
+      "kind": "photo",
+      "caption": "Adrian Suarez, Jorge Victoria, Jose Torres, Pedro A. Martinez, Antonio Alcarria, Joaquin Perez, Raimundo Garcia-Olcina, Jesus Soret, Steffen Muetsch, Alexander Gerfer · CC BY 4.0 · Electronics 2020, 9(12), 1992 图2，裁切右侧真实照片、缩放及JPEG转换。带材沿环向卷绕，前文明确此样品为NC磁芯、尚未涂保护层。",
+      "sourceRefs": [
+        "https://doi.org/10.3390/electronics9121992",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://mdpi-res.com/electronics/electronics-09-01992/article_deploy/html/images/electronics-09-01992-g002.png",
+      "license": "CC BY 4.0",
+      "author": "Adrian Suarez, Jorge Victoria, Jose Torres, Pedro A. Martinez, Antonio Alcarria, Joaquin Perez, Raimundo Garcia-Olcina, Jesus Soret, Steffen Muetsch, Alexander Gerfer",
+      "sha256": "0aae2a7be4e64c643c2745139c3d6d4c709ecadd6aa200073b0c44c36f7e95fb"
+    }
+  ]
+}

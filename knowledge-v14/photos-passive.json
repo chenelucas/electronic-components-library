@@ -1,0 +1,255 @@
+{
+  "C02": [
+    {
+      "path": "assets/knowledge-v14/passive-wet-corrosion.jpg",
+      "title": "液态铝电解氯腐蚀失效的局部显微照片（不是正常器件外观）",
+      "kind": "photo",
+      "caption": "Elcap · CC0 1.0 · 仅适配网页尺寸并转为 JPEG，未修改图示内容。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Al-E-Cap-Chloride_Corrosion.jpg",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/6/62/Al-E-Cap-Chloride_Corrosion.jpg",
+      "license": "CC0 1.0",
+      "author": "Elcap",
+      "sha256": "20015dab50cde00f6e34bbc3a298aad40a3916cf5fa5ad4123b18c1ee0704972"
+    },
+    {
+      "path": "assets/knowledge-v14/passive-al-winding.jpg",
+      "title": "拆开的铝电解卷芯：多引出箔条（同类卷绕结构，照片本身不能判定电解质）",
+      "kind": "structure",
+      "caption": "Elcap · CC0 1.0 · 仅适配网页尺寸并转为 JPEG，未修改图示内容。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Al-e-cap-winding-multi-tabs.jpg",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "dataType": "实物剖面照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Al-e-cap-winding-multi-tabs.jpg",
+      "license": "CC0 1.0",
+      "author": "Elcap",
+      "sha256": "dbbcae79501448f7e10eb29d6e1058e25e0b68e9b6acb0da0ed1103178cc1024"
+    }
+  ],
+  "CC04": [
+    {
+      "path": "assets/knowledge-v14/passive-al-solid-actual.jpg",
+      "title": "圆筒形固态聚合物电解：贴片与引线外观对照（原作者组合图，非单一料号实测）",
+      "kind": "photo",
+      "caption": "Elcap · CC0 1.0 · 仅适配网页尺寸并转为 JPEG，未修改图示内容。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Polymer-V-Chip-Capacitors-zylindrisch.jpg",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Polymer-V-Chip-Capacitors-zylindrisch.jpg",
+      "license": "CC0 1.0",
+      "author": "Elcap",
+      "sha256": "d4679a7b27294c5c6ede9455201ee94d196b76aea3463f862246238b786f83d8"
+    }
+  ],
+  "CF05": [
+    {
+      "path": "assets/knowledge-v14/passive-x-film.jpg",
+      "title": "标有 X 安规类别的跨线电容，图示样品采用金属化聚酯膜",
+      "kind": "photo",
+      "caption": "WizardTim · CC BY 4.0 · 仅适配网页尺寸并转为 JPEG，未修改图示内容。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Capacitor_class_x_example_2.jpg",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Capacitor_class_x_example_2.jpg",
+      "license": "CC BY 4.0",
+      "author": "WizardTim",
+      "sha256": "7e57bf0eb8c2cba15b0ff7a0b942ce7dd156ca72cd4d7b221b8b58163f4149cf"
+    }
+  ],
+  "CF06": [
+    {
+      "path": "assets/knowledge-v14/passive-y1-optocoupler.jpg",
+      "title": "光耦右侧的两只蓝色圆片：原摄影者明确标注为 Y1 安规电容，不是由颜色推断",
+      "kind": "photo",
+      "caption": "Thornfield Hall · CC BY-SA 4.0 · 仅适配网页尺寸并转为 JPEG，未修改图示内容。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Optocoupler_with_class_Y1_caps.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/9/93/Optocoupler_with_class_Y1_caps.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Thornfield Hall",
+      "sha256": "160a5e70e463fafdc2afc054b794c0f7bb457d8aaacc81ba0e7279236ce1903e"
+    }
+  ],
+  "RE07": [
+    {
+      "path": "assets/knowledge-v14/passive-wirewound.jpg",
+      "title": "打开外壳后的线绕电阻，可见电阻丝及陶瓷骨架",
+      "kind": "structure",
+      "caption": "Dilshan Jayakody · CC BY-SA 2.0 · 仅适配网页尺寸并转为 JPEG，未修改图示内容。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Ceramic_Wirewound_Resistor_%2815842462344%29.jpg",
+        "https://creativecommons.org/licenses/by-sa/2.0/"
+      ],
+      "dataType": "实物剖面照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Ceramic_Wirewound_Resistor_%2815842462344%29.jpg",
+      "license": "CC BY-SA 2.0",
+      "author": "Dilshan Jayakody",
+      "sha256": "efdfc93eeeecb91196dd0919ee6ef5015d9522ebfcb022cecb2d8e643bcca562"
+    }
+  ],
+  "RE09": [
+    {
+      "path": "assets/knowledge-v14/passive-aluminium-housing.jpg",
+      "title": "铝壳功率电阻：安装孔与外露散热面",
+      "kind": "photo",
+      "caption": "Dmitry G · CC BY-SA 3.0 · 仅适配网页尺寸并转为 JPEG，未修改图示内容。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:50W_2K2_resistor.JPG",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/6/6a/50W_2K2_resistor.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "Dmitry G",
+      "sha256": "de5dad7c1dfda26b6987dd8e9136f36ce97861815332fd3dda13261e3bdd467d"
+    }
+  ],
+  "CC09": [
+    {
+      "path": "assets/knowledge-v14/passive-edlc.jpg",
+      "title": "双电层电容实物，注意极性与额定电压",
+      "kind": "photo",
+      "caption": "Elcap (Jens Both) · CC BY-SA 3.0 · 仅适配网页尺寸并转为 JPEG，未修改图示内容。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Doppelschicht-Kondensator-P1040213b.jpg",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/6/67/Doppelschicht-Kondensator-P1040213b.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Elcap (Jens Both)",
+      "sha256": "75729942f30800b60fbe614e128aeb7a860810746971aa943dfa25984bee6cf7"
+    }
+  ],
+  "RE06": [
+    {
+      "path": "assets/knowledge-v14/passive-foil-resistor.jpg",
+      "title": "金属箔电阻：下方是打开后的实物照片，上方是原作者的结构示意，不是显微剖面",
+      "kind": "photo",
+      "caption": "Stammitreg · CC BY-SA 4.0 · 仅适配网页尺寸并转为 JPEG，未修改图示内容。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Metal_foil_resistor.png",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Metal_foil_resistor.png",
+      "license": "CC BY-SA 4.0",
+      "author": "Stammitreg",
+      "sha256": "d84d4417102fa3a7bddb5305277e6dd38f7474537a77526fdaa05580a9b54e4e"
+    }
+  ],
+  "RE01": [
+    {
+      "path": "assets/knowledge-v14/passive-carbon-film.jpg",
+      "title": "轴向碳膜电阻的真实剖面",
+      "kind": "structure",
+      "caption": "TubeTimeUS · CC BY-SA 4.0 · 仅适配网页尺寸并转为 JPEG，未修改图示内容。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Carbon_film_resistor_cross_section.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "dataType": "实物剖面照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/d/de/Carbon_film_resistor_cross_section.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "TubeTimeUS",
+      "sha256": "9deb13f86e3615180bdc219ac20e12064f37115fcfa22461255f62c6c657e709"
+    }
+  ],
+  "CF02": [
+    {
+      "path": "assets/knowledge-v14/passive-pp-film.jpg",
+      "title": "聚丙烯膜与金属箔制成的电容实物",
+      "kind": "photo",
+      "caption": "Mercado Viagens · CC BY 2.0 · 仅适配网页尺寸并转为 JPEG，未修改图示内容。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Sprague_715P_%27orange_drop%27_polypropylene_film_and_foil_capacitor_%2814456409836%29.jpg",
+        "https://creativecommons.org/licenses/by/2.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Sprague_715P_%27orange_drop%27_polypropylene_film_and_foil_capacitor_%2814456409836%29.jpg",
+      "license": "CC BY 2.0",
+      "author": "Mercado Viagens",
+      "sha256": "66f651b090542dac3453afab43c0c0273dda322c6181cc369e557ce2f6526307"
+    }
+  ],
+  "EX37": [
+    {
+      "path": "assets/knowledge-v14/passive-inrush-ntc.jpg",
+      "title": "电源板上的绿色圆片：启动浪涌 NTC 的安装实例",
+      "kind": "photo",
+      "caption": "Soumyapatra13 · CC BY-SA 4.0 · 仅适配网页尺寸并转为 JPEG，未修改图示内容。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:NTC_Thermistor.jpg",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/f/fe/NTC_Thermistor.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Soumyapatra13",
+      "sha256": "976d6d8651e99c0616e32cf5793d7677f7e01844aa1ccde985c7f24664512c9f"
+    }
+  ],
+  "H07": [
+    {
+      "path": "assets/knowledge-v14/passive-ntc-bead.jpg",
+      "title": "带绝缘引线的珠状 NTC 测温元件",
+      "kind": "photo",
+      "caption": "Ansgar Hellwig · CC BY-SA 2.0 DE · 仅适配网页尺寸并转为 JPEG，未修改图示内容。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:NTC_bead.jpg",
+        "https://creativecommons.org/licenses/by-sa/2.0/de/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/3/3b/NTC_bead.jpg",
+      "license": "CC BY-SA 2.0 DE",
+      "author": "Ansgar Hellwig",
+      "sha256": "1d5711e2107db01824bfd7ef118108badbdc7cd9ca0e669fd0917d98bdee51de"
+    }
+  ],
+  "CF01": [
+    {
+      "path": "assets/knowledge-v14/passive-x-film.jpg",
+      "title": "标记 MKT 的聚酯薄膜电容；X2 是此样品另获的跨线安规类别",
+      "kind": "photo",
+      "caption": "WizardTim · CC BY 4.0 · 仅适配网页尺寸并转为 JPEG，未修改图示内容。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Capacitor_class_x_example_2.jpg",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "dataType": "真实器件实物照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Capacitor_class_x_example_2.jpg",
+      "license": "CC BY 4.0",
+      "author": "WizardTim",
+      "sha256": "7e57bf0eb8c2cba15b0ff7a0b942ce7dd156ca72cd4d7b221b8b58163f4149cf"
+    }
+  ],
+  "RE08": [
+    {
+      "path": "assets/knowledge-v14/passive-wirewound.jpg",
+      "title": "填充式陶瓷外壳剖开实例：可见外壳、白色填充及绕线，不能由照片判定填料成分",
+      "kind": "structure",
+      "caption": "Dilshan Jayakody · CC BY-SA 2.0 · 仅适配网页尺寸并转为 JPEG，未修改图示内容。",
+      "sourceRefs": [
+        "https://commons.wikimedia.org/wiki/File:Ceramic_Wirewound_Resistor_%2815842462344%29.jpg",
+        "https://creativecommons.org/licenses/by-sa/2.0/"
+      ],
+      "dataType": "实物剖面照片",
+      "imageURL": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Ceramic_Wirewound_Resistor_%2815842462344%29.jpg",
+      "license": "CC BY-SA 2.0",
+      "author": "Dilshan Jayakody",
+      "sha256": "efdfc93eeeecb91196dd0919ee6ef5015d9522ebfcb022cecb2d8e643bcca562"
+    }
+  ]
+}
